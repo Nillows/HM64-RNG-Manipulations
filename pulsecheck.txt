@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-11-28 16:17 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-11-28 16:17 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-11-28 16:07 EST    (pool script 2026-11-27c)
 lab run going:   no
@@ -18,22 +18,30 @@ newest log: pool-work2.log   (last written 21:14)
     |   campaign zones-married-horse: finished on this machine
     | ==> nothing to do in the queue for this machine: looking again every 20 min  (Fri 21:14; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
 
-=== scotts-m4    reported 2026-11-28 16:07 EST    (pool script 2026-11-27c)
+=== scotts-m4    reported 2026-11-28 16:17 EST    (pool script 2026-11-27c)
 lab run going:   no
 work loop:       running (work bottomup)
 role:            helper (fetches from hm64-main)
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
-next from the queue for this machine: nothing
-newest log: pool-work2.log   (last written 21:15)
-    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
-    | ==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns; newest copy of each file)
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at 7de2e5d.
-    |   campaign zones-married-horse: finished on this machine
-    | ==> nothing to do in the queue for this machine: looking again every 20 min  (Fri 21:15; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
+    casts-baby-walk-horse (2026-11-28a)    started; part of it waits for the main Mac
+    casts-baby-crawl-horse (2026-11-28a)    started; part of it waits for the main Mac
+    casts-baby-lie-horse (2026-11-28a)    to do
+    casts-baby-liehigh-horse (2026-11-28a)    to do
+    casts-baby-walk-nohorse (2026-11-28a)    to do
+    casts-baby-crawl-nohorse (2026-11-28a)    to do
+    casts-baby-lie-nohorse (2026-11-28a)    to do
+    casts-baby-liehigh-nohorse (2026-11-28a)    to do
+next from the queue for this machine: casts-baby-walk-horse
+newest log: pool-work2.log   (last written 16:17)
+    | ==> GAME FILE baby-crawl-horse, tables to 120 s: saves [sunny rainy], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-l
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice)
+    | ==> [1: baby-crawl-horse-lineup2-rainy-2784bb68] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it
+    | ==> [2: baby-crawl-horse-lineup2-sunny-d4b384e9] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it
+    |  GAME FILE baby-crawl-horse: DOG LINES AND CASTS DONE ON THIS MACHINE   [rainy sunny ]   (0 min in all)
 
 === thomass-mac-mini    reported 2026-11-28 16:17 EST    (pool script 2026-11-27c)
 lab run going:   YES
