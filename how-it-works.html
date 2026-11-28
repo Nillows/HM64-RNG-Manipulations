@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>How it works · HM64 Power Nut Tool v32.28</title>
+<title>How it works · HM64 Power Nut Tool v32.29</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
@@ -33,7 +33,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
 <body>
 <nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><span class="here">How it works</span><a href="settings.html">Settings</a><a href="problem.html">The problem</a><a href="deck.html">The deck</a></nav>
 <div class="wrap">
-<h1>How it works: a leaf in a forest <span class="mut small">HM64 Power Nut Tool v32.28</span></h1>
+<h1>How it works: a leaf in a forest <span class="mut small">HM64 Power Nut Tool v32.29</span></h1>
 <p>The tool has to find one moment to press B among billions of possible game states. These pictures show how, each drawn from the lab's
 own records. The <a href="https://github.com/Nillows/HM64-RNG-Manipulations#how-it-works-a-leaf-in-a-forest">README</a> tells the same story at full length.</p>
 <figure><img src="media/forest_1_canopy.svg" loading="lazy" alt="The forest of random numbers"><figcaption>Every random thing in the game comes from one number. Picture all its possible histories as a forest: as wide as all its values, as tall as the game has run. The cast that lands the Power Nut is one leaf on one low branch.</figcaption></figure>
@@ -47,15 +47,15 @@ own records. The <a href="https://github.com/Nillows/HM64-RNG-Manipulations#how-
 <figure><img src="media/forest_7_leaves.svg" loading="lazy" alt="The leaves: only a cast grows them"><figcaption>A branch has no leaves until you cast. The cast bends it, and the new branch decides what bites. Two real casts one frame apart: one grows the Power Nut, the other a small fish. The strip marks every cast moment that grows a leaf, which is what the app's bars show.</figcaption></figure>
 <figure><img src="media/forest_8_describe.svg" loading="lazy" alt="Describing the dog"><figcaption>Keying what the dog does describes the shape of your branch. Four moves pick out L1.</figcaption></figure>
 <figure><img src="media/forest_9_tuner.svg" loading="lazy" alt="The tuner"><figcaption>The tuner slides the app's copy of your branch to where your N64 is. You stand on the same ground as the tables, so time is the only thing left to match.</figcaption></figure>
-<figure><img src="media/forest_10_cubes.svg" loading="lazy" alt="L1 across game files: two cubes"><figcaption>Every game file needs its own tables: two cubes, sunny and rainy, each with the horse × a marriage × a baby. Sunny with and without the horse share one L1, 3 game frames apart. Rainy with and without the horse share one L1 at the same moment, because the rain swallows the horse's two extra numbers on the farm. Married and baby come later.</figcaption></figure>
+<figure><img src="media/forest_10_cubes.svg" loading="lazy" alt="L1 across game files: two cubes"><figcaption>Every game file needs its own tables: two cubes, sunny and rainy, each with the horse × a marriage × a baby. Sunny with and without the horse share one L1, 3 game frames apart. Rainy with and without the horse share one L1 at the same moment, because the rain swallows the horse's two extra numbers on the farm. Married with no horse (tables since v32.29): the single file's L1, at the same moment; married with the horse is being collected; a baby comes later.</figcaption></figure>
 
-<footer class="small mut">HM64 Power Nut Tool v32.28 · built 2026-11-26 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> ·
+<footer class="small mut">HM64 Power Nut Tool v32.29 · built 2026-11-27 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> ·
 the odds on every page are emulator data, not measured on a console.</footer>
 </div>
 <script>
 (function () {
   'use strict';
-  const SETS = [{"id":"sunny-no-horse","label":"Sunny · No horse","traits":{"rainy":false,"horse":false}},{"id":"sunny-horse","label":"Sunny · Horse","traits":{"rainy":false,"horse":true}},{"id":"rainy-no-horse","label":"Rainy · No horse","traits":{"rainy":true,"horse":false}},{"id":"rainy-horse","label":"Rainy · Horse","traits":{"rainy":true,"horse":true}}];
+  const SETS = [{"id":"sunny-no-horse","label":"Sunny · No horse","traits":{"rainy":false,"horse":false,"married":false}},{"id":"sunny-horse","label":"Sunny · Horse","traits":{"rainy":false,"horse":true,"married":false}},{"id":"sunny-no-horse-married","label":"Sunny · Married, no horse","traits":{"rainy":false,"horse":false,"married":true}},{"id":"sunny-horse-married","label":"Sunny · Married, horse","traits":{"rainy":false,"horse":true,"married":true}},{"id":"rainy-no-horse","label":"Rainy · No horse","traits":{"rainy":true,"horse":false,"married":false}},{"id":"rainy-horse","label":"Rainy · Horse","traits":{"rainy":true,"horse":true,"married":false}},{"id":"rainy-no-horse-married","label":"Rainy · Married, no horse","traits":{"rainy":true,"horse":false,"married":true}},{"id":"rainy-horse-married","label":"Rainy · Married, horse","traits":{"rainy":true,"horse":true,"married":true}}];
   let want = null;
   try { want = new URLSearchParams(location.search).get('set'); } catch (e) { want = null; }
   if (!want) {

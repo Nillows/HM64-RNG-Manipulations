@@ -1,9 +1,9 @@
-# HM64 Power Nut Tool v32.28
+# HM64 Power Nut Tool v32.29
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
 Open the site and you land on the **hub** (`index.html`). Tick what is true of your game file (a rainy morning, the
-horse; married and a baby come later) and three buttons open that file's pages:
+horse, married; a baby comes later) and three buttons open that file's pages:
 
 - **Lucky Timer**: watch your dog, line the app up with it, and get counted down to the frame to press B on.
 - **Casting tables**: the same data as a list, for when you only want a stopwatch.
@@ -22,7 +22,8 @@ timing, practice drills and attempt count live on the **Settings** page (`settin
 <sub><b>The hub (v32.12).</b> Under the intro, two small links: <i>What problem does this solve?</i> (its own page,
 <code>problem.html</code>) and the deck page (below). Nothing ticked = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
 (tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (tick <i>Rainy morning</i>; v32.18), each with
-Casting tables, a Lucky Timer and Dog practice. A marriage and a baby come later, each with its own tables. The hub remembers your ticks, and a link like <code>…/#sunny-horse</code> opens it on
+Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
+married with the horse is being collected (its buttons stay grey until then), and a baby comes later, each with its own tables. The hub remembers your ticks, and a link like <code>…/#sunny-horse</code> opens it on
 that file. Every page is beach-lineup2: the dog left
 in the far south-west corner of the beach; you pick your tables by your game file. Under the buttons: <b>Guide</b> and
 <b>Not working?</b>, both opened on the game file you ticked.</sub>
@@ -345,6 +346,49 @@ the L18 run holds from the north and the middle, not from the south).
 <sub><b>Wide windows</b> (Rainy → No horse; the picture is from v32.19, before the pier zones): per line its dog's first moves, the run of frames (green = 1st bite,
 gold = 2nd, purple = 3rd, red = 4th, orange = 5th, blue = 6th; ×n = frames in a row), the cast, the bite to let go at and when it comes, the odds.</sub>
 
+### Married, no horse (v32.29)
+Tick **Married** on the hub (and **Rainy morning** if it rains). The married files have pages of their own, built the same
+way as the single files' and with the same three buttons: Casting tables, Lucky Timer and Dog practice, sunny and rainy.
+The file is the single no-horse file with Jack married and no baby yet (section 2).
+
+**Why a married file needs its own tables.** Being married does not change the random numbers on the way to the pier: in
+the game's code every wife stands still in the house until 8:00 and draws nothing, and on the lab's reference route the
+married files reach READY at the same draw as the single files. Most dog lines are the single file's (117 of 120 sunny,
+93 of 99 rainy: the same dog to 170 s, and L1 is the single file's L1 at the same moment), but after the cast 5–8% of the
+casts bite differently, so a married file has tables of its own. Why is not established: the married files' dog was saved
+1.8 units from the single files' spot (same tile), the obvious candidate, and the data cannot tell that from the marriage.
+The lab's file is married to Karen; any wife should give the same tables, but only Karen was run.
+
+**The pier zones, measured.** Both married files were recorded from the north end of the pier and then cast again from the
+middle and the south (zone run of 2026-11-27, Scott's M4 and the PC; both machines' checks equal row for row):
+
+| cast frames with a Power Nut on bites 1–6 | married, sunny | married, rainy |
+|---|---|---|
+| North (the recording) | 16,784 | 16,470 |
+| Middle, on the dog lines that reach it | 15,756 of 15,756 recorded | 13,754 (with 1,204 Nut frames that exist only there) |
+| South, on the dog lines that reach it | 15,744 of 15,756 | 13,182 (with 1,308 only there) |
+| hold from all three (Not sure) | 16,772 | 13,176 |
+| a fish in the zone (middle / south) | 0 / 12 | 1,333 / 2,152 |
+| not proven in the zone yet (shown as fish) | 0 | 857 + 126 (L14) per zone |
+
+On the **sunny** married file nothing is left unproven: about 38,000 recorded casts were cast again from the middle and the
+south, and all 1,004 check casts of the ones the tables copy from the recording came out exactly as recorded. As on the
+single file, the Power Nut bars hardly depend on the zone; later bites differ on 5.5% of the cast frames in the middle and
+8.5% in the south. The Lucky Timer opens on Middle with its best cast at 36.9 s after Jack stops (11.4%).
+
+On the **rainy** married file every dog line was cast from every zone it can stand in, and the check casts came out as
+recorded (1,771 of 1,771) on every line but one. Two things are not proven outside the north end yet and show as fish
+there, out of the odds:
+- **857 Power Nut frames per zone**, most of them late bites 90–160 s after READY that lie past the measured part of their
+  cast. On the single rainy files a second lab run (the gap campaign) settled exactly these; the married one has not run yet.
+- **Dog line L14** (2% of the plays). From the middle and the south its dog is another dog 1.6 s after READY: the lab's check
+  of its no-cast dog from there matched the recording in 1 of 223 moments of the first 8 s, and its casts from there came
+  out as recorded in 2 of 1,358. So in those two zones L14 keeps only the casts measured on it (marked *not proven here*);
+  until v32.29 the table builder would have copied its recorded casts there and handed its measurements to 7 sister lines
+  that share its cast states, which the new build no longer does.
+
+The Lucky Timer opens on Middle with its best cast at 27.9 s after Jack stops (7.8%).
+
 **What you cast into (v32.2).** Every row has a small picture of its window: the cast histogram of that row's arrivals
 from 2 s before the window to 2 s after, one column per game frame (1/30 s). Green = the Nut on the 1st bite, gold =
 the Nut on the 2nd bite if you hold the 1st, the blue band = the second you press B in, the white line = the row's odds.
@@ -531,10 +575,11 @@ matches, including which cast moments grow leaves.
 
 **L1 across game files: two cubes.** Every game file that changes the random numbers before the pier needs tables of its
 own: the weather, the horse, and later a marriage and a baby. Horse × married × baby makes a cube with 8 corners, and the
-weather makes it two cubes: 16 game files in all, four of them filled today and two more measured in the lab and waiting
-for their pages (married, no horse, sunny and rainy: the orange dashed corners). Each corner shows its L1 (the most common
-dog line). Being married does not move it: on both married files L1 is the single file's L1, every move of the dog and every
-leaf in the first 40 s, at the same moment and with the same share of the plays (14% sunny, 5% rainy). Sunny with and without the horse share the **same L1 branch**: every move of the dog and every leaf, 3 game frames
+weather makes it two cubes: 16 game files in all, six of them filled today (since v32.29 married with no horse, sunny and
+rainy) and two more measured in the lab and waiting for their pages (married with the horse: the orange dashed corners).
+Each corner shows its L1 (the most common dog line). Being married does not move it: on all four married files L1 is the
+single file's L1, every move of the dog and every leaf in the first 40 s, at the same moment and with the same share of the
+plays (14% sunny and 11% sunny with the horse, 5% rainy). Sunny with and without the horse share the **same L1 branch**: every move of the dog and every leaf, 3 game frames
 earlier on the horse file. Rainy with and without the horse share one L1 too, and **at the same moment**, because the
 rain swallows the horse's two extra numbers on the farm. Each raindrop that is not falling rolls the dice every frame (one
 in five starts it) and a drop that starts rolls twice more for where it lands, so the rain reads the numbers in chunks of
@@ -548,8 +593,9 @@ just tick what is true of your file.
 ![L1 across game files: two cubes](media/forest_10_cubes.svg)
 
 <a id="how-the-pictures-are-made"></a>**How the pictures are made.** `tools/forest_facts.py` reads the lab's runs into one
-facts file and `tools/forest_svg.py` draws every picture from it, so when new tables come in (married and a baby next) the
-same two commands redraw them with the new numbers.
+facts file and `tools/forest_svg.py` draws every picture from it, so when new tables come in (married with the horse and a baby next) the
+same two commands redraw them with the new numbers (v32.29: `forest_facts.py --update … --routes` turns a
+collected game file into a filled corner).
 
 ---
 
@@ -664,6 +710,11 @@ tool's dog lines will not match your game.
 - **A sunny morning with no cutscene when you wake up.** Any such day works.
 - **No horse yet.** Anything that moves on the route and is not in the lab's file (a horse, farm animals) can draw random
   numbers before the beach and send you down a different path.
+- **Spring of year 1, from day 3 on** (not the Planting Festival on spring 8). On those sunny mornings a file without the
+  horse has the horse-offer cutscene waiting at the ranch, which keeps the ranch's people and animals from being set up
+  (the lab's file is such a morning). On any other sunny morning without the horse they are set up and draw random numbers,
+  and these tables do not hold; tables for that come later. With the horse, or on a rainy morning, the date does not matter
+  for this. Winter mornings are not covered by any table yet (the ranch animals stay in and no sparrows come).
 - **The fishing rod in Jack's hand** (equipped), not in the rucksack. Without it, B does nothing at the pier.
 - **The dog left on the beach, in the far south-west corner** (bottom-left on screen), not carried anywhere on the
   day you play. From the end of the pier it sits at the lower-left edge of the screen.
@@ -682,6 +733,12 @@ few more random numbers on the way (2 more on the farm, 4 at the crossroads, 4 o
 on screen, so it needs the horse tables, not the no-horse ones. And the horse must stay out of sight: leave it on the farm far from the house door, where it never
 comes on screen while Jack walks from the door to the farm exit (a horse on screen draws more random numbers and can
 get in the way). The lab's file has the pony, not yet grown; a grown horse has not been tested.
+
+**Married (Sunny → Married, no horse; Rainy → Married, no horse; v32.29).** The same file with Jack married and no baby
+yet: tick **Married** on the hub. The lab's files are married to Karen, saved on an ordinary morning (no festival), with the
+dog in the same corner. Every wife stands still in the house until 8:00 and draws no random numbers, so any wife should
+work, but only Karen was run. Married with the horse is being collected; a baby comes later. If your wife has left, the
+game places neither wife nor baby in the morning, so the single pages should fit (not checked by a run).
 
 **On a rainy morning (Rainy → No horse, Rainy → Horse).** The same file and the same route on a morning when it rains: tick
 **Rainy morning** on the hub. Outdoors the rain draws 13 to 19 random numbers a frame (READY comes at draw 10,593 instead of
