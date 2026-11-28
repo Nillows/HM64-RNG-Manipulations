@@ -55,8 +55,14 @@
 #   "work" starts the loop itself when none is running. The report is read from what is on the machine (lock folder,
 #   newest logs, work loop, queue, finished list); it changes nothing in a run.
 #
+# 2026-11-28a: dog-watch first. On the main Mac each work pass first runs, in queue order, the dog-watch of every queued
+#   campaign whose runner knows HM64_FILE_DOGWATCH_ONLY (the casts runners from kit 2026-11-28a on): phases 1 + 3 of each
+#   save, nothing else (log pool/work-<campaign>.dw.log, marker pool/dw-done/<campaign>@<version>). Only then the normal
+#   pass. So the helpers find the cast blocks of every queued campaign as soon as its dog-watch is done, instead of
+#   waiting for this Mac to finish the casts of the campaign before. HM64_POOL_DW_FIRST=0 turns it off. Helpers: no change.
+#
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-11-27c"
+POOL_REV="2026-11-28a"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -316,6 +322,27 @@ run_campaign() {
   cd "$w" || die "no $w"
   exec bash "$f" "$order" $workers </dev/null
 }
+dw_first_pass() {   # dw_first_pass PASS ORDER CAMPAIGN...: the main Mac's dog-watch-only runs before its normal pass (2026-11-28a)
+  local pass=$1 order=$2 c v r log rc; shift 2
+  for c in "$@"; do
+    [ ! -f "$POOL/work.stop" ] || break
+    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+    [ ! -f "$POOL/dw-done/$c@$v" ] || continue
+    r=$(jget "$POOL/campaigns/$c/campaign.json" runner)
+    [ -n "$r" ] && grep -q 'HM64_FILE_DOGWATCH_ONLY' "$POOL/campaigns/$c/$r" 2>/dev/null || continue
+    say "dog-watch-first pass $pass: campaign $c ($v) - its dog-watch only, so the helpers can cast it"
+    log="$POOL/work-$c.dw.log"
+    HM64_FILE_DOGWATCH_ONLY=1 ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" "$order" </dev/null 2>&1 | tee "$log"
+    rc=${PIPESTATUS[0]}
+    if [ "$rc" = 0 ]; then
+      mkdir -p "$POOL/dw-done"; date '+%Y-%m-%d %H:%M' > "$POOL/dw-done/$c@$v"; echo "  dog-watch of $c done on this Mac: the helpers can take its cast blocks"
+    else
+      echo "  the dog-watch-only run of $c stopped (exit $rc; log $log): its normal pass runs it again"
+      cp "$log" "$POOL/work-$c.dw.failed-$(date +%H%M%S).log" 2>/dev/null || true
+    fi
+  done
+  return 0
+}
 need_when() { python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("needs_when",{}).get(sys.argv[2],""))' "$1" "$2" 2>/dev/null || true; }
 work_loop() {
   local order=${1:-} explicit camps main hours every t0 pass waiting c log rc n v todo idle=0 WPS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
@@ -351,6 +378,7 @@ work_loop() {
       sleep $((every * 60)); continue
     fi
     idle=0; pass=$((pass + 1)); waiting=""
+    if [ -z "$main" ] && [ -z "$explicit" ] && [ "${HM64_POOL_DW_FIRST:-1}" = 1 ]; then dw_first_pass "$pass" "$order" $todo; fi
     for c in $todo; do
       [ ! -f "$POOL/work.stop" ] || break
       v=$(jget "$POOL/campaigns/$c/campaign.json" version)

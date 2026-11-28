@@ -8,6 +8,9 @@
 # Labels @PREFIX@-lineup2-<save>-<sha8>. This is run_hm64_married_horse.sh (2026-11-27b) with the saves as parameters.
 #   bash run_hm64_file.sh topdown|bottomup|middleout [workers]     (topdown = the main Mac)
 # Env: HM64_RUN_ROOT, HM64_MARRIED_ONLY=sunny|rainy, HM64_MARRIED_WAIT=0, HM64_MARRIED_SKIP_SMOKE=1, HM64_NO_AUTOPLAN=1.
+# 2026-11-28 dog-watch first: HM64_FILE_DOGWATCH_ONLY=1 (the main Mac's work loop, pool script 2026-11-28a) = steps 1-3,
+#   then each save's dog-watch phases 1 + 3 only (done phases are skipped), no casts, no zips, no upload, no plan: the
+#   helpers take the cast blocks as soon as a save's phase 3 is done; this Mac casts in its normal pass later.
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
@@ -18,6 +21,7 @@ WORKERS=${2:-}
 PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin:/usr/local/bin:/opt/homebrew/bin"
 export PATH
 case "$ORDER" in topdown|up) ORDER=up ;; bottomup|down) ORDER=down ;; middleout|middle) ORDER=middle ;; esac
+DWONLY=${HM64_FILE_DOGWATCH_ONLY:-0}
 case "$ORDER" in up|down|middle) ;; *) printf '\nSTOP: say which way this Mac works through the table: bash run_hm64_file.sh topdown|bottomup|middleout [workers]\n  up = the main Mac (does the dog-watch phases and works the cast blocks from the top), down / middle = a helper Mac\n' >&2; exit 1 ;; esac
 MACHINE=${HM64_MACHINE:-$(scutil --get LocalHostName 2>/dev/null || hostname -s 2>/dev/null || echo mac)}
 MACHINE=$(printf '%s' "$MACHINE" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
@@ -79,6 +83,7 @@ if ! docker info >/dev/null 2>&1; then
   done
 fi
 for f in "$HERE/lab/tools/coord.py" "$HERE/lab/tools/pool_bench.py" "$HERE/tools/hm64_coord_sync.sh" "$HERE/tools/hm64_parts_sync.sh"; do [ -f "$f" ] || die "$(basename "$f") is not in this package ($HERE)"; done
+if [ "$DWONLY" = 1 ] && [ "$ORDER" != up ]; then echo "  HM64_FILE_DOGWATCH_ONLY=1 is for the main Mac (topdown): nothing to do on a helper"; exit 0; fi
 [ -d "$LAB" ] || die "no lab folder $LAB - this run uses the work folder of the lineup2 runs (dog-watch / cast runs)"
 [ -f "$LAB/tools/zigzag_campaign.py" ] && [ -f "$LAB/experiments/zigzag_jobs.py" ] || die "$LAB has no dog-watch lab code"
 grep -q '^ZZ_CODE = "zigzag-4f' "$LAB/tools/zigzag_campaign.py" || die "the lab code in $LAB is not zigzag-4f (the code of the lineup2 dog-watch run): $(grep -m1 '^ZZ_CODE' "$LAB/tools/zigzag_campaign.py" | cut -c1-60)"
@@ -111,6 +116,7 @@ exec > >(tee -a "$LOG") 2>&1
 T_ALL=$(date +%s)
 say "SHARED run: this Mac = $MACHINE, direction $ORDER ($( [ "$ORDER" = up ] && echo 'main Mac' || echo 'helper: cast blocks only, of the saves whose dog-watch is already here'))"
 say "GAME FILE @NAME@, tables to 120 s: saves [$NAMES], preset $PRESET, work folder $LAB (image $IMAGE)  $(date '+%a %H:%M')"
+[ "$DWONLY" != 1 ] || say "DOG-WATCH-ONLY PASS (dog-watch first): phases 1 + 3 of each save here, the casts in this Mac's normal pass"
 echo "  lab code: $(grep -m1 '^ZZ_CODE' "$LAB/tools/zigzag_campaign.py" | cut -c1-80)..."
 if [ -n "$CAF" ]; then echo "  keeping the Mac awake: caffeinate -dims (pid $CAF) until this script ends - display, idle, disk and system sleep held off"
 else echo "  (no caffeinate on this machine: nothing keeps it awake)"; fi
@@ -134,13 +140,17 @@ cp "$HERE/lab/tools/coord.py" "$LAB/tools/coord.py"
 mkdir -p "$LAB/results/fullday"
 COORD="$LAB/results/fullday/coord"
 mkdir -p "$COORD"; rm -f "$COORD/.stop" "$COORD/.sync_ok"
-HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the Macs cannot share the table. Nothing was run."
-bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
-SYNC=$!
-echo "  table sync with GitHub (branch lab-coord): running (pid $SYNC)"
+if [ "$DWONLY" != 1 ]; then
+  HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the Macs cannot share the table. Nothing was run."
+  bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
+  SYNC=$!
+  echo "  table sync with GitHub (branch lab-coord): running (pid $SYNC)"
+else
+  echo "  table sync with GitHub (branch lab-coord): not needed in the dog-watch-only pass"
+fi
 cp "$HERE/lab/tools/pool_bench.py" "$LAB/tools/pool_bench.py"
 PARTS=""
-if [ "${HM64_PARTS_EVERY_MIN:-30}" != 0 ]; then
+if [ "${HM64_PARTS_EVERY_MIN:-30}" != 0 ] && [ "$DWONLY" != 1 ]; then
   bash "$HERE/tools/hm64_parts_sync.sh" "$MACHINE" "$LAB" $$ "${HM64_PARTS_EVERY_MIN:-30}" "results/fullday/@TAG@-*/FD_casts_b*.jsonl" "results/fullday/@TAG@-*/FD1_lines.jsonl" </dev/null &
   PARTS=$!
   echo "  this Mac's result parts go to GitHub every ${HM64_PARTS_EVERY_MIN:-30} min (branch lab-parts-$MACHINE; pid $PARTS)"
@@ -366,6 +376,12 @@ for n in $NAMES; do
     sed -n '1,30p' "$LAB/$RES_L/DOGWATCH.md" 2>/dev/null || true
     echo "  phase 3: $(( ($(date +%s) - T0) / 60 )) min"
   fi
+  if [ "$DWONLY" = 1 ]; then
+    NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
+    [ "${NST:-0}" -gt 0 ] || die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"
+    echo "  [$i: $CUR] dog-watch done ($(date '+%a %H:%M'), $NST beach savestates): the helpers can take its cast blocks now; this Mac casts in its normal pass"
+    continue
+  fi
   DWZIP="$RUN_ROOT/hm64-dogwatch-$CUR.zip"
   pack_dw "$DWZIP" || die "zip of the dog-watch results of $CUR failed"
 
@@ -388,6 +404,11 @@ for n in $NAMES; do
   echo "  $CUR done: its zips are in $SEND"
 done
 
+if [ "$DWONLY" = 1 ]; then
+  rmdir "$LOCK" 2>/dev/null || true
+  say "DOG-WATCH-ONLY PASS DONE: GAME FILE @NAME@ [$NAMES]  ($(( ($(date +%s) - T_ALL) / 60 )) min) - no casts, no zips, no upload, no plan here (they come in this Mac's normal pass)"
+  exit 0
+fi
 echo
 echo "------------------------------------------------------------------------------------------------"
 echo " GAME FILE @NAME@: DOG LINES AND CASTS DONE ON THIS MACHINE   [$NAMES]   ($(( ($(date +%s) - T_ALL) / 60 )) min in all)"
