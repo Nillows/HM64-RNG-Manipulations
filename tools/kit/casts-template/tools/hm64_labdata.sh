@@ -1,5 +1,5 @@
 set -uo pipefail
-LABDATA_REV="2026-11-27b"
+LABDATA_REV="2026-11-28a"
 MODE="${1:-}"
 ARGS_KEEP="${1:-}"
 HM="$HOME/Documents/hm64"
@@ -20,6 +20,153 @@ sha_of() { shasum -a 256 "$1" | awk '{print $1}'; }
 size_of() { wc -c < "$1" | tr -d ' '; }
 mt() { if [ "$(uname)" = Darwin ]; then stat -f %m "$1" 2>/dev/null || echo 0; else stat -c %Y "$1" 2>/dev/null || echo 0; fi; }
 canon() { basename "$1" | sed -E -e 's/ ?\([0-9]+\)\.zip$/.zip/' -e 's/ [0-9]+\.zip$/.zip/'; }
+zsig() { unzip -v "$1" 2>/dev/null </dev/null | awk 'NF >= 8 && $7 ~ /^[0-9a-fA-F]+$/ && length($7) == 8 { n = $8; for (i = 9; i <= NF; i++) n = n " " $i; print $1, $7, n }' | LC_ALL=C sort; }
+same_inside() {   # same_inside A B: two zips with the same files inside (names, sizes, CRCs), e.g. one zipped again
+  zsa=$(zsig "$1"); zsb=$(zsig "$2")
+  [ -n "$zsa" ] && [ "$zsa" = "$zsb" ]
+}
+is_prefix() {   # is_prefix A B: A is shorter than B and B starts with all of A (a log that has grown since)
+  pa=$(size_of "$1"); pb=$(size_of "$2")
+  [ "$pa" -lt "$pb" ] && head -c "$pa" "$2" | cmp -s - "$1"
+}
+TMPW="$DATA.tmp.$$"
+LOCKD="$DATA.lock"
+LOCKED=no
+CONFL=""
+NOTED=""
+tidy_exit() {
+  rm -rf "$TMPW"
+  if [ "$LOCKED" = yes ] && [ "$(cat "$LOCKD/pid" 2>/dev/null || true)" = "$$" ]; then rm -rf "$LOCKD"; fi
+}
+trap tidy_exit EXIT
+trap 'exit 130' INT TERM HUP
+lock_take() {   # one lab-data upload at a time on this machine (a runner's last step, auto_plan and a release can meet)
+  w=0; maxw=$(( ${HM64_LABDATA_LOCK_WAIT_MIN:-60} * 60 ))
+  mkdir -p "$(dirname "$LOCKD")"
+  while :; do
+    if mkdir "$LOCKD" 2>/dev/null; then
+      echo "$$" > "$LOCKD/pid"; date '+%Y-%m-%d %H:%M:%S' > "$LOCKD/since"; LOCKED=yes
+      [ "$w" -eq 0 ] || echo "  the other upload has finished: going on"
+      return 0
+    fi
+    op=$(cat "$LOCKD/pid" 2>/dev/null || true)
+    if [ "$op" = "$$" ]; then LOCKED=yes; return 0; fi
+    if [ -z "$op" ]; then
+      if [ $(( $(date +%s) - $(mt "$LOCKD") )) -gt 60 ]; then rm -rf "$LOCKD"; continue; fi
+    else
+      cmdl=$(ps -p "$op" -o command= 2>/dev/null || true)
+      if [ "${cmdl#*hm64_labdata}" = "$cmdl" ]; then
+        echo "  an earlier lab-data upload (process $op) ended without tidying up: taking over"
+        if [ "$(cat "$LOCKD/pid" 2>/dev/null || true)" = "$op" ]; then rm -rf "$LOCKD"; fi
+        continue
+      fi
+    fi
+    since=$(cat "$LOCKD/since" 2>/dev/null || echo '?')
+    [ "$w" -lt "$maxw" ] || die "another lab-data upload on this machine (process ${op:-?}, since $since) is still going after $((maxw / 60)) min. Nothing was changed. Run this again when it has finished (if no upload is going, remove the folder $LOCKD)."
+    [ "$w" -gt 0 ] || echo "  another lab-data upload on this machine is going (process ${op:-?}, since $since): waiting for it to finish"
+    sleep 10; w=$((w + 10))
+  done
+}
+tidy_leftovers() {   # an upload that was cut off leaves copied files behind: set them aside (step 3 collects them again)
+  git rev-parse -q --verify HEAD >/dev/null 2>&1 || return 0
+  if [ -f .git/index.lock ] && [ $(( $(date +%s) - $(mt .git/index.lock) )) -gt 300 ]; then rm -f .git/index.lock; echo "  removed git's lock file left by an upload that was cut off"; fi
+  git checkout -q HEAD -- README.md MANIFEST.txt 2>/dev/null || true
+  MODF=$(git diff --name-only HEAD 2>/dev/null | grep -v -e '^README.md$' -e '^MANIFEST.txt$' || true)
+  UNTR=$(git ls-files --others --exclude-standard 2>/dev/null | grep -v -e '\.DS_Store$' || true)
+  [ -n "$MODF$UNTR" ] || return 0
+  LO="$DATA.leftover-$(date +%Y%m%d-%H%M%S)"; mkdir -p "$LO"
+  printf '%s\n%s\n' "$MODF" "$UNTR" | grep -v '^$' > "$LO/.list" || true
+  while IFS= read -r f <&3; do
+    if [ -f "$f" ]; then mkdir -p "$LO/$(dirname "$f")"; cp -p "$f" "$LO/$f" || die "could not set $f aside in $LO. Nothing was changed."; fi
+  done 3< "$LO/.list"
+  git reset -q --hard HEAD || die "could not tidy $DATA (its leftovers are in $LO)"
+  printf '%s\n' "$UNTR" | grep -v '^$' | while IFS= read -r f; do rm -f "$f"; done
+  echo "  $(wc -l < "$LO/.list" | tr -d ' ') file(s) left by an upload that did not finish were moved to $LO (they are collected again from runs/ and Downloads below)"
+}
+unit_ls() {   # unit_ls REV FILE: git's lines (mode type hash<TAB>path) for FILE, or for its parts FILE.part-aa ...
+  d=$(dirname "$2")
+  if [ "$d" = . ]; then git ls-tree --full-name "$1"; else git ls-tree --full-name "$1" -- "$d/"; fi 2>/dev/null | awk -F'\t' -v u="$2" '$2 == u || (length($2) == length(u) + 8 && substr($2, 1, length(u) + 6) == u ".part-")'
+}
+unit_get() {   # unit_get REV FILE OUT: the whole file as it is in REV (parts joined)
+  unit_ls "$1" "$2" > "$3.ls"
+  if awk -F'\t' -v u="$2" '$2 == u { f = 1 } END { exit !f }' "$3.ls"; then
+    git cat-file blob "$(awk -F'\t' -v u="$2" '$2 == u { split($1, a, " "); print a[3] }' "$3.ls")" > "$3"
+  else
+    awk -F'\t' '{ split($1, a, " "); print a[3] }' "$3.ls" | while IFS= read -r h; do git cat-file blob "$h"; done > "$3"
+  fi
+}
+put_ours() {   # put_ours FILE: this machine's copy (as committed here, parts included) into the folder
+  rm -f "$1" "$1".part-??
+  unit_ls "$OURS" "$1" > "$J/put"
+  while IFS="$(printf '\t')" read -r meta p <&4; do
+    h=$(printf '%s\n' "$meta" | awk '{ print $3 }')
+    mkdir -p "$(dirname "$p")"
+    git cat-file blob "$h" > "$p" || die "could not write $p (this machine's commits are kept as branch $BK in $DATA)"
+  done 4< "$J/put"
+}
+noted_before() {   # noted_before DST SRC: SRC is on GitHub already as DST.replaced-* (two different copies noted at a join)
+  for r in "$1".replaced-*; do
+    [ -f "$r" ] || continue
+    if [ "${r%.part-aa}" != "$r" ]; then mkdir -p "$TMPW"; cat "${r%.part-aa}".part-* > "$TMPW/noted"; r2="$TMPW/noted"
+    elif [ "${r%.part-??}" != "$r" ]; then continue
+    else r2="$r"; fi
+    if cmp -s "$2" "$r2" || { [ "${1%.zip}" != "$1" ] && same_inside "$2" "$r2"; }; then rm -f "$TMPW/noted"; NOTED="$NOTED ${1#$DATA/}"; return 0; fi
+  done
+  rm -f "$TMPW/noted"
+  return 1
+}
+join_github() {   # join_github N M: this machine has N commits GitHub lacks, GitHub has M this machine lacks
+  BASE=$(git merge-base HEAD FETCH_HEAD 2>/dev/null || true)
+  [ -n "$BASE" ] || die "$DATA and GitHub's $BRANCH share no history. Sort that out by hand; nothing was changed."
+  OURS=$(git rev-parse HEAD); THEIRS=$(git rev-parse FETCH_HEAD)
+  J="$TMPW/join"; rm -rf "$J"; mkdir -p "$J"
+  git diff --no-renames --name-status "$BASE" "$OURS" > "$J/st" || die "git diff failed in $DATA. Nothing was changed."
+  BAD=$(awk -F'\t' '$1 !~ /^[AMD]$/ { print $2 }' "$J/st" | head -n 3 | tr '\n' ' ')
+  [ -z "$BAD" ] || die "$DATA has changes git calls neither new, changed nor removed ($BAD): not joined automatically. Nothing was changed."
+  awk -F'\t' '{ print $2 }' "$J/st" | grep -v -e '^README.md$' -e '^MANIFEST.txt$' | sed -E 's/\.part-[a-z][a-z]$//' | LC_ALL=C sort -u > "$J/units" || true
+  TS=$(date +%Y%m%d-%H%M%S)
+  : > "$J/plan"
+  while IFS= read -r u <&3; do
+    [ -n "$u" ] || continue
+    s_b=$(unit_ls "$BASE" "$u"); s_o=$(unit_ls "$OURS" "$u"); s_t=$(unit_ls "$THEIRS" "$u")
+    if [ "$s_o" = "$s_t" ]; then act=same
+    elif [ -z "$s_o" ]; then die "$DATA removed $u, which is on GitHub: not joined automatically. Nothing was changed."
+    elif [ "$s_t" = "$s_b" ] || [ -z "$s_t" ]; then act=ours
+    else
+      unit_get "$OURS" "$u" "$J/o"; unit_get "$THEIRS" "$u" "$J/t"
+      if cmp -s "$J/o" "$J/t"; then act=same
+      elif [ "${u%.zip}" != "$u" ]; then
+        if same_inside "$J/o" "$J/t"; then act=zipsame; else act=both; fi
+      elif is_prefix "$J/t" "$J/o"; then act=ourslonger
+      elif is_prefix "$J/o" "$J/t"; then act=theirslonger
+      else act=both; fi
+      rm -f "$J/o" "$J/t" "$J/o.ls" "$J/t.ls"
+    fi
+    printf '%s\t%s\n' "$act" "$u" >> "$J/plan"
+  done 3< "$J/units"
+  BK="before-join-$TS"
+  git branch -f "$BK" "$OURS" || die "could not keep this machine's commits as branch $BK. Nothing was changed."
+  git reset -q --hard "$THEIRS" || die "could not take GitHub's $BRANCH (this machine's commits are kept as branch $BK in $DATA)"
+  NK=0; NS=0; NZ=0; NL=0; NG=0; NC=0
+  while IFS="$(printf '\t')" read -r act u <&3; do
+    if [ "$act" = both ]; then
+      unit_ls "$THEIRS" "$u" | awk -F'\t' '{ print $2 }' > "$J/mv"
+      while IFS= read -r p <&4; do
+        if [ "${p%.part-??}" != "$p" ]; then q="${p%.part-??}.replaced-$TS.${p##*.}"; else q="$p.replaced-$TS"; fi
+        mv "$p" "$q" || die "could not keep GitHub's $p as $q (this machine's commits are kept as branch $BK in $DATA)"
+      done 4< "$J/mv"
+      put_ours "$u"; NC=$((NC + 1)); CONFL="$CONFL $u"
+      echo "    BOTH KEPT: $u differs on GitHub and on this machine (not a re-zip, not a longer log): this machine's copy is $u, GitHub's is now $u.replaced-$TS"
+    elif [ "$act" = ours ]; then put_ours "$u"; NK=$((NK + 1))
+    elif [ "$act" = ourslonger ]; then put_ours "$u"; NL=$((NL + 1))
+    elif [ "$act" = same ]; then NS=$((NS + 1))
+    elif [ "$act" = zipsame ]; then NZ=$((NZ + 1))
+    elif [ "$act" = theirslonger ]; then NG=$((NG + 1)); fi
+  done 3< "$J/plan"
+  echo "  another machine uploaded meanwhile: took its $2 commit(s) from GitHub (this machine's $1 commit(s) are kept as branch $BK in $DATA)"
+  echo "    this machine's new or changed files: $NK kept, $NS already the same on GitHub, $NZ zip(s) with the same files inside as GitHub's (GitHub's kept), $NL log(s) longer here (this machine's kept), $NG log(s) longer on GitHub (GitHub's kept), $NC different on both sides (both kept)"
+  rm -rf "$J"
+}
 lab_busy() {
   LOCKS=$(find "$HM/runs" -maxdepth 3 -name .running 2>/dev/null | sed "s#^$HM/##" | tr '\n' ' ')
   CONT=0
@@ -129,6 +276,7 @@ else
   echo "  no lab run is going"
 fi
 
+lock_take
 say "lab data 2/5  the $BRANCH branch (your site clone and its main branch are not touched)"
 MAINREPO=""
 if [ -f "$TOOLS/repo_path.txt" ]; then MAINREPO=$(cat "$TOOLS/repo_path.txt"); fi
@@ -151,28 +299,13 @@ if [ -d "$DATA/.git" ]; then
   CUR=$(git symbolic-ref --short HEAD 2>/dev/null || true)
   [ "$CUR" = "$BRANCH" ] || die "$DATA is on branch '${CUR:-none}', not $BRANCH. Nothing was changed."
   if git remote get-url origin >/dev/null 2>&1; then git remote set-url origin "$URL"; else git remote add origin "$URL"; fi
+  tidy_leftovers
   if [ -n "$REMOTE_HEAD" ]; then
     git fetch -q origin "$BRANCH" || die "git fetch of $BRANCH failed. Nothing was changed."
     if git rev-parse -q --verify HEAD >/dev/null 2>&1; then
       set -- $(git rev-list --left-right --count "HEAD...FETCH_HEAD")
       if [ "$1" -gt 0 ] && [ "$2" -gt 0 ]; then
-        LOCALN=$1; REMOTEN=$2
-        BASE=$(git merge-base HEAD FETCH_HEAD 2>/dev/null || true)
-        [ -n "$BASE" ] || die "$DATA and GitHub's $BRANCH share no history. Sort that out by hand; nothing was changed."
-        CHG=$(git diff --name-only --diff-filter=MDRT "$BASE" HEAD | grep -v -e '^README.md$' -e '^MANIFEST.txt$' || true)
-        [ -z "$CHG" ] || die "$DATA changed or removed files that are on GitHub ($(printf '%s' "$CHG" | head -n 3 | tr '\n' ' ')): not joined automatically. Nothing was changed."
-        KEEP="$DATA.keep.$$"; rm -rf "$KEEP"; mkdir -p "$KEEP"
-        git diff --name-only --diff-filter=A "$BASE" HEAD | grep -v -e '^README.md$' -e '^MANIFEST.txt$' > "$KEEP/.list" || true
-        while IFS= read -r f; do mkdir -p "$KEEP/$(dirname "$f")"; cp "$f" "$KEEP/$f" || die "could not set $f aside"; done < "$KEEP/.list"
-        BK="before-join-$(date +%Y%m%d-%H%M%S)"
-        git branch -f "$BK" HEAD
-        git reset -q --hard FETCH_HEAD || die "could not take GitHub's $BRANCH (your commits are kept as branch $BK in $DATA)"
-        while IFS= read -r f; do
-          if [ -f "$f" ]; then cmp -s "$f" "$KEEP/$f" || die "$f is on GitHub with other content than this Mac's copy (this Mac's commits are kept as branch $BK in $DATA)"
-          else mkdir -p "$(dirname "$f")"; cp "$KEEP/$f" "$f"; fi
-        done < "$KEEP/.list"
-        echo "  another Mac has uploaded meanwhile: took its $REMOTEN commit(s), kept this Mac's $(wc -l < "$KEEP/.list" | tr -d ' ') new files ($LOCALN local commit(s) kept as branch $BK)"
-        rm -rf "$KEEP"
+        join_github "$1" "$2"
         set -- 0 0
       fi
       if [ "$2" -gt 0 ]; then git merge -q --ff-only FETCH_HEAD || die "could not fast-forward $DATA (local edits in the way?)"; echo "  pulled $2 commit(s) from GitHub"; fi
@@ -203,12 +336,8 @@ NEW=0
 SAME=0
 SAMEIN=0
 MATCHED="|"
-zsig() { unzip -v "$1" 2>/dev/null </dev/null | awk 'NF >= 8 && $7 ~ /^[0-9a-fA-F]+$/ && length($7) == 8 { n = $8; for (i = 9; i <= NF; i++) n = n " " $i; print $1, $7, n }' | LC_ALL=C sort; }
-same_inside() {
-  a="$1"; b="$2"
-  sa=$(zsig "$a"); sb=$(zsig "$b")
-  [ -n "$sa" ] && [ "$sa" = "$sb" ]
-}
+LONGER=0
+REPL=""
 take() {
   folder="$1"; b="$2"; src="$3"; m="$4"
   dst="$DATA/$folder/$b"
@@ -225,16 +354,21 @@ take() {
   if [ "$sz" -gt 99614720 ]; then
     if ls "$dst".part-* >/dev/null 2>&1 && cat "$dst".part-* | cmp -s - "$src"; then SAME=$((SAME + 1)); return 0; fi
     if ls "$dst".part-* >/dev/null 2>&1; then
-      tmpz="$DATA/.cmp_$$.zip"; cat "$dst".part-* > "$tmpz"
+      mkdir -p "$TMPW"; tmpz="$TMPW/cmp.zip"; cat "$dst".part-* > "$tmpz"
       if same_inside "$src" "$tmpz"; then rm -f "$tmpz"; SAME=$((SAME + 1)); SAMEIN=$((SAMEIN + 1)); return 0; fi
       rm -f "$tmpz"
     fi
+    if ls "$dst".part-* >/dev/null 2>&1 && noted_before "$dst" "$src"; then SAME=$((SAME + 1)); return 0; fi
+    if [ -f "$dst" ] || ls "$dst".part-* >/dev/null 2>&1; then REPL="$REPL $folder/$b"; fi
     rm -f "$dst" "$dst".part-*
     split -b 90m "$src" "$dst.part-" || die "could not split $src"
     BIG="$BIG $folder/$b"
   else
     if [ -f "$dst" ] && cmp -s "$src" "$dst"; then SAME=$((SAME + 1)); return 0; fi
     if [ -f "$dst" ] && same_inside "$src" "$dst"; then SAME=$((SAME + 1)); SAMEIN=$((SAMEIN + 1)); return 0; fi
+    if [ "${b%.zip}" = "$b" ] && [ -f "$dst" ] && is_prefix "$src" "$dst"; then SAME=$((SAME + 1)); LONGER=$((LONGER + 1)); return 0; fi
+    if [ -f "$dst" ] && noted_before "$dst" "$src"; then SAME=$((SAME + 1)); return 0; fi
+    if [ -f "$dst" ] && ! is_prefix "$dst" "$src"; then REPL="$REPL $folder/$b"; fi
     rm -f "$dst".part-*
     cp "$src" "$dst" || die "could not copy $src"
   fi
@@ -263,7 +397,7 @@ LIST
 done <<MAPEND
 $MAP
 MAPEND
-echo "  $NEW new or changed, $SAME already up to date$( [ "$SAMEIN" -gt 0 ] && echo " ($SAMEIN of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)" )"
+echo "  $NEW new or changed, $SAME already up to date$( [ "$SAMEIN" -gt 0 ] && echo " ($SAMEIN of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)" )$( [ "$LONGER" -gt 0 ] && echo " ($LONGER log(s): GitHub has a longer copy of the same log - kept)" )"
 list_unmapped() {
   while IFS=$'\t' read -r m f; do
     [ -n "$f" ] || continue
@@ -307,6 +441,9 @@ Per save: \`hm64-dogwatch-<label>.zip\` (dog lines, traces, Lucky Timer cast tab
 \`hm64-fullday-<tag>-{d90,d140c90,d170c120}.zip\` (the dog after the cast: casts 0.1-40 s held to 90 s, 40-90 s to
 140 s, 80-120 s to 170 s), plus the run's log. A file named \`*.part-aa\`, \`*.part-ab\` ... was over 95 MB:
 \`cat name.part-* > name\`.
+A file named \`<name>.replaced-<date>-<time>\` (or \`<name>.replaced-<date>-<time>.part-aa\` ...) is the copy GitHub had
+when two machines uploaded the same file at the same moment with different content: \`<name>\` is the later upload,
+both are kept so they can be compared.
 
 Get only this branch:
 
@@ -356,6 +493,7 @@ else
       echo "  another Mac pushed first: joining its upload and trying again"
       HM64_LABDATA_RETRY=$(( ${HM64_LABDATA_RETRY:-0} + 1 )); export HM64_LABDATA_RETRY
       sleep $(( HM64_LABDATA_RETRY * 3 ))
+      rm -rf "$TMPW"
       exec bash "$0" ${ARGS_KEEP:-} </dev/null
     fi
     [ "$t" -lt 3 ] || die "git push failed. The commit is safe in $DATA; run the same command again to push it."
@@ -370,5 +508,8 @@ echo "LAB DATA DONE. For Claude: branch $BRANCH of Nillows/HM64-RNG-Manipulation
 [ -z "${NOTYET// /}" ] || echo "  Left out as unfinished:$NOTYET"
 [ -z "${REFUSED// /}" ] || echo "  REFUSED (ROM / save inside):$REFUSED"
 [ -z "${BIG// /}" ] || echo "  Split into parts:$BIG"
+[ -z "${CONFL// /}" ] || echo "  BOTH KEPT (two different copies, GitHub's earlier one renamed *.replaced-<date>-<time>; tell Claude):$CONFL"
+[ -z "${NOTED// /}" ] || echo "  Kept GitHub's copy: this machine's different copy is already there as *.replaced-* (noted at an earlier join; tell Claude):$NOTED"
+[ -z "${REPL// /}" ] || echo "  Replaced on GitHub by this machine's copy with other content (expected after a re-run; otherwise tell Claude):$REPL"
 if [ "$BUSY" = yes ]; then echo "  A lab run is still going: run  bash ~/Documents/hm64/tools/hm64_release.sh labdata wait </dev/null  to upload the rest by itself when it ends."; fi
 exit 0
