@@ -1,0 +1,28 @@
+{
+ "name": "casts-fix-married",
+ "version": "2026-11-28a",
+ "title": "Game file fix-married (rainy): dog-watch on the main Mac, casts to 120 s shared; then zones-fix-married is made by itself",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/fix-married-lineup2-rainy-62991249",
+  "states/dogwatch/fix-married-lineup2-rainy-62991249/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/fix-married-lineup2-rainy-62991249": "results/dogwatch/fix-married-lineup2-rainy-62991249/.done_phase3",
+  "states/dogwatch/fix-married-lineup2-rainy-62991249/b": "results/dogwatch/fix-married-lineup2-rainy-62991249/.done_phase3"
+ },
+ "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord",
+ "runner": "run_hm64_file.sh",
+ "presets": {
+  "preset": "dogwatch",
+  "windows": "d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5",
+  "kit": "fullday-2",
+  "blocks_per_list": 50
+ }
+}
