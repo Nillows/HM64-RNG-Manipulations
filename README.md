@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.29
+# HM64 Power Nut Tool v32.30
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -88,7 +88,8 @@ game frame now, 90 a second (1 per frame, 30 a second, while Jack stands at the 
 ## Contents
 **What problem does it solve? [Top-decking one card](#the-problem-it-solves-top-decking-one-card).** **Only want a stopwatch? Start with [Optimal Blind Casting](#optimal-blind-casting).** **Want to try it first, with no
 console? [Dog practice](#dog-practice-try-it-without-a-console).** **How can a dog tell you when to cast? [How it works: a
-leaf in a forest](#how-it-works-a-leaf-in-a-forest).** **Where do the numbers come from? [How the odds are worked
+leaf in a forest](#how-it-works-a-leaf-in-a-forest).** **Why do the tick boxes matter, and which ones will come?
+[The tick boxes: each game file's fingerprint](#the-tick-boxes-each-game-files-fingerprint).** **Where do the numbers come from? [How the odds are worked
 out](#how-the-odds-are-worked-out).** **Your keys, timing and practice? [Settings](#settings-your-keys-timing-and-practice-in-one-place).** **Something wrong? The site's [Not working?](https://nillows.github.io/HM64-RNG-Manipulations/not-working.html) page.**
 
 1. [Quick start](#1-quick-start)
@@ -355,8 +356,12 @@ The file is the single no-horse file with Jack married and no baby yet (section 
 the game's code every wife stands still in the house until 8:00 and draws nothing, and on the lab's reference route the
 married files reach READY at the same draw as the single files. Most dog lines are the single file's (117 of 120 sunny,
 93 of 99 rainy: the same dog to 170 s, and L1 is the single file's L1 at the same moment), but after the cast 5–8% of the
-casts bite differently, so a married file has tables of its own. Why is not established: the married files' dog was saved
-1.8 units from the single files' spot (same tile), the obvious candidate, and the data cannot tell that from the marriage.
+casts bite differently, so a married file has tables of its own. **Why is settled since v32.30: the dog's spot, not the
+marriage.** The married files these pages were made from had their dog saved 1.8 units from the single files' spot (same
+tile). The lab's save generator then made married files that differ from the single file only by the marriage, dog on the
+same spot: they draw the same random number as the single file on every frame to 170 s after READY, on 9 of 9 route
+timings ([the fingerprints](#the-tick-boxes-each-game-files-fingerprint)). So a married file with its dog on the single
+file's spot needs no tables of its own.
 The lab's file is married to Karen; any wife should give the same tables, but only Karen was run.
 
 **The pier zones, measured.** Both married files were recorded from the north end of the pier and then cast again from the
@@ -599,6 +604,90 @@ collected game file into a filled corner).
 
 ---
 
+## The tick boxes: each game file's fingerprint
+The hub asks what is true of your game file. Each tick box stands for something in the save that *might* change which
+random numbers the route draws before you cast. If it does, the file needs tables of its own; if it does not, it can use
+another file's. To tell which is which, the lab made the game files itself: its save generator grows every combination
+from two real saves (no horse / horse) and lets the game save each one at bedtime, the way you would. Then it played every
+file down the same route from power-on and wrote down where the random number stood after every frame, until 170 s after
+READY: 68 game files, plus one sparrow morning.
+
+**Sunlight and fingerprints.** *Sunlight* is how many random numbers a screen draws by itself ([the forest](#how-it-works-a-leaf-in-a-forest)).
+Count them screen by screen and every file has a **fingerprint**: a row of numbers, one per screen, and where the random
+number stands when Jack reaches the end of the pier (READY). A few rows (the picture below has all 22):
+
+| game file | house | farm | crossroads | ranch | beach to READY | at READY | the next 170 s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ☀ no horse, spring of year 1 (the **base**: today's Sunny → No horse) | 206 | 133 | 118 | 115 | 189 | 1,259 | 5,972 |
+| ☀ the base with sparrows at the door | 206 | **145** | 118 | 115 | 189 | 1,271 | 5,994 |
+| ☀ no horse, after spring of year 1 (ranch open) | 206 | 133 | 118 | **123** | 191 | 1,269 | 5,794 |
+| ☀ horse | 206 | **135** | 118 | **123** | 189 | 1,269 | 5,832 |
+| ☀ no horse, lying baby, affection under 50 | **400** | 137 | 118 | 123 | 185 | 1,461 | 5,930 |
+| ☀ no horse, crawling baby | **522** | 129 | 118 | 125 | 183 | 1,575 | 5,934 |
+| ☀ no horse, walking baby | **230** | 133 | 118 | 125 | 183 | 1,287 | 6,004 |
+| ☔ no horse or horse | 206 | **2,317** | **2,206** | **2,155** | **3,211** | 10,593 | 94,996 |
+
+Each number is counted on the screen that is loaded when it is drawn. Two files are **one table** only if their random
+number is equal on *every* frame. Equal rows are not enough: ranch open and the horse both reach READY at 1,269, but they
+part again on the beach.
+
+**The tick boxes, one by one.** What each one is in the game (from the game's code), what it does on the route, and what
+it means for the tables:
+
+| tick box | in the game | on the route | tables |
+|---|---|---|---|
+| **Rainy morning** (on the hub) | the weather | From the farm on, raindrops fall on every outdoor screen. Every drop that is not falling rolls the dice each frame (one in five starts it, and a drop that starts rolls twice more for where it lands): about 17× the sunlight, 23 → 397 numbers a second on the farm. The house is indoors: the same in sun and rain. | Its own tables. |
+| **I own the horse** (on the hub) | the pony on the farm | Sunny: 2 more on the farm, and the ranch is open (8 more as it loads). Rain: the pony's numbers are swallowed by the rain; the two lines meet again 3.3 s after the farm loads. | Its own tables (sunny). Rainy too: the two lines meet on most route timings, not all (8 of 9). |
+| **Spring of year 1** (to come, for files without the horse) | from spring day 3 of year 1, with no horse, the horse offer waits at the ranch | The ranch's people and animals are not set up: 8 fewer numbers as the ranch loads. | Today's Sunny → No horse pages are this file. After spring of year 1 (ranch open) it needs the ranch-open tables (being collected). |
+| **Married** (on the hub) | a wife | None. Every wife stands still in the house until 8:00 and draws nothing. | The single file's tables, if the dog lies on the same spot (see [Married, no horse](#married-no-horse-v3229)). |
+| **Wife left** (to come) | she left with the baby | None: the game places neither wife nor baby. | The single file's tables. |
+| **Baby: lying, crawling, walking** (to come: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age, sunny and rainy. In the rain, the same baby with and without the horse meet again before READY. |
+| **Baby's affection** (to come: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
+| **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12. | Its own table (already on the sunny pages). |
+| the season (no box) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter is not covered (no ranch animals, no sparrows). |
+
+**The branches.** Here is the whole picture: the same route for every file, from power-on to the end of the bite window.
+
+![The route's fingerprints: where each tick box changes the dice, and where the lines meet again](media/fingerprint_branches.svg)
+
+Read it left to right. Every file starts as one line: switching the N64 on gives every console the same random number,
+and the menus draw the same numbers on every file. **The house** is the first fork. A baby draws from its very first
+frame and splits off at once (crawling, then lying and walking together, which part 1.1 s later). A lying baby's mood
+splits it once more 4.8 s in, where a one-in-101 roll comes up and the two moods play other animations. A wife, a wife
+who left, a calm lying baby (affection 50–199) and the season draw nothing, so their files ride on the line without them:
+no branch of their own. **The farm** is the big fork, on its first live frame. Rain starts falling, the pony
+draws, and the sparrows at the door draw: every weather × horse × baby splits there. Ranch open and ranch closed are still
+one line until **the ranch** loads; there spring of year 1 without a horse keeps the ranch's animals in. Then come the
+**green rings**: in the rain several pairs meet again before the beach. Rain draws its numbers in chunks of changing size,
+so two paths a few numbers apart fall into step, like two counts through one deck that end on the same card. Sunny lines
+that part never meet again.
+
+**Why the sunlight "locks in" at the beach.** From READY every sunny line draws about 35 numbers a second, and every rainy
+line about 559, whatever the tick boxes say. The beach and the weather set the sunlight; a tick box only moves *where in
+the sequence* a line stands when it gets there. That is why one beach and one dog give different dog lines on different
+files: the same machine, started from a different number. And it is why the lab can tell whether two files share a table
+by watching the random number alone, frame by frame. 22 circumstances end as 16 lines at READY: 15 tables, plus the sunny base file's
+sparrow-door table.
+
+**How sure this is.** The picture is one route timing, the lab's reference route. On other timings a merge can come out
+differently, so the lab played 26 of the files again on 8 more timings. Married, wife left, a lying baby with affection
+50–199 and the season join the single line on 9 of 9. The rainy meetings hold on most but not all timings: horse and no
+horse 8 of 9, lying under 50 and 200 + 8 of 9, a lying baby with and without the horse 7 of 9, walking 7 of 9, crawling 5
+of 8. Where they do not meet, the two paths are other tables, so those files get their own. The hub will keep growing to
+these boxes as the tables come in (being collected now: the babies with and without the horse, and ranch open). A tick box
+the lab found to draw nothing (married, wife left, a calm baby, the season) will simply point at the file without it.
+
+<a id="how-the-fingerprints-are-made"></a>**How the branch picture is made.** `tools/fingerprint_branches.py facts` reads
+the traces (`data/fingerprint/`: one file per game file, the random number's position after every frame from power-on, made
+by the lab's `savegen_fingerprint.py trace`, and the sparrow morning by `experiments/fingerprint_sparrow_jobs.py`: the base
+file with the morning's sparrow roll set to the door pair, so only the sparrows differ) into
+`webapp/assets/fingerprint_facts.json`; `tools/fingerprint_branches.py svg` draws the picture from it. A line is a set of
+files whose random number is equal on every frame. Two lines **merge** only if they are equal from that frame to the very
+end: two different states can share the random number's position for a moment, and part again. A parting shorter than 6
+frames is not drawn (married and single part for 1 frame on the farm and are equal again at once).
+
+---
+
 ## How the odds are worked out
 Plain English first; every percentage on every page comes from these steps.
 
@@ -729,8 +818,12 @@ tool's dog lines will not match your game.
    use the rainy pages (the same file, below), or reload the day before and try again.
 
 **With a horse (Sunny → Horse).** The same file and the same route, with two differences. A file with the horse draws a
-few more random numbers on the way (2 more on the farm, 4 at the crossroads, 4 on the ranch) although the horse never comes
-on screen, so it needs the horse tables, not the no-horse ones. And the horse must stay out of sight: leave it on the farm far from the house door, where it never
+few more random numbers on the way although the horse never comes on screen: 2 more on the farm, and 8 more as the ranch
+loads, because with a horse the ranch is open (the no-horse file of spring of year 1 has the horse offer waiting there,
+which keeps the ranch's people and animals from being set up). So it needs the horse tables, not the no-horse ones. (Until
+v32.29 this said "4 at the crossroads, 4 on the ranch": the same 10 numbers, but 4 of the ranch's were counted on the
+screen before; [the fingerprints](#the-tick-boxes-each-game-files-fingerprint) count each number on the screen that is
+loaded when it is drawn.) And the horse must stay out of sight: leave it on the farm far from the house door, where it never
 comes on screen while Jack walks from the door to the farm exit (a horse on screen draws more random numbers and can
 get in the way). The lab's file has the pony, not yet grown; a grown horse has not been tested.
 

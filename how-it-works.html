@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>How it works · HM64 Power Nut Tool v32.29</title>
+<title>How it works · HM64 Power Nut Tool v32.30</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
@@ -33,7 +33,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
 <body>
 <nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><span class="here">How it works</span><a href="settings.html">Settings</a><a href="problem.html">The problem</a><a href="deck.html">The deck</a></nav>
 <div class="wrap">
-<h1>How it works: a leaf in a forest <span class="mut small">HM64 Power Nut Tool v32.29</span></h1>
+<h1>How it works: a leaf in a forest <span class="mut small">HM64 Power Nut Tool v32.30</span></h1>
 <p>The tool has to find one moment to press B among billions of possible game states. These pictures show how, each drawn from the lab's
 own records. The <a href="https://github.com/Nillows/HM64-RNG-Manipulations#how-it-works-a-leaf-in-a-forest">README</a> tells the same story at full length.</p>
 <figure><img src="media/forest_1_canopy.svg" loading="lazy" alt="The forest of random numbers"><figcaption>Every random thing in the game comes from one number. Picture all its possible histories as a forest: as wide as all its values, as tall as the game has run. The cast that lands the Power Nut is one leaf on one low branch.</figcaption></figure>
@@ -48,8 +48,24 @@ own records. The <a href="https://github.com/Nillows/HM64-RNG-Manipulations#how-
 <figure><img src="media/forest_8_describe.svg" loading="lazy" alt="Describing the dog"><figcaption>Keying what the dog does describes the shape of your branch. Four moves pick out L1.</figcaption></figure>
 <figure><img src="media/forest_9_tuner.svg" loading="lazy" alt="The tuner"><figcaption>The tuner slides the app's copy of your branch to where your N64 is. You stand on the same ground as the tables, so time is the only thing left to match.</figcaption></figure>
 <figure><img src="media/forest_10_cubes.svg" loading="lazy" alt="L1 across game files: two cubes"><figcaption>Every game file needs its own tables: two cubes, sunny and rainy, each with the horse × a marriage × a baby. Sunny with and without the horse share one L1, 3 game frames apart. Rainy with and without the horse share one L1 at the same moment, because the rain swallows the horse's two extra numbers on the farm. Married with no horse (tables since v32.29): the single file's L1, at the same moment; married with the horse is being collected; a baby comes later.</figcaption></figure>
+<h2 id="fingerprints">The tick boxes: each game file's fingerprint</h2>
+<p>Each tick box on the hub stands for something in your save that <i>might</i> change the random numbers on the way to the pier.
+The lab made every combination itself (68 game files and one sparrow morning) and played each one down the same route from
+power-on. Then it counted the numbers every screen draws: the <i>sunlight</i>. That row of counts is the file's fingerprint.
+A file that draws a different number at any frame needs its own tables. A file that never does uses another file's tables.</p>
+<figure><a href="media/fingerprint_branches.svg" target="_blank" rel="noopener"><img src="media/fingerprint_branches.svg" loading="lazy" alt="The route's fingerprints: where each tick box changes the dice, and where the lines meet again"></a><figcaption>One line per random-number path, from power-on to 170 s after Jack stops (click for full size). A baby splits off in the house from its first frame. Rain, the horse and the sparrows at the door split off on the farm's first live frame. Spring of year 1 without a horse parts from ranch open when the ranch loads. In the rain several pairs meet again before READY (green rings). Married, wife left, a calm lying baby (affection 50–199) and the season draw nothing: they ride on the line without them. From READY the sunlight locks in: every sunny line draws about 35 numbers a second, every rainy one about 559. A tick box only moves where in the sequence a line stands.</figcaption></figure>
+<ul>
+<li><b>Rainy morning</b>: drops fall from the farm on and roll the dice every frame, about 17× the sunlight. Own tables.</li>
+<li><b>I own the horse</b>: 2 more numbers on the farm, and the ranch is open. Own tables, sunny and rainy.</li>
+<li><b>Spring of year 1</b> (to come, files without the horse): the horse offer keeps the ranch's animals in, 8 numbers fewer. Today's Sunny → No horse pages are this file; after it, the ranch-open tables (being collected).</li>
+<li><b>Married</b> (on the hub) and <b>wife left</b> (to come): nothing drawn. The single file's tables, with the dog on the same spot.</li>
+<li><b>Baby</b> (to come: lying, crawling, walking): draws from its first frame in the house. Own tables per age.</li>
+<li><b>Baby's affection</b> (to come, lying baby only): under 50 and 200 + roll, 50–199 does not (= no baby).</li>
+<li><b>Sparrows at the door</b> (on the sunny pages): 12 more numbers on the farm. Own table.</li>
+</ul>
+<p>The README's <a href="https://github.com/Nillows/HM64-RNG-Manipulations#the-tick-boxes-each-game-files-fingerprint">tick boxes section</a> has every number, how sure each meeting is across route timings, and how the picture is made.</p>
 
-<footer class="small mut">HM64 Power Nut Tool v32.29 · built 2026-11-27 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> ·
+<footer class="small mut">HM64 Power Nut Tool v32.30 · built 2026-11-28 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> ·
 the odds on every page are emulator data, not measured on a console.</footer>
 </div>
 <script>
