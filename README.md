@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.32
+# HM64 Power Nut Tool v32.33
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -15,7 +15,8 @@ nothing anywhere. Save a page (right-click its link in the hub → *Save link as
 There are three help pages: the **Guide** (`guide.html`: setting up each game file, the route, the beach), **Not
 working?** (`not-working.html`: what to check) and **How it works** (`how-it-works.html`: the forest pictures). The
 **fingerprints** page (`fingerprints.html`, v32.31) shows what every tick box does to the random numbers, frame by frame
-(click a line: what draws numbers there, v32.32). Your keys,
+(click a line: what draws numbers there; click where two lines meet: where they part, touch and stay in lockstep,
+v32.33). Your keys,
 timing, practice drills and attempt count live on the **Settings** page (`settings.html`); see
 [Settings](#settings-your-keys-timing-and-practice-in-one-place).
 
@@ -663,7 +664,8 @@ it means for the tables:
 [![The route's fingerprints: melody and counterpoint. Sunny above, rainy below; click to open the page](media/fingerprints_preview.png)](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html)
 
 <sub><b>Click the picture</b> to open the <a href="https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html">fingerprints page</a>
-(<code>fingerprints.html</code>): every layer, 30 frames a second, with a readout of every frame.</sub>
+(<code>fingerprints.html</code>): every layer, 30 frames a second; point at a frame for every line's step, click a line
+or a meeting point for the details.</sub>
 
 Think of the route as a piece of music. The plain file (no horse, single, spring of year 1) is the **melody**, drawn as
 the flat gold line. Every tick box is a **counterpoint** played against it: a second voice that walks the same sequence of
@@ -672,38 +674,59 @@ or behind (below) at that frame, on a symmetric-log scale. Lines that stand on t
 next number, and only they touch: that is **consonance**, and the page draws them as one branch (thicker for more files,
 gold while the melody is in it). The frame one of them draws a number the other does not, the branch splits: **dissonance**.
 A green ring is where two lines meet for good (equal on every frame to 170 s after READY, so the dog does the same from
-there on); a small gold dot is a passing unison (the same step for a frame, but the game states differ, so they part again).
+there on); a small dot is a passing touch (the same step for a moment, but what draws numbers differs, so they part again;
+gold when one of the two is the melody).
 
-The page lays every combination on top of each other, as layers you switch on and off:
+The page lays every combination on top of each other, as layers you switch on and off (v32.33: one bar of settings
+above the picture, the picture on the left, a panel on the right with two tabs, **Lines** and **Details**):
 
-- **The grid is the hub's tick boxes.** Columns: no horse in spring of year 1 (ranch closed), no horse later (ranch open),
-  horse; in the rain there is no ranch split, so two columns. Rows: single, married, wife left, married + a baby, wife left
-  + a baby. Above it a **sunny / rainy** switch (the two cubes), the **sparrows** (the far pair, at the door, or both),
-  and the **baby's age and mood** (lying with affection under 50, 50–199 or 200 +, crawling, walking, or all five).
+- **The bar:** **sunny / rainy** (the two cubes), the **sparrows** (the far pair, at the door, or both; sunny only), the
+  **baby's age and mood** (lying with affection under 50, 50–199 or 200 +, crawling, walking, or all five) and which line is
+  the melody.
+- **The grid is the hub's tick boxes** (the Lines tab). Columns: no horse in spring of year 1 (ranch closed), no horse
+  later (ranch open), horse; in the rain there is no ranch split, so two columns. Rows: single, married, wife left,
+  married + a baby, wife left + a baby. Presets: the cube's corners, one column, everything, only the melody. Under the
+  grid, the lines on the picture (click a name to open that line).
 - **Each box shows its tables:** ready (on the hub), being collected, or later. A dashed chip means the file draws like
   another one on every frame and would use its tables; a dotted chip means it meets another file's line for good before
   READY (on the lab's route timing).
-- **Any line can be the melody** (the menu above the grid), so you can measure the horse against ranch open, or one baby
+- **Any line can be the melody** (the menu in the bar), so you can measure the horse against ranch open, or one baby
   against another.
 - **Zoom** with the wheel or the buttons (house, farm, …, the bite window). Zoomed in, every frame that draws a number gets
-  a dot. **Point at a frame** for each layer's step in the sequence, its interval to the melody, the numbers it drew in that
-  frame and the next value of the game's `rand()`.
-- **Click a line** (v32.32) and a panel under the picture tells you about that line at that frame: its name (every layer
+  a dot. **Point at a frame** for each line's step in the sequence and its interval to the melody.
+- **Click a line** (v32.32; v32.33: in the Details tab on the right) for that line at that frame: its name (every layer
   that draws like it, and its game files), where it is (the screen, how long Jack has been on it, its step in the sequence
   and its interval to the melody) and what is drawing numbers there. The game's clock draws one number every game update
   (30 a second, `mainLoop.c`): that is the sunlight every screen starts from. Everything else on the screen comes on top,
   counted for that frame, the last second and the whole screen, next to the plain file. Below that, what draws numbers on
   that screen for that file, from the game's code: the baby and its affection in the house, the wife (nothing), the
   sparrows and the pony on the farm, the drops in the rain, the ranch open or closed, the dog on the beach. **←** **→** move
-  the frame (Shift: 10), Esc clears it, and the address keeps it, so a link opens on the same line and frame.
+  the frame (Shift: 10), Esc clears it, and the address keeps it, so a link opens on the same line and frame. **Compare
+  with** opens the line against any other line shown.
+- **Click where two lines meet** (v32.33): a white diamond (where they part), a small dot (a touch) or a green ring (where
+  they meet for good). The Details tab shows the two lines, where they part and whether they ever meet for good (frame,
+  VI, screen), the gap between them over the frames on the picture, their steps and draws frame by frame around the
+  clicked one (green rows: the same step, so the same next number), and every frame on the picture where they touch.
+  From a ring on: **in lockstep** — how the gap closed (the last frames it changed, and what each drew), the step they
+  both stand on, and for the next frames the count both draw and the values of the game's `rand()` both get. They stay
+  together because both stand on the same step and everything that draws numbers (the clock, the dog, the drops) does the
+  same thing in both; a touch has the same step but not the same game, so they part again. The address keeps the pair
+  (`q=<line>.<line>.<frame>`).
 - **The cubes** on [How it works](https://nillows.github.io/HM64-RNG-Manipulations/how-it-works.html) open it too: click a
   corner and the page opens on that file (on a baby corner, pick the age on the page).
 
-<img src="media/fingerprints_info.png" width="760" alt="The info panel of the fingerprints page: the horse file with the sparrows at the door, 3.1 s into the farm">
+<img src="media/fingerprints_info.png" width="760" alt="The fingerprints page: the horse file with the sparrows at the door clicked 3.1 s into the farm; the Details tab on the right">
 
-<sub><b>Click a line (v32.32).</b> The horse file with the sparrows at the door, clicked 3.1 s after the farm loads: 145
-numbers on the farm (the plain file 133: +12), of which the clock is 125 (the farm loads for 50 frames without a game update);
-the door pair and the pony draw the rest.</sub>
+<sub><b>Click a line.</b> The horse file with the sparrows at the door, clicked 3.1 s after the farm loads: 145 numbers on
+the farm (the plain file 133: +12), of which the clock is 125 (the farm loads for 50 frames without a game update); the
+door pair and the pony draw the rest.</sub>
+
+<img src="media/fingerprints_meet.png" width="760" alt="The fingerprints page: a ring clicked, the rainy walking-baby files with and without the horse meeting for good on the crossroads">
+
+<sub><b>Click where two lines meet (v32.33).</b> Rainy, married + a walking baby, without and with the horse: they part on
+the farm's first live frame (the pony's numbers), touch now and then as the drops roll, and meet for good on the
+crossroads at frame 397: both on step 3,361, and from frame 398 on both draw the same count every frame and get the same
+`rand()` values (the table), to the end of the trace.</sub>
 
 What the layers show, on the lab's reference route:
 
