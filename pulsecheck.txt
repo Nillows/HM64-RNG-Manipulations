@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-11-29 13:46 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-11-29 13:46 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-11-29 13:46 EST    (pool script 2026-11-27c)
 lab run going:   YES
@@ -29,8 +29,8 @@ newest log: pool-work2.log   (last written 13:43)
     | [FD block 5] pool: 2 Mac(s), 15.7 jobs/min (desktop-4uutk80 9.4, scotts-m4 6.3) - 836 jobs left in this list: 53 min for the pool
     | [FD block 5] campaign so far: 1 of 8 lists opened, 836 jobs left in them = 53 min; 7 lists not opened yet (about 7.0 h more if they are like the opened ones) at the pool'
 
-=== scotts-m4    reported 2026-11-29 13:36 EST    (pool script 2026-11-27c)
-lab run going:   no
+=== scotts-m4    reported 2026-11-29 13:46 EST    (pool script 2026-11-27c)
+lab run going:   YES
 work loop:       running (work bottomup)
 role:            helper (fetches from hm64-main)
 queue, as this machine sees it:
@@ -38,7 +38,7 @@ queue, as this machine sees it:
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
     casts-baby-walk-horse (2026-11-29a)    started; part of it waits for the main Mac
     casts-baby-crawl-horse (2026-11-29a)    started; part of it waits for the main Mac
-    casts-baby-lie-horse (2026-11-29a)    started; part of it waits for the main Mac
+    casts-baby-lie-horse (2026-11-29a)    to do
     casts-baby-liehigh-horse (2026-11-29a)    started; part of it waits for the main Mac
     casts-baby-walk-nohorse (2026-11-29a)    started; part of it waits for the main Mac
     casts-baby-crawl-nohorse (2026-11-29a)    started; part of it waits for the main Mac
@@ -48,14 +48,14 @@ queue, as this machine sees it:
     casts-fix-horse (2026-11-29a)    to do
     casts-fix-nohorse (2026-11-29a)    to do
 next from the queue for this machine: casts-baby-walk-horse
-newest log: pool-work2.log   (last written 13:34)
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at eda486d.
-    |   campaign casts-baby-crawl-horse: part of it is waiting for the main Mac
-    | ==> work pass 10: campaign casts-baby-lie-horse (2026-11-29a)
-    | ==> sourcefiles: hm64-main -> this machine (only files this machine does not have)
-    | ==> what campaign casts-baby-lie-horse needs: hm64-main -> this machine
+newest log: pool-work2.log   (last written 13:46)
+    | [FD block 5] campaign so far: 1 of 8 lists opened, 893 jobs left in them = 69 min; 7 lists not opened yet (about 8.5 h more if they are like the opened ones) at the pool'
+    | [FD block 5] block 49 done; 30 jobs here in 4 min (7.3 jobs/min)
+    | [FD block 5] pool: 2 Mac(s), 15.0 jobs/min (desktop-4uutk80 7.7, scotts-m4 7.3) - 855 jobs left in this list: 57 min for the pool
+    | [FD block 5] campaign so far: 1 of 8 lists opened, 855 jobs left in them = 57 min; 7 lists not opened yet (about 7.3 h more if they are like the opened ones) at the pool'
+    | [FD block 5] block 48 done; 49 jobs here in 7 min (7.4 jobs/min)
+    | [FD block 5] pool: 2 Mac(s), 15.1 jobs/min (desktop-4uutk80 7.7, scotts-m4 7.4) - 817 jobs left in this list: 54 min for the pool
+    | [FD block 5] campaign so far: 1 of 8 lists opened, 817 jobs left in them = 54 min; 7 lists not opened yet (about 7.3 h more if they are like the opened ones) at the pool'
 
 === thomass-mac-mini    reported 2026-11-29 13:37 EST    (pool script 2026-11-27c)
 lab run going:   YES
