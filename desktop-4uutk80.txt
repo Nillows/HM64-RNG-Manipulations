@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-11-28 19:59 EST    (pool script 2026-11-27c)
+=== desktop-4uutk80    reported 2026-11-28 20:09 EST    (pool script 2026-11-27c)
 lab run going:   no
 work loop:       running (633510 bash)
 role:            helper (fetches from hm64-main)
@@ -8,19 +8,19 @@ queue, as this machine sees it:
     casts-baby-walk-horse (2026-11-28c)    started; part of it waits for the main Mac
     casts-baby-crawl-horse (2026-11-28c)    started; part of it waits for the main Mac
     casts-baby-lie-horse (2026-11-28c)    started; part of it waits for the main Mac
-    casts-baby-liehigh-horse (2026-11-28c)    started; part of it waits for the main Mac
+    casts-baby-liehigh-horse (2026-11-28c)    to do
     casts-baby-walk-nohorse (2026-11-28c)    started; part of it waits for the main Mac
     casts-baby-crawl-nohorse (2026-11-28c)    started; part of it waits for the main Mac
     casts-baby-lie-nohorse (2026-11-28c)    started; part of it waits for the main Mac
     casts-baby-liehigh-nohorse (2026-11-28c)    started; part of it waits for the main Mac
     casts-ranch-open (2026-11-28c)    started; part of it waits for the main Mac
 next from the queue for this machine: casts-baby-walk-horse
-newest log: pool-work2.log   (last written 19:46)
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice)
-    | ==> [1: ranch-open-lineup2-sunny-42784273] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it: bash
-    | ==> NOTHING TO CAST HERE YET: GAME FILE ranch-open [sunny ] - every save's dog-watch is still being made on the main Mac; this helper's work loop looks again on its next 
-    |   campaign casts-ranch-open: part of it is waiting for the main Mac
-    | ==> waiting for [ casts-baby-walk-horse casts-baby-crawl-horse casts-baby-lie-horse casts-baby-liehigh-horse casts-baby-walk-nohorse casts-baby-crawl-nohorse casts-baby-l
+newest log: pool-work2.log   (last written 20:09)
+    |   campaign casts-baby-lie-horse: part of it is waiting for the main Mac
+    | ==> work pass 9: campaign casts-baby-liehigh-horse (2026-11-28c)
+    | ==> sourcefiles: hm64-main -> this machine (only files this machine does not have)
+    | ==> what campaign casts-baby-liehigh-horse needs: hm64-main -> this machine
+    |   results/dogwatch/baby-liehigh-horse-lineup2-sunny-42b87001: not finished on hm64-main yet: left alone
+    |   states/dogwatch/baby-liehigh-horse-lineup2-sunny-42b87001/b: not finished on hm64-main yet: left alone
+    | ==> campaign casts-baby-liehigh-horse (middleout) on DESKTOP-4UUTK80   pool script 2026-11-27c
 
