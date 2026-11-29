@@ -48,6 +48,8 @@ WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:1
 # 2026-11-29 wave 1 (Thomas): a SUNNY save casts to 80 s only (d90 + d140c90 blocks 2-3). Casts after 80 s on a sunny
 # morning gave 2-6 Nut casts per file in the four sunny files collected (0.06-0.19%) for 36-40% of a sunny cast run.
 # Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s).
+# 2026-11-29 wave 2 (Thomas): the pier-zone run made after the casts is the NUT CHECK (next/plan/nut_plan.py: every
+# recorded Nut cast from the middle and the south of the pier end, held to the Nut), about 1/17 of the old zone run.
 WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
@@ -445,7 +447,7 @@ echo "  folder: $SEND"
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
 rmdir "$LOCK" 2>/dev/null || true
-[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] || echo "  (no automatic pier-zone run since 2026-11-29: the Nut-check zone campaign comes separately)"
+[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] || echo "  (HM64_NO_AUTOPLAN=1: no automatic pier-zone run)"
 if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   T="$HM64_DIR/tools"; mkdir -p "$T"
   NEW=$(grep -m1 '^LABDATA_REV=' "$HERE/tools/hm64_labdata.sh" 2>/dev/null | cut -d'"' -f2 || true)
@@ -457,7 +459,7 @@ if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   fi
   bash "$T/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"
 fi
-if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
-  say "C. the pier-zone plan (waits for every machine's casts on lab-data, then puts zones-baby-walk-nohorse in the queue)"
+if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
+  say "C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-baby-walk-nohorse in the queue)"
   python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" </dev/null || echo "  NOTE: the pier-zone plan was NOT made (see above). Run it again later:  python3 -I $HERE/next/plan/auto_plan.py --campaign $HERE --lab $LAB --hm64 $HM64_DIR --names \"$NAMES\""
 fi
