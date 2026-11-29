@@ -1,9 +1,9 @@
-# HM64 Power Nut Tool v32.31
+# HM64 Power Nut Tool v32.32
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
 Open the site and you land on the **hub** (`index.html`). Tick what is true of your game file (a rainy morning, the
-horse, married; a baby comes later) and three buttons open that file's pages:
+horse, spring of year 1, married or wife left, a baby and its age) and three buttons open that file's pages:
 
 - **Lucky Timer**: watch your dog, line the app up with it, and get counted down to the frame to press B on.
 - **Casting tables**: the same data as a list, for when you only want a stopwatch.
@@ -14,17 +14,23 @@ nothing anywhere. Save a page (right-click its link in the hub → *Save link as
 
 There are three help pages: the **Guide** (`guide.html`: setting up each game file, the route, the beach), **Not
 working?** (`not-working.html`: what to check) and **How it works** (`how-it-works.html`: the forest pictures). The
-**fingerprints** page (`fingerprints.html`, v32.31) shows what every tick box does to the random numbers, frame by frame. Your keys,
+**fingerprints** page (`fingerprints.html`, v32.31) shows what every tick box does to the random numbers, frame by frame
+(click a line: what draws numbers there, v32.32). Your keys,
 timing, practice drills and attempt count live on the **Settings** page (`settings.html`); see
 [Settings](#settings-your-keys-timing-and-practice-in-one-place).
 
 <img src="media/hub.png" width="620" alt="The hub: tick boxes for the game file, then three buttons for its pages">
 
-<sub><b>The hub (v32.12).</b> Under the intro, two small links: <i>What problem does this solve?</i> (its own page,
-<code>problem.html</code>) and the deck page (below). Nothing ticked = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
+<sub><b>The hub (v32.32).</b> Under the intro, two small links: <i>What problem does this solve?</i> (its own page,
+<code>problem.html</code>) and the deck page (below). As it opens (only <i>Spring of year 1</i> ticked) = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
 (tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (tick <i>Rainy morning</i>; v32.18), each with
-Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
-married with the horse is being collected (its buttons stay grey until then), and a baby comes later, each with its own tables. The hub remembers your ticks, and a link like <code>…/#sunny-horse</code> opens it on
+Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>).
+Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
+it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
+<b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
+for a lying baby its affection: 50–199 rolls nothing, so the hub opens the married file's pages). A box that changes nothing
+for your file greys out and says why. Files still being collected (married with the horse, ranch open, the babies) say so,
+and their buttons stay grey until their tables are in. The hub remembers your ticks, and a link like <code>…/#sunny-horse</code> opens it on
 that file. Every page is beach-lineup2: the dog left
 in the far south-west corner of the beach; you pick your tables by your game file. Under the buttons: <b>Guide</b> and
 <b>Not working?</b>, both opened on the game file you ticked.</sub>
@@ -645,11 +651,11 @@ it means for the tables:
 |---|---|---|---|
 | **Rainy morning** (on the hub) | the weather | From the farm on, raindrops fall on every outdoor screen. Every drop that is not falling rolls the dice each frame (one in five starts it, and a drop that starts rolls twice more for where it lands): about 17× the sunlight, 23 → 397 numbers a second on the farm. The house is indoors: the same in sun and rain. | Its own tables. |
 | **I own the horse** (on the hub) | the pony on the farm | Sunny: 2 more on the farm, and the ranch is open (8 more as it loads). Rain: the pony's numbers are swallowed by the rain; the two lines meet again 3.3 s after the farm loads. | Its own tables (sunny). Rainy too: the two lines meet on most route timings, not all (8 of 9). |
-| **Spring of year 1** (to come, for files without the horse) | from spring day 3 of year 1, with no horse, the horse offer waits at the ranch | The ranch's people and animals are not set up: 8 fewer numbers as the ranch loads. | Today's Sunny → No horse pages are this file. After spring of year 1 (ranch open) it needs the ranch-open tables (being collected). |
-| **Married** (on the hub) | a wife | None. Every wife stands still in the house until 8:00 and draws nothing. | The single file's tables, if the dog lies on the same spot (see [Married, no horse](#married-no-horse-v3229)). |
-| **Wife left** (to come) | she left with the baby | None: the game places neither wife nor baby. | The single file's tables. |
-| **Baby: lying, crawling, walking** (to come: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age, sunny and rainy. In the rain, the same baby with and without the horse meet again before READY. |
-| **Baby's affection** (to come: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
+| **Spring of year 1** (on the hub, for files without the horse) | from spring day 3 of year 1, with no horse, the horse offer waits at the ranch | The ranch's people and animals are not set up: 8 fewer numbers as the ranch loads. | The Sunny → No horse pages are this file. After spring of year 1 (ranch open) it needs the ranch-open tables (being collected). |
+| **Married** (on the hub) | a wife | None. Every wife stands still in the house until 8:00 and draws nothing. | The single file's tables, if the dog lies on the same 32 × 32 tile (see [Married, no horse](#married-no-horse-v3229)). |
+| **Wife left** (on the hub) | she left with the baby | None: the game places neither wife nor baby. | The single file's tables (the hub opens them). |
+| **Baby: lying, crawling, walking** (on the hub: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age, sunny and rainy (being collected). In the rain, the same baby with and without the horse meet again before READY. |
+| **Baby's affection** (on the hub, with the age: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
 | **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12 without the horse, +10 with it (both land on 145). Where the ranch is open (the horse, or no horse after spring of year 1) it also adds 6 on the ranch. | Its own table (on the sunny pages today: no horse, horse, married no horse). With the door pair, a file without the horse after spring of year 1 meets the horse's line for good, 2.9 s after the farm loads (one route timing so far). |
 | the season (no box) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter is not covered (no ranch animals, no sparrows). |
 
@@ -682,8 +688,22 @@ The page lays every combination on top of each other, as layers you switch on an
 - **Zoom** with the wheel or the buttons (house, farm, …, the bite window). Zoomed in, every frame that draws a number gets
   a dot. **Point at a frame** for each layer's step in the sequence, its interval to the melody, the numbers it drew in that
   frame and the next value of the game's `rand()`.
+- **Click a line** (v32.32) and a panel under the picture tells you about that line at that frame: its name (every layer
+  that draws like it, and its game files), where it is (the screen, how long Jack has been on it, its step in the sequence
+  and its interval to the melody) and what is drawing numbers there. The game's clock draws one number every game update
+  (30 a second, `mainLoop.c`): that is the sunlight every screen starts from. Everything else on the screen comes on top,
+  counted for that frame, the last second and the whole screen, next to the plain file. Below that, what draws numbers on
+  that screen for that file, from the game's code: the baby and its affection in the house, the wife (nothing), the
+  sparrows and the pony on the farm, the drops in the rain, the ranch open or closed, the dog on the beach. **←** **→** move
+  the frame (Shift: 10), Esc clears it, and the address keeps it, so a link opens on the same line and frame.
 - **The cubes** on [How it works](https://nillows.github.io/HM64-RNG-Manipulations/how-it-works.html) open it too: click a
   corner and the page opens on that file (on a baby corner, pick the age on the page).
+
+<img src="media/fingerprints_info.png" width="760" alt="The info panel of the fingerprints page: the horse file with the sparrows at the door, 3.1 s into the farm">
+
+<sub><b>Click a line (v32.32).</b> The horse file with the sparrows at the door, clicked 3.1 s after the farm loads: 145
+numbers on the farm (the plain file 133: +12), of which the clock is 125 (the farm loads for 50 frames without a game update);
+the door pair and the pony draw the rest.</sub>
 
 What the layers show, on the lab's reference route:
 
@@ -716,9 +736,10 @@ differently, so the lab played 26 of the files again on 8 more timings. Married,
 50–199 and the season join the single line on 9 of 9. The rainy meetings hold on most but not all timings: horse and no
 horse 8 of 9, lying under 50 and 200 + 8 of 9, a lying baby with and without the horse 7 of 9, walking 7 of 9, crawling 5
 of 8. The sparrow-door meetings are not tested on other timings yet. Where two lines do not meet, they are other tables, so
-those files get their own. The hub will keep growing to these boxes as the tables come in (being collected now: the
-babies with and without the horse, and ranch open). A tick box the lab found to draw nothing (married, wife left, a calm
-baby, the season) will simply point at the file without it.
+those files get their own. Since v32.32 the hub has all of these boxes; the files whose tables are being collected (the
+babies with and without the horse, and ranch open) say so. A tick box the lab found to draw nothing points at the file
+without it: wife left opens the single file's pages, a lying baby with affection 50–199 the married file's (married itself
+keeps pages of its own, made from a save whose dog lay 1.8 units away), and the season has no box.
 
 <a id="how-the-fingerprints-are-made"></a>**How the fingerprints page is made.** The traces are in `data/fingerprint/`:
 one file per game file, the random number's position after every frame from power-on (the lab's
@@ -876,8 +897,10 @@ get in the way). The lab's file has the pony, not yet grown; a grown horse has n
 **Married (Sunny → Married, no horse; Rainy → Married, no horse; v32.29).** The same file with Jack married and no baby
 yet: tick **Married** on the hub. The lab's files are married to Karen, saved on an ordinary morning (no festival), with the
 dog in the same corner. Every wife stands still in the house until 8:00 and draws no random numbers, so any wife should
-work, but only Karen was run. Married with the horse is being collected; a baby comes later. If your wife has left, the
-game places neither wife nor baby in the morning, so the single pages should fit (not checked by a run).
+work, but only Karen was run. Married with the horse and the babies are being collected (tick them on the hub: their
+buttons stay grey until then). If your wife has left, tick **Wife left**: the game places neither wife nor baby in the
+morning, and the lab's traces of such files draw the same random numbers as the single file on every frame (9 route
+timings), so the hub opens the single pages (no dog-watch run of its own).
 
 **On a rainy morning (Rainy → No horse, Rainy → Horse).** The same file and the same route on a morning when it rains: tick
 **Rainy morning** on the hub. Outdoors the rain draws 13 to 19 random numbers a frame (READY comes at draw 10,593 instead of
