@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.35
+# HM64 Power Nut Tool v32.36
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -227,7 +227,7 @@ Sparrows box ticked.
 Jack stops; click a row and it counts down to that cast. The Harbingers tab has the same signs with a cast aimed to a
 fraction of a second.</sub>
 
-### On a sunny morning: the pier zones (v32.27, fully measured since v32.28)
+### On a sunny morning: one table for the whole pier end (zones measured v32.27–v32.28; one table since v32.36)
 The end of the pier has three camera zones (North / Middle / South, set by your 2nd cut: game frames 1–3 / 4–8 / 9–11 of
 the pier window). A dog that walks off the camera's grid stops drawing random numbers, so the same cast can catch something
 else from another zone. Every cast was recorded from the north end. The lab then cast again, from the middle and from the
@@ -239,18 +239,20 @@ with it; each held as long as its recording) and a check sample of the rest (2,5
 | North (the recording) | 16,941 | 22,310 |
 | Middle, on the dog lines that reach it | 15,901 of 15,901 recorded | 21,286 of 21,287 |
 | South, on the dog lines that reach it | 15,889 of 15,901 | 21,262 of 21,287 |
-| hold from all three (Not sure) | 16,929 | 22,285 |
+| hold from all three (the table since v32.36) | 16,929 | 22,285 |
 | a fish in the zone (middle / south) | 0 / 12 | 1 / 25 |
 | not proven | 0 | 0 |
 
-So on a sunny morning the Power Nut bars are nearly the same wherever Jack stops. What does change with the zone is later
-bites: about 1 cast frame in 20 has some bite that differs (5.3% middle, 6.0% south without the horse; 5.1% / 5.8% with
-it), mostly on casts later than a minute after READY, and those frames show what was measured in that zone. No Power Nut
-exists only in the middle or only in the south. v32.27 still showed 116 / 167 cast frames as “not proven” outside the
-north end: 5th- and 6th-bite Nuts of casts 60–90 s after READY whose bite comes 142–151 s after READY, later than the
-recorded part of the cast. They come from 12 + 15 casts; a short lab run cast each of them from the north end, the middle
-and the south and held it to 170 s (81 casts): all 81 show exactly the bites the page had, the Nut included, so every one
-holds in every zone. Lines that never stand outside the north end (8 per file) keep the recording. The pages open on **Middle**, the biggest zone (about 46% of the lab's plays; North and South 27% each).
+So on a sunny morning the Power Nut bars are nearly the same wherever Jack stops: of 16,941 Nut cast frames (no horse)
+12 come only from the north end and the middle, of 22,310 (horse) 25, and no Power Nut exists only in the middle or the
+south. **Since v32.36 the sunny pages have one table**, the row "hold from all three": the 2nd-cut setting, the zone
+picker and the zone marks are gone, and where Jack stops on the pier end does not matter. It leaves out 0.07% (no horse)
+and 0.11% (horse) of the Nut frames, for a simpler tool: the project's rule is that 99% counts as 100% when the rest
+would only add settings for the player to worry about. Later bites (fish) still differ on about 1 cast frame in 20 from
+the middle or the south, mostly on casts more than a minute after READY; the pages show the recorded ones.
+
+The Lucky Timer opens on **Any**: best cast 20.07 s after Jack stops, 11.0% (no horse), 19.76 s, 11.3% (horse); with the
+sparrows at the door 22.06 s, 11.5% and 21.80 s, 11.8%. Each first-step preset (Clean / Small fix / Big fix) has its own.
 
 ### On a rainy morning (v32.19; one table for the whole pier end since v32.34)
 In the rain the dog walks far, and **a dog that walks off the camera's grid stops drawing random numbers**: off the grid
@@ -365,7 +367,9 @@ column is the v32.29–v32.33 state, before the rainy pages went to one table):
 On the **sunny** married file nothing is left unproven: about 38,000 recorded casts were cast again from the middle and the
 south, and all 1,004 check casts of the ones the tables copy from the recording came out exactly as recorded. As on the
 single file, the Power Nut bars hardly depend on the zone; later bites differ on 5.5% of the cast frames in the middle and
-8.5% in the south. The Lucky Timer opens on Middle with its best cast at 36.9 s after Jack stops (11.4%).
+8.5% in the south. Since v32.36 the sunny married page has one table (16,772 Power Nut frames: 12 north- and middle-only
+frames left out, 0.07%); its Lucky Timer opens on Any with its best cast at 20.07 s after Jack stops (11.0%; with the
+sparrows 22.06 s, 11.7%).
 
 On the **rainy** married file every dog line was cast from every zone it can stand in, and the check casts came out as
 recorded (1,771 of 1,771) on every line but one. Two things are not proven outside the north end yet and show as fish
@@ -985,8 +989,8 @@ The beach is three legs and two turns. Never stop and never walk straight down.
    - Turned a little late (Jack drifts off the wall)? Correct by pressing up a moment and carry on. It costs up to half
      a second, and the tables cover it: those are the **Small fix** and **Big fix** presets (section 5).
 3. **Second cut, down-right, onto the pier:** anywhere across the pier's width. Where you cut decides where Jack stops
-   at the end: **North** = the edge nearest the beach (the cut in the first 3 game frames it is possible), **Middle**
-   (frames 4–8), **South** = far edge (frames 9–11). Each has its own table (v32.27: on sunny mornings too).
+   at the end, and that does not matter: every page has one table that holds wherever he stops (rainy pages since
+   v32.34, sunny since v32.36).
    - Cut outside the pier's window (too early or too late) and Jack does not make it onto the pier. That attempt is not
      in the tables: restart.
 4. **Hold down-right** until Jack stops at the water at the end of the pier. He is now facing the sea, ready to cast.
@@ -1002,7 +1006,7 @@ The beach is three legs and two turns. Never stop and never walk straight down.
 
 ![Where Jack stops: Early, Middle, Late](media/pier_cuts.png)
 
-<sub>Where the cut onto the pier leaves Jack at the dock end. The picture's labels are older (Early = near, upper edge; Late = far, lower edge, by the dog); since v32.27 every page goes by the three camera zones <b>North</b> / <b>Middle</b> / <b>South</b>, and North is only the first part of the picture's Early. Pick yours under <b>2nd cut</b> in the Lucky plan if you know it (section 5), or leave Any.</sub>
+<sub>Where the cut onto the pier leaves Jack at the dock end. The picture's labels are older (Early = near, upper edge; Late = far, lower edge, by the dog); any of them works: the tables hold wherever Jack stops (sunny pages since v32.36, rainy since v32.34).</sub>
 
 ### 3.5 Space at the end of the pier (the control)
 **Tap Space once, the moment Jack stops at the water.** That one tap starts the tool's stopwatch. Everything after it,
@@ -1086,16 +1090,14 @@ Lucky plan, and the picture of Jack with the key list.
 <sub><b>Freestyle off, ▶ Preview a lucky attempt (P).</b> The app plays the cues of one winning attempt so you can see the rhythm: the bold CAST line meets the white line (press B there and keep holding), the release windows follow on the histogram, bite 1 comes (keep holding B, tap Space as it bites) and bite 2 is the Nut (let go). The ▶▶ parts are sped up. A real attempt starts from your Space tap at READY instead.</sub>
 
 **The Lucky plan panel** shows the route name and **Cast at X after READY**, with − / + / best to move it, and
-**Auto ✓ / Back to best** (lit when you moved something by hand: click it to go back to the best plan). It also has two
-rows of buttons describing your run, each with its own best cast and odds:
-- **2nd cut** (sunny pages): Any / **North** / **Middle** / **South** (where Jack stopped across the end of the pier:
-  game frames 1–3 / 4–8 / 9–11 of the pier window). The 2nd cut picks the table (sunny pages since v32.27; see “On a
-  sunny morning: the pier zones”). The pages open on Middle. The rainy pages had it from v32.23 to v32.33; since v32.34
-  they have one table that holds wherever Jack stops, and only the first-step row (see “On a rainy morning”).
-- **Your first step on the beach** (sunny: after a 2nd cut is picked): **Clean** (tight first turn, no correction) / **Small fix**
-  (a small correction, 0.17–0.30 s late) / **Big fix** (a bigger one, 0.33–0.50 s late).
+**Auto ✓ / Back to best** (lit when you moved something by hand: click it to go back to the best plan). It also has a
+row of buttons describing your run, each with its own best cast and odds:
+- **Your first step on the beach**: Any / **Clean** (tight first turn, no correction) / **Small fix** (a small correction,
+  0.17–0.30 s late) / **Big fix** (a bigger one, 0.33–0.50 s late).
 
-Under the rows the panel says which table is in use and what it holds.
+Where Jack stopped on the pier end (the old **2nd cut** row: North / Middle / South) is gone: every page has one table that
+holds wherever he stops (the rainy pages had the row from v32.23 to v32.33, the sunny ones from v32.27 to v32.35; see
+“On a sunny morning” and “On a rainy morning”).
 
 Pick what you actually did if you know it, or leave Any: a preset only keeps the lab's plays that went that way, so its odds
 are those plays' odds. With the
@@ -1104,7 +1106,7 @@ depends on the presets).
 
 ![Clicking through the presets of the Lucky plan](media/app_presets.gif)
 
-<sub><b>Each pick has its own best cast</b> (picture and figures from before v32.27, when the first step was picked first). Any: <b>20.07 s · 11.0 %</b> → Clean: <b>36.96 s · 12.1 %</b> → Small fix: <b>20.14 s · 11.3 %</b> → Big fix: <b>36.77 s · 11.5 %</b>; with Clean, the 2nd cut: Early <b>37.01 s · 12.9 %</b>, Middle ★ <b>36.91 s · 13.1 %</b>, Late <b>36.79 s · 12.7 %</b>. The histogram is redrawn for every pick. If you are not sure how your run went, leave Any: it covers every timing in the tables.</sub>
+<sub><b>Each pick has its own best cast</b> (picture and figures from before v32.27; the 2nd-cut row it also shows is gone since v32.36). Any: <b>20.07 s · 11.0 %</b> → Clean: <b>36.96 s · 12.1 %</b> → Small fix: <b>20.14 s · 11.3 %</b> → Big fix: <b>36.77 s · 11.5 %</b>. The histogram is redrawn for every pick. If you are not sure how your run went, leave Any: it covers every timing in the tables.</sub>
 
 **After the cast** the lamp reads the bites for you:
 - **RELEASE** (e.g. **BITE 1 = NUT: RELEASE**, **RELEASE ON A BITE**) = let go of B at this bite.
