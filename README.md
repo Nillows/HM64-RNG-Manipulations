@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.30
+# HM64 Power Nut Tool v32.31
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -13,7 +13,8 @@ Each page is a single file with only that game file's tables. It runs in your br
 nothing anywhere. Save a page (right-click its link in the hub → *Save link as…*) and it works offline.
 
 There are three help pages: the **Guide** (`guide.html`: setting up each game file, the route, the beach), **Not
-working?** (`not-working.html`: what to check) and **How it works** (`how-it-works.html`: the forest pictures). Your keys,
+working?** (`not-working.html`: what to check) and **How it works** (`how-it-works.html`: the forest pictures). The
+**fingerprints** page (`fingerprints.html`, v32.31) shows what every tick box does to the random numbers, frame by frame. Your keys,
 timing, practice drills and attempt count live on the **Settings** page (`settings.html`); see
 [Settings](#settings-your-keys-timing-and-practice-in-one-place).
 
@@ -89,7 +90,8 @@ game frame now, 90 a second (1 per frame, 30 a second, while Jack stands at the 
 **What problem does it solve? [Top-decking one card](#the-problem-it-solves-top-decking-one-card).** **Only want a stopwatch? Start with [Optimal Blind Casting](#optimal-blind-casting).** **Want to try it first, with no
 console? [Dog practice](#dog-practice-try-it-without-a-console).** **How can a dog tell you when to cast? [How it works: a
 leaf in a forest](#how-it-works-a-leaf-in-a-forest).** **Why do the tick boxes matter, and which ones will come?
-[The tick boxes: each game file's fingerprint](#the-tick-boxes-each-game-files-fingerprint).** **Where do the numbers come from? [How the odds are worked
+[The tick boxes: each game file's fingerprint](#the-tick-boxes-each-game-files-fingerprint), and the
+[fingerprints page](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html).** **Where do the numbers come from? [How the odds are worked
 out](#how-the-odds-are-worked-out).** **Your keys, timing and practice? [Settings](#settings-your-keys-timing-and-practice-in-one-place).** **Something wrong? The site's [Not working?](https://nillows.github.io/HM64-RNG-Manipulations/not-working.html) page.**
 
 1. [Quick start](#1-quick-start)
@@ -597,6 +599,8 @@ just tick what is true of your file.
 
 ![L1 across game files: two cubes](media/forest_10_cubes.svg)
 
+**Each corner's fingerprint, frame by frame** (v32.31; on the site's How it works page you click the corner itself): ☀ [no horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=nh-closed.single&b=lying-low&s=far) · [horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=horse.single&b=lying-low&s=far) · [married](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=nh-closed.married&b=lying-low&s=far) · [married + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=horse.married&b=lying-low&s=far) · [baby](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=nh-open.baby&b=lying-low&s=far) · [baby + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=horse.baby&b=lying-low&s=far) · [wife left with the baby](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=nh-open.left-baby&b=lying-low&s=far) · [wife left + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=sunny&c=horse.left-baby&b=lying-low&s=far). ☂ [no horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=nh.single&b=lying-low&s=far) · [horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=horse.single&b=lying-low&s=far) · [married](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=nh.married&b=lying-low&s=far) · [married + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=horse.married&b=lying-low&s=far) · [baby](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=nh.baby&b=lying-low&s=far) · [baby + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=horse.baby&b=lying-low&s=far) · [wife left with the baby](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=nh.left-baby&b=lying-low&s=far) · [wife left + horse](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html#w=rainy&c=horse.left-baby&b=lying-low&s=far). On a baby corner, pick the baby's age and mood on the page.
+
 <a id="how-the-pictures-are-made"></a>**How the pictures are made.** `tools/forest_facts.py` reads the lab's runs into one
 facts file and `tools/forest_svg.py` draws every picture from it, so when new tables come in (married with the horse and a baby next) the
 same two commands redraw them with the new numbers (v32.29: `forest_facts.py --update … --routes` turns a
@@ -610,11 +614,11 @@ random numbers the route draws before you cast. If it does, the file needs table
 another file's. To tell which is which, the lab made the game files itself: its save generator grows every combination
 from two real saves (no horse / horse) and lets the game save each one at bedtime, the way you would. Then it played every
 file down the same route from power-on and wrote down where the random number stood after every frame, until 170 s after
-READY: 68 game files, plus one sparrow morning.
+READY: 68 game files, and each of the 34 sunny ones a second time with the sparrows at the door (v32.31).
 
 **Sunlight and fingerprints.** *Sunlight* is how many random numbers a screen draws by itself ([the forest](#how-it-works-a-leaf-in-a-forest)).
 Count them screen by screen and every file has a **fingerprint**: a row of numbers, one per screen, and where the random
-number stands when Jack reaches the end of the pier (READY). A few rows (the picture below has all 22):
+number stands when Jack reaches the end of the pier (READY). A few rows (the [fingerprints page](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html) has all of them):
 
 | game file | house | farm | crossroads | ranch | beach to READY | at READY | the next 170 s |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -622,6 +626,8 @@ number stands when Jack reaches the end of the pier (READY). A few rows (the pic
 | ☀ the base with sparrows at the door | 206 | **145** | 118 | 115 | 189 | 1,271 | 5,994 |
 | ☀ no horse, after spring of year 1 (ranch open) | 206 | 133 | 118 | **123** | 191 | 1,269 | 5,794 |
 | ☀ horse | 206 | **135** | 118 | **123** | 189 | 1,269 | 5,832 |
+| ☀ horse, sparrows at the door | 206 | **145** | 118 | **129** | 189 | 1,285 | 5,968 |
+| ☀ no horse, ranch open, sparrows at the door | 206 | **145** | 118 | **129** | 189 | 1,285 | 5,968 |
 | ☀ no horse, lying baby, affection under 50 | **400** | 137 | 118 | 123 | 185 | 1,461 | 5,930 |
 | ☀ no horse, crawling baby | **522** | 129 | 118 | 125 | 183 | 1,575 | 5,934 |
 | ☀ no horse, walking baby | **230** | 133 | 118 | 125 | 183 | 1,287 | 6,004 |
@@ -629,7 +635,8 @@ number stands when Jack reaches the end of the pier (READY). A few rows (the pic
 
 Each number is counted on the screen that is loaded when it is drawn. Two files are **one table** only if their random
 number is equal on *every* frame. Equal rows are not enough: ranch open and the horse both reach READY at 1,269, but they
-part again on the beach.
+part again on the beach. And unequal rows can still end as one line: the last two sunny rows above part on the farm and
+are equal again 1.2 s later, for good.
 
 **The tick boxes, one by one.** What each one is in the game (from the game's code), what it does on the route, and what
 it means for the tables:
@@ -643,48 +650,87 @@ it means for the tables:
 | **Wife left** (to come) | she left with the baby | None: the game places neither wife nor baby. | The single file's tables. |
 | **Baby: lying, crawling, walking** (to come: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age, sunny and rainy. In the rain, the same baby with and without the horse meet again before READY. |
 | **Baby's affection** (to come: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
-| **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12. | Its own table (already on the sunny pages). |
+| **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12 without the horse, +10 with it (both land on 145). Where the ranch is open (the horse, or no horse after spring of year 1) it also adds 6 on the ranch. | Its own table (on the sunny pages today: no horse, horse, married no horse). With the door pair, a file without the horse after spring of year 1 meets the horse's line for good, 2.9 s after the farm loads (one route timing so far). |
 | the season (no box) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter is not covered (no ranch animals, no sparrows). |
 
-**The branches.** Here is the whole picture: the same route for every file, from power-on to the end of the bite window.
+### Melody and counterpoint: the fingerprints page (v32.31)
+[![The route's fingerprints: melody and counterpoint. Sunny above, rainy below; click to open the page](media/fingerprints_preview.png)](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html)
 
-![The route's fingerprints: where each tick box changes the dice, and where the lines meet again](media/fingerprint_branches.svg)
+<sub><b>Click the picture</b> to open the <a href="https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html">fingerprints page</a>
+(<code>fingerprints.html</code>): every layer, 30 frames a second, with a readout of every frame.</sub>
 
-Read it left to right. Every file starts as one line: switching the N64 on gives every console the same random number,
-and the menus draw the same numbers on every file. **The house** is the first fork. A baby draws from its very first
-frame and splits off at once (crawling, then lying and walking together, which part 1.1 s later). A lying baby's mood
-splits it once more 4.8 s in, where a one-in-101 roll comes up and the two moods play other animations. A wife, a wife
-who left, a calm lying baby (affection 50–199) and the season draw nothing, so their files ride on the line without them:
-no branch of their own. **The farm** is the big fork, on its first live frame. Rain starts falling, the pony
-draws, and the sparrows at the door draw: every weather × horse × baby splits there. Ranch open and ranch closed are still
-one line until **the ranch** loads; there spring of year 1 without a horse keeps the ranch's animals in. Then come the
-**green rings**: in the rain several pairs meet again before the beach. Rain draws its numbers in chunks of changing size,
-so two paths a few numbers apart fall into step, like two counts through one deck that end on the same card. Sunny lines
-that part never meet again.
+Think of the route as a piece of music. The plain file (no horse, single, spring of year 1) is the **melody**, drawn as
+the flat gold line. Every tick box is a **counterpoint** played against it: a second voice that walks the same sequence of
+random numbers at its own pace. The height of a line is the interval to the melody: how many numbers it is ahead (above)
+or behind (below) at that frame, on a symmetric-log scale. Lines that stand on the same step of the sequence get the same
+next number, and only they touch: that is **consonance**, and the page draws them as one branch (thicker for more files,
+gold while the melody is in it). The frame one of them draws a number the other does not, the branch splits: **dissonance**.
+A green ring is where two lines meet for good (equal on every frame to 170 s after READY, so the dog does the same from
+there on); a small gold dot is a passing unison (the same step for a frame, but the game states differ, so they part again).
+
+The page lays every combination on top of each other, as layers you switch on and off:
+
+- **The grid is the hub's tick boxes.** Columns: no horse in spring of year 1 (ranch closed), no horse later (ranch open),
+  horse; in the rain there is no ranch split, so two columns. Rows: single, married, wife left, married + a baby, wife left
+  + a baby. Above it a **sunny / rainy** switch (the two cubes), the **sparrows** (the far pair, at the door, or both),
+  and the **baby's age and mood** (lying with affection under 50, 50–199 or 200 +, crawling, walking, or all five).
+- **Each box shows its tables:** ready (on the hub), being collected, or later. A dashed chip means the file draws like
+  another one on every frame and would use its tables; a dotted chip means it meets another file's line for good before
+  READY (on the lab's route timing).
+- **Any line can be the melody** (the menu above the grid), so you can measure the horse against ranch open, or one baby
+  against another.
+- **Zoom** with the wheel or the buttons (house, farm, …, the bite window). Zoomed in, every frame that draws a number gets
+  a dot. **Point at a frame** for each layer's step in the sequence, its interval to the melody, the numbers it drew in that
+  frame and the next value of the game's `rand()`.
+- **The cubes** on [How it works](https://nillows.github.io/HM64-RNG-Manipulations/how-it-works.html) open it too: click a
+  corner and the page opens on that file (on a baby corner, pick the age on the page).
+
+What the layers show, on the lab's reference route:
+
+- **Sunny lines move in parallel.** A tick box acts in a few places only: a baby in the house (from its first frame), the
+  horse and the sparrows on the farm's first live frame, ranch open as the ranch loads. Between those places every sunny
+  line draws exactly what the melody draws, a few numbers ahead: from the farm to READY each one differs from the melody
+  on at most 14 of the 580 frames (on the crossroads, on none).
+- **In the bite window they zigzag.** From READY on, each line's own numbers send the dog its own way, so the sunny lines
+  draw differently on 460–700 of the 5,100 frames, cross the melody again and again for a single frame (the gold dots), and
+  never meet it for good.
+- **Rain is counterpoint from the farm on.** The drops roll every frame, so a rainy line that is a few numbers off draws
+  differently on most frames and zigzags around the others. Rain also pulls lines together: the horse meets the melody
+  3.3 s after the farm loads, the same baby with and without the horse meet before READY (lying 200 + 1.8 s after the farm
+  loads, crawling 2.2 s, walking 6.3 s, lying under 50 on the beach), and the two lying moods meet 3.0 s after the farm
+  loads without the horse, on the beach with it.
+- **The sparrows at the door swallow the horse's numbers.** With the door pair, a file without the horse after spring of
+  year 1 and a file with the horse meet for good 2.9 s after the farm loads (the same happens to the crawling baby, 1.1 s
+  after the ranch loads). Without the sparrows they never meet. This is one route timing so far.
+- **At READY 24 lines are left:** 11 sunny ones with the far sparrows, 9 with the door pair, 4 rainy ones. Every other file
+  rides on one of them.
 
 **Why the sunlight "locks in" at the beach.** From READY every sunny line draws about 35 numbers a second, and every rainy
 line about 559, whatever the tick boxes say. The beach and the weather set the sunlight; a tick box only moves *where in
 the sequence* a line stands when it gets there. That is why one beach and one dog give different dog lines on different
 files: the same machine, started from a different number. And it is why the lab can tell whether two files share a table
-by watching the random number alone, frame by frame. 22 circumstances end as 16 lines at READY: 15 tables, plus the sunny base file's
-sparrow-door table.
+by watching the random number alone, frame by frame.
 
-**How sure this is.** The picture is one route timing, the lab's reference route. On other timings a merge can come out
+**How sure this is.** The layers are one route timing, the lab's reference route. On other timings a meeting can come out
 differently, so the lab played 26 of the files again on 8 more timings. Married, wife left, a lying baby with affection
 50–199 and the season join the single line on 9 of 9. The rainy meetings hold on most but not all timings: horse and no
 horse 8 of 9, lying under 50 and 200 + 8 of 9, a lying baby with and without the horse 7 of 9, walking 7 of 9, crawling 5
-of 8. Where they do not meet, the two paths are other tables, so those files get their own. The hub will keep growing to
-these boxes as the tables come in (being collected now: the babies with and without the horse, and ranch open). A tick box
-the lab found to draw nothing (married, wife left, a calm baby, the season) will simply point at the file without it.
+of 8. The sparrow-door meetings are not tested on other timings yet. Where two lines do not meet, they are other tables, so
+those files get their own. The hub will keep growing to these boxes as the tables come in (being collected now: the
+babies with and without the horse, and ranch open). A tick box the lab found to draw nothing (married, wife left, a calm
+baby, the season) will simply point at the file without it.
 
-<a id="how-the-fingerprints-are-made"></a>**How the branch picture is made.** `tools/fingerprint_branches.py facts` reads
-the traces (`data/fingerprint/`: one file per game file, the random number's position after every frame from power-on, made
-by the lab's `savegen_fingerprint.py trace`, and the sparrow morning by `experiments/fingerprint_sparrow_jobs.py`: the base
-file with the morning's sparrow roll set to the door pair, so only the sparrows differ) into
-`webapp/assets/fingerprint_facts.json`; `tools/fingerprint_branches.py svg` draws the picture from it. A line is a set of
-files whose random number is equal on every frame. Two lines **merge** only if they are equal from that frame to the very
-end: two different states can share the random number's position for a moment, and part again. A parting shorter than 6
-frames is not drawn (married and single part for 1 frame on the farm and are equal again at once).
+<a id="how-the-fingerprints-are-made"></a>**How the fingerprints page is made.** The traces are in `data/fingerprint/`:
+one file per game file, the random number's position after every frame from power-on (the lab's
+`savegen_fingerprint.py trace`), and in `data/fingerprint/sparrow/` the same files with the morning's sparrow roll set to
+the door pair at the house load (`tools/fingerprint_sparrow_all.py`; each file is first played as it is, and must give its
+own trace on every frame). `tools/fingerprint_layers.py` turns them into `webapp/assets/fingerprint_layers.json`: files
+that are equal on every frame share one line, every pair of lines gets the frame it parts and the frame it meets again for
+good, and every box of the grid gets its files and its tables. The site build puts the page together from that file. Two
+lines **meet** only if they are equal from that frame to the very end: two different states can share the random
+number's position for a moment, and part again. A parting shorter than 3 game frames (6 VIs) gets no mark (married and
+single part for one VI on the farm). v32.30's single branch map is still in `media/fingerprint_branches.svg`
+(`tools/fingerprint_branches.py`).
 
 ---
 
