@@ -11,6 +11,8 @@
 # 2026-11-28 dog-watch first: HM64_FILE_DOGWATCH_ONLY=1 (the main Mac's work loop, pool script 2026-11-28a) = steps 1-3,
 #   then each save's dog-watch phases 1 + 3 only (done phases are skipped), no casts, no zips, no upload, no plan: the
 #   helpers take the cast blocks as soon as a save's phase 3 is done; this Mac casts in its normal pass later.
+# 2026-11-28c: a helper with every save still waiting for the main Mac's dog-watch ends here with exit 0 (it failed at
+#   the summary before, so the work loop left the campaign out after 3 waiting passes).
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
@@ -342,6 +344,7 @@ fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS
 
 SEND="$RUN_ROOT/hm64-baby-crawl-nohorse120-$STAMP"
 i=0
+WORKED=0
 [ "$ORDER" = up ] || { NAMES=$(rev_words $NAMES); WINDOWS=$(rev_words $WINDOWS); }
 for n in $NAMES; do
   i=$((i + 1))
@@ -353,6 +356,7 @@ for n in $NAMES; do
     say "[$i: $CUR] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it: bash hm64_pool.sh pull user@main-mac casts-baby-crawl-nohorse  here (or sync from the main Mac), then start this again; hm64_pool.sh work does both by itself."
     continue
   fi
+  WORKED=1
   say "4/7 [$i: $CUR] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY ($(date '+%a %H:%M'))"
   T0=$(date +%s)
   if [ -f "$LAB/$RES_L/.done_phase1" ]; then echo "  done before"
@@ -404,6 +408,13 @@ for n in $NAMES; do
   echo "  $CUR done: its zips are in $SEND"
 done
 
+if [ "$WORKED" = 0 ]; then
+  if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
+  if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
+  rmdir "$LOCK" 2>/dev/null || true
+  say "NOTHING TO CAST HERE YET: GAME FILE baby-crawl-nohorse [$NAMES] - every save's dog-watch is still being made on the main Mac; this helper's work loop looks again on its next pass"
+  exit 0
+fi
 if [ "$DWONLY" = 1 ]; then
   rmdir "$LOCK" 2>/dev/null || true
   say "DOG-WATCH-ONLY PASS DONE: GAME FILE baby-crawl-nohorse [$NAMES]  ($(( ($(date +%s) - T_ALL) / 60 )) min) - no casts, no zips, no upload, no plan here (they come in this Mac's normal pass)"
@@ -421,7 +432,7 @@ done
 echo
 echo "  send these (no ROM / saves / savestates inside):"
 cp "$LOG" "$SEND/" 2>/dev/null || true
-ls -l "$SEND" | awk 'NR > 1 {printf "    %-60s %6.1f MB\n", $9, $5 / 1048576}'
+[ ! -d "$SEND" ] || ls -l "$SEND" | awk 'NR > 1 {printf "    %-60s %6.1f MB\n", $9, $5 / 1048576}'
 echo "  folder: $SEND"
 
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
