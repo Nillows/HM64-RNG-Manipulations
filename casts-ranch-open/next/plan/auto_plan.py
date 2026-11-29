@@ -1,4 +1,5 @@
-"""HM64 lab pool: after a game file's cast run, make its pier-zone (refinement) campaign by itself (kit 2026-11-27).
+"""HM64 lab pool: after a game file's cast run, make its pier-zone campaign by itself (kit 2026-11-27; 2026-11-29: the
+NUT CHECK, wave 2 C - Thomas 2026-11-29 12:36).
 
   python3 -I auto_plan.py --campaign CASTS_CAMPAIGN_DIR --lab LAB --hm64 ~/Documents/hm64 --names "sunny rainy"
   (called by run_hm64_file.sh on the main Mac when its own casts are finished; safe to run again by hand)
@@ -9,7 +10,11 @@ For each save of the campaign (file.json):
      hm64-fullday-<tag>@<machine>.zip in the lab-data clone (~/Documents/hm64/lab-data/<name>-<save>/), which the
      lab-data script (tools/hm64_labdata.sh) fetches. Merged with pool_merge.py: a job two machines ran must give the
      same row, and every job must be there (--expect). Not complete yet: wait 10 min, fetch again (default 12 h).
-  3. zone_plan.py + sunny_plan.py (the scripts every pier-zone plan was made with) -> plans/gap_plan_<label>.json.gz
+  3. nut_plan.py -> plans/gap_plan_<label>.json.gz: every recorded cast with a Power Nut on bites 1-6, cast again from
+     the middle and the south of the pier end, held to the Nut + 1 s (the one-table pages need nothing else; until
+     2026-11-29 zone_plan.py + sunny_plan.py planned whole zone tables: about 17x the casting). A sunny save casts to
+     80 s since 2026-11-29 (file.json windows_sunny): its windows are read from there. A block with no jobs (a re-run
+     that the published run already cast, HM64_FD_SEEN) counts as complete.
 Then the campaign zones-<name> is built from next/zones-template, pushed (campaign-push) and queued (queue-add).
 Nothing is done for a save whose plan is already in a zones-<name> campaign on GitHub. Exit 0 = queued (or already
 there); 1 = not made (the message says why). Status file: ~/Documents/hm64/pool/autoplan/<name>.status
@@ -38,9 +43,12 @@ if os.path.isdir(os.path.join(HM, "pool", "campaigns", ZC)) and not a.no_push:
     note(f"{ZC} is already on GitHub: nothing to do"); status("already on GitHub"); sys.exit(0)
 names = [n for n in a.names.split() if n in fj["saves"]]
 if not names: stop("none of the saves named is in file.json")
-windows = []                                          # (window name, [block numbers])
-for w in fj["windows"].split():
-    p = w.split(":"); lo, hi = p[3].split("-"); windows.append((p[0], list(range(int(lo), int(hi) + 1))))
+def windows_of(save):                                 # (window name, [block numbers]); 2026-11-29: a sunny save's own windows
+    spec = fj.get("windows_sunny") if save == "sunny" and fj.get("windows_sunny") else fj["windows"]
+    out = []
+    for w in spec.split():
+        p = w.split(":"); lo, hi = p[3].split("-"); out.append((p[0], list(range(int(lo), int(hi) + 1))))
+    return out
 def expected(label, tag, b):
     d = os.path.join(LAB, "results", "fullday", "coord", f"{label}.{tag}.FD_casts_b{b:02d}")
     got = set()
@@ -61,7 +69,7 @@ def fetch():
 def gather(save):
     """-> (merged dir per window, problems)"""
     label = fj["saves"][save]["label"]; out = {}; problems = []
-    for wn, blocks in windows:
+    for wn, blocks in windows_of(save):
         tag = f"{TAG}-{save}-{wn}"; local = os.path.join(LAB, "results", "fullday", tag)
         md = os.path.join(WORK, "fd", tag)
         if os.path.isdir(md): shutil.rmtree(md)
@@ -86,6 +94,8 @@ def gather(save):
             for b in blocks:
                 exp = expected(label, tag, b)
                 if exp is None: problems.append(f"{tag} block {b}: no job list on this Mac yet"); continue
+                if exp == 0:                          # 2026-11-29: a block with nothing to cast (HM64_FD_SEEN) is complete
+                    open(os.path.join(md, f"FD_casts_b{b:02d}.jsonl"), "w").close(); continue
                 parts = [p for p in [os.path.join(local, f"FD_casts_b{b:02d}.jsonl")] + sorted(glob.glob(os.path.join(zdir, f"*__FD_casts_b{b:02d}.jsonl"))) if os.path.isfile(p) and os.path.getsize(p)]
                 if not parts: problems.append(f"{tag} block {b}: no rows anywhere yet (0 of {exp} jobs)"); continue
                 r = subprocess.run([sys.executable, "-I", os.path.join(C, "lab", "tools", "pool_merge.py"), "--out", os.path.join(md, f"FD_casts_b{b:02d}.jsonl"), "--expect", str(exp)] + parts,
@@ -111,15 +121,14 @@ for save in names:
         if left <= 0: stop(f"{label}: after {a.wait_hours:g} h the casts are still not complete: " + "; ".join(problems[:6]))
         status(f"waiting for the casts of {label}: {len(problems)} blocks open")
         time.sleep(max(5, min(a.every_min * 60, left)))
-    fds = [md[w] for w, _ in windows]
-    zp = os.path.join(WORK, "plans", f"zone_plan_{label}.json.gz"); gp = os.path.join(WORK, "plans", f"gap_plan_{label}.json.gz")
-    for cmd in ([os.path.join(HERE, "zone_plan.py"), label, os.path.join(HERE, "masks.json"), dw, os.path.join(WORK, "nospots")] + fds + ["--out", zp],
-                [os.path.join(HERE, "sunny_plan.py"), "--label", label, "--zz", os.path.join(dw, "zz_lines.json"), "--zone-plan", zp, "--fd1", os.path.join(fds[-1], "FD1_lines.jsonl"), "--out", gp]):
+    fds = [md[w] for w, _ in windows_of(save)]
+    gp = os.path.join(WORK, "plans", f"gap_plan_{label}.json.gz")
+    for cmd in ([os.path.join(HERE, "nut_plan.py"), "--label", label, "--zz", os.path.join(dw, "zz_lines.json"), "--fd1", os.path.join(fds[-1], "FD1_lines.jsonl"), "--fd"] + fds + ["--out", gp],):
         r = subprocess.run([sys.executable, "-I"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         print("\n".join("    " + l for l in r.stdout.splitlines()[-12:]), flush=True)
         if r.returncode != 0: stop(f"{os.path.basename(cmd[0])} failed for {label} (see above)")
     g = json.load(gzip.open(gp, "rt"))
-    counts[save] = {k: (len(v) if isinstance(v, (list, dict)) else v) for k, v in g.items() if k in ("A", "gate_lines", "gate_casts", "jobs")}
+    counts[save] = dict(g.get("counts", {}))
     plans[save] = gp
     note(f"{label}: plan made ({os.path.getsize(gp) // 1024} KB)")
 out = os.path.join(WORK, ZC)
@@ -138,10 +147,10 @@ labels = [fj["saves"][s]["label"] for s in names]
 cc = json.load(open(os.path.join(C, "campaign.json")))
 needs = [x for l in labels for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")]
 zj = {"name": ZC, "version": time.strftime("%Y-%m-%d") + "a",
-      "title": f"Game file {NAME} ({' + '.join(names)}): pier zones - the gate, then the casts that can differ (plan made by auto_plan.py)",
+      "title": f"Game file {NAME} ({' + '.join(names)}): pier zones, the Nut check - every recorded Nut cast from the middle and the south, held to the Nut (plan made by auto_plan.py + nut_plan.py)",
       "image": cc["image"], "rom_sha256": cc["rom_sha256"], "base_sha256": "", "saves": [], "needs": needs,
       "needs_when": {x: f"results/dogwatch/{l}/.done_phase3" for l in labels for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")},
-      "shared": "one list per save (gaps-<label>.A), 50 parts, claims on branch lab-coord; the gate is run by every machine for itself",
+      "shared": "one list per save (gaps-<label>.A), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself", "plan_code": "nut-plan-1",
       "runner": "run_hm64_zones.sh", "plan_counts": counts,
       "presets": {"preset": "dogwatch", "zones": {"middle": 176.4, "south": 194.4}, "plans": "plans/gap_plan_<label>.json.gz", "parts": ["A"], "blocks_per_list": 50}}
 json.dump(zj, open(os.path.join(out, "campaign.json"), "w"), indent=1)
