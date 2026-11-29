@@ -48,6 +48,8 @@ WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:1
 # 2026-11-29 wave 1 (Thomas): a SUNNY save casts to 80 s only (d90 + d140c90 blocks 2-3). Casts after 80 s on a sunny
 # morning gave 2-6 Nut casts per file in the four sunny files collected (0.06-0.19%) for 36-40% of a sunny cast run.
 # Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s).
+# 2026-11-29 wave 2 (Thomas): the pier-zone run made after the casts is the NUT CHECK (next/plan/nut_plan.py: every
+# recorded Nut cast from the middle and the south of the pier end, held to the Nut), about 1/17 of the old zone run.
 WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
@@ -304,7 +306,7 @@ fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS
   fdrun() {
     lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_FD_COVER=0.90 -e HM64_FD_TAIL=240 \
       -e HM64_FD_MAX_LINES="${HM64_FD_MAX_LINES:-0}" -e HM64_FD_MAX_CASTS="${HM64_FD_MAX_CASTS:-0}" \
-      -e HM64_FD_UNTIL="$UNTIL" -e HM64_FD_CAST_UNTIL="$CUNTIL" -e HM64_FD_ANY_DOG=0 -e HM64_ZZ_TEST_DOG= -- "$@"
+      -e HM64_FD_UNTIL="$UNTIL" -e HM64_FD_CAST_UNTIL="$CUNTIL" -e HM64_FD_ANY_DOG=0 -e HM64_ZZ_TEST_DOG= -e HM64_FD_SEEN="${FD_SEEN:-}" -- "$@"
   }
   fdreport() {
     fdrun python3 tools/fullday_report.py --src "$RES_L" --out "$RES" > "$LAB/$RES/report.log" 2>&1 || echo "  (report failed - see $LAB/$RES/report.log)"
@@ -358,6 +360,12 @@ for n in $NAMES; do
   RES_L="results/$PRESET/$CUR"
   STORE="states/$PRESET/$CUR"
   mkdir -p "$LAB/$RES_L"
+  FD_SEEN=""     # 2026-11-29 wave 2 D: the cast states the published run of this save already cast are not cast again
+  if [ -f "$HERE/seen/fd_seen_$CUR.json.gz" ]; then
+    mkdir -p "$LAB/results/fullday/seen"; cp "$HERE/seen/fd_seen_$CUR.json.gz" "$LAB/results/fullday/seen/"
+    FD_SEEN="/work/results/fullday/seen/fd_seen_$CUR.json.gz"
+    echo "  [$CUR] casts only the cast states the published run did not cast (seen/fd_seen_$CUR.json.gz)"
+  fi
   if [ "$ORDER" != up ] && { [ ! -f "$LAB/$RES_L/.done_phase1" ] || [ ! -f "$LAB/$RES_L/.done_phase3" ]; }; then
     say "[$i: $CUR] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it: bash hm64_pool.sh pull user@main-mac casts-fix-horse  here (or sync from the main Mac), then start this again; hm64_pool.sh work does both by itself."
     continue
@@ -445,7 +453,7 @@ echo "  folder: $SEND"
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
 rmdir "$LOCK" 2>/dev/null || true
-[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] || echo "  (no automatic pier-zone run since 2026-11-29: the Nut-check zone campaign comes separately)"
+[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] || echo "  (HM64_NO_AUTOPLAN=1: no automatic pier-zone run)"
 if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   T="$HM64_DIR/tools"; mkdir -p "$T"
   NEW=$(grep -m1 '^LABDATA_REV=' "$HERE/tools/hm64_labdata.sh" 2>/dev/null | cut -d'"' -f2 || true)
@@ -457,7 +465,7 @@ if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   fi
   bash "$T/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"
 fi
-if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
-  say "C. the pier-zone plan (waits for every machine's casts on lab-data, then puts zones-fix-horse in the queue)"
+if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
+  say "C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-fix-horse in the queue)"
   python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" </dev/null || echo "  NOTE: the pier-zone plan was NOT made (see above). Run it again later:  python3 -I $HERE/next/plan/auto_plan.py --campaign $HERE --lab $LAB --hm64 $HM64_DIR --names \"$NAMES\""
 fi
