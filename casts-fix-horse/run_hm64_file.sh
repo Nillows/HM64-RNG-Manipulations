@@ -45,6 +45,12 @@ LAB="$WORK/hm64-lab"
 SRC="$HM64_DIR/sourcefiles/married"
 # window  hold-to (s after READY)  last cast (s)  blocks of 40 s of cast frames  (the tag is married-<save>-<window>)
 WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5"}
+# 2026-11-29 wave 1 (Thomas): a SUNNY save casts to 80 s only (d90 + d140c90 blocks 2-3). Casts after 80 s on a sunny
+# morning gave 2-6 Nut casts per file in the four sunny files collected (0.06-0.19%) for 36-40% of a sunny cast run.
+# Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s).
+WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
+wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
+lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
 case "$ONLY" in both) NAMES="sunny rainy" ;; sunny|rainy) NAMES=$ONLY ;; *) die "HM64_MARRIED_ONLY must be sunny, rainy or both (got $ONLY)" ;; esac
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
@@ -345,7 +351,7 @@ fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS
 SEND="$RUN_ROOT/hm64-fix-horse120-$STAMP"
 i=0
 WORKED=0
-[ "$ORDER" = up ] || { NAMES=$(rev_words $NAMES); WINDOWS=$(rev_words $WINDOWS); }
+[ "$ORDER" = up ] || { NAMES=$(rev_words $NAMES); WINDOWS=$(rev_words $WINDOWS); WINDOWS_SUNNY=$(rev_words $WINDOWS_SUNNY); }
 for n in $NAMES; do
   i=$((i + 1))
   CUR=$(get LABEL $n)
@@ -389,10 +395,11 @@ for n in $NAMES; do
   DWZIP="$RUN_ROOT/hm64-dogwatch-$CUR.zip"
   pack_dw "$DWZIP" || die "zip of the dog-watch results of $CUR failed"
 
-  say "6/7 [$i: $CUR] dog after the cast: $(echo "$WINDOWS" | wc -w | tr -d ' ') windows ($(date '+%a %H:%M'))"
+  say "6/7 [$i: $CUR] dog after the cast: $(echo "$(wins_of "$n")" | wc -w | tr -d ' ') windows ($(date '+%a %H:%M'))"
   NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
   [ "${NST:-0}" -gt 0 ] || die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"
-  for spec in $WINDOWS; do
+  HM64_COORD_LISTS=$(lists_of "$n")
+  for spec in $(wins_of "$n"); do
     IFS=: read -r wn un cu bl <<< "$spec"
     fd_window "fix-horse-$n-$wn" "$un" "$cu" "$bl"
   done
@@ -400,7 +407,7 @@ for n in $NAMES; do
   say "7/7 [$i: $CUR] the zips to send"
   mkdir -p "$SEND"
   [ "$ORDER" != up ] || cp "$DWZIP" "$SEND/"
-  for spec in $WINDOWS; do
+  for spec in $(wins_of "$n"); do
     tg="fix-horse-$n-${spec%%:*}"
     ( cd "$LAB/results/fullday" && rm -f "$SEND/hm64-fullday-$tg@$MACHINE.zip" && zip -q -9 -r "$SEND/hm64-fullday-$tg@$MACHINE.zip" "$tg" -x "*.SaveRAM" "*.st" "*.state" ) || echo "  (zip of $tg failed)"
   done
@@ -438,6 +445,7 @@ echo "  folder: $SEND"
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
 rmdir "$LOCK" 2>/dev/null || true
+[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] || echo "  (no automatic pier-zone run since 2026-11-29: the Nut-check zone campaign comes separately)"
 if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   T="$HM64_DIR/tools"; mkdir -p "$T"
   NEW=$(grep -m1 '^LABDATA_REV=' "$HERE/tools/hm64_labdata.sh" 2>/dev/null | cut -d'"' -f2 || true)
@@ -449,7 +457,7 @@ if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
   fi
   bash "$T/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"
 fi
-if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
+if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-1}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
   say "C. the pier-zone plan (waits for every machine's casts on lab-data, then puts zones-fix-horse in the queue)"
   python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" </dev/null || echo "  NOTE: the pier-zone plan was NOT made (see above). Run it again later:  python3 -I $HERE/next/plan/auto_plan.py --campaign $HERE --lab $LAB --hm64 $HM64_DIR --names \"$NAMES\""
 fi
