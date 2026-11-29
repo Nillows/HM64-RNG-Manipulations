@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.34
+# HM64 Power Nut Tool v32.35
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -1157,19 +1157,32 @@ stays in step with your dog for more than about 3 s is the frame you landed on. 
 **LET GO AT BITE 1 · NUT**, or **NO NUT ON THIS CAST**. Neighbouring frames show the same dog for 1–3 s after the cast
 and then part, so a card parting early just means "not this exact frame".
 
-**When the dog leaves the grid (v32.34, rainy pages).** In the rain the dog often walks off the screen. Once it is off the camera's grid the game stops letting it decide anything, so it draws no random numbers, and from then
-on the lab's dog and yours can play out differently. The card stops there: instead of the dog it says **Your dog has left
-the viewing screen**: before the cast at the moment the lab saw that dog line leave with no cast, after the cast at the
-moment the dog leaves after a cast on that frame (each the earliest the lab saw from any part of the pier end and for
-either dog spot it measured). Along the back wall the dog leaves your TV picture about 2 s (running) to 4 s (walking)
-before it leaves the grid. In Freestyle, before you cast, the card adds: *If your dog is not synchronized, press Ctrl to
-turn off freestyle mode so you can cast at the most likely moment remaining in the dataset* (Ctrl or your own Freestyle
-key). The bars and the lamp need no change: the rainy tables keep no Power Nut that bites after the dog has left.
+**When the dog leaves the grid (v32.34, rainy pages; v32.35: locked in).** In the rain the dog often walks off the
+screen. Once it is off the camera's grid the game stops letting it decide anything, so it draws no random numbers, and
+from then on the lab's dog and yours can play out differently. The app knows when that happens: before the cast at the
+moment the lab saw that dog line leave with no cast, after the cast at the moment the dog leaves after a cast on that
+frame (each the earliest the lab saw from any part of the pier end and for either dog spot it measured). Along the back
+wall the dog leaves your TV picture about 2 s (running) to 4 s (walking) before it leaves the grid.
 
-<img src="media/app_dog_left.png" width="560" alt="A dog card after the dog has left the grid: the message instead of the dog">
+- **The dog you chose is locked in** at that moment, with its timing, for the rest of the attempt: the tuning buttons
+  grey out, the card's **×** goes, **[ ]**, Shift, Enter, Backspace, Delete or a click change nothing more, and late
+  arrow keys no longer drop it. After
+  the cast it is the set line (as if you had pressed Enter): a frame you had set keeps it, otherwise its frame keeps
+  following your cast tap and bite marks. The card goes on showing the dog, and beside it, where the other dogs stand
+  while you are still choosing (left of it when the most likely dog sits on the right), the app says **Your dog has left
+  the viewing screen** and *Locked in: L16 at the timing you lined up* (after the cast: *at the cast frame its card
+  shows*). In Freestyle, before you cast, it adds: *If your dog is not synchronized, press Ctrl to turn off freestyle
+  mode so you can cast at the most likely moment remaining in the dataset* (Ctrl or your own Freestyle key).
+- **No dog chosen yet:** a card whose dog has left keeps its dog, and its text line says *left the viewing screen*; a
+  dog that has left can no longer be picked. Once the most likely dog has left, the line under the cards says so (with
+  the Freestyle advice, in Freestyle).
 
-<sub><b>Rainy → No horse, Freestyle, L16 picked</b>, 2 s after its dog may have walked off the grid (15 s after READY):
-the message instead of the dog, and the three tuning frames under it say the same.</sub>
+The bars and the lamp need no change: the rainy tables keep no Power Nut that bites after the dog has left.
+
+<img src="media/app_dog_left.png" width="560" alt="The dog you chose after it has left the grid: the dog still on its card, the message beside it">
+
+<sub><b>Rainy → No horse, Freestyle, L16 chosen</b> 4 s earlier, 2 s after its dog may have walked off the grid (15 s
+after READY): the dog stays on its card, locked in; the message stands where the other dogs would be.</sub>
 
 ---
 
