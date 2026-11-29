@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.33
+# HM64 Power Nut Tool v32.34
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -252,108 +252,84 @@ recorded part of the cast. They come from 12 + 15 casts; a short lab run cast ea
 and the south and held it to 170 s (81 casts): all 81 show exactly the bites the page had, the Nut included, so every one
 holds in every zone. Lines that never stand outside the north end (8 per file) keep the recording. The pages open on **Middle**, the biggest zone (about 46% of the lab's plays; North and South 27% each).
 
-### On a rainy morning (v32.19; pier zones since v32.23, fully measured since v32.25)
-**Where Jack stops on the end of the pier matters in the rain.** The spot moves the camera, and a dog that walks off the
-camera's grid stops drawing random numbers until it is back, so the same cast can end differently one step further along
-the pier. The end of the pier has three camera zones; inside a zone every spot plays the same. Which zone you stand in is
-set by your **2nd cut**, the down-right turn onto the pier:
+### On a rainy morning (v32.19; one table for the whole pier end since v32.34)
+In the rain the dog walks far, and **a dog that walks off the camera's grid stops drawing random numbers**: off the grid
+the game no longer lets it decide anything. The camera follows Jack, so from v32.23 to v32.33 the rainy pages had a table
+for each camera zone of the pier end (North / Middle / South, picked by your 2nd cut), and the lab cast the rainy casts
+again from the middle and the south.
 
-| zone | your 2nd cut | Jack stops | share of the lab's plays |
+**Since v32.34 where Jack stops no longer matters.** A closer look at the lab's data (2026-11-29) found that most of what
+the zones added (85–93%) were Power Nuts that bite **after the dog has left the grid**. Such a Nut depends on the exact frame
+your dog walks off, and that frame moves with where your dog lies inside its tile: dog spots 0.4 units apart already lose
+such a Nut in 12–30% of cases, while every Nut before the dog leaves held on every spot the lab tried. So the rainy
+tables now leave out every Power Nut that bites after the dog has left the grid seen from any of the three zones, and once
+those are out the zones hardly differ:
+
+| cast frames with a Power Nut on bites 1–6 | no horse | horse | married |
 |---|---|---|---|
-| **North** | the first 3 game frames the cut is possible | at the edge nearest the beach | 27% |
-| **Middle** | game frames 4–8 | in the middle | 46% |
-| **South** | game frames 9–11 (the last that still reach the end) | at the far edge | 27% |
+| v32.33: the table that holds from all three zones | 13,729 | 9,446 | 13,176 |
+| **v32.34: the same without the Nuts after the dog left the grid** (the table now) | **13,077** | **8,983** | **12,715** |
+| what a zone's own table would add to it now (North / Middle / South) | +208 / +362 / +220 | +201 / +285 / +152 | +553 / +420 / +282 |
 
-All rainy casts were recorded from the north end. Three more lab runs cast them again from the middle and the south: every
-recorded Power Nut cast, every cast whose dog comes near a tile the other zones' cameras treat differently, and a check
-sample of the rest (3,352 check casts, all as recorded). Since **v32.23 every rainy page has one table per zone**: pick
-your 2nd cut in the Lucky Timer's Lucky plan, or with the *where Jack stops on the pier end* buttons on the Casting tables
-and Dog practice pages.
-
-<img src="media/app_zones.png" width="700" alt="The pier-zone buttons on a rainy Casting tables page">
-
-<sub><b>The zone buttons</b> on a rainy Casting tables page (here South picked); the note under them says what the table holds.</sub>
-
-| table | Nut cast frames, no horse | with the horse | what it is |
-|---|---|---|---|
-| **North** | 16,823 | 11,036 | the recording itself |
-| **Middle** | 14,422 | 9,749 | recorded casts that came out the same there + 1,176 / 773 Nut frames that exist only there |
-| **South** | 13,694 | 9,258 | the same for the south end, + 1,261 / 821 only there |
-| **Not sure** (the base) | 13,729 | 9,446 | a Nut only where it comes on the same bite at the same moment from all three |
-
-(Cast frames with a Nut on bites 1–6; Middle and South counted over the dog lines that reach that zone.) For casts in the
-first minute after READY a zone has about as many Nut frames as the north table (99–101%), for casts at 60–120 s 77–93%.
-(v32.28 added 66 / 100 and 30 / 53 measured zone-only Nut frames, all on casts later than a minute, that earlier builds had left out.)
-
-A recorded Nut that **does not come in your zone** shows as *fish (a Nut only elsewhere on the pier end)* and stays out
-of the odds. **Since v32.25 nothing is left "not proven":** a second lab run (the gap campaign, both Macs, 3 hours) cast the
-4 dog lines that had never been cast away from the north end, and held every doubtful cast to the end of the table
-(75,792 casts). It confirmed about three quarters of the open Nuts in the middle and about half in the south, and found
-the rest to be fish there.
-
-The pages open on **Middle**, the biggest zone; click North, South or Not sure if that fits you better. The lists below
-are the Middle table's; each zone's page shows its own.
-
-**Marked bars (v32.23; mark reversed in v32.26).** With a dog picked, the Lucky Timer draws every Nut cast frame of that
-dog as a bar. A **striped bar with an orange mark above it** is a Nut only from the zone you picked: it depends on your
-2nd cut. A bar with no mark holds wherever Jack stops on the pier end. If you are not sure of your 2nd cut, stay off the
-marked bars.
-
-![Marked bars: a Nut only from the zone you picked](media/app_zone_bars.png)
+That is 2–4% of the Power Nut frames, not worth a second setting, so the **2nd-cut buttons are gone from the rainy
+pages**: the Lucky plan keeps only your first step (Any / Clean / Small fix / Big fix), and the Casting tables and Dog
+practice have one table. A recorded Nut that bites after the dog has left shows as *fish for now* and stays out of the
+odds, like a Nut that does not come from every part of the pier end; the ones that hold for every dog spot come back when
+the lab has cast them again with the dog's departure in view. On the Lucky Timer the dog card now says when the dog has
+left the grid ([section 6](#6-layer-2--find-your-dog-and-tune-it-to-your-n64)).
 
 The rain spreads the plays over more dog lines, so not knowing the line is worth less (the best blind cast is about 6%),
 but the Power Nut often comes on a **later bite** and in **wider runs** of cast frames, and many signs in the first 10 s
 name a line or a family of sister lines (lines that have become the same dog). The rainy Casting tables use release rules
-up to the **6th bite** and casts up to **120 s** after Jack stops. Rainy → No horse, Middle table, timing spread ±150 ms
+up to the **6th bite** and casts up to **120 s** after Jack stops. Rainy → No horse, timing spread ±150 ms
 (Rainy → Horse has its own, nearly identical list):
 
-- If you see **scratch** facing **↗ up-right** at **2–4 s**, cast at **33.8 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 35 s).
-- If you see **Idle** facing **↖ up-left** at **4–6 s**, cast at **33.8 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 35 s).
-- If you see **mess** facing **↙ down-left** at **0.5–2 s**, cast at **46.2 s** for **27%** (1 in 3.7) — let go at the 1st bite (about 55 s) · push ↘ at 33 s.
-- If you see **bork** facing **↗ up-right** at **2–4 s**, cast at **46.2 s** for **27%** (1 in 3.7) — let go at the 1st bite (about 55 s) · push ↘ at 33 s.
-- If you see **flapper** facing **↘ down-right** at **6–8 s**, cast at **31.0 s** for **30%** (1 in 3.3) — let go at the 1st bite (about 35 s).
-- If you see **Idle** facing **↘ down-right** at **8–10 s**, cast at **31.0 s** for **30%** (1 in 3.3) — let go at the 1st bite (about 35 s).
-- If you see **Idle** facing **↖ up-left** at **0.5–2 s**, cast at **119.4 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 132 s) · push ↘ at 33, 67 and 100 s.
-- If you see **stand** facing **↖ up-left** at **2–4 s**, cast at **119.4 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 132 s) · push ↘ at 33, 67 and 100 s.
-- If you see **run** facing **↙ down-left** at **0.5–2 s**, cast at **70.4 s** for **23%** (1 in 4.3) — hold the first 4 bites, let go at the **5th** (about 144 s) · push ↘ at 33 s.
-- If you see **sniff-standing** facing **↙ down-left** at **4–6 s**, cast at **78.4 s** for **20%** (1 in 5.0) — hold the 1st bite, let go at the **2nd** (about 101 s) · push ↘ at 33 and 67 s.
-- If you see **none of these** by 10 s, cast at **54.2 s** for **8.8%** (1 in 11) — let go at the 1st bite · push ↘ at 33 s.
+- If you see **flapper** facing **↘ down-right** at **6–8 s**, cast at **31.1 s** for **30%** (1 in 3.3) — let go at the 1st bite (about 35 s).
+- If you see **Idle** facing **↘ down-right** at **8–10 s**, cast at **31.1 s** for **28%** (1 in 3.5) — let go at the 1st bite (about 35 s).
+- If you see **Idle** facing **↖ up-left** at **0.5–2 s**, cast at **85.9 s** for **20%** (1 in 5.0) — hold the first 2 bites, let go at the **3rd** (about 101 s) · push ↘ at 33 and 67 s.
+- If you see **stand** facing **↖ up-left** at **2–4 s**, cast at **85.9 s** for **20%** (1 in 5.0) — hold the first 2 bites, let go at the **3rd** (about 101 s) · push ↘ at 33 and 67 s.
+- If you see **run** facing **↙ down-left** at **0.5–2 s**, cast at **35.2 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 48 s).
+- If you see **sniff-standing** facing **↙ down-left** at **4–6 s**, cast at **78.4 s** for **20%** (1 in 5.0) — hold the 1st bite, let go at the **2nd** (about 100 s) · push ↘ at 33 and 67 s.
+- If you see **shoulder-standing** facing **↙ down-left** at **6–8 s**, cast at **78.4 s** for **20%** (1 in 5.0) — hold the 1st bite, let go at the **2nd** (about 100 s) · push ↘ at 33 and 67 s.
+- If you see **sprint** facing **↘ down-right** at **2–4 s**, cast at **4.6 s** for **23%** (1 in 4.3) — hold the first 2 bites, let go at the **3rd** (about 26 s).
+- If you see **bork** facing **↘ down-right** at **4–6 s**, cast at **20.6 s** for **20%** (1 in 5.1) — hold the first 4 bites, let go at the **5th** (about 53 s).
+- If you see **smell** facing **↙ down-left** at **4–6 s**, cast at **24.3 s** for **18%** (1 in 5.4) — let go at the 1st bite (about 30 s).
+- If you see **none of these** by 10 s, cast at **54.2 s** for **7.9%** (1 in 13) — let go at the 1st bite (about 56 s) · push ↘ at 33 s.
 
-The app's list has 26 signs; these are the strongest. **Let go at the 5th** = keep B held while the rod dips four times
+The app's list has 26 signs; these are its first ten. **Let go at the 5th** = keep B held while the rod dips four times
 and let go on the fifth: count carefully. A cast after 73 s needs a second push at about 67 s, after 106 s a third at
 about 100 s.
 
 **If you know the line** (the *First 10 seconds, by line* tab, or the Lucky Timer's dog cards), the common rainy lines
-have far better casts — Rainy → No horse, Middle table, ±150 ms, B aimed at the cast time; "family" = sister lines that become the same
-dog a few seconds after READY:
+have far better casts — Rainy → No horse, ±150 ms, B aimed at the cast time (v32.34: only Power Nuts that bite before
+the dog leaves the grid; L16, for one, used to show a cast at 107.6 s whose Nut came after its dog had walked off):
 
-| line | how often | family | the dog from READY (s) | best cast | let go at | Nut bite | Power Nut |
-|---|---|---|---|---|---|---|---|
-| L1 | 5.2% | L1 family (3) | bork ↙ 0.0, stand ↙ 1.1, sit ↙ 1.6, stand ↙ 1.9 | 9.85 s | 2nd | ~26 s | 56% |
-| L2 | 3.9% | — | Idle ↗ 0.0, sit ↗ 0.3, shoulder-sitting ↗ 0.7, sit ↗ 2.0 | 33.55 s | 1st | ~35 s | 32% |
-| L3 | 3.9% | — | run ↘ 0.0, Idle ↘ 0.9, sniff-standing ↘ 1.6, Idle ↘ 3.2 | 31.14 s | 1st | ~35 s | 49% |
-| L4 | 3.9% | — | sit ↙ 0.1, Idle ↙ 0.5, mess ↙ 0.9, Idle ↙ 2.9 | 46.22 s | 1st | ~54 s | 34% |
-| L5 | 3.6% | L5 family (4) | wiggle-bum ↙ 0.0, Idle ↙ 0.5, bork ↙ 1.3, stand ↙ 3.6 | 7.57 s | 2nd | ~19 s | 26% |
-| L6 | 2.7% | L6 family (3) | bark ↙ 0.0, Idle ↙ 1.1, run ↙ 1.4, Idle ↙ 1.9 | 70.77 s | 5th | ~152 s | 44% |
-| L8 | 2.2% | — | shoulder-standing ↙ 0.0, Idle ↗ 0.5, Idle ↗ 0.9, bork ↗ 1.7 | 19.44 s | 2nd | ~52 s | 40% |
-| L7 | 2.2% | L7 family (3) | sit ↗ 0.0, shoulder-sitting ↗ 1.1, sit ↗ 3.2, shoulder-sitting ↗ 4.7 | 70.44 s | 5th | ~152 s | 47% |
-| L9 | 2.2% | L9 family (5) | Idle ↗ 0.0, bark ↗ 0.2, Idle ↗ 1.4, sit ↗ 2.9 | 21.23 s | 1st | ~27 s | 69% |
-| L10 | 2.2% | joins L5 | walk ↘ 0.0, Idle ↘ 0.5, bork ↘ 1.6, stand ↘ 3.3 | 96.83 s | 2nd | ~123 s | 38% |
-| L11 | 2.2% | L11 family (2) | bark ↙ 0.0, Idle ↙ 0.6, shoulder-standing ↙ 1.4, Idle ↙ 2.4 | 78.51 s | 2nd | ~101 s | 47% |
-| L12 | 2.2% | L12 family (3) | Idle ↙ 0.0, Idle ↗ 0.2, stand ↗ 0.5, Idle ↗ 2.0 | 46.05 s | 1st | ~55 s | 47% |
-| L13 | 2.2% | L13 family (3) | bark ↙ 0.0, Idle ↙ 0.6, Idle ↖ 1.7, stand ↖ 2.1 | 86.23 s | 3rd | ~101 s | 47% |
-| L16 | 2.2% | — | mess ↙ 0.0, Idle ↙ 0.8, Idle ↑ 1.6, run ↑ 1.9 | 107.59 s | 1st | ~113 s | 54% |
-| L14 | 2.2% | L14 family (2) | Idle ↙ 0.0, Idle ↘ 0.1, run ↘ 0.5, sprint ↘ 2.7 | 4.80 s | 3rd | ~26 s | 43% |
-| L15 | 1.9% | — | Idle ↙ 0.0, walk ↙ 1.6, run ↙ 2.7, sprint ↙ 4.4 | 11.88 s | 1st | ~15 s | 39% |
+| line | how often | the dog from the moment you stop (s) | best cast | let go at | Nut bite | Power Nut |
+|---|---|---|---|---|---|---|
+| L1 | 5.0% | bork ↙ 0.0, stand ↙ 1.1, sit ↙ 1.6, stand ↙ 1.9 | 9.8 s | 2nd | ~26 s | 52% |
+| L2 | 3.9% | Idle ↗ 0.0, sit ↗ 0.3, shoulder-sitting ↗ 0.6, sit ↗ 2.0 | 33.5 s | 1st | ~35 s | 28% |
+| L3 | 3.9% | run ↘ 0.0, Idle ↘ 0.8, sniff-standing ↘ 1.6, Idle ↘ 3.2 | 31.1 s | 1st | ~35 s | 46% |
+| L4 | 3.8% | sit ↙ 0.0, Idle ↙ 0.5, mess ↙ 0.9, Idle ↙ 2.9 | 46.2 s | 1st | ~54 s | 32% |
+| L5 | 3.6% | wiggle-bum ↙ 0.0, Idle ↙ 0.5, bork ↙ 1.2, stand ↙ 3.6 | 7.5 s | 2nd | ~19 s | 24% |
+| L6 | 2.7% | bark ↙ 0.0, Idle ↙ 1.0, run ↙ 1.4, Idle ↙ 1.9 | 35.4 s | 1st | ~48 s | 38% |
+| L7 | 2.3% | sit ↗ 0.0, shoulder-sitting ↗ 1.1, sit ↗ 3.2, shoulder-sitting ↗ 4.7 | 15.9 s | 6th | ~52 s | 34% |
+| L8 | 2.2% | shoulder-standing ↙ 0.0, Idle ↗ 0.5, Idle ↗ 0.9, bork ↗ 1.6 | 19.4 s | 2nd | ~52 s | 35% |
+| L9 | 2.2% | Idle ↗ 0.0, bark ↗ 0.1, Idle ↗ 1.3, sit ↗ 2.9 | 48.4 s | 1st | ~55 s | 65% |
+| L10 | 2.2% | walk ↘ 0.0, Idle ↘ 0.5, bork ↘ 1.6, stand ↘ 3.3 | 96.8 s | 2nd | ~123 s | 34% |
+| L11 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, shoulder-standing ↙ 1.3, Idle ↙ 2.3 | 78.5 s | 2nd | ~101 s | 42% |
+| L12 | 2.2% | Idle ↙ 0.0, Idle ↗ 0.1, stand ↗ 0.5, Idle ↗ 2.0 | 46.0 s | 1st | ~55 s | 42% |
+| L13 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, Idle ↖ 1.7, stand ↖ 2.1 | 86.2 s | 3rd | ~101 s | 42% |
+| L14 | 2.1% | Idle ↙ 0.0, Idle ↘ 0.1, run ↘ 0.4, sprint ↘ 2.6 | 4.7 s | 3rd | ~26 s | 39% |
+| L15 | 2.0% | Idle ↙ 0.0, walk ↙ 1.6, run ↙ 2.7, sprint ↙ 4.4 | 11.9 s | 1st | ~15 s | 35% |
+| L16 | 1.9% | mess ↙ 0.0, Idle ↙ 0.8, Idle ↑ 1.5, run ↑ 1.9 | 12.2 s | 1st | ~14 s | 30% |
 
 The rainy Casting tables have a **Wide windows** tab for this: per line, every run of 3 or more game frames in a row
 (0.1 s and up) in which at least half of the line's arrivals catch the Nut on the same bite, with its cast and odds — the
-long runs of one colour the Lucky Timer shows for a tuned dog (Middle table: L18: 108.31–108.68 s, ×12 frames, the 3rd bite, 81%; L9: 48.17–48.54 s, ×12 frames, the 1st bite, 66%; L33: 48.27–48.64 s, ×12 frames, the 1st bite, 66%;
-the L18 run holds from the north and the middle, not from the south).
+long runs of one colour the Lucky Timer shows for a tuned dog (the longest: L56: 48.07–48.67 s, ×19 frames, the 1st bite, 64%; L9: 21.06–21.40 s, ×11 frames, the 1st bite, 62%; L33: 21.16–21.50 s, ×11 frames, the 1st bite, 62%).
 
 <img src="media/app_wide.png" width="700" alt="The Wide windows tab of the rainy Casting tables">
 
-<sub><b>Wide windows</b> (Rainy → No horse; the picture is from v32.19, before the pier zones): per line its dog's first moves, the run of frames (green = 1st bite,
+<sub><b>Wide windows</b> (Rainy → No horse; the picture is from v32.19, its runs have changed since): per line its dog's first moves, the run of frames (green = 1st bite,
 gold = 2nd, purple = 3rd, red = 4th, orange = 5th, blue = 6th; ×n = frames in a row), the cast, the bite to let go at and when it comes, the odds.</sub>
 
 ### Married, no horse (v32.29)
@@ -374,7 +350,8 @@ file's spot needs no tables of its own.
 The lab's file is married to Karen; any wife should give the same tables, but only Karen was run.
 
 **The pier zones, measured.** Both married files were recorded from the north end of the pier and then cast again from the
-middle and the south (zone run of 2026-11-27, Scott's M4 and the PC; both machines' checks equal row for row):
+middle and the south (zone run of 2026-11-27, Scott's M4 and the PC; both machines' checks equal row for row; the rainy
+column is the v32.29–v32.33 state, before the rainy pages went to one table):
 
 | cast frames with a Power Nut on bites 1–6 | married, sunny | married, rainy |
 |---|---|---|
@@ -401,7 +378,10 @@ there, out of the odds:
   until v32.29 the table builder would have copied its recorded casts there and handed its measurements to 7 sister lines
   that share its cast states, which the new build no longer does.
 
-The Lucky Timer opens on Middle with its best cast at 27.9 s after Jack stops (7.8%).
+Since v32.34 the rainy married page has one table (12,715 Power Nut frames: those that hold wherever Jack stops and
+bite before the dog leaves the grid, see [On a rainy morning](#on-a-rainy-morning-v3219-one-table-for-the-whole-pier-end-since-v3234));
+the 857 late frames and L14 away from the north end stay fish there. Its Lucky Timer opens on Any with its best cast at
+21.1 s after Jack stops (7.4%).
 
 **What you cast into (v32.2).** Every row has a small picture of its window: the cast histogram of that row's arrivals
 from 2 s before the window to 2 s after, one column per game frame (1/30 s). Green = the Nut on the 1st bite, gold =
@@ -1108,10 +1088,11 @@ Lucky plan, and the picture of Jack with the key list.
 **The Lucky plan panel** shows the route name and **Cast at X after READY**, with − / + / best to move it, and
 **Auto ✓ / Back to best** (lit when you moved something by hand: click it to go back to the best plan). It also has two
 rows of buttons describing your run, each with its own best cast and odds:
-- **2nd cut:** Any / **North** / **Middle** / **South** (where Jack stopped across the end of the pier: game frames
-  1–3 / 4–8 / 9–11 of the pier window). The 2nd cut picks the table (rainy pages since v32.23, sunny pages since v32.27;
-  see “On a sunny morning: the pier zones” and “On a rainy morning”). The pages open on Middle.
-- **Your first step on the beach** (after a 2nd cut is picked): **Clean** (tight first turn, no correction) / **Small fix**
+- **2nd cut** (sunny pages): Any / **North** / **Middle** / **South** (where Jack stopped across the end of the pier:
+  game frames 1–3 / 4–8 / 9–11 of the pier window). The 2nd cut picks the table (sunny pages since v32.27; see “On a
+  sunny morning: the pier zones”). The pages open on Middle. The rainy pages had it from v32.23 to v32.33; since v32.34
+  they have one table that holds wherever Jack stops, and only the first-step row (see “On a rainy morning”).
+- **Your first step on the beach** (sunny: after a 2nd cut is picked): **Clean** (tight first turn, no correction) / **Small fix**
   (a small correction, 0.17–0.30 s late) / **Big fix** (a bigger one, 0.33–0.50 s late).
 
 Under the rows the panel says which table is in use and what it holds.
@@ -1175,6 +1156,20 @@ stays in step with your dog for more than about 3 s is the frame you landed on. 
 (**[ ]** step it). The lamp then calls the bites exactly from the lab record: **HOLD · NUT IS BITE 2**,
 **LET GO AT BITE 1 · NUT**, or **NO NUT ON THIS CAST**. Neighbouring frames show the same dog for 1–3 s after the cast
 and then part, so a card parting early just means "not this exact frame".
+
+**When the dog leaves the grid (v32.34, rainy pages).** In the rain the dog often walks off the screen. Once it is off the camera's grid the game stops letting it decide anything, so it draws no random numbers, and from then
+on the lab's dog and yours can play out differently. The card stops there: instead of the dog it says **Your dog has left
+the viewing screen**: before the cast at the moment the lab saw that dog line leave with no cast, after the cast at the
+moment the dog leaves after a cast on that frame (each the earliest the lab saw from any part of the pier end and for
+either dog spot it measured). Along the back wall the dog leaves your TV picture about 2 s (running) to 4 s (walking)
+before it leaves the grid. In Freestyle, before you cast, the card adds: *If your dog is not synchronized, press Ctrl to
+turn off freestyle mode so you can cast at the most likely moment remaining in the dataset* (Ctrl or your own Freestyle
+key). The bars and the lamp need no change: the rainy tables keep no Power Nut that bites after the dog has left.
+
+<img src="media/app_dog_left.png" width="560" alt="A dog card after the dog has left the grid: the message instead of the dog">
+
+<sub><b>Rainy → No horse, Freestyle, L16 picked</b>, 2 s after its dog may have walked off the grid (15 s after READY):
+the message instead of the dog, and the three tuning frames under it say the same.</sub>
 
 ---
 
