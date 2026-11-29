@@ -1,0 +1,49 @@
+
+==> SHARED run: this Mac = desktop-4uutk80, direction middle (helper: cast blocks only, of the saves whose dog-watch is already here)
+
+==> GAME FILE ranch-open, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:amd64-nd)  Sat 19:46
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  (no caffeinate on this machine: nothing keeps it awake)
+  free disk: 946 GB
+
+==> 1/7 lab files
+  [coord 19:46:17] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 940499)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-desktop-4uutk80; pid 940502)
+  [coord 19:46:18] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 19:46:18] machine desktop-4uutk80, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab
+  workers  14
+
+==> 2/7 the saves
+  save     ranch-open-lineup2-sunny-42784273   <- /home/boot_camper/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-sunny-summer10-y1-native.SaveRAM
+    ranch-open-lineup2-sunny-42784273.SaveRAM  sha256 4278427331e7  (bizhawk-saveram, checksum valid)
+      day      year 1 summer 10 (day of week 5), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [62, 64, 65]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  workers  14  (this Mac's benchmark: /home/boot_camper/Documents/hm64/pool/bench_3b4ab031b02d_16.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+  lab health test skipped (no Spring 9 save in /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab/data/saves)
+  ranch-open-lineup2-sunny-42784273:
+  save 4278427331e7: summer 10 year 1, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1081], "wake": [213, 1188], "ready": [339, -92.0, 194.0, 1269]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> [1: ranch-open-lineup2-sunny-42784273] SKIPPED on this helper Mac: its dog-watch run is not here (it is made on the main Mac). When the main Mac has finished it: bash hm64_pool.sh pull user@main-mac casts-ranch-open  here (or sync from the main Mac), then start this again; hm64_pool.sh work does both by itself.
+  [parts 19:46:38] ended
+  [coord 19:46:51] ended
+
+==> NOTHING TO CAST HERE YET: GAME FILE ranch-open [sunny ] - every save's dog-watch is still being made on the main Mac; this helper's work loop looks again on its next pass
