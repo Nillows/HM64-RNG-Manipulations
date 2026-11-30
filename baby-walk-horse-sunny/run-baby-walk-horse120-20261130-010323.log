@@ -1,0 +1,739 @@
+
+==> SHARED run: this Mac = thomass-mac-mini, direction up (main Mac)
+
+==> GAME FILE baby-walk-horse, tables to 120 s: saves [sunny rainy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 01:03
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 37045) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 101 GB
+
+==> 1/7 lab files
+  note: tools/fullday_campaign.py in the lab differs from the kit's copy (fullday-2); the kit's copy is used
+  [coord 01:03:23] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 37947)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 37950)
+  [coord 01:03:29] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 01:03:29] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     baby-walk-horse-lineup2-sunny-d4515b3d   <- /Users/thomwollin/Documents/hm64/sourcefiles/baby-walk-horse/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-walking-sunny-summer10-y3-native.SaveRAM
+    baby-walk-horse-lineup2-sunny-d4515b3d.SaveRAM  sha256 d4515b3d52c8  (bizhawk-saveram, checksum valid)
+      day      year 3 summer 10 (day of week 0), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 45, 60, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  save     baby-walk-horse-lineup2-rainy-056752da   <- /Users/thomwollin/Documents/hm64/sourcefiles/baby-walk-horse/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-walking-rainy-summer10-y3-native.SaveRAM
+    baby-walk-horse-lineup2-rainy-056752da.SaveRAM  sha256 056752da83ee  (bizhawk-saveram, checksum valid)
+      day      year 3 summer 10 (day of week 0), weather rain, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 45, 60, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want rain     got rain
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  baby-walk-horse-lineup2-sunny-d4515b3d:
+  save d4515b3d52c8: summer 10 year 3, weather 1, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1111], "wake": [213, 1218], "ready": [339, -92.0, 194.0, 1293]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+  baby-walk-horse-lineup2-rainy-056752da:
+  save 056752da83ee: summer 10 year 3, weather 2, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 7461], "wake": [213, 9436], "ready": [339, -92.0, 194.0, 10655]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: baby-walk-horse-lineup2-sunny-d4515b3d] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Mon 01:03)
+  done before
+
+==> 5/7 [1: baby-walk-horse-lineup2-sunny-d4515b3d] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Mon 01:03)
+  done before
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-dogwatch-baby-walk-horse-lineup2-sunny-d4515b3d.zip
+
+==> 6/7 [1: baby-walk-horse-lineup2-sunny-d4515b3d] dog after the cast: 2 windows (Mon 01:03)
+
+==> baby-walk-horse-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 01:03)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d  save /work/data/saves_dogspots/baby-walk-horse-lineup2-sunny-d4515b3d.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 79 jobs, 0 already done, 79 to run
+[FD1 lines] 5/79  201.4 jobs/min  eta 0 min
+[FD1 lines] 10/79  366.2 jobs/min  eta 0 min
+[FD1 lines] 15/79  434.6 jobs/min  eta 0 min
+[FD1 lines] 20/79  517.1 jobs/min  eta 0 min
+[FD1 lines] 25/79  516.5 jobs/min  eta 0 min
+[FD1 lines] 30/79  545.5 jobs/min  eta 0 min
+[FD1 lines] 35/79  570.8 jobs/min  eta 0 min
+[FD1 lines] 40/79  601.2 jobs/min  eta 0 min
+[FD1 lines] 45/79  608.6 jobs/min  eta 0 min
+[FD1 lines] 50/79  598.8 jobs/min  eta 0 min
+[FD1 lines] 55/79  624.6 jobs/min  eta 0 min
+[FD1 lines] 60/79  651.1 jobs/min  eta 0 min
+[FD1 lines] 65/79  639.9 jobs/min  eta 0 min
+[FD1 lines] 70/79  655.5 jobs/min  eta 0 min
+[FD1 lines] 75/79  668.0 jobs/min  eta 0 min
+[FD1 lines] 79/79  684.6 jobs/min  eta 0 min
+[FD1] 79 of 79 lines ran as planned; hashes against the dog-watch run: 78605 equal, 0 different; ended: [('limit', 5398)]
+lines followed to 5398 VIs (90 s) after READY; 37 heavy lines (90.0% of the route weight), 42 others; 28109 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 37):  17277 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 42):  10832 casts
+
+==> baby-walk-horse-sunny-d90 block 0 of 1  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (37), 17277 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 1538 jobs, 0 already done, 1538 to run
+[FD block 0] shared run: machine thomass-mac-mini, order up, 1538 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 17277 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-sunny-d90 block 1 of 1  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (42), 10832 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1342 jobs, 0 already done, 1342 to run
+[FD block 1] shared run: machine thomass-mac-mini, order up, 1342 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 17277 | 0 | 0 | | | | |
+| 1 | | | 10832 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d  save /work/data/saves_dogspots/baby-walk-horse-lineup2-sunny-d4515b3d.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 8398 VIs after READY
+[FD1 lines] 79 jobs, 0 already done, 79 to run
+[FD1 lines] 5/79  148.6 jobs/min  eta 0 min
+[FD1 lines] 10/79  255.7 jobs/min  eta 0 min
+[FD1 lines] 15/79  329.6 jobs/min  eta 0 min
+[FD1 lines] 20/79  311.3 jobs/min  eta 0 min
+[FD1 lines] 25/79  342.3 jobs/min  eta 0 min
+[FD1 lines] 30/79  377.4 jobs/min  eta 0 min
+[FD1 lines] 35/79  397.5 jobs/min  eta 0 min
+[FD1 lines] 40/79  390.2 jobs/min  eta 0 min
+[FD1 lines] 45/79  397.4 jobs/min  eta 0 min
+[FD1 lines] 50/79  416.2 jobs/min  eta 0 min
+[FD1 lines] 55/79  440.3 jobs/min  eta 0 min
+[FD1 lines] 60/79  410.3 jobs/min  eta 0 min
+[FD1 lines] 65/79  422.3 jobs/min  eta 0 min
+[FD1 lines] 70/79  452.2 jobs/min  eta 0 min
+[FD1 lines] 75/79  463.4 jobs/min  eta 0 min
+[FD1 lines] 79/79  454.1 jobs/min  eta 0 min
+[FD1] 79 of 79 lines ran as planned; hashes against the dog-watch run: 78605 equal, 0 different; ended: [('limit', 8398)]
+lines followed to 8398 VIs (140 s) after READY; 37 heavy lines (90.0% of the route weight), 42 others; 47868 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 37):  17277 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 42):  10832 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 37):   9544 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 42):   6915 casts
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 14):   1780 casts
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 11):   1520 casts
+
+==> baby-walk-horse-sunny-d140c90 block 2 of 5  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (37), 9544 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 565 jobs, 0 already done, 565 to run
+[FD block 2] shared run: machine thomass-mac-mini, order up, 565 jobs in 48 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 9544 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-sunny-d140c90 block 3 of 5  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (42), 6915 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 424 jobs, 0 already done, 424 to run
+[FD block 3] shared run: machine thomass-mac-mini, order up, 424 jobs in 48 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 9544 | 0 | 0 | | | | |
+| 3 | | | 6915 | 0 | 0 | | | | |
+
+
+==> 7/7 [1: baby-walk-horse-lineup2-sunny-d4515b3d] the zips to send
+  baby-walk-horse-lineup2-sunny-d4515b3d done: its zips are in /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323
+
+==> 4/7 [2: baby-walk-horse-lineup2-rainy-056752da] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Mon 01:04)
+  done before
+
+==> 5/7 [2: baby-walk-horse-lineup2-rainy-056752da] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Mon 01:04)
+  done before
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip
+
+==> 6/7 [2: baby-walk-horse-lineup2-rainy-056752da] dog after the cast: 3 windows (Mon 01:04)
+
+==> baby-walk-horse-rainy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 01:04)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  243.9 jobs/min  eta 0 min
+[FD1 lines] 10/105  457.6 jobs/min  eta 0 min
+[FD1 lines] 15/105  440.2 jobs/min  eta 0 min
+[FD1 lines] 20/105  541.2 jobs/min  eta 0 min
+[FD1 lines] 25/105  647.1 jobs/min  eta 0 min
+[FD1 lines] 30/105  592.3 jobs/min  eta 0 min
+[FD1 lines] 35/105  643.9 jobs/min  eta 0 min
+[FD1 lines] 40/105  704.5 jobs/min  eta 0 min
+[FD1 lines] 45/105  682.5 jobs/min  eta 0 min
+[FD1 lines] 50/105  709.9 jobs/min  eta 0 min
+[FD1 lines] 55/105  744.0 jobs/min  eta 0 min
+[FD1 lines] 60/105  739.6 jobs/min  eta 0 min
+[FD1 lines] 65/105  729.4 jobs/min  eta 0 min
+[FD1 lines] 70/105  744.9 jobs/min  eta 0 min
+[FD1 lines] 75/105  751.2 jobs/min  eta 0 min
+[FD1 lines] 80/105  767.9 jobs/min  eta 0 min
+[FD1 lines] 85/105  773.7 jobs/min  eta 0 min
+[FD1 lines] 90/105  766.7 jobs/min  eta 0 min
+[FD1 lines] 95/105  777.8 jobs/min  eta 0 min
+[FD1 lines] 100/105  786.9 jobs/min  eta 0 min
+[FD1 lines] 105/105  797.6 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 5398)]
+lines followed to 5398 VIs (90 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 73390 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+
+==> baby-walk-horse-rainy-d90 block 0 of 1  (Mon 01:05)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (61), 54612 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 2753 jobs, 0 already done, 2753 to run
+[FD block 0] shared run: machine thomass-mac-mini, order up, 2753 jobs in 50 blocks; other machines: none seen yet
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] block 1/50 (top down): 56 jobs
+[FD block 0] block 2/50 (top down): 56 jobs
+[FD block 0] block 1 done; 64 jobs here in 5 min (13.5 jobs/min)
+[FD block 0] pool: 1 Mac(s), 11.8 jobs/min (thomass-mac-mini 11.8) - 2697 jobs left in this list: 3.8 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 4193 jobs left in them = 5.9 h; 1 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 3/50 (top down): 56 jobs
+[FD block 0] block 2 done; 114 jobs here in 8 min (15.0 jobs/min)
+[FD block 0] pool: 1 Mac(s), 14.7 jobs/min (thomass-mac-mini 14.7) - 2641 jobs left in this list: 3.0 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 4093 jobs left in them = 4.6 h; 1 lists not opened yet (about 87 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 4/50 (top down): 56 jobs
+[FD block 0] block 3 done; 168 jobs here in 10 min (16.3 jobs/min)
+[FD block 0] pool: 1 Mac(s), 16.3 jobs/min (thomass-mac-mini 16.3) - 2585 jobs left in this list: 2.6 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3993 jobs left in them = 4.1 h; 1 lists not opened yet (about 78 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 5/50 (top down): 56 jobs
+[FD block 0] block 4 done; 227 jobs here in 14 min (16.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 16.0 jobs/min (thomass-mac-mini 16.0) - 2529 jobs left in this list: 2.6 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3849 jobs left in them = 4.0 h; 1 lists not opened yet (about 79 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 6/50 (top down): 56 jobs
+[FD block 0] block 5 done; 280 jobs here in 17 min (16.6 jobs/min)
+[FD block 0] pool: 1 Mac(s), 16.6 jobs/min (thomass-mac-mini 16.6) - 2473 jobs left in this list: 2.5 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3749 jobs left in them = 3.8 h; 1 lists not opened yet (about 77 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 7/50 (top down): 56 jobs
+[FD block 0] block 6 done; 336 jobs here in 20 min (17.1 jobs/min)
+[FD block 0] pool: 1 Mac(s), 17.1 jobs/min (thomass-mac-mini 17.1) - 2417 jobs left in this list: 2.4 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3605 jobs left in them = 3.5 h; 1 lists not opened yet (about 75 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 8/50 (top down): 56 jobs
+[FD block 0] block 7 done; 393 jobs here in 23 min (17.1 jobs/min)
+[FD block 0] pool: 1 Mac(s), 17.1 jobs/min (thomass-mac-mini 17.1) - 2361 jobs left in this list: 2.3 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3461 jobs left in them = 3.4 h; 1 lists not opened yet (about 74 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 9/50 (top down): 56 jobs
+[FD block 0] block 8 done; 448 jobs here in 25 min (17.9 jobs/min)
+[FD block 0] pool: 1 Mac(s), 17.9 jobs/min (thomass-mac-mini 17.9) - 2305 jobs left in this list: 2.1 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3317 jobs left in them = 3.1 h; 1 lists not opened yet (about 71 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 10/50 (top down): 56 jobs
+[FD block 0] block 9 done; 510 jobs here in 28 min (18.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 18.0 jobs/min (thomass-mac-mini 18.0) - 2249 jobs left in this list: 2.1 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3217 jobs left in them = 3.0 h; 1 lists not opened yet (about 71 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 01:33:34] 8 result files on GitHub (branch lab-parts-thomass-mac-mini)
+[FD block 0] block 11/50 (top down): 56 jobs
+[FD block 0] block 10 done; 560 jobs here in 31 min (18.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 18.7 jobs/min (thomass-mac-mini 18.7) - 2193 jobs left in this list: 2.0 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 3073 jobs left in them = 2.7 h; 1 lists not opened yet (about 68 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 12/50 (top down): 56 jobs
+[FD block 0] block 11 done; 624 jobs here in 34 min (18.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 2137 jobs left in this list: 1.7 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2973 jobs left in them = 2.4 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 13/50 (top down): 56 jobs
+[FD block 0] block 12 done; 675 jobs here in 37 min (18.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 2081 jobs left in this list: 1.7 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2829 jobs left in them = 2.3 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 14/50 (top down): 56 jobs
+[FD block 0] block 13 done; 728 jobs here in 40 min (18.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 2025 jobs left in this list: 1.6 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2773 jobs left in them = 2.3 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 15/50 (top down): 56 jobs
+[FD block 0] block 14 done; 792 jobs here in 43 min (18.3 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1969 jobs left in this list: 1.6 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2629 jobs left in them = 2.1 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 16/50 (top down): 56 jobs
+[FD block 0] block 15 done; 866 jobs here in 46 min (18.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1913 jobs left in this list: 1.6 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2529 jobs left in them = 2.1 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 17/50 (top down): 56 jobs
+[FD block 0] block 16 done; 900 jobs here in 48 min (18.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1857 jobs left in this list: 1.5 h for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2385 jobs left in them = 1.9 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 18/50 (top down): 56 jobs
+[FD block 0] block 17 done; 952 jobs here in 50 min (19.1 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1801 jobs left in this list: 88 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2329 jobs left in them = 1.9 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 19/50 (top down): 56 jobs
+[FD block 0] block 18 done; 1012 jobs here in 53 min (19.1 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1745 jobs left in this list: 85 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2185 jobs left in them = 1.8 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 20/50 (top down): 56 jobs
+[FD block 0] block 19 done; 1080 jobs here in 56 min (19.4 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1689 jobs left in this list: 82 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2129 jobs left in them = 1.7 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 21/50 (top down): 56 jobs
+[FD block 0] block 20 done; 1120 jobs here in 58 min (19.4 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1633 jobs left in this list: 73 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 2029 jobs left in them = 1.5 h; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 22/50 (top down): 56 jobs
+  [parts 02:03:40] 8 result files on GitHub (branch lab-parts-thomass-mac-mini)
+[FD block 0] block 21 done; 1176 jobs here in 61 min (19.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1577 jobs left in this list: 77 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1885 jobs left in them = 1.5 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 23/50 (top down): 56 jobs
+[FD block 0] block 22 done; 1233 jobs here in 64 min (19.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1521 jobs left in this list: 68 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1785 jobs left in them = 80 min; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 24/50 (top down): 56 jobs
+[FD block 0] block 23 done; 1293 jobs here in 67 min (19.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1465 jobs left in this list: 71 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1685 jobs left in them = 82 min; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 25/50 (top down): 56 jobs
+[FD block 0] block 24 done; 1377 jobs here in 69 min (19.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1409 jobs left in this list: 63 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1585 jobs left in them = 71 min; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 26/50 (top down): 56 jobs
+[FD block 0] block 27/50 (top down): 56 jobs
+[FD block 0] block 25 done; 1406 jobs here in 71 min (19.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1353 jobs left in this list: 60 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1529 jobs left in them = 68 min; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 26 done; 1460 jobs here in 74 min (19.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1297 jobs left in this list: 58 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1385 jobs left in them = 62 min; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 28/50 (top down): 56 jobs
+[FD block 0] block 27 done; 1513 jobs here in 77 min (19.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1241 jobs left in this list: 55 min for the pool
+[FD block 0] campaign so far: 7 of 8 lists opened, 1285 jobs left in them = 57 min; 1 lists not opened yet (about 57 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 29/50 (top down): 56 jobs
+[FD block 0] block 28 done; 1570 jobs here in 80 min (19.6 jobs/min)
+[FD block 0] pool: 1 Mac(s), 20.5 jobs/min (thomass-mac-mini 20.5) - 1185 jobs left in this list: 58 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2789 jobs left in them = 2.3 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 30/50 (top down): 56 jobs
+[FD block 0] block 29 done; 1659 jobs here in 81 min (20.4 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 1129 jobs left in this list: 50 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2713 jobs left in them = 2.0 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 31/50 (top down): 56 jobs
+[FD block 0] block 30 done; 1704 jobs here in 83 min (20.6 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 1073 jobs left in this list: 44 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2657 jobs left in them = 1.8 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 32/50 (top down): 56 jobs
+[FD block 0] block 33/50 (top down): 56 jobs
+[FD block 0] block 31 done; 1737 jobs here in 85 min (20.5 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 1017 jobs left in this list: 42 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2502 jobs left in them = 1.7 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 34/50 (top down): 56 jobs
+[FD block 0] block 32 done; 1799 jobs here in 87 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 961 jobs left in this list: 40 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2347 jobs left in them = 1.6 h at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 02:33:47] 8 result files on GitHub (branch lab-parts-thomass-mac-mini)
+[FD block 0] block 33 done; 1853 jobs here in 90 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 905 jobs left in this list: 37 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2258 jobs left in them = 1.6 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 35/50 (top down): 56 jobs
+[FD block 0] block 34 done; 1913 jobs here in 93 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 849 jobs left in this list: 35 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 2070 jobs left in them = 85 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 36/50 (top down): 56 jobs
+[FD block 0] block 35 done; 1962 jobs here in 95 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 793 jobs left in this list: 33 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1915 jobs left in them = 79 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 37/50 (top down): 56 jobs
+[FD block 0] block 36 done; 2031 jobs here in 97 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 737 jobs left in this list: 30 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1727 jobs left in them = 71 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 38/50 (top down): 56 jobs
+[FD block 0] block 37 done; 2081 jobs here in 100 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 681 jobs left in this list: 28 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1605 jobs left in them = 66 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 39/50 (top down): 56 jobs
+[FD block 0] block 38 done; 2131 jobs here in 103 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 625 jobs left in this list: 26 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1483 jobs left in them = 61 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 40/50 (top down): 56 jobs
+[FD block 0] block 39 done; 2209 jobs here in 106 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 569 jobs left in this list: 23 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1361 jobs left in them = 56 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 41/50 (top down): 56 jobs
+[FD block 0] block 40 done; 2241 jobs here in 108 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 513 jobs left in this list: 21 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1272 jobs left in them = 52 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 42/50 (top down): 56 jobs
+[FD block 0] block 41 done; 2297 jobs here in 111 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 457 jobs left in this list: 19 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 1117 jobs left in them = 46 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 43/50 (top down): 56 jobs
+[FD block 0] block 42 done; 2353 jobs here in 114 min (20.6 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 401 jobs left in this list: 18 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 896 jobs left in them = 40 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 44/50 (top down): 56 jobs
+[FD block 0] block 43 done; 2408 jobs here in 116 min (20.8 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 345 jobs left in this list: 15 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 774 jobs left in them = 35 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 45/50 (top down): 56 jobs
+[FD block 0] block 44 done; 2464 jobs here in 119 min (20.7 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 289 jobs left in this list: 13 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 586 jobs left in them = 26 min at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 03:04:14] 8 result files on GitHub (branch lab-parts-thomass-mac-mini)
+[FD block 0] block 46/50 (top down): 56 jobs
+[FD block 0] block 45 done; 2521 jobs here in 122 min (20.6 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 233 jobs left in this list: 10 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 398 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 47/50 (top down): 56 jobs
+[FD block 0] block 46 done; 2625 jobs here in 124 min (21.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 177 jobs left in this list: 8 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 342 jobs left in them = 15 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 47 done; 2632 jobs here in 124 min (21.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.3 jobs/min (thomass-mac-mini 24.3) - 121 jobs left in this list: 5 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 253 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 48/50 (top down): 56 jobs
+[FD block 0] block 49/50 (top down): 56 jobs
+[FD block 0] block 50/50 (top down): 9 jobs
+[FD block 0] block 48 done; 2708 jobs here in 128 min (21.2 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.4 jobs/min (thomass-mac-mini 22.4) - 65 jobs left in this list: 3 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 98 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 50 done; 2750 jobs here in 129 min (21.3 jobs/min)
+[FD block 0] pool: 1 Mac(s), 22.7 jobs/min (thomass-mac-mini 22.7) - 56 jobs left in this list: 2 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 89 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 49 done; 2753 jobs here in 129 min (21.3 jobs/min)
+[FD block 0] pool: 1 Mac(s), 24.6 jobs/min (thomass-mac-mini 24.6) - 0 jobs left in this list: 0 min for the pool
+[FD block 0] campaign so far: 8 of 8 lists opened, 33 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] every block is done (2753 jobs run here this time)
+  block 0 done in 129 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 61 | 54612 | 54612 | 0 | 53331 / 0 / 1281 | 54612 / 0 / 0 | 6.7 | 2647 (4.8%) |
+
+  this Mac's part of block 0: /Users/thomwollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d90-b00@thomass-mac-mini.zip
+
+==> baby-walk-horse-rainy-d90 block 1 of 1  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (44), 18778 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1604 jobs, 0 already done, 1604 to run
+[FD block 1] shared run: machine thomass-mac-mini, order up, 1604 jobs in 49 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 61 | 54612 | 54612 | 0 | 53331 / 0 / 1281 | 54612 / 0 / 0 | 6.7 | 2647 (4.8%) |
+| 1 | | | 18778 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-5  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 8398 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  171.7 jobs/min  eta 1 min
+[FD1 lines] 10/105  300.7 jobs/min  eta 0 min
+[FD1 lines] 15/105  378.1 jobs/min  eta 0 min
+[FD1 lines] 20/105  375.4 jobs/min  eta 0 min
+[FD1 lines] 25/105  407.4 jobs/min  eta 0 min
+[FD1 lines] 30/105  431.9 jobs/min  eta 0 min
+[FD1 lines] 35/105  445.8 jobs/min  eta 0 min
+[FD1 lines] 40/105  490.1 jobs/min  eta 0 min
+[FD1 lines] 45/105  478.7 jobs/min  eta 0 min
+[FD1 lines] 50/105  509.5 jobs/min  eta 0 min
+[FD1 lines] 55/105  501.2 jobs/min  eta 0 min
+[FD1 lines] 60/105  511.6 jobs/min  eta 0 min
+[FD1 lines] 65/105  523.2 jobs/min  eta 0 min
+[FD1 lines] 70/105  517.1 jobs/min  eta 0 min
+[FD1 lines] 75/105  523.7 jobs/min  eta 0 min
+[FD1 lines] 80/105  529.4 jobs/min  eta 0 min
+[FD1 lines] 85/105  534.8 jobs/min  eta 0 min
+[FD1 lines] 90/105  529.5 jobs/min  eta 0 min
+[FD1 lines] 95/105  549.5 jobs/min  eta 0 min
+[FD1 lines] 100/105  553.5 jobs/min  eta 0 min
+[FD1 lines] 105/105  553.4 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 8398)]
+lines followed to 8398 VIs (140 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 139886 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 61):  43435 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 44):  10875 casts
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 50):  10322 casts
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 17):   1864 casts
+
+==> baby-walk-horse-rainy-d140c90 block 2 of 5  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (61), 43435 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 2179 jobs, 0 already done, 2179 to run
+[FD block 2] shared run: machine thomass-mac-mini, order up, 2179 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 43435 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d140c90 block 3 of 5  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (44), 10875 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 753 jobs, 0 already done, 753 to run
+[FD block 3] shared run: machine thomass-mac-mini, order up, 753 jobs in 48 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 43435 | 0 | 0 | | | | |
+| 3 | | | 10875 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d140c90 block 4 of 5  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..5398 VIs after READY on the heavy lines (50), 10322 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 4] 458 jobs, 0 already done, 458 to run
+[FD block 4] shared run: machine thomass-mac-mini, order up, 458 jobs in 46 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] every block is done (0 jobs run here this time)
+  block 4 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 43435 | 0 | 0 | | | | |
+| 3 | | | 10875 | 0 | 0 | | | | |
+| 4 | | | 10322 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d140c90 block 5 of 5  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..5398 VIs after READY on the other lines (17), 1864 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 5] 89 jobs, 0 already done, 89 to run
+[FD block 5] shared run: machine thomass-mac-mini, order up, 89 jobs in 45 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] every block is done (0 jobs run here this time)
+  block 5 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 43435 | 0 | 0 | | | | |
+| 3 | | | 10875 | 0 | 0 | | | | |
+| 4 | | | 10322 | 0 | 0 | | | | |
+| 5 | | | 1864 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d170c120: casts to 120 s, everything to 170 s after READY, blocks 4-5  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 10198 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  147.1 jobs/min  eta 1 min
+[FD1 lines] 10/105  254.1 jobs/min  eta 0 min
+[FD1 lines] 15/105  301.7 jobs/min  eta 0 min
+[FD1 lines] 20/105  317.3 jobs/min  eta 0 min
+[FD1 lines] 25/105  351.9 jobs/min  eta 0 min
+[FD1 lines] 30/105  355.4 jobs/min  eta 0 min
+[FD1 lines] 35/105  371.1 jobs/min  eta 0 min
+[FD1 lines] 40/105  400.8 jobs/min  eta 0 min
+[FD1 lines] 45/105  396.0 jobs/min  eta 0 min
+[FD1 lines] 50/105  417.6 jobs/min  eta 0 min
+[FD1 lines] 55/105  407.3 jobs/min  eta 0 min
+[FD1 lines] 60/105  409.8 jobs/min  eta 0 min
+[FD1 lines] 65/105  427.3 jobs/min  eta 0 min
+[FD1 lines] 70/105  432.7 jobs/min  eta 0 min
+[FD1 lines] 75/105  424.0 jobs/min  eta 0 min
+[FD1 lines] 80/105  434.9 jobs/min  eta 0 min
+[FD1 lines] 85/105  435.4 jobs/min  eta 0 min
+[FD1 lines] 90/105  433.0 jobs/min  eta 0 min
+[FD1 lines] 95/105  445.2 jobs/min  eta 0 min
+[FD1 lines] 100/105  455.5 jobs/min  eta 0 min
+[FD1 lines] 105/105  452.6 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 10198)]
+lines followed to 10198 VIs (170 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 176136 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 61):  43435 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 44):  10875 casts
+  block  4: casts  80.2-120.3 s after READY, heavy lines ( 61):  40367 casts
+  block  5: casts  80.2-120.3 s after READY, other lines ( 44):   8069 casts
+
+==> baby-walk-horse-rainy-d170c120 block 4 of 5  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..7198 VIs after READY on the heavy lines (61), 40367 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 4] 2091 jobs, 0 already done, 2091 to run
+[FD block 4] shared run: machine thomass-mac-mini, order up, 2091 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] every block is done (0 jobs run here this time)
+  block 4 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | | | 40367 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d170c120 block 5 of 5  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..7198 VIs after READY on the other lines (44), 8069 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 5] 588 jobs, 0 already done, 588 to run
+[FD block 5] shared run: machine thomass-mac-mini, order up, 588 jobs in 49 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] every block is done (0 jobs run here this time)
+  block 5 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | | | 40367 | 0 | 0 | | | | |
+| 5 | | | 8069 | 0 | 0 | | | | |
+
+
+==> 7/7 [2: baby-walk-horse-lineup2-rainy-056752da] the zips to send
+  baby-walk-horse-lineup2-rainy-056752da done: its zips are in /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323
+
+------------------------------------------------------------------------------------------------
+ GAME FILE baby-walk-horse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny rainy]   (132 min in all)
+------------------------------------------------------------------------------------------------
+  baby-walk-horse-lineup2-sunny-d4515b3d:
+    # Dog-watch report: baby-walk-horse-lineup2-sunny-d4515b3d
+    
+    79 dog lines with traces (40 s after READY), 1126 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 100% of the time
+    - visible changes per minute: 62; changes lasting >= 12 VI: 88%
+    - facing on screen (share of the wait): SW 35%, NE 16%, E 16%, SE 14%, N 10%, NW 7%, W 2%; animations readable (dog faces S / N / NE / E / SE): 56%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+  baby-walk-horse-lineup2-rainy-056752da:
+    # Dog-watch report: baby-walk-horse-lineup2-rainy-056752da
+    
+    105 dog lines with traces (40 s after READY), 970 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 99% of the time
+    - visible changes per minute: 62; changes lasting >= 12 VI: 87%
+    - facing on screen (share of the wait): SW 34%, NE 17%, SE 15%, NW 11%, E 9%, W 8%, N 7%; animations readable (dog faces S / N / NE / E / SE): 48%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+
+  send these (no ROM / saves / savestates inside):
+    hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip       28.3 MB
+    hm64-dogwatch-baby-walk-horse-lineup2-sunny-d4515b3d.zip       62.4 MB
+    hm64-fullday-baby-walk-horse-rainy-d140c90@thomass-mac-mini.zip    4.4 MB
+    hm64-fullday-baby-walk-horse-rainy-d170c120@thomass-mac-mini.zip    5.4 MB
+    hm64-fullday-baby-walk-horse-rainy-d90@thomass-mac-mini.zip    11.4 MB
+    hm64-fullday-baby-walk-horse-sunny-d140c90@thomass-mac-mini.zip    3.3 MB
+    hm64-fullday-baby-walk-horse-sunny-d90@thomass-mac-mini.zip     2.1 MB
+    run-baby-walk-horse120-20261130-010323.log                      0.1 MB
+  folder: /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323
+  [parts 03:15:44] 17 result files on GitHub (branch lab-parts-thomass-mac-mini)
+  [parts 03:15:44] ended
+  [coord 03:16:10] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has fbbb608c2dced2c0232db6708260388e7a53e995)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + baby-crawl-horse-sunny/run-baby-crawl-horse120-20261129-193648.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-crawl-horse120-20261129-193648.log
+  + baby-crawl-nohorse-sunny/run-baby-crawl-nohorse120-20261129-193822.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-crawl-nohorse120-20261129-193822.log
+  + baby-lie-horse-sunny/run-baby-lie-horse120-20261129-193711.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-lie-horse120-20261129-193711.log
+  + baby-lie-nohorse-sunny/run-baby-lie-nohorse120-20261129-193844.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-lie-nohorse120-20261129-193844.log
+  + baby-liehigh-horse-sunny/run-baby-liehigh-horse120-20261129-193735.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-liehigh-horse120-20261129-193735.log
+  + baby-liehigh-nohorse-sunny/run-baby-liehigh-nohorse120-20261129-160530.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-liehigh-nohorse120-20261129-160530.log
+  + baby-walk-horse-sunny/hm64-fullday-baby-walk-horse-sunny-d90@thomass-mac-mini.zip (2 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-fullday-baby-walk-horse-sunny-d90@thomass-mac-mini.zip
+  + baby-walk-horse-sunny/hm64-fullday-baby-walk-horse-sunny-d140c90@thomass-mac-mini.zip (3 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-fullday-baby-walk-horse-sunny-d140c90@thomass-mac-mini.zip
+  + baby-walk-horse-rainy/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip (28 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d90@thomass-mac-mini.zip (11 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-fullday-baby-walk-horse-rainy-d90@thomass-mac-mini.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d140c90@thomass-mac-mini.zip (4 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-fullday-baby-walk-horse-rainy-d140c90@thomass-mac-mini.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d170c120@thomass-mac-mini.zip (5 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261130-010323/hm64-fullday-baby-walk-horse-rainy-d170c120@thomass-mac-mini.zip
+  + baby-walk-horse-sunny/run-baby-walk-horse120-20261130-010323.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-walk-horse120-20261130-010323.log
+  + baby-walk-horse-sunny/run-baby-walk-horse120-20261129-193624.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-walk-horse120-20261129-193624.log
+  + baby-walk-nohorse-sunny/run-baby-walk-nohorse120-20261129-193800.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-baby-walk-nohorse120-20261129-193800.log
+  + fix-horse-sunny/run-fix-horse120-20261129-193930.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-fix-horse120-20261129-193930.log
+  + fix-nohorse-rainy/run-fix-nohorse120-20261129-230747.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-fix-nohorse120-20261129-230747.log
+  + ranch-open-sunny/run-ranch-open120-20261129-193907.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-ranch-open120-20261129-193907.log
+  + ranch-open-sunny/run-ranch-open120-20261129-180643.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-ranch-open120-20261129-180643.log
+  19 new or changed, 83 already up to date (3 of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)
+  result zips in runs/ that are not in the table (NOT uploaded; tell Claude if they should be): 115
+    hm64-dogwatch-beach-lineup2-52cfd712-20261116-145829.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-rainy-2784bb68-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-sunny-d4b384e9-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-nohorse-lineup2-sunny-ae119c6a-20261129-114832.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-rainy-d0ace155-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-sunny-5746f293-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-nohorse-lineup2-sunny-8ca2cc00-20261129-135046.zip
+    hm64-dogwatch-early-baby-liehigh-horse-lineup2-sunny-42b87001-20261129-085941.zip
+    hm64-dogwatch-early-baby-liehigh-nohorse-lineup2-sunny-8fde075d-20261129-160530.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-rainy-056752da-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-sunny-d4515b3d-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-nohorse-lineup2-sunny-b183aa2a-20261129-104922.zip
+
+==> lab data 4/5  README.md + MANIFEST.txt
+  291 files listed
+
+==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+ ...-walk-horse-rainy-d170c120@thomass-mac-mini.zip |  Bin 0 -> 5609918 bytes
+ ...-baby-walk-horse-rainy-d90@thomass-mac-mini.zip |  Bin 0 -> 11962391 bytes
+ ...y-walk-horse-sunny-d140c90@thomass-mac-mini.zip |  Bin 0 -> 3478138 bytes
+ ...-baby-walk-horse-sunny-d90@thomass-mac-mini.zip |  Bin 0 -> 2246837 bytes
+ .../run-baby-walk-horse120-20261129-193624.log     |   92 ++
+ .../run-baby-walk-horse120-20261130-010323.log     |  680 ++++++++++
+ .../run-baby-walk-nohorse120-20261129-193800.log   |   63 +
+ .../run-fix-horse120-20261129-193930.log           | 1346 ++++++++++++++++++++
+ .../run-fix-nohorse120-20261129-230747.log         |  572 +++++++++
+ .../run-ranch-open120-20261129-180643.log          |  755 +++++++++++
+ .../run-ranch-open120-20261129-193907.log          |   62 +
+ 21 files changed, 4035 insertions(+), 3 deletions(-)
+  committed 3dc2e77 (55 MB of files)
+To github.com:Nillows/HM64-RNG-Manipulations.git
+ ! [rejected]        lab-data -> lab-data (fetch first)
+error: failed to push some refs to 'github.com:Nillows/HM64-RNG-Manipulations.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  another Mac pushed first: joining its upload and trying again
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 2 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261130-032033 in /Users/thomwollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 18 kept, 0 already the same on GitHub, 1 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has bfd9ac4f4ef8a63dfeb7323db16c060ada5aa3aa)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
