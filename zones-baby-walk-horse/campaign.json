@@ -1,0 +1,65 @@
+{
+ "name": "zones-baby-walk-horse",
+ "version": "2026-11-30a",
+ "title": "Game file baby-walk-horse (sunny + rainy): pier zones, the Nut check - every recorded Nut cast from the middle and the south, held to the Nut (plan made by auto_plan.py + nut_plan.py)",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d",
+  "states/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d/b",
+  "results/dogwatch/baby-walk-horse-lineup2-rainy-056752da",
+  "states/dogwatch/baby-walk-horse-lineup2-rainy-056752da/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d": "results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d/.done_phase3",
+  "states/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d/b": "results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d/.done_phase3",
+  "results/dogwatch/baby-walk-horse-lineup2-rainy-056752da": "results/dogwatch/baby-walk-horse-lineup2-rainy-056752da/.done_phase3",
+  "states/dogwatch/baby-walk-horse-lineup2-rainy-056752da/b": "results/dogwatch/baby-walk-horse-lineup2-rainy-056752da/.done_phase3"
+ },
+ "shared": "one list per save (gaps-<label>.A), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself",
+ "plan_code": "nut-plan-1",
+ "runner": "run_hm64_zones.sh",
+ "plan_counts": {
+  "sunny": {
+   "recorded casts": 44568,
+   "recorded Nut casts (bites 1-6)": 2397,
+   "A casts": 4778,
+   "A casts middle": 2389,
+   "A casts south": 2389,
+   "Nut casts of lines that never stand in the middle zone (not planned)": 8,
+   "Nut casts of lines that never stand in the south zone (not planned)": 8,
+   "gate control casts": 12,
+   "gate line jobs": 0,
+   "A jobs": 596
+  },
+  "rainy": {
+   "recorded casts": 176300,
+   "recorded Nut casts (bites 1-6)": 7732,
+   "A casts": 14840,
+   "A casts middle": 7420,
+   "A casts south": 7420,
+   "Nut casts of lines that never stand in the middle zone (not planned)": 312,
+   "Nut casts of lines that never stand in the south zone (not planned)": 312,
+   "gate control casts": 12,
+   "gate line jobs": 0,
+   "A jobs": 2404
+  }
+ },
+ "presets": {
+  "preset": "dogwatch",
+  "zones": {
+   "middle": 176.4,
+   "south": 194.4
+  },
+  "plans": "plans/gap_plan_<label>.json.gz",
+  "parts": [
+   "A"
+  ],
+  "blocks_per_list": 50
+ }
+}
