@@ -1,0 +1,1158 @@
+
+==> SHARED run: this Mac = scotts-m4, direction down (helper: cast blocks only, of the saves whose dog-watch is already here)
+
+==> GAME FILE baby-walk-horse, tables to 120 s: saves [sunny rainy], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Sun 22:29
+  lab code: ZZ_CODE = "zigzag-4f (2026-11-16: every bite to 90 s after READY; dogwatch menus...
+  keeping the Mac awake: caffeinate -dims (pid 52357) until this script ends - display, idle, disk and system sleep held off
+  free disk: 104 GB
+
+==> 1/7 lab files
+  note: tools/fullday_campaign.py in the lab differs from the kit's copy (fullday-2); the kit's copy is used
+  [coord 22:29:00] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 53049)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 53052)
+  [coord 22:29:02] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 22:29:02] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     baby-walk-horse-lineup2-sunny-d4515b3d   <- /Users/thomaswollin/Documents/hm64/sourcefiles/baby-walk-horse/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-walking-sunny-summer10-y3-native.SaveRAM
+    baby-walk-horse-lineup2-sunny-d4515b3d.SaveRAM  sha256 d4515b3d52c8  (bizhawk-saveram, checksum valid)
+      day      year 3 summer 10 (day of week 0), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 45, 60, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  save     baby-walk-horse-lineup2-rainy-056752da   <- /Users/thomaswollin/Documents/hm64/sourcefiles/baby-walk-horse/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-walking-rainy-summer10-y3-native.SaveRAM
+    baby-walk-horse-lineup2-rainy-056752da.SaveRAM  sha256 056752da83ee  (bizhawk-saveram, checksum valid)
+      day      year 3 summer 10 (day of week 0), weather rain, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 45, 60, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want rain     got rain
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  baby-walk-horse-lineup2-sunny-d4515b3d:
+  save d4515b3d52c8: summer 10 year 3, weather 1, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1111], "wake": [213, 1218], "ready": [339, -92.0, 194.0, 1293]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+  baby-walk-horse-lineup2-rainy-056752da:
+  save 056752da83ee: summer 10 year 3, weather 2, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 7461], "wake": [213, 9436], "ready": [339, -92.0, 194.0, 10655]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: baby-walk-horse-lineup2-rainy-056752da] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Sun 22:29)
+  done before
+
+==> 5/7 [1: baby-walk-horse-lineup2-rainy-056752da] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Sun 22:29)
+  done before
+  zip      /Users/thomaswollin/Documents/hm64/runs/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip
+
+==> 6/7 [1: baby-walk-horse-lineup2-rainy-056752da] dog after the cast: 3 windows (Sun 22:29)
+
+==> baby-walk-horse-rainy-d170c120: casts to 120 s, everything to 170 s after READY, blocks 4-5  (Sun 22:29)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 13  dog at [-196.91, 222.09]
+  followed to 10198 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  112.0 jobs/min  eta 1 min
+[FD1 lines] 10/105  177.6 jobs/min  eta 1 min
+[FD1 lines] 15/105  183.3 jobs/min  eta 0 min
+[FD1 lines] 20/105  233.6 jobs/min  eta 0 min
+[FD1 lines] 25/105  216.8 jobs/min  eta 0 min
+[FD1 lines] 30/105  243.5 jobs/min  eta 0 min
+[FD1 lines] 35/105  230.3 jobs/min  eta 0 min
+[FD1 lines] 40/105  242.4 jobs/min  eta 0 min
+[FD1 lines] 45/105  235.1 jobs/min  eta 0 min
+[FD1 lines] 50/105  252.7 jobs/min  eta 0 min
+[FD1 lines] 55/105  252.8 jobs/min  eta 0 min
+[FD1 lines] 60/105  250.3 jobs/min  eta 0 min
+[FD1 lines] 65/105  259.0 jobs/min  eta 0 min
+[FD1 lines] 70/105  257.7 jobs/min  eta 0 min
+[FD1 lines] 75/105  259.6 jobs/min  eta 0 min
+[FD1 lines] 80/105  262.4 jobs/min  eta 0 min
+[FD1 lines] 85/105  255.6 jobs/min  eta 0 min
+[FD1 lines] 90/105  260.6 jobs/min  eta 0 min
+[FD1 lines] 95/105  264.8 jobs/min  eta 0 min
+[FD1 lines] 100/105  267.3 jobs/min  eta 0 min
+[FD1 lines] 105/105  274.8 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 10198)]
+lines followed to 10198 VIs (170 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 176136 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 61):  43435 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 44):  10875 casts
+  block  4: casts  80.2-120.3 s after READY, heavy lines ( 61):  40367 casts
+  block  5: casts  80.2-120.3 s after READY, other lines ( 44):   8069 casts
+
+==> baby-walk-horse-rainy-d170c120 block 5 of 5  (Sun 22:29)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..7198 VIs after READY on the other lines (44), 8069 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 5] 588 jobs, 0 already done, 588 to run
+[FD block 5] shared run: machine scotts-m4, order down, 588 jobs in 49 blocks; other machines: desktop-4uutk80
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] every block is done (0 jobs run here this time)
+  block 5 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | | | 8069 | 0 | 0 | | | | |
+
+
+==> baby-walk-horse-rainy-d170c120 block 4 of 5  (Sun 22:29)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..7198 VIs after READY on the heavy lines (61), 40367 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 4] 2091 jobs, 0 already done, 2091 to run
+[FD block 4] shared run: machine scotts-m4, order down, 2091 jobs in 50 blocks; other machines: desktop-4uutk80
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] block 50/50 (bottom up): 33 jobs
+[FD block 4] block 50 done; 33 jobs here in 2 min (21.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 22.1 jobs/min (desktop-4uutk80 5.6, scotts-m4 16.5) - 1638 jobs left in this list: 74 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1638 jobs left in them = 74 min; 6 lists not opened yet (about 6.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 49/50 (bottom up): 42 jobs
+[FD block 4] block 48/50 (bottom up): 42 jobs
+[FD block 4] block 47/50 (bottom up): 42 jobs
+[FD block 4] block 49 done; 115 jobs here in 6 min (20.5 jobs/min)
+[FD block 4] pool: 2 Mac(s), 21.8 jobs/min (desktop-4uutk80 8.4, scotts-m4 13.4) - 1512 jobs left in this list: 69 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1512 jobs left in them = 69 min; 6 lists not opened yet (about 6.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 46/50 (bottom up): 42 jobs
+[FD block 4] block 45/50 (bottom up): 42 jobs
+[FD block 4] block 48 done; 158 jobs here in 6 min (25.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 27.0 jobs/min (desktop-4uutk80 8.4, scotts-m4 18.6) - 1470 jobs left in this list: 55 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1470 jobs left in them = 55 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 47 done; 159 jobs here in 6 min (24.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 33.3 jobs/min (desktop-4uutk80 8.4, scotts-m4 24.9) - 1428 jobs left in this list: 43 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1428 jobs left in them = 43 min; 6 lists not opened yet (about 4.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 46 done; 201 jobs here in 10 min (20.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 28.6 jobs/min (desktop-4uutk80 8.4, scotts-m4 20.2) - 1344 jobs left in this list: 47 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1344 jobs left in them = 47 min; 6 lists not opened yet (about 4.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 44/50 (bottom up): 42 jobs
+[FD block 4] block 45 done; 276 jobs here in 13 min (21.7 jobs/min)
+[FD block 4] pool: 2 Mac(s), 26.1 jobs/min (desktop-4uutk80 7.0, scotts-m4 19.1) - 1302 jobs left in this list: 50 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1302 jobs left in them = 50 min; 6 lists not opened yet (about 5.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 43/50 (bottom up): 42 jobs
+[FD block 4] block 44 done; 285 jobs here in 13 min (21.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 28.2 jobs/min (desktop-4uutk80 7.0, scotts-m4 21.2) - 1260 jobs left in this list: 45 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1260 jobs left in them = 45 min; 6 lists not opened yet (about 4.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 43 done; 327 jobs here in 14 min (23.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 30.0 jobs/min (desktop-4uutk80 7.0, scotts-m4 23.0) - 1218 jobs left in this list: 41 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1218 jobs left in them = 41 min; 6 lists not opened yet (about 4.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 42/50 (bottom up): 42 jobs
+[FD block 4] block 41/50 (bottom up): 42 jobs
+[FD block 4] block 40/50 (bottom up): 42 jobs
+[FD block 4] block 42 done; 369 jobs here in 18 min (20.5 jobs/min)
+[FD block 4] pool: 2 Mac(s), 27.4 jobs/min (desktop-4uutk80 7.0, scotts-m4 20.4) - 1134 jobs left in this list: 41 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1134 jobs left in them = 41 min; 6 lists not opened yet (about 4.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 41 done; 411 jobs here in 21 min (19.6 jobs/min)
+[FD block 4] pool: 2 Mac(s), 28.0 jobs/min (desktop-4uutk80 8.4, scotts-m4 19.6) - 1050 jobs left in this list: 38 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 1050 jobs left in them = 38 min; 6 lists not opened yet (about 4.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 39/50 (bottom up): 42 jobs
+[FD block 4] block 40 done; 461 jobs here in 24 min (18.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 27.0 jobs/min (desktop-4uutk80 8.4, scotts-m4 18.6) - 966 jobs left in this list: 36 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 966 jobs left in them = 36 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 38/50 (bottom up): 42 jobs
+[FD block 4] block 39 done; 495 jobs here in 27 min (18.3 jobs/min)
+[FD block 4] pool: 2 Mac(s), 26.7 jobs/min (desktop-4uutk80 8.4, scotts-m4 18.3) - 924 jobs left in this list: 35 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 924 jobs left in them = 35 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 37/50 (bottom up): 42 jobs
+  [parts 22:59:12] 14 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 4] block 38 done; 550 jobs here in 30 min (18.3 jobs/min)
+[FD block 4] pool: 2 Mac(s), 27.7 jobs/min (desktop-4uutk80 9.8, scotts-m4 17.9) - 840 jobs left in this list: 30 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 840 jobs left in them = 30 min; 6 lists not opened yet (about 4.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 36/50 (bottom up): 42 jobs
+[FD block 4] block 37 done; 584 jobs here in 32 min (18.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 28.0 jobs/min (desktop-4uutk80 9.8, scotts-m4 18.2) - 756 jobs left in this list: 27 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 756 jobs left in them = 27 min; 6 lists not opened yet (about 4.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 15/50 (bottom up): 42 jobs
+[FD block 4] block 36 done; 621 jobs here in 35 min (17.6 jobs/min)
+[FD block 4] pool: 2 Mac(s), 28.0 jobs/min (desktop-4uutk80 8.4, scotts-m4 19.6) - 714 jobs left in this list: 26 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 714 jobs left in them = 26 min; 6 lists not opened yet (about 4.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 14/50 (bottom up): 42 jobs
+[FD block 4] block 15 done; 665 jobs here in 38 min (17.4 jobs/min)
+[FD block 4] pool: 2 Mac(s), 26.6 jobs/min (desktop-4uutk80 9.8, scotts-m4 16.8) - 630 jobs left in this list: 24 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 630 jobs left in them = 24 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 11/50 (bottom up): 42 jobs
+[FD block 4] block 14 done; 705 jobs here in 42 min (16.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 26.6 jobs/min (desktop-4uutk80 9.8, scotts-m4 16.8) - 546 jobs left in this list: 21 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 546 jobs left in them = 21 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 10/50 (bottom up): 42 jobs
+[FD block 4] block 9/50 (bottom up): 42 jobs
+[FD block 4] block 11 done; 775 jobs here in 45 min (17.3 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.8 jobs/min (desktop-4uutk80 9.8, scotts-m4 14.0) - 462 jobs left in this list: 19 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 462 jobs left in them = 19 min; 6 lists not opened yet (about 5.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 10 done; 793 jobs here in 46 min (17.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 25.2 jobs/min (desktop-4uutk80 9.8, scotts-m4 15.4) - 420 jobs left in this list: 17 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 420 jobs left in them = 17 min; 6 lists not opened yet (about 5.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 7/50 (bottom up): 42 jobs
+[FD block 4] block 9 done; 831 jobs here in 48 min (17.4 jobs/min)
+[FD block 4] pool: 2 Mac(s), 26.6 jobs/min (desktop-4uutk80 9.8, scotts-m4 16.8) - 378 jobs left in this list: 14 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 378 jobs left in them = 14 min; 6 lists not opened yet (about 5.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 6/50 (bottom up): 42 jobs
+[FD block 4] block 7 done; 873 jobs here in 51 min (17.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 25.2 jobs/min (desktop-4uutk80 9.8, scotts-m4 15.4) - 294 jobs left in this list: 12 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 294 jobs left in them = 12 min; 6 lists not opened yet (about 5.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 4/50 (bottom up): 42 jobs
+[FD block 4] block 6 done; 924 jobs here in 54 min (17.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.8 jobs/min (desktop-4uutk80 8.4, scotts-m4 15.4) - 252 jobs left in this list: 11 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 252 jobs left in them = 11 min; 6 lists not opened yet (about 5.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 3/50 (bottom up): 42 jobs
+[FD block 4] block 4 done; 964 jobs here in 57 min (16.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.8 jobs/min (desktop-4uutk80 8.4, scotts-m4 15.4) - 168 jobs left in this list: 7 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 168 jobs left in them = 7 min; 6 lists not opened yet (about 5.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 1/50 (bottom up): 42 jobs
+  [parts 23:29:19] 14 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 4] block 3 done; 999 jobs here in 60 min (16.6 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.8 jobs/min (desktop-4uutk80 8.4, scotts-m4 15.4) - 126 jobs left in this list: 5 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 126 jobs left in them = 5 min; 6 lists not opened yet (about 5.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 1 done; 1041 jobs here in 63 min (16.5 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.8 jobs/min (desktop-4uutk80 8.4, scotts-m4 15.4) - 42 jobs left in this list: 2 min for the pool
+[FD block 4] campaign so far: 2 of 8 lists opened, 42 jobs left in them = 2 min; 6 lists not opened yet (about 5.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 4] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 4] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 4] every block is done (1041 jobs run here this time)
+  block 4 done in 65 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 80.2 – 120.3 · heavy | 61 | 40367 | 19745 | 0 | 19178 / 0 / 567 | 19745 / 0 / 0 | 4.6 | 973 (4.9%) |
+| 5 | | | 8069 | 0 | 0 | | | | |
+
+  this Mac's part of block 4: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d170c120-b04@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-5  (Sun 23:35)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 13  dog at [-196.91, 222.09]
+  followed to 8398 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  133.5 jobs/min  eta 1 min
+[FD1 lines] 10/105  210.3 jobs/min  eta 0 min
+[FD1 lines] 15/105  224.4 jobs/min  eta 0 min
+[FD1 lines] 20/105  247.7 jobs/min  eta 0 min
+[FD1 lines] 25/105  267.8 jobs/min  eta 0 min
+[FD1 lines] 30/105  283.6 jobs/min  eta 0 min
+[FD1 lines] 35/105  283.5 jobs/min  eta 0 min
+[FD1 lines] 40/105  286.6 jobs/min  eta 0 min
+[FD1 lines] 45/105  299.5 jobs/min  eta 0 min
+[FD1 lines] 50/105  304.8 jobs/min  eta 0 min
+[FD1 lines] 55/105  304.5 jobs/min  eta 0 min
+[FD1 lines] 60/105  313.5 jobs/min  eta 0 min
+[FD1 lines] 65/105  309.3 jobs/min  eta 0 min
+[FD1 lines] 70/105  314.0 jobs/min  eta 0 min
+[FD1 lines] 75/105  323.8 jobs/min  eta 0 min
+[FD1 lines] 80/105  315.0 jobs/min  eta 0 min
+[FD1 lines] 85/105  311.2 jobs/min  eta 0 min
+[FD1 lines] 90/105  319.6 jobs/min  eta 0 min
+[FD1 lines] 95/105  318.5 jobs/min  eta 0 min
+[FD1 lines] 100/105  320.7 jobs/min  eta 0 min
+[FD1 lines] 105/105  331.2 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 8398)]
+lines followed to 8398 VIs (140 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 139886 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 61):  43435 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 44):  10875 casts
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 50):  10322 casts
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 17):   1864 casts
+
+==> baby-walk-horse-rainy-d140c90 block 5 of 5  (Sun 23:36)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..5398 VIs after READY on the other lines (17), 1864 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 5] 89 jobs, 0 already done, 89 to run
+[FD block 5] shared run: machine scotts-m4, order down, 89 jobs in 45 blocks; other machines: none seen yet
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] block 45/45 (bottom up): 1 jobs
+[FD block 5] block 44/45 (bottom up): 2 jobs
+[FD block 5] block 43/45 (bottom up): 2 jobs
+[FD block 5] block 42/45 (bottom up): 2 jobs
+[FD block 5] block 41/45 (bottom up): 2 jobs
+[FD block 5] block 40/45 (bottom up): 2 jobs
+[FD block 5] block 39/45 (bottom up): 2 jobs
+[FD block 5] block 38/45 (bottom up): 2 jobs
+[FD block 5] block 37/45 (bottom up): 2 jobs
+[FD block 5] block 36/45 (bottom up): 2 jobs
+[FD block 5] block 35/45 (bottom up): 2 jobs
+[FD block 5] block 34/45 (bottom up): 2 jobs
+[FD block 5] block 33/45 (bottom up): 2 jobs
+[FD block 5] block 32/45 (bottom up): 2 jobs
+[FD block 5] block 45 done; 1 jobs here in 1 min (0.8 jobs/min)
+[FD block 5] pool: 2 Mac(s), 0.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 0.5) - 88 jobs left in this list: 2.9 h for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 88 jobs left in them = 2.9 h; 5 lists not opened yet (about 153.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 39 done; 9 jobs here in 2 min (4.8 jobs/min)
+[FD block 5] pool: 2 Mac(s), 1.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 1.5) - 86 jobs left in this list: 57 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 86 jobs left in them = 57 min; 5 lists not opened yet (about 51.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 44 done; 10 jobs here in 2 min (5.3 jobs/min)
+[FD block 5] pool: 2 Mac(s), 2.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 2.5) - 84 jobs left in this list: 34 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 84 jobs left in them = 34 min; 5 lists not opened yet (about 30.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 43 done; 11 jobs here in 2 min (5.8 jobs/min)
+[FD block 5] pool: 2 Mac(s), 3.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 3.5) - 82 jobs left in this list: 23 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 82 jobs left in them = 23 min; 5 lists not opened yet (about 22.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 42 done; 12 jobs here in 2 min (6.3 jobs/min)
+[FD block 5] pool: 2 Mac(s), 4.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 4.5) - 80 jobs left in this list: 18 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 80 jobs left in them = 18 min; 5 lists not opened yet (about 17.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 41 done; 13 jobs here in 2 min (6.8 jobs/min)
+[FD block 5] pool: 2 Mac(s), 5.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 5.5) - 78 jobs left in this list: 14 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 78 jobs left in them = 14 min; 5 lists not opened yet (about 14.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 40 done; 14 jobs here in 2 min (7.3 jobs/min)
+[FD block 5] pool: 2 Mac(s), 6.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 6.5) - 76 jobs left in this list: 12 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 76 jobs left in them = 12 min; 5 lists not opened yet (about 11.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 38 done; 15 jobs here in 2 min (6.9 jobs/min)
+[FD block 5] pool: 2 Mac(s), 6.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 6.9) - 74 jobs left in this list: 11 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 74 jobs left in them = 11 min; 5 lists not opened yet (about 11.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 37 done; 17 jobs here in 2 min (6.9 jobs/min)
+[FD block 5] pool: 2 Mac(s), 6.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 6.9) - 72 jobs left in this list: 10 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 72 jobs left in them = 10 min; 5 lists not opened yet (about 11.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 35 done; 21 jobs here in 2 min (8.5 jobs/min)
+[FD block 5] pool: 2 Mac(s), 7.6 jobs/min (desktop-4uutk80 0.0, scotts-m4 7.6) - 70 jobs left in this list: 9 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 70 jobs left in them = 9 min; 5 lists not opened yet (about 10.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 36 done; 22 jobs here in 3 min (8.8 jobs/min)
+[FD block 5] pool: 2 Mac(s), 8.4 jobs/min (desktop-4uutk80 0.0, scotts-m4 8.4) - 68 jobs left in this list: 8 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 68 jobs left in them = 8 min; 5 lists not opened yet (about 9.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 34 done; 23 jobs here in 3 min (9.2 jobs/min)
+[FD block 5] pool: 2 Mac(s), 9.2 jobs/min (desktop-4uutk80 0.0, scotts-m4 9.2) - 66 jobs left in this list: 7 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 66 jobs left in them = 7 min; 5 lists not opened yet (about 8.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 33 done; 25 jobs here in 3 min (9.9 jobs/min)
+[FD block 5] pool: 2 Mac(s), 9.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 9.9) - 64 jobs left in this list: 6 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 64 jobs left in them = 6 min; 5 lists not opened yet (about 7.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 32 done; 27 jobs here in 3 min (10.5 jobs/min)
+[FD block 5] pool: 2 Mac(s), 10.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 10.5) - 62 jobs left in this list: 6 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 62 jobs left in them = 6 min; 5 lists not opened yet (about 7.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 3/45 (bottom up): 2 jobs
+[FD block 5] block 2/45 (bottom up): 2 jobs
+[FD block 5] block 1/45 (bottom up): 2 jobs
+[FD block 5] block 2 done; 31 jobs here in 4 min (8.2 jobs/min)
+[FD block 5] pool: 2 Mac(s), 11.8 jobs/min (desktop-4uutk80 4.1, scotts-m4 7.6) - 44 jobs left in this list: 4 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 44 jobs left in them = 4 min; 5 lists not opened yet (about 6.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 1 done; 32 jobs here in 4 min (8.4 jobs/min)
+[FD block 5] pool: 2 Mac(s), 12.3 jobs/min (desktop-4uutk80 4.1, scotts-m4 8.2) - 42 jobs left in this list: 3 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 42 jobs left in them = 3 min; 5 lists not opened yet (about 6.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] block 3 done; 33 jobs here in 4 min (8.6 jobs/min)
+[FD block 5] pool: 2 Mac(s), 12.7 jobs/min (desktop-4uutk80 4.1, scotts-m4 8.6) - 40 jobs left in this list: 3 min for the pool
+[FD block 5] campaign so far: 3 of 8 lists opened, 40 jobs left in them = 3 min; 5 lists not opened yet (about 6.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 5] 20 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 5] 12 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 5] 7 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 5] 3 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 5] every block is done (33 jobs run here this time)
+  block 5 done in 7 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | 80.2 – 90.3 · other | 17 | 1864 | 721 | 0 | 721 / 0 / 0 | 721 / 0 / 0 | 3.3 | 12 (1.7%) |
+
+  this Mac's part of block 5: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d140c90-b05@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d140c90 block 4 of 5  (Sun 23:43)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..5398 VIs after READY on the heavy lines (50), 10322 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 4] 458 jobs, 0 already done, 458 to run
+[FD block 4] shared run: machine scotts-m4, order down, 458 jobs in 46 blocks; other machines: desktop-4uutk80
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] block 46/46 (bottom up): 8 jobs
+[FD block 4] block 45/46 (bottom up): 10 jobs
+[FD block 4] block 44/46 (bottom up): 10 jobs
+[FD block 4] block 46 done; 13 jobs here in 2 min (6.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 4.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 4.0) - 450 jobs left in this list: 1.9 h for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 450 jobs left in them = 1.9 h; 4 lists not opened yet (about 13.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 43/46 (bottom up): 10 jobs
+[FD block 4] block 42/46 (bottom up): 10 jobs
+[FD block 4] block 41/46 (bottom up): 10 jobs
+[FD block 4] block 45 done; 18 jobs here in 2 min (8.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 11.2 jobs/min (desktop-4uutk80 3.2, scotts-m4 8.0) - 430 jobs left in this list: 38 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 430 jobs left in them = 38 min; 4 lists not opened yet (about 4.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 44 done; 28 jobs here in 3 min (9.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 12.4 jobs/min (desktop-4uutk80 2.7, scotts-m4 9.8) - 420 jobs left in this list: 34 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 420 jobs left in them = 34 min; 4 lists not opened yet (about 4.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 40/46 (bottom up): 10 jobs
+[FD block 4] block 39/46 (bottom up): 10 jobs
+[FD block 4] block 38/46 (bottom up): 10 jobs
+[FD block 4] block 43 done; 43 jobs here in 4 min (12.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 15.1 jobs/min (desktop-4uutk80 4.5, scotts-m4 10.7) - 400 jobs left in this list: 26 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 400 jobs left in them = 26 min; 4 lists not opened yet (about 3.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 42 done; 49 jobs here in 4 min (12.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 18.1 jobs/min (desktop-4uutk80 6.1, scotts-m4 11.9) - 380 jobs left in this list: 21 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 380 jobs left in them = 21 min; 4 lists not opened yet (about 3.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 41 done; 58 jobs here in 4 min (13.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 18.7 jobs/min (desktop-4uutk80 5.6, scotts-m4 13.0) - 370 jobs left in this list: 20 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 370 jobs left in them = 20 min; 4 lists not opened yet (about 2.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 40 done; 68 jobs here in 5 min (13.3 jobs/min)
+[FD block 4] pool: 2 Mac(s), 20.0 jobs/min (desktop-4uutk80 6.7, scotts-m4 13.3) - 350 jobs left in this list: 18 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 350 jobs left in them = 18 min; 4 lists not opened yet (about 2.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 37/46 (bottom up): 10 jobs
+[FD block 4] block 36/46 (bottom up): 10 jobs
+[FD block 4] block 35/46 (bottom up): 10 jobs
+[FD block 4] block 39 done; 83 jobs here in 6 min (14.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 19.0 jobs/min (desktop-4uutk80 5.9, scotts-m4 13.1) - 340 jobs left in this list: 18 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 340 jobs left in them = 18 min; 4 lists not opened yet (about 2.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 38 done; 89 jobs here in 6 min (13.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 6.8, scotts-m4 13.7) - 320 jobs left in this list: 16 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 320 jobs left in them = 16 min; 4 lists not opened yet (about 2.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 34/46 (bottom up): 10 jobs
+[FD block 4] block 33/46 (bottom up): 10 jobs
+[FD block 4] block 32/46 (bottom up): 10 jobs
+[FD block 4] block 37 done; 98 jobs here in 7 min (14.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 21.8 jobs/min (desktop-4uutk80 7.7, scotts-m4 14.1) - 300 jobs left in this list: 14 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 300 jobs left in them = 14 min; 4 lists not opened yet (about 2.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 36 done; 109 jobs here in 8 min (14.5 jobs/min)
+[FD block 4] pool: 2 Mac(s), 21.5 jobs/min (desktop-4uutk80 7.1, scotts-m4 14.4) - 290 jobs left in this list: 13 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 290 jobs left in them = 13 min; 4 lists not opened yet (about 2.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 35 done; 125 jobs here in 8 min (15.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 21.8 jobs/min (desktop-4uutk80 7.6, scotts-m4 14.2) - 270 jobs left in this list: 12 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 270 jobs left in them = 12 min; 4 lists not opened yet (about 2.5 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 31/46 (bottom up): 10 jobs
+[FD block 4] block 30/46 (bottom up): 10 jobs
+[FD block 4] block 17/46 (bottom up): 10 jobs
+[FD block 4] block 34 done; 130 jobs here in 9 min (14.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 21.9 jobs/min (desktop-4uutk80 7.3, scotts-m4 14.7) - 260 jobs left in this list: 12 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 260 jobs left in them = 12 min; 4 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 33 done; 138 jobs here in 9 min (15.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 22.2 jobs/min (desktop-4uutk80 7.0, scotts-m4 15.2) - 250 jobs left in this list: 11 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 250 jobs left in them = 11 min; 4 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 32 done; 149 jobs here in 10 min (15.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 22.6 jobs/min (desktop-4uutk80 7.5, scotts-m4 15.1) - 230 jobs left in this list: 10 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 230 jobs left in them = 10 min; 4 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 13/46 (bottom up): 10 jobs
+[FD block 4] block 31 done; 162 jobs here in 11 min (15.4 jobs/min)
+[FD block 4] pool: 2 Mac(s), 22.9 jobs/min (desktop-4uutk80 7.9, scotts-m4 15.0) - 210 jobs left in this list: 9 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 210 jobs left in them = 9 min; 4 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 30 done; 171 jobs here in 11 min (15.7 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.1 jobs/min (desktop-4uutk80 7.7, scotts-m4 15.5) - 200 jobs left in this list: 9 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 200 jobs left in them = 9 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 12/46 (bottom up): 10 jobs
+[FD block 4] block 11/46 (bottom up): 10 jobs
+[FD block 4] block 10/46 (bottom up): 10 jobs
+[FD block 4] block 17 done; 185 jobs here in 12 min (15.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.2 jobs/min (desktop-4uutk80 8.0, scotts-m4 15.3) - 180 jobs left in this list: 8 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 180 jobs left in them = 8 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 13 done; 190 jobs here in 12 min (15.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.4 jobs/min (desktop-4uutk80 7.7, scotts-m4 15.6) - 170 jobs left in this list: 7 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 170 jobs left in them = 7 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 9/46 (bottom up): 10 jobs
+[FD block 4] block 8/46 (bottom up): 10 jobs
+[FD block 4] block 7/46 (bottom up): 10 jobs
+[FD block 4] block 6/46 (bottom up): 10 jobs
+[FD block 4] block 12 done; 200 jobs here in 13 min (15.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.1 jobs/min (desktop-4uutk80 7.4, scotts-m4 15.7) - 160 jobs left in this list: 7 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 160 jobs left in them = 7 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 11 done; 208 jobs here in 13 min (15.7 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 7.8, scotts-m4 15.7) - 140 jobs left in this list: 6 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 140 jobs left in them = 6 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 10 done; 218 jobs here in 14 min (15.9 jobs/min)
+[FD block 4] pool: 2 Mac(s), 24.1 jobs/min (desktop-4uutk80 8.2, scotts-m4 15.9) - 120 jobs left in this list: 5 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 120 jobs left in them = 5 min; 4 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 9 done; 229 jobs here in 14 min (15.8 jobs/min)
+[FD block 4] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 7.8, scotts-m4 15.7) - 110 jobs left in this list: 5 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 110 jobs left in them = 5 min; 4 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 2/46 (bottom up): 10 jobs
+[FD block 4] block 1/46 (bottom up): 10 jobs
+[FD block 4] block 8 done; 241 jobs here in 15 min (16.0 jobs/min)
+[FD block 4] pool: 2 Mac(s), 24.0 jobs/min (desktop-4uutk80 8.2, scotts-m4 15.8) - 90 jobs left in this list: 4 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 90 jobs left in them = 4 min; 4 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 7 done; 249 jobs here in 15 min (16.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 24.6 jobs/min (desktop-4uutk80 8.6, scotts-m4 16.1) - 70 jobs left in this list: 3 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 70 jobs left in them = 3 min; 4 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 6 done; 259 jobs here in 16 min (16.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 24.8 jobs/min (desktop-4uutk80 8.8, scotts-m4 16.0) - 50 jobs left in this list: 2 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 50 jobs left in them = 2 min; 4 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 23:59:29] 17 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 4] block 2 done; 269 jobs here in 17 min (16.1 jobs/min)
+[FD block 4] pool: 2 Mac(s), 24.5 jobs/min (desktop-4uutk80 8.5, scotts-m4 16.0) - 40 jobs left in this list: 2 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 40 jobs left in them = 2 min; 4 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 1 done; 278 jobs here in 17 min (16.2 jobs/min)
+[FD block 4] pool: 2 Mac(s), 25.1 jobs/min (desktop-4uutk80 8.9, scotts-m4 16.2) - 20 jobs left in this list: 1 min for the pool
+[FD block 4] campaign so far: 4 of 8 lists opened, 20 jobs left in them = 1 min; 4 lists not opened yet (about 2.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 4] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 4] every block is done (278 jobs run here this time)
+  block 4 done in 18 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 80.2 – 90.3 · heavy | 50 | 10322 | 6219 | 0 | 6219 / 0 / 0 | 6219 / 0 / 0 | 3.8 | 297 (4.8%) |
+| 5 | 80.2 – 90.3 · other | 17 | 1864 | 721 | 0 | 721 / 0 / 0 | 721 / 0 / 0 | 3.3 | 12 (1.7%) |
+
+  this Mac's part of block 4: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d140c90-b04@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d140c90 block 3 of 5  (Mon 00:01)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (44), 10875 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 753 jobs, 0 already done, 753 to run
+[FD block 3] shared run: machine scotts-m4, order down, 753 jobs in 48 blocks; other machines: desktop-4uutk80
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] block 48/48 (bottom up): 1 jobs
+[FD block 3] block 47/48 (bottom up): 16 jobs
+[FD block 3] block 46/48 (bottom up): 16 jobs
+[FD block 3] block 48 done; 14 jobs here in 1 min (11.9 jobs/min)
+[FD block 3] pool: 2 Mac(s), 0.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 0.5) - 752 jobs left in this list: 25.1 h for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 752 jobs left in them = 25.1 h; 3 lists not opened yet (about 79.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 46 done; 32 jobs here in 2 min (17.2 jobs/min)
+[FD block 3] pool: 2 Mac(s), 8.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 8.5) - 736 jobs left in this list: 87 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 736 jobs left in them = 87 min; 3 lists not opened yet (about 4.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 47 done; 33 jobs here in 2 min (17.4 jobs/min)
+[FD block 3] pool: 2 Mac(s), 16.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 16.5) - 720 jobs left in this list: 44 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 720 jobs left in them = 44 min; 3 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 45/48 (bottom up): 16 jobs
+[FD block 3] block 44/48 (bottom up): 16 jobs
+[FD block 3] block 43/48 (bottom up): 16 jobs
+[FD block 3] block 42/48 (bottom up): 16 jobs
+[FD block 3] block 41/48 (bottom up): 16 jobs
+[FD block 3] block 40/48 (bottom up): 16 jobs
+[FD block 3] block 45 done; 49 jobs here in 4 min (11.9 jobs/min)
+[FD block 3] pool: 2 Mac(s), 11.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 11.9) - 704 jobs left in this list: 59 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 704 jobs left in them = 59 min; 3 lists not opened yet (about 3.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 44 done; 69 jobs here in 6 min (12.3 jobs/min)
+[FD block 3] pool: 2 Mac(s), 14.3 jobs/min (desktop-4uutk80 2.7, scotts-m4 11.6) - 672 jobs left in this list: 47 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 672 jobs left in them = 47 min; 3 lists not opened yet (about 2.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 43 done; 83 jobs here in 7 min (11.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 13.7 jobs/min (desktop-4uutk80 2.2, scotts-m4 11.5) - 656 jobs left in this list: 48 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 656 jobs left in them = 48 min; 3 lists not opened yet (about 2.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 42 done; 97 jobs here in 8 min (11.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 15.5 jobs/min (desktop-4uutk80 3.8, scotts-m4 11.8) - 624 jobs left in this list: 40 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 624 jobs left in them = 40 min; 3 lists not opened yet (about 2.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 39/48 (bottom up): 16 jobs
+[FD block 3] block 38/48 (bottom up): 16 jobs
+[FD block 3] block 41 done; 114 jobs here in 10 min (11.6 jobs/min)
+[FD block 3] pool: 2 Mac(s), 14.7 jobs/min (desktop-4uutk80 3.2, scotts-m4 11.5) - 608 jobs left in this list: 41 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 608 jobs left in them = 41 min; 3 lists not opened yet (about 2.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 39 done; 139 jobs here in 11 min (12.9 jobs/min)
+[FD block 3] pool: 2 Mac(s), 16.3 jobs/min (desktop-4uutk80 4.3, scotts-m4 12.0) - 576 jobs left in this list: 35 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 576 jobs left in them = 35 min; 3 lists not opened yet (about 2.4 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 40 done; 160 jobs here in 11 min (14.4 jobs/min)
+[FD block 3] pool: 2 Mac(s), 17.2 jobs/min (desktop-4uutk80 4.2, scotts-m4 13.0) - 560 jobs left in this list: 33 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 560 jobs left in them = 33 min; 3 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 37/48 (bottom up): 16 jobs
+[FD block 3] block 36/48 (bottom up): 16 jobs
+[FD block 3] block 38 done; 168 jobs here in 11 min (14.6 jobs/min)
+[FD block 3] pool: 2 Mac(s), 18.1 jobs/min (desktop-4uutk80 4.1, scotts-m4 14.0) - 544 jobs left in this list: 30 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 544 jobs left in them = 30 min; 3 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 37 done; 192 jobs here in 12 min (15.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 18.4 jobs/min (desktop-4uutk80 3.9, scotts-m4 14.5) - 528 jobs left in this list: 29 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 528 jobs left in them = 29 min; 3 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 36 done; 193 jobs here in 12 min (15.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 19.7 jobs/min (desktop-4uutk80 3.8, scotts-m4 15.8) - 512 jobs left in this list: 26 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 512 jobs left in them = 26 min; 3 lists not opened yet (about 2.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 35/48 (bottom up): 16 jobs
+[FD block 3] block 34/48 (bottom up): 16 jobs
+[FD block 3] block 35 done; 215 jobs here in 13 min (17.0 jobs/min)
+[FD block 3] pool: 2 Mac(s), 21.5 jobs/min (desktop-4uutk80 4.9, scotts-m4 16.5) - 480 jobs left in this list: 22 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 480 jobs left in them = 22 min; 3 lists not opened yet (about 1.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 34 done; 225 jobs here in 13 min (17.2 jobs/min)
+[FD block 3] pool: 2 Mac(s), 21.9 jobs/min (desktop-4uutk80 4.8, scotts-m4 17.2) - 464 jobs left in this list: 21 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 464 jobs left in them = 21 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 33/48 (bottom up): 16 jobs
+[FD block 3] block 32/48 (bottom up): 16 jobs
+[FD block 3] block 31/48 (bottom up): 16 jobs
+[FD block 3] block 30/48 (bottom up): 16 jobs
+[FD block 3] block 29/48 (bottom up): 16 jobs
+[FD block 3] block 19/48 (bottom up): 16 jobs
+[FD block 3] block 18/48 (bottom up): 16 jobs
+[FD block 3] block 33 done; 246 jobs here in 15 min (16.3 jobs/min)
+[FD block 3] pool: 2 Mac(s), 21.2 jobs/min (desktop-4uutk80 5.2, scotts-m4 16.0) - 432 jobs left in this list: 20 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 432 jobs left in them = 20 min; 3 lists not opened yet (about 1.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 31 done; 271 jobs here in 15 min (17.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 5.1, scotts-m4 16.8) - 416 jobs left in this list: 19 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 416 jobs left in them = 19 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 32 done; 282 jobs here in 16 min (17.2 jobs/min)
+[FD block 3] pool: 2 Mac(s), 21.4 jobs/min (desktop-4uutk80 4.8, scotts-m4 16.6) - 400 jobs left in this list: 19 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 400 jobs left in them = 19 min; 3 lists not opened yet (about 1.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 17/48 (bottom up): 16 jobs
+[FD block 3] block 16/48 (bottom up): 16 jobs
+[FD block 3] block 15/48 (bottom up): 16 jobs
+[FD block 3] block 14/48 (bottom up): 16 jobs
+[FD block 3] block 30 done; 290 jobs here in 17 min (17.5 jobs/min)
+[FD block 3] pool: 2 Mac(s), 22.2 jobs/min (desktop-4uutk80 4.7, scotts-m4 17.4) - 384 jobs left in this list: 17 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 384 jobs left in them = 17 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 29 done; 307 jobs here in 19 min (16.0 jobs/min)
+[FD block 3] pool: 2 Mac(s), 21.7 jobs/min (desktop-4uutk80 5.8, scotts-m4 15.9) - 336 jobs left in this list: 16 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 336 jobs left in them = 16 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 16 done; 359 jobs here in 20 min (17.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 22.2 jobs/min (desktop-4uutk80 6.3, scotts-m4 15.9) - 304 jobs left in this list: 14 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 304 jobs left in them = 14 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 19 done; 364 jobs here in 21 min (17.7 jobs/min)
+[FD block 3] pool: 2 Mac(s), 22.6 jobs/min (desktop-4uutk80 6.1, scotts-m4 16.4) - 288 jobs left in this list: 13 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 288 jobs left in them = 13 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 17 done; 367 jobs here in 21 min (17.7 jobs/min)
+[FD block 3] pool: 2 Mac(s), 23.1 jobs/min (desktop-4uutk80 6.1, scotts-m4 17.0) - 272 jobs left in this list: 12 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 272 jobs left in them = 12 min; 3 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 18 done; 369 jobs here in 21 min (17.6 jobs/min)
+[FD block 3] pool: 2 Mac(s), 23.6 jobs/min (desktop-4uutk80 6.0, scotts-m4 17.6) - 256 jobs left in this list: 11 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 256 jobs left in them = 11 min; 3 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 11/48 (bottom up): 16 jobs
+[FD block 3] block 10/48 (bottom up): 16 jobs
+[FD block 3] block 9/48 (bottom up): 16 jobs
+[FD block 3] block 15 done; 385 jobs here in 22 min (17.7 jobs/min)
+[FD block 3] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 5.8, scotts-m4 17.7) - 240 jobs left in this list: 10 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 240 jobs left in them = 10 min; 3 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 6/48 (bottom up): 16 jobs
+[FD block 3] block 5/48 (bottom up): 16 jobs
+[FD block 3] block 14 done; 429 jobs here in 23 min (18.4 jobs/min)
+[FD block 3] pool: 2 Mac(s), 22.7 jobs/min (desktop-4uutk80 5.4, scotts-m4 17.2) - 224 jobs left in this list: 10 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 224 jobs left in them = 10 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 10 done; 432 jobs here in 24 min (18.3 jobs/min)
+[FD block 3] pool: 2 Mac(s), 23.7 jobs/min (desktop-4uutk80 6.0, scotts-m4 17.7) - 192 jobs left in this list: 8 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 192 jobs left in them = 8 min; 3 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 11 done; 433 jobs here in 24 min (18.2 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.2 jobs/min (desktop-4uutk80 6.0, scotts-m4 18.2) - 176 jobs left in this list: 7 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 176 jobs left in them = 7 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 6 done; 458 jobs here in 24 min (18.8 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.2 jobs/min (desktop-4uutk80 5.8, scotts-m4 18.4) - 160 jobs left in this list: 7 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 160 jobs left in them = 7 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 4/48 (bottom up): 16 jobs
+[FD block 3] block 3/48 (bottom up): 16 jobs
+[FD block 3] block 9 done; 473 jobs here in 25 min (18.9 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.3 jobs/min (desktop-4uutk80 5.7, scotts-m4 18.6) - 144 jobs left in this list: 6 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 144 jobs left in them = 6 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 5 done; 481 jobs here in 26 min (18.6 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.7 jobs/min (desktop-4uutk80 6.1, scotts-m4 18.6) - 112 jobs left in this list: 5 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 112 jobs left in them = 5 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 2/48 (bottom up): 16 jobs
+[FD block 3] block 1/48 (bottom up): 16 jobs
+[FD block 3] block 3 done; 505 jobs here in 27 min (18.7 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.2 jobs/min (desktop-4uutk80 5.9, scotts-m4 18.4) - 96 jobs left in this list: 4 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 96 jobs left in them = 4 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 2 done; 525 jobs here in 27 min (19.3 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.7 jobs/min (desktop-4uutk80 5.8, scotts-m4 18.8) - 80 jobs left in this list: 3 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 80 jobs left in them = 3 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] block 4 done; 544 jobs here in 28 min (19.7 jobs/min)
+[FD block 3] pool: 2 Mac(s), 24.9 jobs/min (desktop-4uutk80 5.7, scotts-m4 19.2) - 64 jobs left in this list: 3 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 64 jobs left in them = 3 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 00:29:39] 18 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 3] block 1 done; 545 jobs here in 28 min (19.6 jobs/min)
+[FD block 3] pool: 2 Mac(s), 25.2 jobs/min (desktop-4uutk80 5.7, scotts-m4 19.6) - 48 jobs left in this list: 2 min for the pool
+[FD block 3] campaign so far: 5 of 8 lists opened, 48 jobs left in them = 2 min; 3 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 3] 3 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 3] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 3] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 3] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 3] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 3] every block is done (545 jobs run here this time)
+  block 3 done in 32 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 40.1 – 80.2 · other | 44 | 10875 | 6200 | 0 | 5514 / 0 / 686 | 6200 / 0 / 0 | 6.5 | 231 (3.7%) |
+| 4 | 80.2 – 90.3 · heavy | 50 | 10322 | 6219 | 0 | 6219 / 0 / 0 | 6219 / 0 / 0 | 3.8 | 297 (4.8%) |
+| 5 | 80.2 – 90.3 · other | 17 | 1864 | 721 | 0 | 721 / 0 / 0 | 721 / 0 / 0 | 3.3 | 12 (1.7%) |
+
+  this Mac's part of block 3: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d140c90-b03@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d140c90 block 2 of 5  (Mon 00:34)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (61), 43435 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 2179 jobs, 0 already done, 2179 to run
+[FD block 2] shared run: machine scotts-m4, order down, 2179 jobs in 50 blocks; other machines: none seen yet
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] block 50/50 (bottom up): 23 jobs
+[FD block 2] block 49/50 (bottom up): 44 jobs
+[FD block 2] block 48/50 (bottom up): 44 jobs
+[FD block 2] block 50 done; 37 jobs here in 3 min (11.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 7.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 7.0) - 2156 jobs left in this list: 5.1 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 2156 jobs left in them = 5.1 h; 2 lists not opened yet (about 4.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 49 done; 110 jobs here in 6 min (17.5 jobs/min)
+[FD block 2] pool: 2 Mac(s), 10.6 jobs/min (desktop-4uutk80 0.0, scotts-m4 10.6) - 2112 jobs left in this list: 3.3 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 2112 jobs left in them = 3.3 h; 2 lists not opened yet (about 3.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 48 done; 111 jobs here in 6 min (17.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 17.3 jobs/min (desktop-4uutk80 0.0, scotts-m4 17.3) - 2068 jobs left in this list: 2.0 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 2068 jobs left in them = 2.0 h; 2 lists not opened yet (about 2.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 47/50 (bottom up): 44 jobs
+[FD block 2] block 46/50 (bottom up): 44 jobs
+[FD block 2] block 47 done; 161 jobs here in 10 min (16.0 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.5 jobs/min (desktop-4uutk80 4.2, scotts-m4 15.4) - 1980 jobs left in this list: 1.7 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1980 jobs left in them = 1.7 h; 2 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 45/50 (bottom up): 44 jobs
+[FD block 2] block 46 done; 214 jobs here in 14 min (15.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 17.6 jobs/min (desktop-4uutk80 3.1, scotts-m4 14.5) - 1936 jobs left in this list: 1.8 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1936 jobs left in them = 1.8 h; 2 lists not opened yet (about 1.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 44/50 (bottom up): 44 jobs
+[FD block 2] block 45 done; 283 jobs here in 17 min (16.9 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.7 jobs/min (desktop-4uutk80 5.1, scotts-m4 14.5) - 1848 jobs left in this list: 1.6 h for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1848 jobs left in them = 1.6 h; 2 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 44 done; 287 jobs here in 17 min (16.8 jobs/min)
+[FD block 2] pool: 2 Mac(s), 21.9 jobs/min (desktop-4uutk80 5.0, scotts-m4 16.8) - 1804 jobs left in this list: 82 min for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1804 jobs left in them = 82 min; 2 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 43/50 (bottom up): 44 jobs
+[FD block 2] block 43 done; 331 jobs here in 18 min (18.5 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.4 jobs/min (desktop-4uutk80 4.8, scotts-m4 18.5) - 1760 jobs left in this list: 75 min for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1760 jobs left in them = 75 min; 2 lists not opened yet (about 88 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 42/50 (bottom up): 44 jobs
+[FD block 2] block 41/50 (bottom up): 44 jobs
+[FD block 2] block 40/50 (bottom up): 44 jobs
+[FD block 2] block 42 done; 375 jobs here in 23 min (16.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 5.6, scotts-m4 16.3) - 1672 jobs left in this list: 76 min for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1672 jobs left in them = 76 min; 2 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 00:59:49] 19 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 2] block 41 done; 419 jobs here in 27 min (15.7 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.6 jobs/min (desktop-4uutk80 4.9, scotts-m4 15.7) - 1628 jobs left in this list: 79 min for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1628 jobs left in them = 79 min; 2 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 39/50 (bottom up): 44 jobs
+[FD block 2] block 40 done; 470 jobs here in 31 min (15.1 jobs/min)
+[FD block 2] pool: 2 Mac(s), 21.3 jobs/min (desktop-4uutk80 5.9, scotts-m4 15.4) - 1540 jobs left in this list: 72 min for the pool
+[FD block 2] campaign so far: 6 of 8 lists opened, 1540 jobs left in them = 72 min; 2 lists not opened yet (about 1.6 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 38/50 (bottom up): 44 jobs
+[FD block 2] block 39 done; 508 jobs here in 35 min (14.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 7.3, scotts-m4 16.1) - 1452 jobs left in this list: 62 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 4205 jobs left in them = 3.0 h; 1 lists not opened yet (about 54 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 37/50 (bottom up): 44 jobs
+[FD block 2] block 38 done; 559 jobs here in 39 min (14.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 5.9, scotts-m4 14.7) - 1408 jobs left in this list: 69 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 4049 jobs left in them = 3.3 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 36/50 (bottom up): 44 jobs
+[FD block 2] block 37 done; 607 jobs here in 43 min (14.2 jobs/min)
+[FD block 2] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 7.3, scotts-m4 14.7) - 1320 jobs left in this list: 60 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3905 jobs left in them = 3.0 h; 1 lists not opened yet (about 58 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 35/50 (bottom up): 44 jobs
+[FD block 2] block 36 done; 677 jobs here in 46 min (14.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 5.9, scotts-m4 14.7) - 1276 jobs left in this list: 62 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3805 jobs left in them = 3.1 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 34/50 (bottom up): 44 jobs
+[FD block 2] block 35 done; 683 jobs here in 47 min (14.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 5.9, scotts-m4 14.7) - 1232 jobs left in this list: 60 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3761 jobs left in them = 3.1 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 33/50 (bottom up): 44 jobs
+[FD block 2] block 32/50 (bottom up): 44 jobs
+[FD block 2] block 34 done; 746 jobs here in 51 min (14.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 5.9, scotts-m4 13.2) - 1144 jobs left in this list: 60 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3561 jobs left in them = 3.1 h; 1 lists not opened yet (about 67 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 32 done; 809 jobs here in 53 min (15.2 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 7.3, scotts-m4 13.2) - 1056 jobs left in this list: 51 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3473 jobs left in them = 2.8 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 33 done; 815 jobs here in 53 min (15.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 7.3, scotts-m4 14.7) - 1012 jobs left in this list: 46 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3429 jobs left in them = 2.6 h; 1 lists not opened yet (about 58 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 31/50 (bottom up): 44 jobs
+[FD block 2] block 20/50 (bottom up): 44 jobs
+  [parts 01:30:00] 19 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 2] block 31 done; 864 jobs here in 59 min (14.7 jobs/min)
+[FD block 2] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 7.3, scotts-m4 14.7) - 924 jobs left in this list: 42 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3229 jobs left in them = 2.4 h; 1 lists not opened yet (about 58 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 18/50 (bottom up): 44 jobs
+[FD block 2] block 20 done; 909 jobs here in 62 min (14.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 8.8, scotts-m4 14.7) - 836 jobs left in this list: 36 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 3029 jobs left in them = 2.2 h; 1 lists not opened yet (about 54 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 16/50 (bottom up): 44 jobs
+[FD block 2] block 18 done; 948 jobs here in 66 min (14.4 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 8.8, scotts-m4 14.7) - 748 jobs left in this list: 32 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2885 jobs left in them = 2.0 h; 1 lists not opened yet (about 54 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 14/50 (bottom up): 44 jobs
+[FD block 2] block 16 done; 991 jobs here in 70 min (14.1 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 8.8, scotts-m4 14.7) - 704 jobs left in this list: 30 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2785 jobs left in them = 2.0 h; 1 lists not opened yet (about 54 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 13/50 (bottom up): 44 jobs
+[FD block 2] block 14 done; 1035 jobs here in 74 min (14.0 jobs/min)
+[FD block 2] pool: 2 Mac(s), 23.5 jobs/min (desktop-4uutk80 8.8, scotts-m4 14.7) - 616 jobs left in this list: 26 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2641 jobs left in them = 1.9 h; 1 lists not opened yet (about 54 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 11/50 (bottom up): 44 jobs
+[FD block 2] block 13 done; 1080 jobs here in 78 min (13.9 jobs/min)
+[FD block 2] pool: 2 Mac(s), 22.0 jobs/min (desktop-4uutk80 8.8, scotts-m4 13.2) - 528 jobs left in this list: 24 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2441 jobs left in them = 1.8 h; 1 lists not opened yet (about 58 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 9/50 (bottom up): 44 jobs
+[FD block 2] block 11 done; 1123 jobs here in 82 min (13.7 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 7.3, scotts-m4 13.2) - 484 jobs left in this list: 24 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2285 jobs left in them = 1.9 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 8/50 (bottom up): 44 jobs
+[FD block 2] block 9 done; 1167 jobs here in 86 min (13.6 jobs/min)
+[FD block 2] pool: 2 Mac(s), 20.5 jobs/min (desktop-4uutk80 8.8, scotts-m4 11.7) - 396 jobs left in this list: 19 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 2141 jobs left in them = 1.7 h; 1 lists not opened yet (about 62 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 02:00:11] 19 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 2] block 6/50 (bottom up): 44 jobs
+[FD block 2] block 8 done; 1216 jobs here in 90 min (13.5 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 7.3, scotts-m4 11.7) - 308 jobs left in this list: 16 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 1941 jobs left in them = 1.7 h; 1 lists not opened yet (about 67 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 4/50 (bottom up): 44 jobs
+[FD block 2] block 6 done; 1259 jobs here in 94 min (13.4 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 7.3, scotts-m4 11.7) - 264 jobs left in this list: 14 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 1841 jobs left in them = 1.6 h; 1 lists not opened yet (about 67 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 3/50 (bottom up): 44 jobs
+[FD block 2] block 4 done; 1299 jobs here in 97 min (13.3 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 7.3, scotts-m4 11.7) - 176 jobs left in this list: 9 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 1697 jobs left in them = 89 min; 1 lists not opened yet (about 67 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 1/50 (bottom up): 44 jobs
+[FD block 2] block 3 done; 1343 jobs here in 102 min (13.2 jobs/min)
+[FD block 2] pool: 2 Mac(s), 17.6 jobs/min (desktop-4uutk80 5.9, scotts-m4 11.7) - 132 jobs left in this list: 7 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 1541 jobs left in them = 88 min; 1 lists not opened yet (about 72 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] block 1 done; 1387 jobs here in 105 min (13.2 jobs/min)
+[FD block 2] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 7.3, scotts-m4 11.7) - 44 jobs left in this list: 2 min for the pool
+[FD block 2] campaign so far: 7 of 8 lists opened, 1397 jobs left in them = 73 min; 1 lists not opened yet (about 67 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 2] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 2] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 2] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 2] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 2] every block is done (1387 jobs run here this time)
+  block 2 done in 109 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 40.1 – 80.2 · heavy | 61 | 43435 | 26834 | 0 | 25973 / 0 / 861 | 26834 / 0 / 0 | 6.3 | 1120 (4.2%) |
+| 3 | 40.1 – 80.2 · other | 44 | 10875 | 6200 | 0 | 5514 / 0 / 686 | 6200 / 0 / 0 | 6.5 | 231 (3.7%) |
+| 4 | 80.2 – 90.3 · heavy | 50 | 10322 | 6219 | 0 | 6219 / 0 / 0 | 6219 / 0 / 0 | 3.8 | 297 (4.8%) |
+| 5 | 80.2 – 90.3 · other | 17 | 1864 | 721 | 0 | 721 / 0 / 0 | 721 / 0 / 0 | 3.3 | 12 (1.7%) |
+
+  this Mac's part of block 2: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d140c90-b02@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 02:23)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-walk-horse-lineup2-rainy-056752da  save /work/data/saves_dogspots/baby-walk-horse-lineup2-rainy-056752da.SaveRAM  workers 13  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 105 jobs, 0 already done, 105 to run
+[FD1 lines] 5/105  189.6 jobs/min  eta 1 min
+[FD1 lines] 10/105  324.5 jobs/min  eta 0 min
+[FD1 lines] 15/105  313.5 jobs/min  eta 0 min
+[FD1 lines] 20/105  363.2 jobs/min  eta 0 min
+[FD1 lines] 25/105  368.8 jobs/min  eta 0 min
+[FD1 lines] 30/105  415.1 jobs/min  eta 0 min
+[FD1 lines] 35/105  402.3 jobs/min  eta 0 min
+[FD1 lines] 40/105  422.8 jobs/min  eta 0 min
+[FD1 lines] 45/105  429.5 jobs/min  eta 0 min
+[FD1 lines] 50/105  433.9 jobs/min  eta 0 min
+[FD1 lines] 55/105  431.9 jobs/min  eta 0 min
+[FD1 lines] 60/105  447.2 jobs/min  eta 0 min
+[FD1 lines] 65/105  443.6 jobs/min  eta 0 min
+[FD1 lines] 70/105  447.0 jobs/min  eta 0 min
+[FD1 lines] 75/105  459.4 jobs/min  eta 0 min
+[FD1 lines] 80/105  446.8 jobs/min  eta 0 min
+[FD1 lines] 85/105  448.5 jobs/min  eta 0 min
+[FD1 lines] 90/105  445.4 jobs/min  eta 0 min
+[FD1 lines] 95/105  456.9 jobs/min  eta 0 min
+[FD1 lines] 100/105  459.4 jobs/min  eta 0 min
+[FD1 lines] 105/105  474.4 jobs/min  eta 0 min
+[FD1] 105 of 105 lines ran as planned; hashes against the dog-watch run: 104475 equal, 0 different; ended: [('limit', 5398)]
+lines followed to 5398 VIs (90 s) after READY; 61 heavy lines (90.3% of the route weight), 44 others; 73390 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 61):  54612 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 44):  18778 casts
+
+==> baby-walk-horse-rainy-d90 block 1 of 1  (Mon 02:23)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (44), 18778 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1604 jobs, 0 already done, 1604 to run
+[FD block 1] shared run: machine scotts-m4, order down, 1604 jobs in 49 blocks; other machines: none seen yet
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] block 49/49 (bottom up): 20 jobs
+[FD block 1] block 48/49 (bottom up): 33 jobs
+[FD block 1] block 49 done; 25 jobs here in 1 min (28.4 jobs/min)
+[FD block 1] pool: 2 Mac(s), 10.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 10.0) - 1584 jobs left in this list: 2.6 h for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2825 jobs left in them = 4.7 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 47/49 (bottom up): 33 jobs
+[FD block 1] block 46/49 (bottom up): 33 jobs
+[FD block 1] block 45/49 (bottom up): 33 jobs
+[FD block 1] block 48 done; 67 jobs here in 3 min (19.6 jobs/min)
+[FD block 1] pool: 2 Mac(s), 15.5 jobs/min (desktop-4uutk80 0.0, scotts-m4 15.5) - 1551 jobs left in this list: 1.7 h for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2736 jobs left in them = 2.9 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 47 done; 115 jobs here in 4 min (26.4 jobs/min)
+[FD block 1] pool: 2 Mac(s), 19.8 jobs/min (desktop-4uutk80 0.0, scotts-m4 19.8) - 1518 jobs left in this list: 77 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2647 jobs left in them = 2.2 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 44/49 (bottom up): 33 jobs
+[FD block 1] block 46 done; 123 jobs here in 5 min (24.5 jobs/min)
+[FD block 1] pool: 2 Mac(s), 30.1 jobs/min (desktop-4uutk80 6.4, scotts-m4 23.7) - 1452 jobs left in this list: 48 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2525 jobs left in them = 84 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 43/49 (bottom up): 33 jobs
+[FD block 1] block 42/49 (bottom up): 33 jobs
+  [parts 02:30:31] 21 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 1] block 45 done; 154 jobs here in 7 min (22.6 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.8 jobs/min (desktop-4uutk80 9.5, scotts-m4 22.3) - 1386 jobs left in this list: 44 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2403 jobs left in them = 76 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 44 done; 185 jobs here in 10 min (18.8 jobs/min)
+[FD block 1] pool: 2 Mac(s), 25.5 jobs/min (desktop-4uutk80 6.6, scotts-m4 18.8) - 1353 jobs left in this list: 53 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2314 jobs left in them = 1.5 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 43 done; 238 jobs here in 13 min (19.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 27.9 jobs/min (desktop-4uutk80 10.4, scotts-m4 17.4) - 1254 jobs left in this list: 45 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2159 jobs left in them = 77 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 41/49 (bottom up): 33 jobs
+[FD block 1] block 42 done; 278 jobs here in 14 min (20.3 jobs/min)
+[FD block 1] pool: 2 Mac(s), 30.2 jobs/min (desktop-4uutk80 11.9, scotts-m4 18.3) - 1188 jobs left in this list: 39 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2093 jobs left in them = 69 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 40/49 (bottom up): 33 jobs
+[FD block 1] block 41 done; 287 jobs here in 14 min (19.9 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.0 jobs/min (desktop-4uutk80 11.3, scotts-m4 19.7) - 1155 jobs left in this list: 37 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 2004 jobs left in them = 65 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 39/49 (bottom up): 33 jobs
+[FD block 1] block 40 done; 328 jobs here in 15 min (21.4 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.4 jobs/min (desktop-4uutk80 10.7, scotts-m4 20.7) - 1122 jobs left in this list: 36 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1971 jobs left in them = 63 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 39 done; 350 jobs here in 16 min (21.7 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.8 jobs/min (desktop-4uutk80 10.1, scotts-m4 21.7) - 1089 jobs left in this list: 34 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1938 jobs left in them = 61 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 38/49 (bottom up): 33 jobs
+[FD block 1] block 37/49 (bottom up): 33 jobs
+[FD block 1] block 37 done; 415 jobs here in 17 min (24.3 jobs/min)
+[FD block 1] pool: 2 Mac(s), 32.1 jobs/min (desktop-4uutk80 9.6, scotts-m4 22.5) - 1056 jobs left in this list: 33 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1849 jobs left in them = 58 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 38 done; 416 jobs here in 17 min (24.2 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.8 jobs/min (desktop-4uutk80 9.5, scotts-m4 24.2) - 1023 jobs left in this list: 30 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1816 jobs left in them = 54 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 36/49 (bottom up): 33 jobs
+[FD block 1] block 35/49 (bottom up): 33 jobs
+[FD block 1] block 34/49 (bottom up): 33 jobs
+[FD block 1] block 33/49 (bottom up): 33 jobs
+[FD block 1] block 32/49 (bottom up): 33 jobs
+[FD block 1] block 36 done; 467 jobs here in 19 min (24.7 jobs/min)
+[FD block 1] pool: 2 Mac(s), 34.2 jobs/min (desktop-4uutk80 10.4, scotts-m4 23.8) - 957 jobs left in this list: 28 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1750 jobs left in them = 51 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 35 done; 483 jobs here in 20 min (24.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.7 jobs/min (desktop-4uutk80 9.8, scotts-m4 24.0) - 924 jobs left in this list: 27 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1661 jobs left in them = 49 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 34 done; 520 jobs here in 23 min (23.1 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.1 jobs/min (desktop-4uutk80 10.2, scotts-m4 22.9) - 858 jobs left in this list: 26 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1539 jobs left in them = 47 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 33 done; 548 jobs here in 25 min (21.9 jobs/min)
+[FD block 1] pool: 2 Mac(s), 32.4 jobs/min (desktop-4uutk80 10.5, scotts-m4 21.9) - 792 jobs left in this list: 24 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1417 jobs left in them = 44 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 31/49 (bottom up): 33 jobs
+[FD block 1] block 32 done; 602 jobs here in 28 min (21.6 jobs/min)
+[FD block 1] pool: 2 Mac(s), 30.2 jobs/min (desktop-4uutk80 9.4, scotts-m4 20.8) - 759 jobs left in this list: 25 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1328 jobs left in them = 44 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 31 done; 614 jobs here in 29 min (21.2 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.4 jobs/min (desktop-4uutk80 10.2, scotts-m4 21.2) - 693 jobs left in this list: 22 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1262 jobs left in them = 40 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 19/49 (bottom up): 33 jobs
+[FD block 1] block 19 done; 647 jobs here in 30 min (21.6 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.5 jobs/min (desktop-4uutk80 9.9, scotts-m4 21.6) - 660 jobs left in this list: 21 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1173 jobs left in them = 37 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 18/49 (bottom up): 33 jobs
+[FD block 1] block 17/49 (bottom up): 33 jobs
+[FD block 1] block 16/49 (bottom up): 33 jobs
+[FD block 1] block 18 done; 683 jobs here in 32 min (21.6 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.0 jobs/min (desktop-4uutk80 11.0, scotts-m4 22.0) - 594 jobs left in this list: 18 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1107 jobs left in them = 34 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 14/49 (bottom up): 33 jobs
+[FD block 1] block 17 done; 773 jobs here in 33 min (23.4 jobs/min)
+[FD block 1] pool: 2 Mac(s), 34.1 jobs/min (desktop-4uutk80 11.0, scotts-m4 23.1) - 561 jobs left in this list: 16 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1074 jobs left in them = 31 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 16 done; 774 jobs here in 33 min (23.5 jobs/min)
+[FD block 1] pool: 2 Mac(s), 35.2 jobs/min (desktop-4uutk80 11.0, scotts-m4 24.2) - 528 jobs left in this list: 15 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 1041 jobs left in them = 30 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 13/49 (bottom up): 33 jobs
+[FD block 1] block 12/49 (bottom up): 33 jobs
+[FD block 1] block 14 done; 779 jobs here in 34 min (23.1 jobs/min)
+[FD block 1] pool: 2 Mac(s), 35.2 jobs/min (desktop-4uutk80 11.0, scotts-m4 24.2) - 495 jobs left in this list: 14 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 952 jobs left in them = 27 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 11/49 (bottom up): 33 jobs
+[FD block 1] block 10/49 (bottom up): 33 jobs
+[FD block 1] block 9/49 (bottom up): 33 jobs
+[FD block 1] block 13 done; 812 jobs here in 35 min (23.1 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.0 jobs/min (desktop-4uutk80 9.9, scotts-m4 23.1) - 462 jobs left in this list: 14 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 919 jobs left in them = 28 min at the pool's present speed (rough: jobs differ in length between lists)
+  [parts 03:00:52] 21 result files on GitHub (branch lab-parts-scotts-m4)
+[FD block 1] block 12 done; 874 jobs here in 38 min (23.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.0 jobs/min (desktop-4uutk80 9.9, scotts-m4 23.1) - 396 jobs left in this list: 12 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 741 jobs left in them = 22 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 11 done; 940 jobs here in 39 min (24.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 35.2 jobs/min (desktop-4uutk80 11.0, scotts-m4 24.2) - 330 jobs left in this list: 9 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 675 jobs left in them = 19 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 10 done; 943 jobs here in 39 min (24.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 36.3 jobs/min (desktop-4uutk80 11.0, scotts-m4 25.3) - 297 jobs left in this list: 8 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 642 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 5/49 (bottom up): 33 jobs
+[FD block 1] block 9 done; 944 jobs here in 39 min (23.9 jobs/min)
+[FD block 1] pool: 2 Mac(s), 37.4 jobs/min (desktop-4uutk80 11.0, scotts-m4 26.4) - 264 jobs left in this list: 7 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 609 jobs left in them = 16 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 4/49 (bottom up): 33 jobs
+[FD block 1] block 3/49 (bottom up): 33 jobs
+[FD block 1] block 2/49 (bottom up): 33 jobs
+[FD block 1] block 5 done; 1004 jobs here in 43 min (23.4 jobs/min)
+[FD block 1] pool: 2 Mac(s), 34.1 jobs/min (desktop-4uutk80 8.8, scotts-m4 25.3) - 198 jobs left in this list: 6 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 487 jobs left in them = 14 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 4 done; 1014 jobs here in 44 min (23.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 35.2 jobs/min (desktop-4uutk80 9.9, scotts-m4 25.3) - 132 jobs left in this list: 4 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 365 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 3 done; 1074 jobs here in 47 min (23.0 jobs/min)
+[FD block 1] pool: 2 Mac(s), 33.0 jobs/min (desktop-4uutk80 9.9, scotts-m4 23.1) - 99 jobs left in this list: 3 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 220 jobs left in them = 7 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 2 done; 1076 jobs here in 47 min (22.9 jobs/min)
+[FD block 1] pool: 2 Mac(s), 34.1 jobs/min (desktop-4uutk80 9.9, scotts-m4 24.2) - 66 jobs left in this list: 2 min for the pool
+[FD block 1] campaign so far: 8 of 8 lists opened, 187 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[FD block 1] every block is done (1076 jobs run here this time)
+  block 1 done in 50 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.1 – 40.1 · other | 44 | 18778 | 11168 | 0 | 10496 / 0 / 672 | 11168 / 0 / 0 | 7.0 | 536 (4.8%) |
+
+  this Mac's part of block 1: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-rainy-d90-b01@scotts-m4.zip
+
+==> baby-walk-horse-rainy-d90 block 0 of 1  (Mon 03:14)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (61), 54612 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 2753 jobs, 0 already done, 2753 to run
+[FD block 0] shared run: machine scotts-m4, order down, 2753 jobs in 50 blocks; other machines: thomass-mac-mini
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 54612 | 0 | 0 | | | | |
+| 1 | 0.1 – 40.1 · other | 44 | 18778 | 11168 | 0 | 10496 / 0 / 672 | 11168 / 0 / 0 | 7.0 | 536 (4.8%) |
+
+
+==> 7/7 [1: baby-walk-horse-lineup2-rainy-056752da] the zips to send
+  baby-walk-horse-lineup2-rainy-056752da done: its zips are in /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900
+
+==> 4/7 [2: baby-walk-horse-lineup2-sunny-d4515b3d] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Mon 03:14)
+  done before
+
+==> 5/7 [2: baby-walk-horse-lineup2-sunny-d4515b3d] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Mon 03:14)
+  done before
+  zip      /Users/thomaswollin/Documents/hm64/runs/hm64-dogwatch-baby-walk-horse-lineup2-sunny-d4515b3d.zip
+
+==> 6/7 [2: baby-walk-horse-lineup2-sunny-d4515b3d] dog after the cast: 2 windows (Mon 03:14)
+
+==> baby-walk-horse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Mon 03:14)
+  lines: done before
+lines followed to 8398 VIs (140 s) after READY; 37 heavy lines (90.0% of the route weight), 42 others; 47868 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 37):  17277 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 42):  10832 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 37):   9544 casts  (5384 done)
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 42):   6915 casts  (4120 done)
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 14):   1780 casts  (877 done)
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 11):   1520 casts  (750 done)
+
+==> baby-walk-horse-sunny-d140c90 block 3 of 5  (done before: only telling the other Macs)  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (42), 6915 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 424 jobs, 199 already done, 225 to run
+[FD block 3] shared run: machine scotts-m4, order down, 424 jobs in 48 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 40.1 – 80.2 · heavy | 37 | 9544 | 5384 | 0 | 4838 / 0 / 546 | 5384 / 0 / 0 | 5.4 | 165 (3.1%) |
+| 3 | 40.1 – 80.2 · other | 42 | 6915 | 4120 | 0 | 3658 / 0 / 462 | 4120 / 0 / 0 | 5.4 | 195 (4.7%) |
+| 4 | 80.2 – 90.3 · heavy | 14 | 1780 | 877 | 0 | 877 / 0 / 0 | 877 / 0 / 0 | 3.9 | 0 (0.0%) |
+| 5 | 80.2 – 90.3 · other | 11 | 1520 | 750 | 0 | 750 / 0 / 0 | 750 / 0 / 0 | 4.1 | 0 (0.0%) |
+
+  this Mac's part of block 3: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-sunny-d140c90-b03@scotts-m4.zip
+
+==> baby-walk-horse-sunny-d140c90 block 2 of 5  (done before: only telling the other Macs)  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (37), 9544 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 565 jobs, 301 already done, 264 to run
+[FD block 2] shared run: machine scotts-m4, order down, 565 jobs in 48 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 40.1 – 80.2 · heavy | 37 | 9544 | 5384 | 0 | 4838 / 0 / 546 | 5384 / 0 / 0 | 5.4 | 165 (3.1%) |
+| 3 | 40.1 – 80.2 · other | 42 | 6915 | 4120 | 0 | 3658 / 0 / 462 | 4120 / 0 / 0 | 5.4 | 195 (4.7%) |
+| 4 | 80.2 – 90.3 · heavy | 14 | 1780 | 877 | 0 | 877 / 0 / 0 | 877 / 0 / 0 | 3.9 | 0 (0.0%) |
+| 5 | 80.2 – 90.3 · other | 11 | 1520 | 750 | 0 | 750 / 0 / 0 | 750 / 0 / 0 | 4.1 | 0 (0.0%) |
+
+  this Mac's part of block 2: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-sunny-d140c90-b02@scotts-m4.zip
+
+==> baby-walk-horse-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 03:15)
+  lines: done before
+lines followed to 5398 VIs (90 s) after READY; 37 heavy lines (90.0% of the route weight), 42 others; 28109 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 37):  17277 casts  (8434 done)
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 42):  10832 casts  (5531 done)
+
+==> baby-walk-horse-sunny-d90 block 1 of 1  (done before: only telling the other Macs)  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (42), 10832 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1342 jobs, 775 already done, 567 to run
+[FD block 1] shared run: machine scotts-m4, order down, 1342 jobs in 50 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 37 | 17277 | 8434 | 0 | 7875 / 0 / 559 | 8434 / 0 / 0 | 4.6 | 571 (6.8%) |
+| 1 | 0.1 – 40.1 · other | 42 | 10832 | 5531 | 0 | 5050 / 0 / 481 | 5531 / 0 / 0 | 4.8 | 342 (6.2%) |
+
+  this Mac's part of block 1: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-sunny-d90-b01@scotts-m4.zip
+
+==> baby-walk-horse-sunny-d90 block 0 of 1  (done before: only telling the other Macs)  (Mon 03:15)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (37), 17277 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 1538 jobs, 1042 already done, 496 to run
+[FD block 0] shared run: machine scotts-m4, order down, 1538 jobs in 50 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 37 | 17277 | 8434 | 0 | 7875 / 0 / 559 | 8434 / 0 / 0 | 4.6 | 571 (6.8%) |
+| 1 | 0.1 – 40.1 · other | 42 | 10832 | 5531 | 0 | 5050 / 0 / 481 | 5531 / 0 / 0 | 4.8 | 342 (6.2%) |
+
+  this Mac's part of block 0: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-baby-walk-horse-sunny-d90-b00@scotts-m4.zip
+
+==> 7/7 [2: baby-walk-horse-lineup2-sunny-d4515b3d] the zips to send
+  baby-walk-horse-lineup2-sunny-d4515b3d done: its zips are in /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900
+
+------------------------------------------------------------------------------------------------
+ GAME FILE baby-walk-horse: DOG LINES AND CASTS DONE ON THIS MACHINE   [rainy sunny ]   (286 min in all)
+------------------------------------------------------------------------------------------------
+  baby-walk-horse-lineup2-rainy-056752da:
+    # Dog-watch report: baby-walk-horse-lineup2-rainy-056752da
+    
+    105 dog lines with traces (40 s after READY), 970 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 99% of the time
+    - visible changes per minute: 62; changes lasting >= 12 VI: 87%
+    - facing on screen (share of the wait): SW 34%, NE 17%, SE 15%, NW 11%, E 9%, W 8%, N 7%; animations readable (dog faces S / N / NE / E / SE): 48%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+  baby-walk-horse-lineup2-sunny-d4515b3d:
+    # Dog-watch report: baby-walk-horse-lineup2-sunny-d4515b3d
+    
+    79 dog lines with traces (40 s after READY), 1126 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 100% of the time
+    - visible changes per minute: 62; changes lasting >= 12 VI: 88%
+    - facing on screen (share of the wait): SW 35%, NE 16%, E 16%, SE 14%, N 10%, NW 7%, W 2%; animations readable (dog faces S / N / NE / E / SE): 56%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+
+  send these (no ROM / saves / savestates inside):
+    hm64-fullday-baby-walk-horse-rainy-d140c90@scotts-m4.zip       10.8 MB
+    hm64-fullday-baby-walk-horse-rainy-d170c120@scotts-m4.zip       8.0 MB
+    hm64-fullday-baby-walk-horse-rainy-d90@scotts-m4.zip            4.7 MB
+    hm64-fullday-baby-walk-horse-sunny-d140c90@scotts-m4.zip        4.8 MB
+    hm64-fullday-baby-walk-horse-sunny-d90@scotts-m4.zip            4.1 MB
+    run-baby-walk-horse120-20261129-222900.log                      0.1 MB
+  folder: /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900
+  [parts 03:15:42] 22 result files on GitHub (branch lab-parts-scotts-m4)
+  [parts 03:15:42] ended
+  [coord 03:15:52] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomaswollin/.ssh/hm64_github_ed25519)
+  pulled 4 commit(s) from GitHub
+  /Users/thomaswollin/Documents/hm64/lab-data (branch lab-data, GitHub has fbbb608c2dced2c0232db6708260388e7a53e995)
+
+==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + baby-crawl-horse-sunny/run-baby-crawl-horse120-20261129-030957.log (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/dogspots/run-baby-crawl-horse120-20261129-030957.log
+  + baby-lie-horse-rainy/hm64-dogwatch-baby-lie-horse-lineup2-rainy-d0ace155.zip (54 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-dogwatch-baby-lie-horse-lineup2-rainy-d0ace155.zip
+  + baby-lie-horse-sunny/run-baby-lie-horse120-20261129-133713.log (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/dogspots/run-baby-lie-horse120-20261129-133713.log
+  + baby-walk-horse-sunny/hm64-fullday-baby-walk-horse-sunny-d90@scotts-m4.zip (4 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900/hm64-fullday-baby-walk-horse-sunny-d90@scotts-m4.zip
+  + baby-walk-horse-sunny/hm64-fullday-baby-walk-horse-sunny-d140c90@scotts-m4.zip (4 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900/hm64-fullday-baby-walk-horse-sunny-d140c90@scotts-m4.zip
+  + baby-walk-horse-rainy/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip (28 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-dogwatch-baby-walk-horse-lineup2-rainy-056752da.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d90@scotts-m4.zip (4 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900/hm64-fullday-baby-walk-horse-rainy-d90@scotts-m4.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d140c90@scotts-m4.zip (10 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900/hm64-fullday-baby-walk-horse-rainy-d140c90@scotts-m4.zip
+  + baby-walk-horse-rainy/hm64-fullday-baby-walk-horse-rainy-d170c120@scotts-m4.zip (7 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-baby-walk-horse120-20261129-222900/hm64-fullday-baby-walk-horse-rainy-d170c120@scotts-m4.zip
