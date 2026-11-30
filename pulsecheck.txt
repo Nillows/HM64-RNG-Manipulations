@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-11-30 18:00 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-11-30 18:08 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-11-30 17:59 EST    (pool script 2026-11-27c)
 lab run going:   YES
@@ -33,8 +33,8 @@ newest log: pool-work2.log   (last written 17:59)
     | ==> 7/7 [1: baby-walk-nohorse-lineup2-sunny-b183aa2a] the zips to send
     |  GAME FILE baby-walk-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny ]   (93 min in all)
 
-=== scotts-m4    reported 2026-11-30 17:58 EST    (pool script 2026-11-27c)
-lab run going:   YES
+=== scotts-m4    reported 2026-11-30 18:08 EST    (pool script 2026-11-27c)
+lab run going:   no
 work loop:       running (work bottomup)
 role:            helper (fetches from hm64-main)
 queue, as this machine sees it:
@@ -44,7 +44,7 @@ queue, as this machine sees it:
     casts-baby-crawl-horse (2026-11-29c)    finished here 2026-11-30 08:51
     casts-baby-lie-horse (2026-11-29c)    finished here 2026-11-30 14:14
     casts-baby-liehigh-horse (2026-11-29c)    finished here 2026-11-30 16:26
-    casts-baby-walk-nohorse (2026-11-29c)    to do
+    casts-baby-walk-nohorse (2026-11-29c)    finished here 2026-11-30 18:04
     casts-baby-crawl-nohorse (2026-11-29c)    started; part of it waits for the main Mac
     casts-baby-lie-nohorse (2026-11-29c)    started; part of it waits for the main Mac
     casts-baby-liehigh-nohorse (2026-11-29c)    started; part of it waits for the main Mac
@@ -55,15 +55,15 @@ queue, as this machine sees it:
     zones-baby-crawl-horse (2026-11-30a)    to do
     zones-baby-lie-horse (2026-11-30a)    to do
     zones-baby-liehigh-horse (2026-11-30a)    to do
-next from the queue for this machine: casts-baby-walk-nohorse
-newest log: pool-work2.log   (last written 17:58)
-    | [FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+next from the queue for this machine: casts-baby-crawl-nohorse
+newest log: pool-work2.log   (last written 18:04)
+    | ==> lab data 4/5  README.md + MANIFEST.txt
+    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at 45d8234.
+    |   campaign casts-baby-walk-nohorse: finished on this machine
+    | ==> work pass 1: campaign casts-baby-crawl-nohorse (2026-11-29c)
+    | ==> sourcefiles: hm64-main -> this machine (only files this machine does not have)
+    | ==> what campaign casts-baby-crawl-nohorse needs: hm64-main -> this machine
 
 === thomass-mac-mini    reported 2026-11-30 18:00 EST    (pool script 2026-11-28a)
 lab run going:   YES
