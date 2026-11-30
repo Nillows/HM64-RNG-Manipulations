@@ -1,5 +1,5 @@
-=== thomass-mac-mini    reported 2026-11-30 14:38 EST    (pool script 2026-11-28a)
-lab run going:   no
+=== thomass-mac-mini    reported 2026-11-30 14:48 EST    (pool script 2026-11-28a)
+lab run going:   YES
 work loop:       NOT running (this machine takes nothing new from the queue)
 role:            main Mac (or a machine with no main set)
 queue, as this machine sees it:
@@ -7,7 +7,7 @@ queue, as this machine sees it:
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
     casts-baby-walk-horse (2026-11-29c)    finished here 2026-11-30 03:35
     casts-baby-crawl-horse (2026-11-29c)    finished here 2026-11-30 09:12
-    casts-baby-lie-horse (2026-11-29c)    to do
+    casts-baby-lie-horse (2026-11-29c)    finished here 2026-11-30 14:39
     casts-baby-liehigh-horse (2026-11-29c)    to do
     casts-baby-walk-nohorse (2026-11-29c)    to do
     casts-baby-crawl-nohorse (2026-11-29c)    to do
@@ -18,16 +18,18 @@ queue, as this machine sees it:
     casts-fix-nohorse (2026-11-29c)    to do
     zones-baby-walk-horse (2026-11-30a)    to do
     zones-baby-crawl-horse (2026-11-30a)    to do
-next from the queue for this machine: casts-baby-lie-horse
+    zones-baby-lie-horse (2026-11-30a)    to do
+next from the queue for this machine: casts-baby-liehigh-horse
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
+pier-zone plan baby-lie-horse: 2026-11-30 14:39 zones-baby-lie-horse is on GitHub and in the queue
 pier-zone plan baby-walk-horse: 2026-11-30 03:35 zones-baby-walk-horse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
-newest log: pool-work.log   (last written 14:34)
-    | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at 3325922.
-    | ==> C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-baby-lie-horse in the queue)
-    |   [plan 14:34:08] lab-data fetched / uploaded (LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at 5afb81d.)
-    |   [plan 14:34:17] baby-lie-horse-lineup2-sunny-5746f293: plan made (38 KB)
+newest log: pool-work.log   (last written 14:47)
+    | [FD1 lines] 175/183  716.1 jobs/min  eta 0 min
+    | [FD1 lines] 180/183  721.6 jobs/min  eta 0 min
+    | [FD1 lines] 183/183  721.3 jobs/min  eta 0 min
+    | ==> baby-liehigh-horse-sunny-d90 block 0 of 1  (Mon 14:40)
+    | [FD block 0] block 1 done; 68 jobs here in 5 min (13.2 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 12.4 jobs/min (thomass-mac-mini 12.4) - 3115 jobs left in this list: 4.2 h for the pool
+    | [FD block 0] campaign so far: 3 of 4 lists opened, 4315 jobs left in them = 5.8 h; 1 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool'
 
