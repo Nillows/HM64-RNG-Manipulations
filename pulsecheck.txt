@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-11-30 03:32 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-11-30 03:41 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-11-30 03:32 EST    (pool script 2026-11-27c)
 lab run going:   YES
@@ -57,14 +57,14 @@ newest log: pool-work2.log   (last written 03:32)
     | [FD block 5] pool: 1 Mac(s), 22.0 jobs/min (scotts-m4 22.0) - 1160 jobs left in this list: 53 min for the pool
     | [FD block 5] campaign so far: 1 of 8 lists opened, 1160 jobs left in them = 53 min; 7 lists not opened yet (about 7.4 h more if they are like the opened ones) at the pool
 
-=== thomass-mac-mini    reported 2026-11-30 03:31 EST    (pool script 2026-11-28a)
-lab run going:   no
+=== thomass-mac-mini    reported 2026-11-30 03:41 EST    (pool script 2026-11-28a)
+lab run going:   YES
 work loop:       NOT running (this machine takes nothing new from the queue)
 role:            main Mac (or a machine with no main set)
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
-    casts-baby-walk-horse (2026-11-29c)    to do
+    casts-baby-walk-horse (2026-11-29c)    finished here 2026-11-30 03:35
     casts-baby-crawl-horse (2026-11-29c)    to do
     casts-baby-lie-horse (2026-11-29c)    to do
     casts-baby-liehigh-horse (2026-11-29c)    to do
@@ -75,14 +75,16 @@ queue, as this machine sees it:
     casts-ranch-open (2026-11-29c)    to do
     casts-fix-horse (2026-11-29c)    to do
     casts-fix-nohorse (2026-11-29c)    to do
-next from the queue for this machine: casts-baby-walk-horse
+    zones-baby-walk-horse (2026-11-30a)    to do
+next from the queue for this machine: casts-baby-crawl-horse
+pier-zone plan baby-walk-horse: 2026-11-30 03:35 zones-baby-walk-horse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
-newest log: pool-work.log   (last written 03:30)
-    | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at fe844d2.
-    | ==> C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-baby-walk-horse in the queue)
-    |   [plan 03:30:49] lab-data fetched / uploaded (LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at eeda482.)
-    |   [plan 03:30:51] baby-walk-horse-lineup2-sunny-d4515b3d: plan made (17 KB)
+newest log: pool-work.log   (last written 03:40)
+    | [FD1 lines] 165/186  759.6 jobs/min  eta 0 min
+    | [FD1 lines] 170/186  749.4 jobs/min  eta 0 min
+    | [FD1 lines] 175/186  752.9 jobs/min  eta 0 min
+    | [FD1 lines] 180/186  760.9 jobs/min  eta 0 min
+    | [FD1 lines] 185/186  773.2 jobs/min  eta 0 min
+    | [FD1 lines] 186/186  773.4 jobs/min  eta 0 min
+    | ==> baby-crawl-horse-rainy-d90 block 0 of 1  (Mon 03:38)
 
