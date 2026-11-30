@@ -1,6 +1,6 @@
 {
  "name": "casts-baby-walk-horse",
- "version": "2026-11-29b",
+ "version": "2026-11-29c",
  "title": "Game file baby-walk-horse (sunny + rainy): dog-watch on the main Mac, casts to 120 s shared; then zones-baby-walk-horse is made by itself",
  "image": {
   "tag": "hm64-lab:arm64",
@@ -31,5 +31,6 @@
   "windows_sunny": "d90:90:40:0-1 d140c90:140:90:2-3"
  },
  "wave1": "2026-11-29 (was 2026-11-28c): sunny saves cast to 80 s only; no automatic pier-zone plan (Nut-check zone campaign comes separately). Rainy saves unchanged.",
- "wave2": "2026-11-29 (was 2026-11-29a): the automatic pier-zone run is the Nut check (next/plan/nut_plan.py)."
+ "wave2": "2026-11-29 (was 2026-11-29a): the automatic pier-zone run is the Nut check (next/plan/nut_plan.py).",
+ "wave3": "2026-11-29 (was 2026-11-29b): the rolling cast worker (kit rolling-1): the next parts are claimed while the current ones run and one worker pool runs the whole list. Same lists, parts, claims and rows. touch <lab>/results/fullday/coord/.classic = the old one-part-at-a-time worker on that machine."
 }
