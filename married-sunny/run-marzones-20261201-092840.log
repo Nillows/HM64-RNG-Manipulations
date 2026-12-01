@@ -1,0 +1,115 @@
+
+==> pier zones of game file baby-walk-horse (the gate, then the casts that can differ), SHARED: this machine = scotts-m4, direction down; saves [sunny rainy], work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (container hm64-lab:arm64)  Tue 09:28
+  keeping the Mac awake: caffeinate -dims (pid 47685) until this script ends
+  free disk: 95 GB
+
+==> 1/5 lab files
+  [coord 09:28:40] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 48907)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 48910)
+  [coord 09:28:42] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 09:28:42] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  spot_jobs.py, gap_jobs.py, spot_campaign.py, gap_campaign.py, the plans -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9   container hm64-lab:arm64 (linux/arm64)
+
+==> 2/5 the saves, their dog-watch runs and beach savestates
+  save     baby-walk-horse-lineup2-sunny-d4515b3d   (in the lab, sha256 ok)
+           56 beach savestates, lines: results/dogwatch/baby-walk-horse-lineup2-sunny-d4515b3d/zz_lines.json
+  save     baby-walk-horse-lineup2-rainy-056752da   (in the lab, sha256 ok)
+           16 beach savestates, lines: results/dogwatch/baby-walk-horse-lineup2-rainy-056752da/zz_lines.json
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/5 the gate: this machine on the recorded lines and casts (Tue 09:28)
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  280.1 jobs/min  eta 0 min
+[GA gate, casts] 12/12  295.9 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  323.5 jobs/min  eta 0 min
+[GA gate, casts] 12/12  349.3 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+
+==> 4/5 the casts that can differ (part A), sunny first
+
+  --- part A, baby-walk-horse-lineup2-sunny-d4515b3d (Tue 09:28)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 4778 casts in 596 jobs
+[GA] 596 jobs, 0 already done, 596 to run
+[GA] shared run: machine scotts-m4, order down, 596 jobs in 7 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[GA] every block is done (0 jobs run here this time)
+  part A, baby-walk-horse-lineup2-sunny-d4515b3d: 0 min
+
+  --- part A, baby-walk-horse-lineup2-rainy-056752da (Tue 09:28)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 14840 casts in 2404 jobs
+[GA] 2404 jobs, 0 already done, 2404 to run
+[GA] shared run: machine scotts-m4, order down, 2404 jobs in 27 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[GA] block 27/27 (bottom up): 64 jobs
+[GA] block 27 done; 64 jobs here in 2 min (41.5 jobs/min)
+[GA] pool: 3 Mac(s), 94.8 jobs/min (desktop-4uutk80 22.2, scotts-m4 32.0, thomass-mac-mini 40.7) - 2070 jobs left in this list: 22 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 2070 jobs left in them = 22 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 26/27 (bottom up): 90 jobs
+[GA] block 26 done; 154 jobs here in 3 min (48.1 jobs/min)
+[GA] pool: 3 Mac(s), 109.1 jobs/min (desktop-4uutk80 31.5, scotts-m4 48.1, thomass-mac-mini 29.6) - 1890 jobs left in this list: 17 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1890 jobs left in them = 17 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 25/27 (bottom up): 90 jobs
+[GA] block 25 done; 244 jobs here in 5 min (50.8 jobs/min)
+[GA] pool: 3 Mac(s), 110.4 jobs/min (desktop-4uutk80 24.6, scotts-m4 50.7, thomass-mac-mini 35.1) - 1710 jobs left in this list: 15 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1710 jobs left in them = 15 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 24/27 (bottom up): 90 jobs
+[GA] block 24 done; 334 jobs here in 7 min (51.0 jobs/min)
+[GA] pool: 3 Mac(s), 119.0 jobs/min (desktop-4uutk80 29.8, scotts-m4 51.0, thomass-mac-mini 38.2) - 1440 jobs left in this list: 12 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1440 jobs left in them = 12 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 23/27 (bottom up): 90 jobs
+[GA] block 23 done; 424 jobs here in 8 min (52.0 jobs/min)
+[GA] pool: 3 Mac(s), 126.5 jobs/min (desktop-4uutk80 33.7, scotts-m4 52.0, thomass-mac-mini 40.8) - 1170 jobs left in this list: 9 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1170 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 22/27 (bottom up): 90 jobs
+[GA] block 22 done; 514 jobs here in 10 min (52.2 jobs/min)
+[GA] pool: 3 Mac(s), 123.7 jobs/min (desktop-4uutk80 29.1, scotts-m4 52.2, thomass-mac-mini 42.4) - 990 jobs left in this list: 8 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 990 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 21/27 (bottom up): 90 jobs
+[GA] block 21 done; 604 jobs here in 12 min (51.9 jobs/min)
+[GA] pool: 3 Mac(s), 127.1 jobs/min (desktop-4uutk80 31.8, scotts-m4 51.9, thomass-mac-mini 43.4) - 720 jobs left in this list: 6 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 720 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 20/27 (bottom up): 90 jobs
+[GA] block 20 done; 694 jobs here in 13 min (52.2 jobs/min)
+[GA] pool: 3 Mac(s), 130.8 jobs/min (desktop-4uutk80 34.1, scotts-m4 52.2, thomass-mac-mini 44.5) - 450 jobs left in this list: 3 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 450 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 19/27 (bottom up): 90 jobs
+[GA] block 19 done; 784 jobs here in 15 min (51.8 jobs/min)
+[GA] pool: 3 Mac(s), 127.3 jobs/min (desktop-4uutk80 30.6, scotts-m4 51.8, thomass-mac-mini 44.9) - 270 jobs left in this list: 2 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 270 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 18/27 (bottom up): 90 jobs
+[GA] block 18 done; 874 jobs here in 17 min (52.0 jobs/min)
+[GA] pool: 3 Mac(s), 130.3 jobs/min (desktop-4uutk80 32.6, scotts-m4 52.0, thomass-mac-mini 45.7) - 0 jobs left in this list: 0 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] every block is done (874 jobs run here this time)
+  part A, baby-walk-horse-lineup2-rainy-056752da: 16 min
+
+==> 5/5 zips of this machine's part (the new casts, the gate's verdict, the log)
+  zip      /Users/thomaswollin/Documents/hm64/runs/hm64-gaps-baby-walk-horse-lineup2-sunny-d4515b3d@scotts-m4.zip
+  zip      /Users/thomaswollin/Documents/hm64/runs/hm64-gaps-baby-walk-horse-lineup2-rainy-056752da@scotts-m4.zip
+
+------------------------------------------------------------------------------------------------
+ PIER ZONES OF baby-walk-horse DONE ON THIS MACHINE   [sunny rainy]   (16 min in all)
+------------------------------------------------------------------------------------------------
+    hm64-gaps-baby-walk-horse-lineup2-rainy-056752da@scotts-m4.zip    0.3 MB
+    hm64-gaps-baby-walk-horse-lineup2-sunny-d4515b3d@scotts-m4.zip    0.0 MB
+    run-marzones-20261201-092840.log                                0.0 MB
+  folder: /Users/thomaswollin/Documents/hm64/runs/hm64-marzones-20261201-092840   (no ROM / saves / savestates inside)
+  [parts 09:46:16] 44 result files on GitHub (branch lab-parts-scotts-m4)
+  [parts 09:46:16] ended
+  [coord 09:46:19] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomaswollin/.ssh/hm64_github_ed25519)
+  pulled 3 commit(s) from GitHub
+  /Users/thomaswollin/Documents/hm64/lab-data (branch lab-data, GitHub has 06524405d08cb6a800046a60cc09c0e0a5484f43)
+
+==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
