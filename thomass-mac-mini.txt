@@ -1,5 +1,5 @@
-=== thomass-mac-mini    reported 2026-12-01 01:34 EST    (pool script 2026-11-28a)
-lab run going:   no
+=== thomass-mac-mini    reported 2026-12-01 01:44 EST    (pool script 2026-11-28a)
+lab run going:   YES
 work loop:       NOT running (this machine takes nothing new from the queue)
 role:            main Mac (or a machine with no main set)
 queue, as this machine sees it:
@@ -12,28 +12,29 @@ queue, as this machine sees it:
     casts-baby-walk-nohorse (2026-11-29c)    finished here 2026-11-30 18:16
     casts-baby-crawl-nohorse (2026-11-29c)    finished here 2026-11-30 20:56
     casts-baby-lie-nohorse (2026-11-29c)    finished here 2026-11-30 22:54
-    casts-baby-liehigh-nohorse (2026-11-29c)    to do
+    casts-baby-liehigh-nohorse (2026-11-29c)    finished here 2026-12-01 01:36
     casts-ranch-open (2026-11-29c)    to do
     casts-fix-horse (2026-11-29c)    to do
     casts-fix-nohorse (2026-11-29c)    to do
     zones-baby-walk-horse (2026-11-30a)    to do
     zones-baby-crawl-horse (2026-11-30a)    to do
     zones-baby-lie-horse (2026-11-30a)    to do
-next from the queue for this machine: casts-baby-liehigh-nohorse
+next from the queue for this machine: casts-ranch-open
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse: 2026-11-30 20:56 zones-baby-crawl-nohorse is on GitHub and in the queue
 pier-zone plan baby-lie-horse: 2026-11-30 14:39 zones-baby-lie-horse is on GitHub and in the queue
 pier-zone plan baby-lie-nohorse: 2026-11-30 22:54 already on GitHub
 pier-zone plan baby-liehigh-horse: 2026-11-30 16:39 zones-baby-liehigh-horse is on GitHub and in the queue
+pier-zone plan baby-liehigh-nohorse: 2026-12-01 01:36 already on GitHub
 pier-zone plan baby-walk-horse: 2026-11-30 03:35 zones-baby-walk-horse is on GitHub and in the queue
 pier-zone plan baby-walk-nohorse: 2026-11-30 18:16 zones-baby-walk-nohorse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
-newest log: pool-work.log   (last written 01:34)
-    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
-    | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | ==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
-    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
-    | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
+newest log: pool-work.log   (last written 01:44)
+    | ==> ranch-open-sunny-d90 block 0 of 1  (Tue 01:37)
+    | [FD block 0] block 1 done; 53 jobs here in 4 min (13.0 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 13.0 jobs/min (thomass-mac-mini 13.0) - 2590 jobs left in this list: 3.3 h for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 2730 jobs left in them = 3.5 h; 2 lists not opened yet (about 4.2 h more if they are like the opened ones) at the pool'
+    | [FD block 0] block 2 done; 108 jobs here in 7 min (15.5 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 15.2 jobs/min (thomass-mac-mini 15.2) - 2537 jobs left in this list: 2.8 h for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 2621 jobs left in them = 2.9 h; 2 lists not opened yet (about 3.6 h more if they are like the opened ones) at the pool'
 
