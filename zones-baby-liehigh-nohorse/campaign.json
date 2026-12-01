@@ -1,0 +1,15 @@
+{
+ "name": "zones-baby-liehigh-nohorse",
+ "version": "2026-11-30-skip",
+ "title": "NOT RUN: a sunny-only Nut check, not needed under 99% = 100% (Thomas 2026-11-30). This folder only tells the automatic Nut-check step (auto_plan.py) that the plan exists, so it queues nothing. Never queue it.",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [],
+ "runner": "run_skip.sh",
+ "skip": true
+}

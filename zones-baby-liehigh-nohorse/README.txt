@@ -1,0 +1,1 @@
+NOT RUN: a sunny-only Nut check, not needed under 99% = 100% (Thomas 2026-11-30). This folder only tells the automatic Nut-check step (auto_plan.py) that the plan exists, so it queues nothing. Never queue it.
