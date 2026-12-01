@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 11:38 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 11:40 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-01 11:30 EST    (pool script 2026-11-27c)
+=== desktop-4uutk80    reported 2026-12-01 11:40 EST    (pool script 2026-11-27c)
 lab run going:   no
 work loop:       running (795 bash)
 role:            helper (fetches from hm64-main)
@@ -22,17 +22,17 @@ queue, as this machine sees it:
     zones-baby-walk-horse (2026-12-01b)    finished here 2026-12-01 09:53
     zones-baby-crawl-horse (2026-12-01b)    finished here 2026-12-01 10:39
     zones-baby-lie-horse (2026-12-01b)    finished here 2026-12-01 11:30
-    zones-fix-horse (2026-12-01b)    to do
+    zones-fix-horse (2026-12-01b)    finished here 2026-12-01 11:38
     zones-fix-nohorse (2026-12-01b)    to do
-next from the queue for this machine: zones-fix-horse
-newest log: pool-work2.log   (last written 11:30)
+next from the queue for this machine: zones-fix-nohorse
+newest log: pool-work2.log   (last written 11:40)
+    | [GA gate, casts] 12/12  115.4 jobs/min  eta 0 min
+    | ==> 4/5 the casts that can differ (part A), sunny first
+    | ==> 5/5 zips of this machine's part (the new casts, the gate's verdict, the log)
+    |  PIER ZONES OF fix-nohorse DONE ON THIS MACHINE   [rainy]   (0 min in all)
+    | ==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
     | ==> lab data 3/5  looking for results in /home/boot_camper/Documents/hm64/runs and /home/boot_camper/Downloads (table: built in + campaigns + campaigns + campaigns + camp
-    | ==> lab data 4/5  README.md + MANIFEST.txt
-    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
-    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at 83bd9ff.
-    |   campaign zones-baby-lie-horse: finished on this machine
-    | ==> work pass 5: campaign zones-fix-horse (2026-12-01b)
-    | ==> sourcefiles: hm64-main -> this machine (only files this machine does not have)
 
 === scotts-m4    reported 2026-12-01 11:36 EST    (pool script 2026-11-27c)
 lab run going:   YES
