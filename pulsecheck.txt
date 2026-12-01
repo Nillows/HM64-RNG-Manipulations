@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 04:23 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 04:25 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-01 04:17 EST    (pool script 2026-11-27c)
 lab run going:   no
@@ -65,7 +65,7 @@ newest log: pool-work2.log   (last written 04:16)
     | STOP: fix-horse-lineup2-sunny-b0f2a284: the gate stopped (exit 1) - see /Users/thomaswollin/Documents/hm64/runs/dogspots/run-marzones-20261201-041607.log
     | ==> waiting for [ zones-baby-walk-horse zones-baby-crawl-horse zones-baby-lie-horse zones-fix-horse ]: next pass in 20 min  (Tue 04:16)
 
-=== thomass-mac-mini    reported 2026-12-01 04:15 EST    (pool script 2026-11-28a)
+=== thomass-mac-mini    reported 2026-12-01 04:25 EST    (pool script 2026-11-28a)
 lab run going:   no
 work loop:       NOT running (this machine takes nothing new from the queue)
 role:            main Mac (or a machine with no main set)
@@ -99,12 +99,12 @@ pier-zone plan baby-walk-nohorse: 2026-11-30 18:16 zones-baby-walk-nohorse is on
 pier-zone plan fix-horse: 2026-12-01 04:02 zones-fix-horse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
 pier-zone plan ranch-open: 2026-12-01 03:08 already on GitHub
-newest log: pool-work.log   (last written 04:15)
-    | ==> fix-nohorse-rainy-d170c120 block 4 of 5  (Tue 04:10)
-    | ==> fix-nohorse-rainy-d170c120 block 5 of 5  (Tue 04:10)
-    | ==> 7/7 [1: fix-nohorse-lineup2-rainy-8e972d75] the zips to send
-    |  GAME FILE fix-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [rainy]   (8 min in all)
+newest log: pool-work.log   (last written 04:22)
     | ==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
     | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
     | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
+    | ==> lab data 4/5  README.md + MANIFEST.txt
+    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+    | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at a967193.
+    | ==> C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-fix-nohorse in the queue)
 
