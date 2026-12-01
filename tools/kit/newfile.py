@@ -97,7 +97,8 @@ for k, v in sub.items(): t = t.replace("@" + k + "@", v)
 assert not re.search(r"@[A-Z_]+@", t), re.findall(r"@[A-Z_]+@", t)
 open(rp, "w").write(t)
 WINDOWS = "d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5"
-fj = {"name": name, "tag": tag, "prefix": prefix, "made": time.strftime("%Y-%m-%d %H:%M"), "windows": WINDOWS,
+WINDOWS_SUNNY = "d90:90:40:0-1 d140c90:140:90:2-3"                       # 2026-11-29 wave 1: sunny saves cast to 80 s
+fj = {"name": name, "tag": tag, "prefix": prefix, "made": time.strftime("%Y-%m-%d %H:%M"), "windows": WINDOWS, "windows_sunny": WINDOWS_SUNNY,
       "saves": {slot: {"sha256": i["sha256"], "file": i["file"], "label": labels[slot], "expect": i["expect"], "year": i["year"],
                        "season": i["season"], "day": i["day"], "horse": i["horse"], "married": i["married"],
                        "wife": WIVES.get(i["wife"], i["wife"]) if i["married"] else None, "baby": i["baby"],
@@ -110,7 +111,7 @@ cj = {"name": camp, "version": time.strftime("%Y-%m-%d") + "a",
       "base_sha256": "", "saves": [], "needs": needs,
       "needs_when": {x: f"results/dogwatch/{l}/.done_phase3" for l in labels.values() for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")},
       "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord", "runner": "run_hm64_file.sh",
-      "presets": {"preset": "dogwatch", "windows": WINDOWS, "kit": "fullday-2", "blocks_per_list": 50}}
+      "presets": {"preset": "dogwatch", "windows": WINDOWS, "kit": "fullday-2", "blocks_per_list": 50, "windows_sunny": WINDOWS_SUNNY}}
 json.dump(cj, open(os.path.join(out, "campaign.json"), "w"), indent=1)
 m = []
 for slot, l in labels.items():
