@@ -1,0 +1,76 @@
+
+==> pier zones of game file fix-horse (the gate, then the casts that can differ), SHARED: this machine = thomass-mac-mini, direction up; saves [sunny rainy], work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (container hm64-lab:arm64)  Tue 11:48
+  keeping the Mac awake: caffeinate -dims (pid 29458) until this script ends
+  free disk: 49 GB
+
+==> 1/5 lab files
+  [coord 11:48:00] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 30785)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 30788)
+  [coord 11:48:03] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 11:48:03] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  spot_jobs.py, gap_jobs.py, spot_campaign.py, gap_campaign.py, the plans -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13   container hm64-lab:arm64 (linux/arm64)
+
+==> 2/5 the saves, their dog-watch runs and beach savestates
+  save     fix-horse-lineup2-sunny-b0f2a284   (in the lab, sha256 ok)
+           65 beach savestates, lines: results/dogwatch/fix-horse-lineup2-sunny-b0f2a284/zz_lines.json
+  save     fix-horse-lineup2-rainy-287c11a6   (in the lab, sha256 ok)
+           8 beach savestates, lines: results/dogwatch/fix-horse-lineup2-rainy-287c11a6/zz_lines.json
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/5 the gate: this machine on the recorded lines and casts (Tue 11:48)
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  402.8 jobs/min  eta 0 min
+[GA gate, casts] 12/12  420.6 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  317.4 jobs/min  eta 0 min
+[GA gate, casts] 12/12  372.5 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+
+==> 4/5 the casts that can differ (part A), sunny first
+
+  --- part A, fix-horse-lineup2-sunny-b0f2a284 (Tue 11:48)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 424 casts in 216 jobs
+[GA] 216 jobs, 0 already done, 216 to run
+[GA] shared run: machine thomass-mac-mini, order up, 216 jobs in 2 blocks; other machines: desktop-4uutk80, scotts-m4
+[GA] every block is done (0 jobs run here this time)
+  part A, fix-horse-lineup2-sunny-b0f2a284: 0 min
+
+  --- part A, fix-horse-lineup2-rainy-287c11a6 (Tue 11:48)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 132 casts in 96 jobs
+[GA] 96 jobs, 0 already done, 96 to run
+[GA] shared run: machine thomass-mac-mini, order up, 96 jobs in 2 blocks; other machines: desktop-4uutk80, scotts-m4
+[GA] every block is done (0 jobs run here this time)
+  part A, fix-horse-lineup2-rainy-287c11a6: 0 min
+
+==> 5/5 zips of this machine's part (the new casts, the gate's verdict, the log)
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-gaps-fix-horse-lineup2-sunny-b0f2a284@thomass-mac-mini.zip
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-gaps-fix-horse-lineup2-rainy-287c11a6@thomass-mac-mini.zip
+
+------------------------------------------------------------------------------------------------
+ PIER ZONES OF fix-horse DONE ON THIS MACHINE   [sunny rainy]   (0 min in all)
+------------------------------------------------------------------------------------------------
+    hm64-gaps-fix-horse-lineup2-rainy-287c11a6@thomass-mac-mini.zip    0.0 MB
+    hm64-gaps-fix-horse-lineup2-sunny-b0f2a284@thomass-mac-mini.zip    0.0 MB
+    run-marzones-20261201-114800.log                                0.0 MB
+  folder: /Users/thomwollin/Documents/hm64/runs/hm64-marzones-20261201-114800   (no ROM / saves / savestates inside)
+  [parts 11:48:44] 56 result files on GitHub (branch lab-parts-thomass-mac-mini)
+  [parts 11:48:44] ended
+  [coord 11:49:15] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 2 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261201-114918 in /Users/thomwollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 4 kept, 0 already the same on GitHub, 0 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has b1a762872a64cd87887a5bc1167a62b857964c1d)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
