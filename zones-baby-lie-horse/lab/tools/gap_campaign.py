@@ -38,7 +38,7 @@ def setup(args):
     if not (src / args.zz).exists():
         sys.exit(f"STOP: {src / args.zz} is missing - --src must be the results folder of the finished dog-watch run")
     plan = SC.read_plan(args.plan)
-    if plan.get("code") != "gap-plan-1":
+    if plan.get("code") not in ("gap-plan-1", "nut-plan-1"):     # nut-plan-1: the Nut check (nut_plan.py, wave 2), same job format
         sys.exit(f"STOP: {args.plan} is not a gap plan")
     zz = json.load(open(src / args.zz))
     miss = [k for k in plan["reps"] if k not in zz]
