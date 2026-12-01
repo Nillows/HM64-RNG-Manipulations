@@ -1,0 +1,49 @@
+{
+ "name": "zones-fix-nohorse",
+ "version": "2026-12-01a",
+ "title": "Game file fix-nohorse (rainy): pier zones, the Nut check - every recorded Nut cast from the middle and the south, held to the Nut (plan made by auto_plan.py + nut_plan.py)",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75",
+  "states/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75": "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/.done_phase3",
+  "states/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/b": "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/.done_phase3"
+ },
+ "shared": "one list per save (gaps-<label>.A), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself",
+ "plan_code": "nut-plan-1",
+ "runner": "run_hm64_zones.sh",
+ "plan_counts": {
+  "rainy": {
+   "recorded casts": 6326,
+   "recorded Nut casts (bites 1-6)": 117,
+   "A casts": 218,
+   "A casts middle": 109,
+   "A casts south": 109,
+   "Nut casts of lines that never stand in the middle zone (not planned)": 8,
+   "Nut casts of lines that never stand in the south zone (not planned)": 8,
+   "gate control casts": 12,
+   "gate line jobs": 0,
+   "A jobs": 152
+  }
+ },
+ "presets": {
+  "preset": "dogwatch",
+  "zones": {
+   "middle": 176.4,
+   "south": 194.4
+  },
+  "plans": "plans/gap_plan_<label>.json.gz",
+  "parts": [
+   "A"
+  ],
+  "blocks_per_list": 50
+ }
+}
