@@ -1,0 +1,227 @@
+
+==> pier zones of game file baby-crawl-horse (the gate, then the casts that can differ), SHARED: this machine = thomass-mac-mini, direction up; saves [sunny rainy], work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (container hm64-lab:arm64)  Tue 10:06
+  keeping the Mac awake: caffeinate -dims (pid 98428) until this script ends
+  free disk: 49 GB
+
+==> 1/5 lab files
+  [coord 10:06:15] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 99688)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 99691)
+  [coord 10:06:18] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 10:06:18] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  spot_jobs.py, gap_jobs.py, spot_campaign.py, gap_campaign.py, the plans -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13   container hm64-lab:arm64 (linux/arm64)
+
+==> 2/5 the saves, their dog-watch runs and beach savestates
+  save     baby-crawl-horse-lineup2-sunny-d4b384e9   (in the lab, sha256 ok)
+           82 beach savestates, lines: results/dogwatch/baby-crawl-horse-lineup2-sunny-d4b384e9/zz_lines.json
+  save     baby-crawl-horse-lineup2-rainy-2784bb68   (in the lab, sha256 ok)
+           43 beach savestates, lines: results/dogwatch/baby-crawl-horse-lineup2-rainy-2784bb68/zz_lines.json
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/5 the gate: this machine on the recorded lines and casts (Tue 10:06)
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  391.1 jobs/min  eta 0 min
+[GA gate, casts] 12/12  401.3 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  363.4 jobs/min  eta 0 min
+[GA gate, casts] 12/12  408.9 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+
+==> 4/5 the casts that can differ (part A), sunny first
+
+  --- part A, baby-crawl-horse-lineup2-sunny-d4b384e9 (Tue 10:06)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 11416 casts in 1492 jobs
+[GA] 1492 jobs, 0 already done, 1492 to run
+[GA] shared run: machine thomass-mac-mini, order up, 1492 jobs in 17 blocks; other machines: desktop-4uutk80, scotts-m4
+[GA] block 1/17 (top down): 88 jobs
+[GA] block 1 done; 88 jobs here in 2 min (40.9 jobs/min)
+[GA] pool: 3 Mac(s), 109.7 jobs/min (desktop-4uutk80 31.4, scotts-m4 37.5, thomass-mac-mini 40.9) - 264 jobs left in this list: 2 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 264 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[GA] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[GA] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[GA] every block is done (88 jobs run here this time)
+  part A, baby-crawl-horse-lineup2-sunny-d4b384e9: 5 min
+
+  --- part A, baby-crawl-horse-lineup2-rainy-2784bb68 (Tue 10:12)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 19092 casts in 3242 jobs
+[GA] 3242 jobs, 0 already done, 3242 to run
+[GA] shared run: machine thomass-mac-mini, order up, 3242 jobs in 30 blocks; other machines: scotts-m4
+[GA] block 1/30 (top down): 109 jobs
+[GA] block 1 done; 109 jobs here in 2 min (56.4 jobs/min)
+[GA] pool: 3 Mac(s), 82.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 27.5, thomass-mac-mini 54.5) - 3052 jobs left in this list: 37 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 3052 jobs left in them = 37 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 2/30 (top down): 109 jobs
+[GA] block 2 done; 218 jobs here in 4 min (61.3 jobs/min)
+[GA] pool: 3 Mac(s), 103.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 41.6, thomass-mac-mini 61.4) - 2834 jobs left in this list: 28 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 2834 jobs left in them = 28 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 3/30 (top down): 109 jobs
+[GA] block 3 done; 327 jobs here in 5 min (61.6 jobs/min)
+[GA] pool: 3 Mac(s), 129.8 jobs/min (desktop-4uutk80 20.8, scotts-m4 47.3, thomass-mac-mini 61.7) - 2507 jobs left in this list: 19 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 2507 jobs left in them = 19 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 4/30 (top down): 109 jobs
+[GA] block 4 done; 436 jobs here in 7 min (63.2 jobs/min)
+[GA] pool: 3 Mac(s), 130.7 jobs/min (desktop-4uutk80 15.9, scotts-m4 51.5, thomass-mac-mini 63.2) - 2289 jobs left in this list: 18 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 2289 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 5/30 (top down): 109 jobs
+[GA] block 5 done; 545 jobs here in 9 min (62.1 jobs/min)
+[GA] pool: 3 Mac(s), 140.0 jobs/min (desktop-4uutk80 25.0, scotts-m4 52.8, thomass-mac-mini 62.2) - 1962 jobs left in this list: 14 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1962 jobs left in them = 14 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 6/30 (top down): 109 jobs
+[GA] block 6 done; 654 jobs here in 10 min (63.1 jobs/min)
+[GA] pool: 3 Mac(s), 140.3 jobs/min (desktop-4uutk80 31.7, scotts-m4 45.5, thomass-mac-mini 63.1) - 1744 jobs left in this list: 12 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1744 jobs left in them = 12 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 7/30 (top down): 109 jobs
+[GA] block 7 done; 763 jobs here in 12 min (61.5 jobs/min)
+[GA] pool: 3 Mac(s), 142.7 jobs/min (desktop-4uutk80 26.5, scotts-m4 54.7, thomass-mac-mini 61.5) - 1417 jobs left in this list: 10 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1417 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 8/30 (top down): 109 jobs
+[GA] block 8 done; 872 jobs here in 15 min (60.1 jobs/min)
+[GA] pool: 3 Mac(s), 137.6 jobs/min (desktop-4uutk80 30.2, scotts-m4 47.3, thomass-mac-mini 60.1) - 1199 jobs left in this list: 9 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 1199 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 9/30 (top down): 109 jobs
+[GA] block 9 done; 981 jobs here in 16 min (60.5 jobs/min)
+[GA] pool: 3 Mac(s), 136.4 jobs/min (desktop-4uutk80 27.0, scotts-m4 49.0, thomass-mac-mini 60.5) - 981 jobs left in this list: 7 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 981 jobs left in them = 7 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 10/30 (top down): 109 jobs
+[GA] block 10 done; 1090 jobs here in 18 min (60.7 jobs/min)
+[GA] pool: 3 Mac(s), 141.4 jobs/min (desktop-4uutk80 30.5, scotts-m4 50.3, thomass-mac-mini 60.7) - 654 jobs left in this list: 5 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 654 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 11/30 (top down): 109 jobs
+[GA] block 11 done; 1199 jobs here in 20 min (61.1 jobs/min)
+[GA] pool: 3 Mac(s), 146.1 jobs/min (desktop-4uutk80 33.4, scotts-m4 51.5, thomass-mac-mini 61.1) - 327 jobs left in this list: 2 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 327 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 19/30 (top down): 109 jobs
+[GA] block 19 done; 1308 jobs here in 22 min (60.7 jobs/min)
+[GA] pool: 3 Mac(s), 143.1 jobs/min (desktop-4uutk80 30.4, scotts-m4 51.9, thomass-mac-mini 60.7) - 109 jobs left in this list: 1 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 109 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
+[GA] every block is done (1308 jobs run here this time)
+  part A, baby-crawl-horse-lineup2-rainy-2784bb68: 22 min
+
+==> 5/5 zips of this machine's part (the new casts, the gate's verdict, the log)
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-gaps-baby-crawl-horse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-gaps-baby-crawl-horse-lineup2-rainy-2784bb68@thomass-mac-mini.zip
+
+------------------------------------------------------------------------------------------------
+ PIER ZONES OF baby-crawl-horse DONE ON THIS MACHINE   [sunny rainy]   (28 min in all)
+------------------------------------------------------------------------------------------------
+    hm64-gaps-baby-crawl-horse-lineup2-rainy-2784bb68@thomass-mac-mini.zip    0.6 MB
+    hm64-gaps-baby-crawl-horse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip    0.1 MB
+    run-marzones-20261201-100615.log                                0.0 MB
+  folder: /Users/thomwollin/Documents/hm64/runs/hm64-marzones-20261201-100615   (no ROM / saves / savestates inside)
+  [parts 10:35:14] 44 result files on GitHub (branch lab-parts-thomass-mac-mini)
+  [parts 10:35:14] ended
+  [coord 10:35:37] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has d8972270bfd4d4f38fafb838fafc200b872dd893)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + married-sunny/run-marzones-20261201-100615.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-marzones-20261201-100615.log
+  + married-sunny/run-marzones-20261201-091822.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-marzones-20261201-091822.log
+  + baby-crawl-horse-sunny/hm64-gaps-baby-crawl-horse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-marzones-20261201-100615/hm64-gaps-baby-crawl-horse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip
+  + baby-crawl-horse-rainy/hm64-gaps-baby-crawl-horse-lineup2-rainy-2784bb68@thomass-mac-mini.zip (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/hm64-marzones-20261201-100615/hm64-gaps-baby-crawl-horse-lineup2-rainy-2784bb68@thomass-mac-mini.zip
+  4 new or changed, 172 already up to date (16 of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)
+  result zips in runs/ that are not in the table (NOT uploaded; tell Claude if they should be): 169
+    hm64-dogwatch-beach-lineup2-52cfd712-20261116-145829.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-rainy-2784bb68-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-sunny-d4b384e9-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-nohorse-lineup2-sunny-ae119c6a-20261129-114832.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-rainy-d0ace155-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-sunny-5746f293-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-nohorse-lineup2-sunny-8ca2cc00-20261129-135046.zip
+    hm64-dogwatch-early-baby-liehigh-horse-lineup2-sunny-42b87001-20261129-085941.zip
+    hm64-dogwatch-early-baby-liehigh-nohorse-lineup2-sunny-8fde075d-20261129-160530.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-rainy-056752da-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-sunny-d4515b3d-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-nohorse-lineup2-sunny-b183aa2a-20261129-104922.zip
+
+==> lab data 4/5  README.md + MANIFEST.txt
+  492 files listed
+
+==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+ MANIFEST.txt                                       |   5 +-
+ ...rse-lineup2-rainy-2784bb68@thomass-mac-mini.zip | Bin 0 -> 578588 bytes
+ ...rse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip | Bin 0 -> 53002 bytes
+ married-sunny/run-marzones-20261201-091822.log     |  39 +++++++
+ married-sunny/run-marzones-20261201-100615.log     | 130 +++++++++++++++++++++
+ 5 files changed, 173 insertions(+), 1 deletion(-)
+  committed 88bd06a (0 MB of files)
+To github.com:Nillows/HM64-RNG-Manipulations.git
+ ! [rejected]        lab-data -> lab-data (fetch first)
+error: failed to push some refs to 'github.com:Nillows/HM64-RNG-Manipulations.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  another Mac pushed first: joining its upload and trying again
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 1 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261201-104151 in /Users/thomwollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 4 kept, 0 already the same on GitHub, 0 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has df6dae6116c6b77704317e78373dbd8f53b51052)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + married-sunny/run-marzones-20261201-100615.log (0 MB)   <- /Users/thomwollin/Documents/hm64/runs/dogspots/run-marzones-20261201-100615.log
+  1 new or changed, 175 already up to date (16 of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)
+  result zips in runs/ that are not in the table (NOT uploaded; tell Claude if they should be): 169
+    hm64-dogwatch-beach-lineup2-52cfd712-20261116-145829.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-rainy-2784bb68-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-horse-lineup2-sunny-d4b384e9-20261128-224103.zip
+    hm64-dogwatch-early-baby-crawl-nohorse-lineup2-sunny-ae119c6a-20261129-114832.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-rainy-d0ace155-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-horse-lineup2-sunny-5746f293-20261129-035435.zip
+    hm64-dogwatch-early-baby-lie-nohorse-lineup2-sunny-8ca2cc00-20261129-135046.zip
+    hm64-dogwatch-early-baby-liehigh-horse-lineup2-sunny-42b87001-20261129-085941.zip
+    hm64-dogwatch-early-baby-liehigh-nohorse-lineup2-sunny-8fde075d-20261129-160530.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-rainy-056752da-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-horse-lineup2-sunny-d4515b3d-20261128-192527.zip
+    hm64-dogwatch-early-baby-walk-nohorse-lineup2-sunny-b183aa2a-20261129-104922.zip
+
+==> lab data 4/5  README.md + MANIFEST.txt
+  495 files listed
+
+==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+ MANIFEST.txt                                       |   5 +-
+ ...rse-lineup2-rainy-2784bb68@thomass-mac-mini.zip | Bin 0 -> 578588 bytes
+ ...rse-lineup2-sunny-d4b384e9@thomass-mac-mini.zip | Bin 0 -> 53002 bytes
+ married-sunny/run-marzones-20261201-091822.log     |  39 +++++
+ married-sunny/run-marzones-20261201-100615.log     | 180 +++++++++++++++++++++
+ 5 files changed, 223 insertions(+), 1 deletion(-)
+  committed a4e5dd6 (0 MB of files)
+To github.com:Nillows/HM64-RNG-Manipulations.git
+ ! [rejected]        lab-data -> lab-data (fetch first)
+error: failed to push some refs to 'github.com:Nillows/HM64-RNG-Manipulations.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  another Mac pushed first: joining its upload and trying again
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomwollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 1 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261201-104755 in /Users/thomwollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 4 kept, 0 already the same on GitHub, 0 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomwollin/Documents/hm64/lab-data (branch lab-data, GitHub has fb0f845c28445e80853b75da2c03822c69083428)
+
+==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
