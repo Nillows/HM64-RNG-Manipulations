@@ -1,0 +1,159 @@
+
+==> pier zones of game file fix-nohorse (the gate, then the casts that can differ), SHARED: this machine = scotts-m4, direction down; saves [rainy], work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (container hm64-lab:arm64)  Tue 11:34
+  keeping the Mac awake: caffeinate -dims (pid 94584) until this script ends
+  free disk: 95 GB
+
+==> 1/5 lab files
+  [coord 11:34:33] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 95872)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 95875)
+  [coord 11:34:36] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 11:34:36] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  spot_jobs.py, gap_jobs.py, spot_campaign.py, gap_campaign.py, the plans -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9   container hm64-lab:arm64 (linux/arm64)
+
+==> 2/5 the saves, their dog-watch runs and beach savestates
+  save     fix-nohorse-lineup2-rainy-8e972d75   (in the lab, sha256 ok)
+           12 beach savestates, lines: results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/zz_lines.json
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/5 the gate: this machine on the recorded lines and casts (Tue 11:34)
+[GA gate, lines] 0 jobs, 0 already done, 0 to run
+[GA gate, casts] 12 jobs, 0 already done, 12 to run
+[GA gate, casts] 10/12  220.1 jobs/min  eta 0 min
+[GA gate, casts] 12/12  255.6 jobs/min  eta 0 min
+[gate] control casts at the recorded spot: 12 as recorded, 0 not
+[gate] PASSED
+
+==> 4/5 the casts that can differ (part A), sunny first
+
+  --- part A, fix-nohorse-lineup2-rainy-8e972d75 (Tue 11:34)
+spots-1 (2026-11-25: one dog line from other pier spots, labels of the representative)  part A: 218 casts in 152 jobs
+[GA] 152 jobs, 0 already done, 152 to run
+[GA] shared run: machine scotts-m4, order down, 152 jobs in 2 blocks; other machines: none seen yet
+[GA] block 2/2 (bottom up): 76 jobs
+[GA] block 2 done; 76 jobs here in 1 min (51.7 jobs/min)
+[GA] pool: 1 Mac(s), 38.0 jobs/min (scotts-m4 38.0) - 76 jobs left in this list: 2 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 76 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] block 1/2 (bottom up): 76 jobs
+[GA] block 1 done; 152 jobs here in 3 min (60.8 jobs/min)
+[GA] pool: 1 Mac(s), 61.0 jobs/min (scotts-m4 61.0) - 0 jobs left in this list: 0 min for the pool
+[GA] campaign so far: 1 of 1 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+[GA] every block is done (152 jobs run here this time)
+  part A, fix-nohorse-lineup2-rainy-8e972d75: 2 min
+
+==> 5/5 zips of this machine's part (the new casts, the gate's verdict, the log)
+  zip      /Users/thomaswollin/Documents/hm64/runs/hm64-gaps-fix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip
+
+------------------------------------------------------------------------------------------------
+ PIER ZONES OF fix-nohorse DONE ON THIS MACHINE   [rainy]   (2 min in all)
+------------------------------------------------------------------------------------------------
+    hm64-gaps-fix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip      0.0 MB
+    run-marzones-20261201-113433.log                                0.0 MB
+  folder: /Users/thomaswollin/Documents/hm64/runs/hm64-marzones-20261201-113433   (no ROM / saves / savestates inside)
+  [parts 11:37:39] 65 result files on GitHub (branch lab-parts-scotts-m4)
+  [parts 11:37:39] ended
+  [coord 11:38:01] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomaswollin/.ssh/hm64_github_ed25519)
+  /Users/thomaswollin/Documents/hm64/lab-data (branch lab-data, GitHub has a0b9705049b68a41145dab817827a30f75132a7b)
+
+==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + married-sunny/run-marzones-20261201-113433.log (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/dogspots/run-marzones-20261201-113433.log
+  + married-sunny/run-marzones-20261201-112533.log (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/dogspots/run-marzones-20261201-112533.log
+  + fix-nohorse-rainy/hm64-gaps-fix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/hm64-marzones-20261201-113433/hm64-gaps-fix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip
+  3 new or changed, 186 already up to date (7 of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)
+  result zips in runs/ that are not in the table (NOT uploaded; tell Claude if they should be): 125
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b02@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b03@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b04@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b05@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-summary.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-b04@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-b05@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-summary.zip
+    hm64-fullday-baby-crawl-horse-rainy-d90-summary.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b02@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b03@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b04@scotts-m4.zip
+
+==> lab data 4/5  README.md + MANIFEST.txt
+  509 files listed
+
+==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+ MANIFEST.txt                                       |   4 +-
+ ...ix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip | Bin 0 -> 22216 bytes
+ married-sunny/run-marzones-20261201-112533.log     |  36 ++++++++++++
+ married-sunny/run-marzones-20261201-113433.log     |  65 +++++++++++++++++++++
+ 4 files changed, 104 insertions(+), 1 deletion(-)
+  committed b79eff3 (0 MB of files)
+To github.com:Nillows/HM64-RNG-Manipulations.git
+ ! [rejected]        lab-data -> lab-data (fetch first)
+error: failed to push some refs to 'github.com:Nillows/HM64-RNG-Manipulations.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  another Mac pushed first: joining its upload and trying again
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomaswollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 1 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261201-114120 in /Users/thomaswollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 3 kept, 0 already the same on GitHub, 0 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomaswollin/Documents/hm64/lab-data (branch lab-data, GitHub has dc6d2d50917b95cb74712f0fe362642003852b40)
+
+==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + married-sunny/run-marzones-20261201-113433.log (0 MB)   <- /Users/thomaswollin/Documents/hm64/runs/dogspots/run-marzones-20261201-113433.log
+  1 new or changed, 188 already up to date (7 of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)
+  result zips in runs/ that are not in the table (NOT uploaded; tell Claude if they should be): 125
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b02@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b03@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b04@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-b05@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d140c90-summary.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-b04@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-b05@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-rainy-d170c120-summary.zip
+    hm64-fullday-baby-crawl-horse-rainy-d90-summary.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b02@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b03@scotts-m4.zip
+    hm64-fullday-baby-crawl-horse-sunny-d140c90-b04@scotts-m4.zip
+
+==> lab data 4/5  README.md + MANIFEST.txt
+  512 files listed
+
+==> lab data 5/5  commit and push to GitHub (branch lab-data only)
+ MANIFEST.txt                                       |   4 +-
+ ...ix-nohorse-lineup2-rainy-8e972d75@scotts-m4.zip | Bin 0 -> 22216 bytes
+ married-sunny/run-marzones-20261201-112533.log     |  36 +++++++
+ married-sunny/run-marzones-20261201-113433.log     | 113 +++++++++++++++++++++
+ 4 files changed, 152 insertions(+), 1 deletion(-)
+  committed 3b49652 (0 MB of files)
+To github.com:Nillows/HM64-RNG-Manipulations.git
+ ! [rejected]        lab-data -> lab-data (fetch first)
+error: failed to push some refs to 'github.com:Nillows/HM64-RNG-Manipulations.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+  another Mac pushed first: joining its upload and trying again
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/Users/thomaswollin/.ssh/hm64_github_ed25519)
+  another machine uploaded meanwhile: took its 1 commit(s) from GitHub (this machine's 1 commit(s) are kept as branch before-join-20261201-114443 in /Users/thomaswollin/Documents/hm64/lab-data)
+    this machine's new or changed files: 3 kept, 0 already the same on GitHub, 0 zip(s) with the same files inside as GitHub's (GitHub's kept), 0 log(s) longer here (this machine's kept), 0 log(s) longer on GitHub (GitHub's kept), 0 different on both sides (both kept)
+  /Users/thomaswollin/Documents/hm64/lab-data (branch lab-data, GitHub has e9f1848b14e674b7521ff0e827a2550b5de513f8)
+
+==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
