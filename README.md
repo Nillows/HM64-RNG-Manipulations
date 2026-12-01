@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.38
+# HM64 Power Nut Tool v32.39
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -28,7 +28,8 @@ page's header: they are found where they are explained (the problem page, and Ho
 (tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (tick <i>Rainy morning</i>; v32.18), each with
 Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
 since v32.37 <b>Married, horse</b>, sunny and rainy, and, sunny with the horse, a <b>walking</b> or a <b>crawling baby</b>;
-since v32.38, sunny, a <b>lying baby</b> with the horse (affection under 50, or 200 +) and a <b>walking baby without the horse</b>.
+since v32.38, sunny, a <b>lying baby</b> with the horse (affection under 50, or 200 +) and a <b>walking baby without the horse</b>;
+since v32.39 a <b>crawling baby without the horse</b>.
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -469,6 +470,7 @@ the lab stops sunny files at 80 s; the tools show where the cast data ends.
 | ☀ married + horse + lying baby, affection under 50 | 226 | 30,495 | dog-watch, casts to 80 s (bites to 140 s); the recording |
 | ☀ married + horse + lying baby, affection 200 + | 183 | 25,822 | the same |
 | ☀ married, no horse + walking baby | 106 | 14,999 | the same |
+| ☀ married, no horse + crawling baby (v32.39) | 230 | 29,578 | the same |
 
 Put any farm animals inside the night before (the lab's files have none outside): an animal out on the farm can come on
 screen and draw random numbers on the way. The hub's setup says so on every baby file.
@@ -485,7 +487,7 @@ in its needs list until its re-run is in:
 | ☀ horse | old join (2026-11-23) | casts-fix-horse (queued) |
 | ☀ married + horse | old join (2026-11-27) | casts-fix-horse: it draws the single horse file's numbers on every frame |
 | ☀ married + horse + walking / crawling baby | **corrected** (recorded 2026-11-28/29 with the fix) | – |
-| ☀ married + horse + lying baby (under 50, 200 +); ☀ married, no horse + walking baby | **corrected** (recorded 2026-11-29/30 with the fix) | – |
+| ☀ married + horse + lying baby (under 50, 200 +); ☀ married, no horse + walking / crawling baby | **corrected** (recorded 2026-11-29/30 with the fix) | – |
 | ☂ no horse | old join (2026-11-23) | casts-fix-nohorse (queued) |
 | ☂ horse | old join (2026-11-23) | casts-fix-horse (queued) |
 | ☂ married, no horse | old join (2026-11-25) | casts-fix-nohorse: the same numbers on every frame until its dog leaves the grid |
@@ -631,10 +633,10 @@ matches, including which cast moments grow leaves.
 
 **L1 across game files: two cubes.** Every game file that changes the random numbers before the pier needs tables of its
 own: the weather, the horse, and later a marriage and a baby. Horse × married × baby makes a cube with 8 corners, and the
-weather makes it two cubes: 16 game files in all (redrawn for v32.38). A corner with **B** but not **M** is a wife who left
+weather makes it two cubes: 16 game files in all (redrawn for v32.38 and v32.39). A corner with **B** but not **M** is a wife who left
 with the baby: the game places neither, so it draws like the single file and uses its tables. The baby corner stands for five
 babies (lying with affection under 50, 50–199 or 200 +, crawling, walking); its dots show which have tables (green ready,
-orange being collected, grey later): sunny with the horse all five, sunny without the horse the walking baby, rainy the lying
+orange being collected, grey later): sunny with the horse all five, sunny without the horse the walking and crawling babies, rainy the lying
 baby with affection 50–199 (it draws like the married file).
 Each corner shows its L1 (the most common dog line). Being married does not move it: on all four married files L1 is the
 single file's L1, every move of the dog and every leaf in the first 40 s, at the same moment and with the same share of the
@@ -806,7 +808,7 @@ horse 8 of 9, lying under 50 and 200 + 8 of 9, a lying baby with and without the
 of 8. The sparrow-door meetings are not tested on other timings yet. Where two lines do not meet, they are other tables, so
 those files get their own. Since v32.32 the hub has all of these boxes; the files whose tables are being collected (the
 babies, apart from the sunny walking and crawling baby with the horse that have pages since v32.37 and the sunny lying baby
-with the horse and walking baby without it since v32.38, and ranch open) say so. A tick box the lab found to draw nothing points at the file
+with the horse and walking baby without it since v32.38, the crawling baby without it since v32.39, and ranch open) say so. A tick box the lab found to draw nothing points at the file
 without it: wife left opens the single file's pages, a lying baby with affection 50–199 the married file's (married itself
 keeps pages of its own, made from a save whose dog lay 1.8 units away), and the season has no box.
 
@@ -969,7 +971,8 @@ dog in the same corner. Every wife stands still in the house until 8:00 and draw
 work, but only Karen was run. Married with the horse has pages since v32.37 (sunny and rainy), and so do, on a sunny
 morning with the horse, a walking baby (120 days or more; the lab's file is 150 days old) and a crawling baby (30–119 days;
 the lab's file: 60 days); since v32.38 also, sunny, the lying baby with the horse (under 30 days, affection under 50 or 200 +;
-the lab's files: 10 days old) and the walking baby without the horse; your wife and the baby must be at home. The other babies are being collected (tick them on the
+the lab's files: 10 days old) and the walking baby without the horse, since v32.39 the crawling baby without the horse; your
+wife and the baby must be at home. The other babies are being collected (tick them on the
 hub: their buttons stay grey until then). If your wife has left, tick **Wife left**: the game places neither wife nor baby in the
 morning, and the lab's traces of such files draw the same random numbers as the single file on every frame (9 route
 timings), so the hub opens the single pages (no dog-watch run of its own).
