@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 12:29 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 12:35 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-02 12:29 EST    (pool script 2026-11-27c)
 lab run going:   no
@@ -75,9 +75,9 @@ newest log: pool-work2.log   (last written 10:48)
     |   campaign zones-baby-crawl-nohorse-rain: finished on this machine
     | ==> nothing to do in the queue for this machine: looking again every 20 min  (Wed 10:48; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
 
-=== thomass-mac-mini    reported 2026-12-02 12:28 EST    (pool script 2026-11-28a)
+=== thomass-mac-mini    reported 2026-12-02 12:35 EST    (pool script 2026-12-01a)
 lab run going:   no
-work loop:       NOT running (this machine takes nothing new from the queue)
+work loop:       running (work topdown; pool script 2026-12-01a)
 role:            main Mac (or a machine with no main set)
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
@@ -117,12 +117,12 @@ pier-zone plan fix-horse: 2026-12-01 04:02 zones-fix-horse is on GitHub and in t
 pier-zone plan fix-nohorse: 2026-12-01 04:28 zones-fix-nohorse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
 pier-zone plan ranch-open: 2026-12-01 03:08 already on GitHub
-newest log: pool-work.log   (last written 11:02)
-    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
-    | ==> lab data 3/5  looking for results in /Users/thomwollin/Documents/hm64/runs and /Users/thomwollin/Downloads (table: built in + campaigns + campaigns + campaigns + camp
+newest log: pool-work.log   (last written 12:35)
     | ==> lab data 4/5  README.md + MANIFEST.txt
     | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
     | LAB DATA DONE. For Claude: branch lab-data of Nillows/HM64-RNG-Manipulations is at f5c7d66.
     |   campaign zones-baby-crawl-nohorse-rain: finished on this machine
     | ==> nothing to do in the queue for this machine: looking again every 20 min  (Wed 11:02; stop: touch /Users/thomwollin/Documents/hm64/pool/work.stop)
+    | ==> work (topdown) on Thomass-Mac-mini: the queue on GitHub   main Mac: none set (this is the main Mac, or nothing is fetched)   pool script 2026-12-01a
+    | ==> nothing to do in the queue for this machine: looking again every 5 min  (Wed 12:35; stop: touch /Users/thomwollin/Documents/hm64/pool/work.stop)
 
