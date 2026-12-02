@@ -1,0 +1,292 @@
+
+==> SHARED run: this Mac = desktop-4uutk80, direction middle (helper: cast blocks only, of the saves whose dog-watch is already here)
+
+==> GAME FILE baby-crawl-nohorse-rain, tables to 120 s: saves [rainy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:amd64-nd)  Wed 09:38
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  (no caffeinate on this machine: nothing keeps it awake)
+  free disk: 934 GB
+
+==> 1/7 lab files
+  [coord 09:38:11] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 3653)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-desktop-4uutk80; pid 3656)
+  [coord 09:38:14] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 09:38:14] machine desktop-4uutk80, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab
+  workers  14
+
+==> 2/7 the saves
+  save     baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569   <- /home/boot_camper/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-crawling-rainy-summer10-y2-native.SaveRAM
+    baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569.SaveRAM  sha256 5d5e656962e7  (bizhawk-saveram, checksum valid)
+      day      year 2 summer 10 (day of week 6), weather rain, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 45, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want rain     got rain
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  workers  14  (this Mac's benchmark: /home/boot_camper/Documents/hm64/pool/bench_3b4ab031b02d_16.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+  lab health test skipped (no Spring 9 save in /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab/data/saves)
+  baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569:
+  save 5d5e656962e7: summer 10 year 2, weather 2, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 7755], "wake": [213, 9720], "ready": [339, -92.0, 194.0, 10923]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Wed 09:38)
+  done before
+
+==> 5/7 [1: baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Wed 09:38)
+  done before
+  zip      /home/boot_camper/Documents/hm64/runs/hm64-dogwatch-baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569.zip
+
+==> 6/7 [1: baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569] dog after the cast: 3 windows (Wed 09:38)
+
+==> baby-crawl-nohorse-rain-rainy-d170c120: casts to 120 s, everything to 170 s after READY, blocks 4-5  (Wed 09:38)
+  lines: done before
+lines followed to 10198 VIs (170 s) after READY; 114 heavy lines (90.1% of the route weight), 150 others; 329039 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines (114):  75596 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines (150):  62651 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines (114):  58420 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines (150):  40642 casts
+  block  4: casts  80.2-120.3 s after READY, heavy lines (114):  53043 casts  (19589 done)
+  block  5: casts  80.2-120.3 s after READY, other lines (150):  38687 casts  (15161 done)
+
+==> baby-crawl-nohorse-rain-rainy-d170c120 block 5 of 5  (done before: only telling the other Macs)  (Wed 09:38)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..7198 VIs after READY on the other lines (150), 38687 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 5] 2279 jobs, 690 already done, 1589 to run
+[FD block 5] shared run: machine desktop-4uutk80, order middle, 2279 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] every block is done (0 jobs run here this time)
+  block 5 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 80.2 – 120.3 · heavy | 114 | 53043 | 19589 | 0 | 18938 / 0 / 651 | 19589 / 0 / 0 | 4.7 | 1305 (6.7%) |
+| 5 | 80.2 – 120.3 · other | 150 | 38687 | 15161 | 0 | 14491 / 0 / 670 | 15161 / 0 / 0 | 4.6 | 527 (3.5%) |
+
+  this Mac's part of block 5: /home/boot_camper/Documents/hm64/runs/hm64-fullday-baby-crawl-nohorse-rain-rainy-d170c120-b05@desktop-4uutk80.zip
+
+==> baby-crawl-nohorse-rain-rainy-d170c120 block 4 of 5  (done before: only telling the other Macs)  (Wed 09:39)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..7198 VIs after READY on the heavy lines (114), 53043 casts, each held to 10198 VIs after READY (and to its 2nd bite)
+[FD block 4] 3111 jobs, 1197 already done, 1914 to run
+[FD block 4] shared run: machine desktop-4uutk80, order middle, 3111 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] every block is done (0 jobs run here this time)
+  block 4 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 80.2 – 120.3 · heavy | 114 | 53043 | 19589 | 0 | 18938 / 0 / 651 | 19589 / 0 / 0 | 4.7 | 1305 (6.7%) |
+| 5 | 80.2 – 120.3 · other | 150 | 38687 | 15161 | 0 | 14491 / 0 / 670 | 15161 / 0 / 0 | 4.6 | 527 (3.5%) |
+
+  this Mac's part of block 4: /home/boot_camper/Documents/hm64/runs/hm64-fullday-baby-crawl-nohorse-rain-rainy-d170c120-b04@desktop-4uutk80.zip
+
+==> baby-crawl-nohorse-rain-rainy-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-5  (Wed 09:39)
+  lines: done before
+lines followed to 8398 VIs (140 s) after READY; 114 heavy lines (90.1% of the route weight), 150 others; 259478 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines (114):  75596 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines (150):  62651 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines (114):  58420 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines (150):  40642 casts  (3089 done)
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 63):  13038 casts  (5712 done)
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 55):   9131 casts  (3589 done)
+
+==> baby-crawl-nohorse-rain-rainy-d140c90 block 5 of 5  (done before: only telling the other Macs)  (Wed 09:39)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 5: casts 4800..5398 VIs after READY on the other lines (55), 9131 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 5] 415 jobs, 162 already done, 253 to run
+[FD block 5] shared run: machine desktop-4uutk80, order middle, 415 jobs in 47 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 5] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 5] every block is done (0 jobs run here this time)
+  block 5 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 40.1 – 80.2 · other | 150 | 40642 | 3089 | 0 | 3026 / 0 / 63 | 3089 / 0 / 0 | 5.1 | 78 (2.5%) |
+| 4 | 80.2 – 90.3 · heavy | 63 | 13038 | 5712 | 0 | 5712 / 0 / 0 | 5712 / 0 / 0 | 3.7 | 227 (4.0%) |
+| 5 | 80.2 – 90.3 · other | 55 | 9131 | 3589 | 0 | 3589 / 0 / 0 | 3589 / 0 / 0 | 3.2 | 108 (3.0%) |
+
+  this Mac's part of block 5: /home/boot_camper/Documents/hm64/runs/hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90-b05@desktop-4uutk80.zip
+
+==> baby-crawl-nohorse-rain-rainy-d140c90 block 4 of 5  (done before: only telling the other Macs)  (Wed 09:39)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 4: casts 4800..5398 VIs after READY on the heavy lines (63), 13038 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 4] 579 jobs, 252 already done, 327 to run
+[FD block 4] shared run: machine desktop-4uutk80, order middle, 579 jobs in 49 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 4] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] every block is done (0 jobs run here this time)
+  block 4 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 40.1 – 80.2 · other | 150 | 40642 | 3089 | 0 | 3026 / 0 / 63 | 3089 / 0 / 0 | 5.1 | 78 (2.5%) |
+| 4 | 80.2 – 90.3 · heavy | 63 | 13038 | 5712 | 0 | 5712 / 0 / 0 | 5712 / 0 / 0 | 3.7 | 227 (4.0%) |
+| 5 | 80.2 – 90.3 · other | 55 | 9131 | 3589 | 0 | 3589 / 0 / 0 | 3589 / 0 / 0 | 3.2 | 108 (3.0%) |
+
+  this Mac's part of block 4: /home/boot_camper/Documents/hm64/runs/hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90-b04@desktop-4uutk80.zip
+
+==> baby-crawl-nohorse-rain-rainy-d140c90 block 3 of 5  (Wed 09:40)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (150), 40642 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 2284 jobs, 152 already done, 2132 to run
+[FD block 3] shared run: machine desktop-4uutk80, order middle, 2284 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 40.1 – 80.2 · other | 150 | 40642 | 3089 | 0 | 3026 / 0 / 63 | 3089 / 0 / 0 | 5.1 | 78 (2.5%) |
+| 4 | 80.2 – 90.3 · heavy | 63 | 13038 | 5712 | 0 | 5712 / 0 / 0 | 5712 / 0 / 0 | 3.7 | 227 (4.0%) |
+| 5 | 80.2 – 90.3 · other | 55 | 9131 | 3589 | 0 | 3589 / 0 / 0 | 3589 / 0 / 0 | 3.2 | 108 (3.0%) |
+
+  this Mac's part of block 3: /home/boot_camper/Documents/hm64/runs/hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90-b03@desktop-4uutk80.zip
+
+==> baby-crawl-nohorse-rain-rainy-d140c90 block 2 of 5  (Wed 09:40)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (114), 58420 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 2888 jobs, 0 already done, 2888 to run
+[FD block 2] shared run: machine desktop-4uutk80, order middle, 2888 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 58420 | 0 | 0 | | | | |
+| 3 | 40.1 – 80.2 · other | 150 | 40642 | 3089 | 0 | 3026 / 0 / 63 | 3089 / 0 / 0 | 5.1 | 78 (2.5%) |
+| 4 | 80.2 – 90.3 · heavy | 63 | 13038 | 5712 | 0 | 5712 / 0 / 0 | 5712 / 0 / 0 | 3.7 | 227 (4.0%) |
+| 5 | 80.2 – 90.3 · other | 55 | 9131 | 3589 | 0 | 3589 / 0 / 0 | 3589 / 0 / 0 | 3.2 | 108 (3.0%) |
+
+
+==> baby-crawl-nohorse-rain-rainy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Wed 09:40)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch/baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569  save /work/data/saves_dogspots/baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569.SaveRAM  workers 14  dog at [-198.51, 223.49]
+  followed to 5398 VIs after READY
+[FD1 lines] 264 jobs, 0 already done, 264 to run
+[FD1 lines] 5/264  61.4 jobs/min  eta 4 min
+[FD1 lines] 10/264  120.5 jobs/min  eta 2 min
+[FD1 lines] 15/264  105.8 jobs/min  eta 2 min
+[FD1 lines] 20/264  137.7 jobs/min  eta 2 min
+[FD1 lines] 25/264  168.9 jobs/min  eta 1 min
+[FD1 lines] 30/264  149.1 jobs/min  eta 2 min
+[FD1 lines] 35/264  171.4 jobs/min  eta 1 min
+[FD1 lines] 40/264  192.8 jobs/min  eta 1 min
+[FD1 lines] 45/264  176.5 jobs/min  eta 1 min
+[FD1 lines] 50/264  193.7 jobs/min  eta 1 min
+[FD1 lines] 55/264  210.8 jobs/min  eta 1 min
+[FD1 lines] 60/264  193.1 jobs/min  eta 1 min
+[FD1 lines] 65/264  206.7 jobs/min  eta 1 min
+[FD1 lines] 70/264  218.2 jobs/min  eta 1 min
+[FD1 lines] 75/264  202.8 jobs/min  eta 1 min
+[FD1 lines] 80/264  214.0 jobs/min  eta 1 min
+[FD1 lines] 85/264  197.1 jobs/min  eta 1 min
+[FD1 lines] 90/264  205.5 jobs/min  eta 1 min
+[FD1 lines] 95/264  213.3 jobs/min  eta 1 min
+[FD1 lines] 100/264  205.2 jobs/min  eta 1 min
+[FD1 lines] 105/264  212.8 jobs/min  eta 1 min
+[FD1 lines] 110/264  219.3 jobs/min  eta 1 min
+[FD1 lines] 115/264  211.8 jobs/min  eta 1 min
+[FD1 lines] 120/264  218.3 jobs/min  eta 1 min
+[FD1 lines] 125/264  224.1 jobs/min  eta 1 min
+[FD1 lines] 130/264  217.0 jobs/min  eta 1 min
+[FD1 lines] 135/264  222.9 jobs/min  eta 1 min
+[FD1 lines] 140/264  228.7 jobs/min  eta 1 min
+[FD1 lines] 145/264  221.2 jobs/min  eta 1 min
+[FD1 lines] 150/264  225.4 jobs/min  eta 1 min
+[FD1 lines] 155/264  219.1 jobs/min  eta 0 min
+[FD1 lines] 160/264  224.0 jobs/min  eta 0 min
+[FD1 lines] 165/264  229.0 jobs/min  eta 0 min
+[FD1 lines] 170/264  220.6 jobs/min  eta 0 min
+[FD1 lines] 175/264  224.7 jobs/min  eta 0 min
+[FD1 lines] 180/264  229.3 jobs/min  eta 0 min
+[FD1 lines] 185/264  223.9 jobs/min  eta 0 min
+[FD1 lines] 190/264  227.4 jobs/min  eta 0 min
+[FD1 lines] 195/264  231.1 jobs/min  eta 0 min
+[FD1 lines] 200/264  226.1 jobs/min  eta 0 min
+[FD1 lines] 205/264  230.2 jobs/min  eta 0 min
+[FD1 lines] 210/264  232.8 jobs/min  eta 0 min
+[FD1 lines] 215/264  228.7 jobs/min  eta 0 min
+[FD1 lines] 220/264  232.5 jobs/min  eta 0 min
+[FD1 lines] 225/264  228.6 jobs/min  eta 0 min
+[FD1 lines] 230/264  229.0 jobs/min  eta 0 min
+[FD1 lines] 235/264  232.5 jobs/min  eta 0 min
+[FD1 lines] 240/264  227.2 jobs/min  eta 0 min
+[FD1 lines] 245/264  230.0 jobs/min  eta 0 min
+[FD1 lines] 250/264  233.7 jobs/min  eta 0 min
+[FD1 lines] 255/264  229.2 jobs/min  eta 0 min
+[FD1 lines] 260/264  232.7 jobs/min  eta 0 min
+[FD1 lines] 264/264  235.7 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 17 lines (kept): [('0e404d6b', [-234.3, 220.7]), ('21c9bce5', [-249.3, 220.7]), ('3a844bcf', [-238.3, 220.7]), ('52462e51', [-239.3, 220.7]), ('58874b9c', [-231.8, 220.7]), ('64dea953', [-238.3, 220.7])]
+[FD1] 264 of 264 lines ran as planned; hashes against the dog-watch run: 262680 equal, 0 different; ended: [('limit', 5398)]
+lines followed to 5398 VIs (90 s) after READY; 114 heavy lines (90.1% of the route weight), 150 others; 138247 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines (114):  75596 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines (150):  62651 casts
+
+==> baby-crawl-nohorse-rain-rainy-d90 block 1 of 1  (Wed 09:42)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (150), 62651 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 5322 jobs, 0 already done, 5322 to run
+[FD block 1] shared run: machine desktop-4uutk80, order middle, 5322 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | 62651 | 0 | 0 | | | | |
+
+
+==> baby-crawl-nohorse-rain-rainy-d90 block 0 of 1  (Wed 09:42)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (114), 75596 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 4840 jobs, 0 already done, 4840 to run
+[FD block 0] shared run: machine desktop-4uutk80, order middle, 4840 jobs in 50 blocks; other machines: scotts-m4, thomass-mac-mini
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 75596 | 0 | 0 | | | | |
+| 1 | | | 62651 | 0 | 0 | | | | |
+
+
+==> 7/7 [1: baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569] the zips to send
+  baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569 done: its zips are in /home/boot_camper/Documents/hm64/runs/hm64-baby-crawl-nohorse-rain120-20261202-093811
+
+------------------------------------------------------------------------------------------------
+ GAME FILE baby-crawl-nohorse-rain: DOG LINES AND CASTS DONE ON THIS MACHINE   [rainy ]   (4 min in all)
+------------------------------------------------------------------------------------------------
+  baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569:
+    # Dog-watch report: baby-crawl-nohorse-rain-lineup2-rainy-5d5e6569
+    
+    264 dog lines with traces (40 s after READY), 2704 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 100% of the time
+    - visible changes per minute: 63; changes lasting >= 12 VI: 85%
+    - facing on screen (share of the wait): SW 29%, NE 17%, SE 15%, E 11%, W 10%, NW 10%, N 9%; animations readable (dog faces S / N / NE / E / SE): 52%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+
+  send these (no ROM / saves / savestates inside):
+    hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90@desktop-4uutk80.zip   12.5 MB
+    hm64-fullday-baby-crawl-nohorse-rain-rainy-d170c120@desktop-4uutk80.zip   17.3 MB
+    hm64-fullday-baby-crawl-nohorse-rain-rainy-d90@desktop-4uutk80.zip    7.1 MB
+    run-baby-crawl-nohorse-rain120-20261202-093811.log              0.0 MB
+  folder: /home/boot_camper/Documents/hm64/runs/hm64-baby-crawl-nohorse-rain120-20261202-093811
+  [parts 09:43:04] 11 result files on GitHub (branch lab-parts-desktop-4uutk80)
+  [parts 09:43:04] ended
+  [coord 09:43:21] ended
+
+==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+  no lab run is going
+
+==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+  push access: the release SSH key (/home/boot_camper/.ssh/hm64_github_ed25519)
+  pulled 20 commit(s) from GitHub
+  /home/boot_camper/Documents/hm64/lab-data (branch lab-data, GitHub has b998574e0624575e1a2902f033dec91bd2cd3b2c)
+
+==> lab data 3/5  looking for results in /home/boot_camper/Documents/hm64/runs and /home/boot_camper/Downloads (table: built in + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns + campaigns; newest copy of each file)
+  + baby-crawl-nohorse-rain-rainy/hm64-fullday-baby-crawl-nohorse-rain-rainy-d90@desktop-4uutk80.zip (7 MB)   <- /home/boot_camper/Documents/hm64/runs/hm64-baby-crawl-nohorse-rain120-20261202-093811/hm64-fullday-baby-crawl-nohorse-rain-rainy-d90@desktop-4uutk80.zip
+  + baby-crawl-nohorse-rain-rainy/hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90@desktop-4uutk80.zip (12 MB)   <- /home/boot_camper/Documents/hm64/runs/hm64-baby-crawl-nohorse-rain120-20261202-093811/hm64-fullday-baby-crawl-nohorse-rain-rainy-d140c90@desktop-4uutk80.zip
+  + baby-crawl-nohorse-rain-rainy/hm64-fullday-baby-crawl-nohorse-rain-rainy-d170c120@desktop-4uutk80.zip (17 MB)   <- /home/boot_camper/Documents/hm64/runs/hm64-baby-crawl-nohorse-rain120-20261202-093811/hm64-fullday-baby-crawl-nohorse-rain-rainy-d170c120@desktop-4uutk80.zip
