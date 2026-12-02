@@ -10,7 +10,8 @@ alternating sides (order "middle"), and stops when every block is done by somebo
 A host-side script (tools/hm64_coord_sync.sh) copies these files to and from a git branch and writes <dir>/.sync_ok
 (the time of its last successful round). Without that script the folder is simply local: one machine, same results.
 Two machines that claim the same block at the same moment: the smaller machine name keeps it, the other drops it.
-A claim whose machine has shown no sign of life for HM64_COORD_STALE_MIN minutes (default 90) may be taken over.
+A claim whose machine has shown no sign of life for HM64_COORD_STALE_MIN minutes (default 30; 90 before 2026-12-01:
+a working machine writes a heartbeat at least every 4 min) may be taken over.
 Running a block twice is harmless (the lab is deterministic; results are keyed by job tag).
 """
 import hashlib
@@ -31,7 +32,7 @@ class Coord:
         self.me, self.order, self.nb_want = machine, order, max(1, int(nblocks))
         self.mine = self.dir / f"{machine}.claims"
         self.now, self.sleep = now, sleep
-        self.stale = 60 * float(os.environ.get("HM64_COORD_STALE_MIN", "90") or 90)
+        self.stale = 60 * float(os.environ.get("HM64_COORD_STALE_MIN", "30") or 30)
         self.wait_sync = float(os.environ.get("HM64_COORD_SYNC_WAIT_S", "180") or 180)
         self.sig = None
         self.blocks = []

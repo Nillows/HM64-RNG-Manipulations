@@ -11,7 +11,7 @@
 # Each machine uploads its own part: runs/hm64-gaps-<label>@<machine>.zip (and, every 30 min while running, its result
 # files to branch lab-parts-<machine>). Ctrl-C any time; the same command continues where it stopped.
 # Env: HM64_RUN_ROOT, HM64_SPOTS_ONLY=sunny|rainy, HM64_SPOTS_WAIT=0, HM64_SPOTS_NO_UPLOAD=1, HM64_GAP_PARTS (A; none = gate only),
-# M64H_RECYCLE; test knobs (sandbox only): HM64_SPOTS_PRESET, HM64_GAP_MAX_JOBS, HM64_SPOTS_MIN_GB.
+# M64H_RECYCLE, HM64_FILE_BG=0 (upload in the foreground, as before 2026-12-01); test knobs (sandbox only): HM64_SPOTS_PRESET, HM64_GAP_MAX_JOBS, HM64_SPOTS_MIN_GB.
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
@@ -260,6 +260,14 @@ echo "  folder: $SEND   (no ROM / saves / savestates inside)"
 rmdir "$LOCK" 2>/dev/null || true
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
+if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ] && [ "${HM64_FILE_BG:-1}" = 1 ] && [ -f "$HERE/tools/hm64_after.sh" ]; then
+  # 2026-12-01: the upload in the background (tools/hm64_after.sh, from a copy of this folder); the next campaign starts now
+  BG="$HM64_DIR/pool/bg/zones-@NAME@-$STAMP"; mkdir -p "$BG/camp"
+  ( cd "$HERE" && tar cf - . ) | ( cd "$BG/camp" && tar xf - ) || die "could not copy $HERE to $BG/camp"
+  nohup bash "$BG/camp/tools/hm64_after.sh" "$BG" "$LAB" "$HM64_DIR" zones "$NAMES" > "$BG/after.log" 2>&1 < /dev/null &
+  echo "  upload to lab-data going on in the background (pid $!, log $BG/after.log; the pulse shows it)"
+  exit 0
+fi
 if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ]; then
   T="$HM64_DIR/tools"; mkdir -p "$T"
   NEW=$(grep -m1 '^LABDATA_REV=' "$HERE/tools/hm64_labdata.sh" 2>/dev/null | cut -d'"' -f2 || true)

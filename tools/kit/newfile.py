@@ -1,4 +1,4 @@
-"""HM64 lab pool: make the cast campaign of a NEW GAME FILE from its save(s) and put it in the queue (kit 2026-11-27).
+"""HM64 lab pool: make the cast campaign of a NEW GAME FILE from its save(s) and put it in the queue (kit 2026-11-27; 2026-12-01: helpers start after phase 1).
 
   bash hm64_pool.sh newfile NAME [--sunny SAVE] [--rainy SAVE] [--no-push]
   (= python3 -I kit/newfile.py --pool .../hm64_pool.sh --hm64 ~/Documents/hm64 NAME ...)      main Mac only
@@ -104,12 +104,14 @@ fj = {"name": name, "tag": tag, "prefix": prefix, "made": time.strftime("%Y-%m-%
                        "wife": WIVES.get(i["wife"], i["wife"]) if i["married"] else None, "baby": i["baby"],
                        "baby_age": i["baby_age"] if i["baby"] else None, "notes": i["notes"]} for slot, i in saves.items()}}
 json.dump(fj, open(os.path.join(out, "file.json"), "w"), indent=1)
-needs = [x for l in labels.values() for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")]
+# 2026-12-01: a helper needs only the phase-1 files (results/dogwatch-p1/<label>, made by the main Mac right after phase 1)
+# and the beach savestates; both as soon as phase 1 is done
+needs = [x for l in labels.values() for x in (f"results/dogwatch-p1/{l}", f"states/dogwatch/{l}/b")]
 cj = {"name": camp, "version": time.strftime("%Y-%m-%d") + "a",
       "title": f"Game file {name} ({' + '.join(saves)}): dog-watch on the main Mac, casts to 120 s shared; then zones-{name} is made by itself",
       "image": json.load(open(os.path.join(KIT, "image.json"))), "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
       "base_sha256": "", "saves": [], "needs": needs,
-      "needs_when": {x: f"results/dogwatch/{l}/.done_phase3" for l in labels.values() for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")},
+      "needs_when": {x: f"results/dogwatch-p1/{l}/.done_phase1" for l in labels.values() for x in (f"results/dogwatch-p1/{l}", f"states/dogwatch/{l}/b")},
       "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord", "runner": "run_hm64_file.sh",
       "presets": {"preset": "dogwatch", "windows": WINDOWS, "kit": "fullday-2", "blocks_per_list": 50, "windows_sunny": WINDOWS_SUNNY}}
 json.dump(cj, open(os.path.join(out, "campaign.json"), "w"), indent=1)

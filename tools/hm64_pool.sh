@@ -61,8 +61,21 @@
 #   pass. So the helpers find the cast blocks of every queued campaign as soon as its dog-watch is done, instead of
 #   waiting for this Mac to finish the casts of the campaign before. HM64_POOL_DW_FIRST=0 turns it off. Helpers: no change.
 #
+# 2026-12-01a: maintenance after the first full round of the rolling worker (Claude's audit of the lab-coord claims):
+#   - the work loop hands over to a newer pool script on GitHub between passes (no restart of the machines needed for
+#     script changes any more; HM64_POOL_NO_SELFUPDATE=1 turns it off) and restarts its pulse with it
+#   - waiting and idle machines look again every 5 min (was 20; HM64_POOL_WORK_WAIT_MIN); a helper runs a campaign only
+#     when the main Mac has finished at least one of the things it needs (campaign.json needs_when) - no runner start-up
+#     (lab checks, reference routes) every pass just to hear that it must wait
+#   - dog-watch first now in two steps on the main Mac: phase 1 of every queued file first (5-10 min each; the helpers
+#     cast from it), then phase 3 of each (runners that know HM64_FILE_DOGWATCH_ONLY=p1, kit 2026-12-01)
+#   - the runners' upload to lab-data and the Nut-check plan run in the background (pool/bg/<campaign>-<time>/); the work
+#     loop starts such a job again when a reboot or a closed session cut it (3 tries), and drops finished ones after 14 days
+#   - the pulse finds the work loop with ps (pgrep left out the work loop on the main Mac: a false "NOT running") and
+#     shows the background jobs and the work loop's own script version
+#
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-11-28a"
+POOL_REV="2026-12-01a"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -323,25 +336,70 @@ run_campaign() {
   exec bash "$f" "$order" $workers </dev/null
 }
 dw_first_pass() {   # dw_first_pass PASS ORDER CAMPAIGN...: the main Mac's dog-watch-only runs before its normal pass (2026-11-28a)
-  local pass=$1 order=$2 c v r log rc; shift 2
-  for c in "$@"; do
-    [ ! -f "$POOL/work.stop" ] || break
-    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
-    [ ! -f "$POOL/dw-done/$c@$v" ] || continue
-    r=$(jget "$POOL/campaigns/$c/campaign.json" runner)
-    [ -n "$r" ] && grep -q 'HM64_FILE_DOGWATCH_ONLY' "$POOL/campaigns/$c/$r" 2>/dev/null || continue
-    say "dog-watch-first pass $pass: campaign $c ($v) - its dog-watch only, so the helpers can cast it"
-    log="$POOL/work-$c.dw.log"
-    HM64_FILE_DOGWATCH_ONLY=1 ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" "$order" </dev/null 2>&1 | tee "$log"
-    rc=${PIPESTATUS[0]}
-    if [ "$rc" = 0 ]; then
-      mkdir -p "$POOL/dw-done"; date '+%Y-%m-%d %H:%M' > "$POOL/dw-done/$c@$v"; echo "  dog-watch of $c done on this Mac: the helpers can take its cast blocks"
-    else
-      echo "  the dog-watch-only run of $c stopped (exit $rc; log $log): its normal pass runs it again"
-      cp "$log" "$POOL/work-$c.dw.failed-$(date +%H%M%S).log" 2>/dev/null || true
-    fi
+  # 2026-12-01a: first phase 1 of every queued file (runners that know HM64_FILE_DOGWATCH_ONLY=p1), then phase 3 of each
+  local pass=$1 order=$2 c v r log rc mode mk; shift 2
+  for mode in p1 1; do
+    for c in "$@"; do
+      [ ! -f "$POOL/work.stop" ] || break 2
+      v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+      [ ! -f "$POOL/dw-done/$c@$v" ] || continue
+      r=$(jget "$POOL/campaigns/$c/campaign.json" runner)
+      [ -n "$r" ] && grep -q 'HM64_FILE_DOGWATCH_ONLY' "$POOL/campaigns/$c/$r" 2>/dev/null || continue
+      mk="$c@$v"; log="$POOL/work-$c.dw.log"
+      if [ "$mode" = p1 ]; then
+        grep -q '0|1|p1' "$POOL/campaigns/$c/$r" 2>/dev/null || continue
+        mk="$c@$v.p1"; log="$POOL/work-$c.p1.log"
+        [ ! -f "$POOL/dw-done/$mk" ] || continue
+        say "dog-watch-first pass $pass: campaign $c ($v) - phase 1 of its dog-watch, so the helpers can cast it"
+      else
+        say "dog-watch-first pass $pass: campaign $c ($v) - the rest of its dog-watch (phase 3)"
+      fi
+      HM64_FILE_DOGWATCH_ONLY=$mode ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" "$order" </dev/null 2>&1 | tee "$log"
+      rc=${PIPESTATUS[0]}
+      if [ "$rc" = 0 ]; then
+        mkdir -p "$POOL/dw-done"; date '+%Y-%m-%d %H:%M' > "$POOL/dw-done/$mk"
+        if [ "$mode" = p1 ]; then echo "  phase 1 of $c done on this Mac: the helpers can take its cast blocks"; else echo "  dog-watch of $c done on this Mac"; fi
+      else
+        echo "  the dog-watch-only run ($mode) of $c stopped (exit $rc; log $log): its normal pass runs it again"
+        cp "$log" "$POOL/work-$c.dw.failed-$(date +%H%M%S).log" 2>/dev/null || true
+      fi
+    done
   done
   return 0
+}
+need_ready() {   # need_ready CAMPAIGN (a helper, after the pull): 0 = no needs_when, or at least one of them is here
+  python3 -I -c 'import json, os, sys
+w = json.load(open(sys.argv[1])).get("needs_when") or {}
+sys.exit(0 if not w or any(os.path.exists(os.path.join(sys.argv[2], v)) for v in w.values()) else 1)' "$POOL/campaigns/$1/campaign.json" "$LAB" 2>/dev/null
+}
+bg_check() {     # the background after-run jobs (2026-12-01a): start again what a reboot or a closed session cut (3 tries); drop old ones
+  local d st p n
+  for d in "$POOL"/bg/*; do
+    [ -f "$d/status" ] && [ -f "$d/camp/tools/hm64_after.sh" ] || continue
+    st=$(head -n 1 "$d/status" 2>/dev/null)
+    case "$st" in done*) [ -z "$(find "$d/status" -mtime +14 2>/dev/null)" ] || rm -rf "$d"; continue ;; esac
+    p=$(cat "$d/pid" 2>/dev/null || true)
+    if [ -n "$p" ] && ps -p "$p" -o command= 2>/dev/null | grep -q 'hm64_after.sh'; then continue; fi
+    n=$(cat "$d/tries" 2>/dev/null || echo 0)
+    [ "$n" -lt 3 ] || continue
+    if [ ! -f "$d/args" ]; then echo "  after-run job $(basename "$d"): cut before it wrote its arguments - see $d/after.log"; echo 3 > "$d/tries"; continue; fi
+    echo $((n + 1)) > "$d/tries"
+    echo "  after-run job $(basename "$d") ($st): started again (try $((n + 1)) of 3)"
+    nohup bash "$d/camp/tools/hm64_after.sh" "$d" "$(sed -n 1p "$d/args")" "$(sed -n 2p "$d/args")" "$(sed -n 3p "$d/args")" "$(sed -n 4p "$d/args")" >> "$d/after.log" 2>&1 < /dev/null &
+  done
+  return 0
+}
+self_update() {  # self_update ORDER CAMPAIGN...: between passes, a newer pool script on GitHub takes over this work loop (2026-12-01a)
+  local f="$POOL/campaigns/tools/hm64_pool.sh" s
+  [ "${HM64_POOL_NO_SELFUPDATE:-0}" != 1 ] && [ -f "$f" ] || return 0
+  s=$(grep -m1 '^POOL_REV=' "$f" | cut -d'"' -f2 || true)
+  [ -n "$s" ] && [[ "$s" > "$POOL_REV" ]] || return 0
+  if ! bash -n "$f" 2>/dev/null; then echo "  (GitHub's pool script $s does not parse here: this loop stays on $POOL_REV)"; return 0; fi
+  say "GitHub has a newer pool script ($s): this work loop goes on with it  ($(date '+%a %H:%M'))"
+  cp "$f" "$POOL/.hm64_pool_work.sh.new" && mv "$POOL/.hm64_pool_work.sh.new" "$POOL/.hm64_pool_work.sh" || return 0
+  HM64_POOL_CAF_PID=${CAF:-}; HM64_POOL_WIN_PID=${WIN:-}; HM64_POOL_WORKCOPY=1; export HM64_POOL_CAF_PID HM64_POOL_WIN_PID HM64_POOL_WORKCOPY
+  gunlock; trap - EXIT
+  exec bash "$POOL/.hm64_pool_work.sh" work "$@" </dev/null
 }
 need_when() { python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("needs_when",{}).get(sys.argv[2],""))' "$1" "$2" 2>/dev/null || true; }
 work_loop() {
@@ -350,10 +408,12 @@ work_loop() {
   shift
   explicit="$*"
   main=""; if [ -f "$POOL/main.txt" ]; then main=$(head -n 1 "$POOL/main.txt"); fi
-  hours=${HM64_POOL_WORK_HOURS:-240}; every=${HM64_POOL_WORK_WAIT_MIN:-20}
-  if command -v caffeinate >/dev/null 2>&1; then caffeinate -ims -w $$ & CAF=$!
+  hours=${HM64_POOL_WORK_HOURS:-240}; every=${HM64_POOL_WORK_WAIT_MIN:-5}
+  if [ -n "${HM64_POOL_CAF_PID:-}" ] && kill -0 "$HM64_POOL_CAF_PID" 2>/dev/null; then CAF=$HM64_POOL_CAF_PID       # handed over by self_update
+  elif [ -n "${HM64_POOL_WIN_PID:-}" ] && kill -0 "$HM64_POOL_WIN_PID" 2>/dev/null; then WIN=$HM64_POOL_WIN_PID
+  elif command -v caffeinate >/dev/null 2>&1; then caffeinate -ims -w $$ & CAF=$!
   elif grep -qi microsoft /proc/version 2>/dev/null && [ -x "$WPS" ]; then "$WPS" -NoProfile -NonInteractive -EncodedCommand QQBkAGQALQBUAHkAcABlACAALQBOAGEAbQBlAHMAcABhAGMAZQAgAEgATQAgAC0ATgBhAG0AZQAgAEEAdwBhAGsAZQAgAC0ATQBlAG0AYgBlAHIARABlAGYAaQBuAGkAdABpAG8AbgAgACcAWwBEAGwAbABJAG0AcABvAHIAdAAoACIAawBlAHIAbgBlAGwAMwAyAC4AZABsAGwAIgApAF0AIABwAHUAYgBsAGkAYwAgAHMAdABhAHQAaQBjACAAZQB4AHQAZQByAG4AIAB1AGkAbgB0ACAAUwBlAHQAVABoAHIAZQBhAGQARQB4AGUAYwB1AHQAaQBvAG4AUwB0AGEAdABlACgAdQBpAG4AdAAgAGYAKQA7ACcAOwAgAFsAdgBvAGkAZABdAFsASABNAC4AQQB3AGEAawBlAF0AOgA6AFMAZQB0AFQAaAByAGUAYQBkAEUAeABlAGMAdQB0AGkAbwBuAFMAdABhAHQAZQAoAFsAdQBpAG4AdAAzADIAXQAyADEANAA3ADQAOAAzADYANAA5ACkAOwAgAHcAaABpAGwAZQAgACgAJAB0AHIAdQBlACkAIAB7ACAAUwB0AGEAcgB0AC0AUwBsAGUAZQBwACAALQBTAGUAYwBvAG4AZABzACAANgAwACAAfQA= </dev/null >/dev/null 2>&1 & WIN=$!; fi
-  mkdir -p "$POOL/work-done"; rm -f "$POOL/work.stop"; : > "$POOL/.work_tries"
+  mkdir -p "$POOL/work-done"; rm -f "$POOL/work.stop"; [ -n "${HM64_POOL_CAF_PID:-}${HM64_POOL_WIN_PID:-}" ] || : > "$POOL/.work_tries"
   pulse_start || true
   say "work ($order) on $(scutil --get LocalHostName 2>/dev/null || hostname -s): ${explicit:-the queue on GitHub}   main Mac: ${main:-none set (this is the main Mac, or nothing is fetched)}   pool script $POOL_REV"
   t0=$(date +%s); pass=0
@@ -361,6 +421,8 @@ work_loop() {
     if [ -f "$POOL/work.stop" ]; then say "work.stop found: stopping"; break; fi
     if [ $(( ($(date +%s) - t0) / 3600 )) -ge "$hours" ]; then say "$hours h are over: stopping"; break; fi
     camp_clone
+    self_update "$order" $explicit
+    bg_check
     camps=$explicit
     if [ -z "$camps" ] && [ -f "$POOL/campaigns/tools/queue.txt" ]; then camps=$(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" | tr '\n' ' '); fi
     todo=""
@@ -383,7 +445,10 @@ work_loop() {
       [ ! -f "$POOL/work.stop" ] || break
       v=$(jget "$POOL/campaigns/$c/campaign.json" version)
       say "work pass $pass: campaign $c ($v)"
-      if [ -n "$main" ]; then ( HM64_POOL_BATCH=1; export HM64_POOL_BATCH; pull_lan "$main" "$c" ) </dev/null || echo "  (could not fetch from $main: going on with what is here)"; fi
+      if [ -n "$main" ]; then
+        ( HM64_POOL_BATCH=1; export HM64_POOL_BATCH; pull_lan "$main" "$c" ) </dev/null || echo "  (could not fetch from $main: going on with what is here)"
+        if ! need_ready "$c"; then echo "  campaign $c: what it needs is not finished on the main Mac yet (its dog-watch): waiting"; waiting="$waiting $c"; continue; fi
+      fi
       log="$POOL/work-$c.log"
       ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" "$order" </dev/null 2>&1 | tee "$log"      # HM64_POOL_RUN_CMD: test hook
       rc=${PIPESTATUS[0]}
@@ -416,7 +481,9 @@ pulse_text() {   # this machine's section
   now=$(date '+%Y-%m-%d %H:%M %Z')
   echo "=== $me    reported $now    (pool script $POOL_REV)"
   if [ -d "$L/.running" ]; then echo "lab run going:   YES"; else echo "lab run going:   no"; fi
-  if pgrep -f "[h]m64_pool_work.sh work" >/dev/null 2>&1; then echo "work loop:       running ($(pgrep -fl "[h]m64_pool_work.sh work" 2>/dev/null | head -n 1 | sed 's/.*hm64_pool_work.sh //'))"; else echo "work loop:       NOT running (this machine takes nothing new from the queue)"; fi
+  # 2026-12-01a: ps, not pgrep (macOS pgrep leaves out the caller's ancestors: on the main Mac the pulse is a child of the work loop)
+  f=$(ps ax -o command= 2>/dev/null | grep '[h]m64_pool_work.sh work' | head -n 1)
+  if [ -n "$f" ]; then echo "work loop:       running (${f#*hm64_pool_work.sh }; pool script $(grep -m1 '^POOL_REV=' "$POOL/.hm64_pool_work.sh" 2>/dev/null | cut -d'"' -f2))"; else echo "work loop:       NOT running (this machine takes nothing new from the queue)"; fi
   if [ -f "$POOL/main.txt" ]; then echo "role:            helper (fetches from $(head -n 1 "$POOL/main.txt"))"; else echo "role:            main Mac (or a machine with no main set)"; fi
   q=""; [ ! -f "$POOL/campaigns/tools/queue.txt" ] || q=$(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" | tr '\n' ' ')
   echo "queue, as this machine sees it:"
@@ -433,6 +500,11 @@ pulse_text() {   # this machine's section
   done
   echo "next from the queue for this machine: ${next:-nothing}"
   for f in "$POOL"/autoplan/*.status; do [ -f "$f" ] || continue; echo "pier-zone plan $(basename "$f" .status): $(cat "$f")"; done
+  for f in "$POOL"/bg/*/status; do
+    [ -f "$f" ] || continue; st=$(head -n 1 "$f")
+    case "$st" in done*) [ -n "$(find "$f" -mmin -720 2>/dev/null)" ] || continue ;; esac
+    echo "after-run $(basename "$(dirname "$f")"): $st"
+  done
   f=$(ls -t "$L"/run-*.log "$POOL"/work-*.log "$HM64_DIR"/pool-work*.log "$HM64_DIR"/pool-run.log 2>/dev/null | head -n 1)
   if [ -n "$f" ]; then
     echo "newest log: ${f#$HM64_DIR/}   (last written $(if [ "$(uname -s)" = Darwin ]; then stat -f '%Sm' -t '%H:%M' "$f" 2>/dev/null; else date -r "$f" '+%H:%M' 2>/dev/null; fi))"
@@ -473,10 +545,14 @@ pulse_loop() {
     sleep $(( ${HM64_PULSE_MIN:-10} * 60 ))
   done
 }
-pulse_start() {  # start the loop in the background unless one is alive
-  local p=""
+pulse_start() {  # start the loop in the background unless one is alive (2026-12-01a: one of this script's version)
+  local p="" r
   [ ! -f "$POOL/.pulse.pid" ] || p=$(cat "$POOL/.pulse.pid" 2>/dev/null)
-  if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then return 0; fi
+  if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then
+    r=$(grep -m1 '^POOL_REV=' "$POOL/.hm64_pool_pulse.sh" 2>/dev/null | cut -d'"' -f2)
+    if [ "$r" = "$POOL_REV" ]; then return 0; fi
+    kill "$p" 2>/dev/null || true; echo "  pulse: the running one is pool script ${r:-?}: replaced"
+  fi
   cp "$0" "$POOL/.hm64_pool_pulse.sh"
   nohup bash "$POOL/.hm64_pool_pulse.sh" pulse-loop </dev/null >> "$POOL/pulse.log" 2>&1 &
   echo "  pulse: started (every ${HM64_PULSE_MIN:-10} min -> branch lab-pulse, pulsecheck.txt)"
@@ -582,7 +658,10 @@ PY
 }
 case "$CMD" in
   image-build) [ "$X86" = yes ] || die "image-build is for Linux x86-64 machines; the Macs load the ARM container (run does it)"; camp_clone; if [ "$TAG" = hm64-lab:amd64 ]; then image_build_x86; else image_build_x86_nd; fi ;;
-  tools-push) [ "$X86" = no ] || die "tools-push is for the main Mac"; say "this script ($POOL_REV) -> lab-campaigns/tools"; camp_clone; w="$POOL/tools-out"; rm -rf "$w"; mkdir -p "$w"; cp "$0" "$w/hm64_pool.sh"
+  tools-push) [ "$X86" = no ] || die "tools-push is for the main Mac"; say "this script ($POOL_REV) -> lab-campaigns/tools"; camp_clone
+    g=$(grep -m1 '^POOL_REV=' "$POOL/campaigns/tools/hm64_pool.sh" 2>/dev/null | cut -d'"' -f2 || true)     # 2026-12-01a: never push an older script over a newer one
+    if [ -n "$g" ] && [[ "$g" > "$POOL_REV" ]] && [ "${HM64_POOL_FORCE:-0}" != 1 ]; then die "GitHub has a newer pool script ($g) than this one ($POOL_REV): take it first:  cp $POOL/campaigns/tools/hm64_pool.sh $0"; fi
+    w="$POOL/tools-out"; rm -rf "$w"; mkdir -p "$w"; cp "$0" "$w/hm64_pool.sh"
     if [ -d "$(dirname "$0")/kit" ]; then ( cd "$(dirname "$0")" && tar cf - --exclude __pycache__ --exclude .DS_Store kit ) | ( cd "$w" && tar xf - ); echo "  with the kit"
     elif [ -d "$POOL/campaigns/tools/kit" ]; then ( cd "$POOL/campaigns/tools" && tar cf - kit ) | ( cd "$w" && tar xf - ); echo "  kit kept"; fi
     if [ $# -gt 0 ]; then for c in "$@"; do [ -f "$POOL/campaigns/$c/campaign.json" ] || die "no campaign '$c' on GitHub (campaign-push it first)"; printf '%s\n' "$c"; done > "$w/queue.txt"; echo "  queue: $*"

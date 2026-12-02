@@ -18,6 +18,10 @@ casts   the plan's casts from the spots nearest to --cast-z (default one game fr
         and a control sample at the representative's own spot: SP2_casts.jsonl.
 report  SPOTS.md + the same on the screen.
 Resumable: finished jobs are skipped. Ctrl-C any time.
+
+2026-12-01 rolling worker (rolling-1, the cast lists' worker of 2026-11-29): when the parts are shared (HM64_COORD_DIR),
+the next parts are claimed while the current ones run and one pool of emulator workers runs the whole list. Same
+list, parts, claim rule and rows as before; HM64_FD_ROLLING=0 or <coord dir>/.classic gives the classic worker.
 """
 from __future__ import annotations
 
@@ -83,9 +87,32 @@ def run_stage(name, fn, jobs, out_path, workers, rom, sram, key):
     return bad
 
 
+ROLL_CODE = "rolling-1 (2026-11-29: claims ahead, one worker pool per list)"
+
+
+def _parts_knob(n):
+    """HM64_FD_PARTS (tests only): run only these parts of the list, e.g. "3,4,10-12"; the others are left alone
+    (not claimed, not marked). Unset = every part, as always."""
+    s = (os.environ.get("HM64_FD_PARTS") or "").strip()
+    if not s:
+        return set()
+    want = set()
+    for a in s.split(","):
+        a = a.strip()
+        if "-" in a:
+            lo, hi = a.split("-", 1)
+            want |= set(range(int(lo), int(hi) + 1))
+        elif a:
+            want.add(int(a))
+    return {b for b in range(n) if b not in want}
+
+
 def run_stage_shared(name, fn, jobs, out_path, workers, rom, sram, key):
     """The same stage shared with other machines (tools/coord.py): blocks of the job list, top down or bottom up.
-    Returns the number of job errors; 0 with a note when the other machine holds what is left."""
+    Returns the number of job errors; 0 with a note when the other machine holds what is left.
+    2026-11-29 rolling worker (rolling-1): the same parts, claims and rows as before; the next parts are claimed while
+    this part's jobs run, and one pool of emulator workers runs the whole list. The classic worker (one part at a time)
+    runs when HM64_FD_ROLLING=0 or the file <coord dir>/.classic exists."""
     from coord import Coord
     C = Coord(os.environ["HM64_COORD_DIR"], os.environ.get("HM64_COORD_CAMPAIGN") or Path(out_path).parent.name + "." + Path(out_path).stem,
               os.environ.get("HM64_COORD_MACHINE", ""), os.environ.get("HM64_COORD_ORDER", "up"),
@@ -93,6 +120,34 @@ def run_stage_shared(name, fn, jobs, out_path, workers, rom, sram, key):
     blocks = C.set_jobs([key(j) for j in jobs])
     print(f"[{name}] shared run: machine {C.me}, order {C.order}, {len(jobs)} jobs in {len(blocks)} blocks; "
           f"other machines: {', '.join(sorted(C.others())) or 'none seen yet'}", flush=True)
+    skip = _parts_knob(len(blocks))
+    if skip:
+        print(f"[{name}] test knob HM64_FD_PARTS: only parts {sorted(set(range(len(blocks))) - skip)}", flush=True)
+    classic = os.environ.get("HM64_FD_ROLLING", "1") == "0" or (Path(os.environ["HM64_COORD_DIR"]) / ".classic").exists()
+    if classic:
+        print(f"[{name}] classic worker: one part at a time (HM64_FD_ROLLING=0 or .classic in the coord folder)", flush=True)
+        return _shared_classic(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks, skip)
+    return _shared_rolling(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks, skip)
+
+
+def _pool_lines(name, C):
+    P = C.pool()
+    if P["eta_s"] is not None:
+        e = P["eta_s"]
+        print(f"[{name}] pool: {len(P['machines'])} Mac(s), {P['rate']:.1f} jobs/min ("
+              + ", ".join(f"{m} {r:.1f}" for m, r in sorted(P["machines"].items())) + f") - {P['left']} jobs left in this list: "
+              + (f"{e / 3600:.1f} h" if e > 5400 else f"{e / 60:.0f} min") + " for the pool", flush=True)
+        pre = os.environ.get("HM64_COORD_CAMPAIGN") or ""
+        if pre and P["rate"] > 0:
+            A = C.campaign(pre, int(os.environ.get("HM64_COORD_LISTS", "0") or 0))
+            h = lambda j: (lambda x: f"{x / 60:.1f} h" if x > 90 else f"{x:.0f} min")(j / P["rate"])
+            print(f"[{name}] campaign so far: {A['opened']}" + (f" of {A['expected']}" if A["expected"] else "") + f" lists opened, {A['left']} jobs left in them = {h(A['left'])}"
+                  + (f"; {A['unopened']} lists not opened yet (about {h(A['unopened'] * A['avg_jobs'])} more if they are like the opened ones)" if A["unopened"] else "")
+                  + " at the pool's present speed (rough: jobs differ in length between lists)", flush=True)
+
+
+def _shared_classic(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks, skip=frozenset()):
+    """The worker as it was until 2026-11-29: claim one part, wait for the claim to travel, run it, mark it done."""
     bad, t0, ran, last_hb = 0, time.time(), 0, 0.0
     while True:
         have = {key(r["_job"]) for r in good(out_path) if r.get("ok", True) is not False}
@@ -100,7 +155,7 @@ def run_stage_shared(name, fn, jobs, out_path, workers, rom, sram, key):
         for b in sorted(local_done):
             if C._parse(C.mine)["b"].get(b, ("", 0))[0] != "done":
                 C.mark_done(b, old=True)
-        what, b = C.next_block(local_done)
+        what, b = C.next_block(local_done | set(skip))
         if what == "end":
             print(f"[{name}] every block is done ({ran} jobs run here this time)", flush=True)
             return 4 if bad else 0
@@ -131,19 +186,320 @@ def run_stage_shared(name, fn, jobs, out_path, workers, rom, sram, key):
         C.mark_done(b)
         el = time.time() - t0
         print(f"[{name}] block {b + 1} done; {ran} jobs here in {el / 60:.0f} min ({ran / max(el, 1) * 60:.1f} jobs/min)", flush=True)
-        P = C.pool()
-        if P["eta_s"] is not None:
-            e = P["eta_s"]
-            print(f"[{name}] pool: {len(P['machines'])} Mac(s), {P['rate']:.1f} jobs/min ("
-                  + ", ".join(f"{m} {r:.1f}" for m, r in sorted(P["machines"].items())) + f") - {P['left']} jobs left in this list: "
-                  + (f"{e / 3600:.1f} h" if e > 5400 else f"{e / 60:.0f} min") + " for the pool", flush=True)
-            pre = os.environ.get("HM64_COORD_CAMPAIGN") or ""
-            if pre and P["rate"] > 0:
-                A = C.campaign(pre, int(os.environ.get("HM64_COORD_LISTS", "0") or 0))
-                h = lambda j: (lambda x: f"{x / 60:.1f} h" if x > 90 else f"{x:.0f} min")(j / P["rate"])
-                print(f"[{name}] campaign so far: {A['opened']}" + (f" of {A['expected']}" if A["expected"] else "") + f" lists opened, {A['left']} jobs left in them = {h(A['left'])}"
-                      + (f"; {A['unopened']} lists not opened yet (about {h(A['unopened'] * A['avg_jobs'])} more if they are like the opened ones)" if A["unopened"] else "")
-                      + " at the pool's present speed (rough: jobs differ in length between lists)", flush=True)
+        _pool_lines(name, C)
+
+
+class _Feed:
+    """m64h.pool.run_jobs that stays open: jobs can be added while others run, so the workers never wait for a part
+    to drain. Same worker processes (m64h.pool._worker_main: one emulator each, made the same way), the same
+    replacement after M64H_RECYCLE jobs, the same retry of a job whose worker died (3 times, then an error row)."""
+
+    def __init__(self, fn, rom, sram, workers, mode="fast", emu_kwargs=None, recycle=None, retries=3):
+        import collections
+        import multiprocessing as mp
+        from m64h import pool as MP
+        if fn.__module__ == "__main__":
+            raise ValueError("job_fn must live in an importable module, not __main__")
+        self._mp, self._ctx = MP, mp.get_context("spawn")
+        kw = dict(emu_kwargs or {})
+        if "cpu" not in kw and os.environ.get("M64H_CPU"):
+            kw["cpu"] = os.environ["M64H_CPU"]
+        self._args = (str(rom), str(sram) if sram else None, mode, fn.__module__, fn.__name__, list(sys.path), kw)
+        self.n = max(1, int(workers or 1))
+        self.recycle = int(recycle or os.environ.get("M64H_RECYCLE", "6"))
+        self.retries = retries
+        self.q = collections.deque()
+        self.tries = collections.Counter()
+        self.pool = []
+        self.seq = 0
+
+    def add(self, job):
+        self.q.append((self.seq, job))
+        self.seq += 1
+
+    def queued(self):
+        return len(self.q)
+
+    def busy(self):
+        return sum(1 for w in self.pool if w["job"] is not None)
+
+    def take_queued(self, pred):
+        """Remove queued (not yet started) jobs for which pred(job) is true; returns them."""
+        keep, out = [], []
+        for item in self.q:
+            (out if pred(item[1]) else keep).append(item)
+        self.q.clear()
+        self.q.extend(keep)
+        return [j for _, j in out]
+
+    def _spawn(self):
+        a, b = self._ctx.Pipe()
+        proc = self._ctx.Process(target=self._mp._worker_main, args=(b,) + self._args, daemon=True)
+        proc.start()
+        b.close()
+        return {"p": proc, "c": a, "job": None, "n": 0}
+
+    @staticmethod
+    def _retire(w, hard=False):
+        try:
+            if not hard:
+                w["c"].send(None)
+        except (OSError, BrokenPipeError):
+            pass
+        w["p"].join(timeout=0 if hard else 10)
+        if w["p"].is_alive():
+            w["p"].terminate()
+            w["p"].join(timeout=5)
+        try:
+            w["c"].close()
+        except OSError:
+            pass
+
+    def step(self, timeout):
+        """Start queued jobs on free workers, then wait up to `timeout` s; returns the results that came back."""
+        from multiprocessing.connection import wait
+        while self.q and len(self.pool) < min(self.n, self.busy() + len(self.q)):
+            self.pool.append(self._spawn())
+        for k, w in enumerate(self.pool):
+            if w["job"] is None and self.q:
+                if w["n"] >= self.recycle:
+                    self._retire(w)
+                    w = self.pool[k] = self._spawn()
+                w["job"] = self.q.popleft()
+                w["n"] += 1
+                try:
+                    w["c"].send(w["job"][1])
+                except (OSError, BrokenPipeError):
+                    pass                               # dead already: handled below
+        out = []
+        busy = [w for w in self.pool if w["job"] is not None]
+        if not busy:
+            if timeout:
+                time.sleep(timeout)
+            return out
+        wait([w["c"] for w in busy] + [w["p"].sentinel for w in busy], timeout=timeout)
+        for k, w in enumerate(self.pool):
+            if w["job"] is None:
+                continue
+            res = None
+            try:
+                if w["c"].poll():
+                    res = w["c"].recv()
+            except (EOFError, OSError):
+                res = None
+            if res is not None:
+                w["job"] = None
+                out.append(res)
+                continue
+            if not w["p"].is_alive():
+                i, job = w["job"]
+                self.tries[i] += 1
+                code = w["p"].exitcode
+                self._retire(w, hard=True)
+                self.pool[k] = self._spawn()
+                if self.tries[i] > self.retries:
+                    out.append({"_error": f"worker process died {self.tries[i]} times on this job (last exit code {code})",
+                                "_job": job})
+                else:
+                    print(f"[pool] a worker died (exit code {code}) - giving its job to a fresh worker "
+                          f"(try {self.tries[i] + 1})", flush=True)
+                    self.q.appendleft((i, job))
+        return out
+
+    def close(self):
+        for w in self.pool:
+            self._retire(w, hard=w["job"] is not None)
+        self.pool = []
+
+
+def _shared_rolling(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks, skip=frozenset()):
+    """The rolling worker. Same list, same parts, same claims as the classic worker (claim, let the claim travel two
+    sync rounds, keep it unless the part is done or another machine has it). What changes:
+    - the next parts are claimed while the current ones run, so the ~1 min the claim takes to travel is not idle time.
+      How much is claimed ahead follows this machine's own speed: enough jobs waiting to start to cover 1.5 times the
+      last claim's travel time at the job rate of the last 3 minutes (at least 2 x workers; HM64_FD_AHEAD_JOBS sets it
+      by hand), several small parts in one claim if need be (at most HM64_FD_AHEAD_PARTS, default 25 = half a list);
+    - one pool of emulator workers runs the whole list: a worker that finishes takes the next job, whatever part it
+      belongs to, instead of waiting for the last job of its part.
+    - two machines that claimed the same part: the earlier claim keeps it (same second: the smaller name), so the part
+      is not cast twice when only one of them has seen the other's claim (with the classic rule both kept it then).
+    A part is marked done when all its rows are written, in any order. Rows are written as they come back (as before)."""
+    order_word = {'up': 'top down', 'down': 'bottom up', 'middle': 'middle out'}[C.order]
+    poll = float(os.environ.get("HM64_COORD_POLL_S", "60") or 60)
+    W = max(1, int(workers or 1))
+    fixed_ahead = int(os.environ.get("HM64_FD_AHEAD_JOBS", "0") or 0)
+    ahead_parts = max(1, int(os.environ.get("HM64_FD_AHEAD_PARTS", "25") or 25))
+    import collections
+    backs = collections.deque()          # times rows came back (the job rate of the last 3 minutes)
+    hs_last = [None]                     # how long the last claim took to travel (s)
+
+    def ahead():
+        """Jobs to keep waiting to start: they must last while the next claim travels."""
+        if fixed_ahead:
+            return fixed_ahead
+        now = time.time()
+        while backs and now - backs[0] > 180:
+            backs.popleft()
+        if len(backs) < 2 or hs_last[0] is None:
+            return 2 * W
+        rate = len(backs) / max(30.0, min(180.0, now - backs[0]))
+        return int(max(2 * W, min(30 * W, rate * hs_last[0] * 1.5 + 1)))
+    tags = [key(j) for j in jobs]
+    part_of = {}
+    for b, ix in enumerate(blocks):
+        for i in ix:
+            part_of[tags[i]] = b
+    have = {key(r["_job"]) for r in good(out_path) if r.get("ok", True) is not False}
+    local_done = {b for b, ix in enumerate(blocks) if all(tags[i] in have for i in ix)}
+    mine = C._parse(C.mine)["b"]
+    for b in sorted(local_done):
+        if mine.get(b, ("", 0))[0] != "done":
+            C.mark_done(b, old=True)
+    for b, (what, _) in sorted(mine.items()):        # claimed by an earlier start of this machine and never finished
+        if what == "claim" and b not in local_done and b < len(blocks):
+            C._write(f"drop {b} {C.now():.0f}")
+    print(f"[{name}] rolling worker ({ROLL_CODE}): {workers} workers; the next parts are claimed while these run "
+          f"({'%d jobs ahead' % fixed_ahead if fixed_ahead else 'jobs ahead from the job rate and the claim travel time'}, "
+          f"at most {ahead_parts} parts per claim)", flush=True)
+
+    def pick(want_jobs):
+        done, held = C._state()
+        taken = local_done | set(skip) | set(pend) | set(claimed)
+        left = [b for b in range(len(blocks)) if b not in done and b not in taken]
+        free = [b for b in left if b not in held]
+        if C.order == "middle":
+            mid = (len(blocks) - 1) / 2
+            free.sort(key=lambda x: (abs(x - mid), x))
+        elif C.order == "down":
+            free.sort(reverse=True)
+        else:
+            free.sort()
+        out, n = [], 0
+        for b in free:
+            if out and (n >= want_jobs or len(out) >= ahead_parts):
+                break
+            out.append(b)
+            n += sum(1 for i in blocks[b] if tags[i] not in have)
+        return out, left
+
+    feed = _Feed(fn, rom, sram, workers)
+    pend = {}            # part -> tags not back yet
+    size = {}            # part -> jobs it had to run here
+    berr = {}
+    claimed = []         # parts claimed in the batch now travelling
+    claim_t0 = claim_t1 = claim_lim = None
+    bad, ran, t0, last_hb, last_wait, stopping = 0, 0, time.time(), time.time(), 0.0, False
+    f = Path(out_path).open("a")
+    try:
+        while True:
+            # 1. rows that came back
+            for res in feed.step(1.0 if (feed.busy() or claimed) else 0):
+                tag = key(res["_job"])
+                b = part_of.get(tag)
+                err = "_error" in res or "error" in res
+                if err:
+                    berr[b] = berr.get(b, 0) + 1
+                    print(f"[{name}] job error: {str(res.get('_error') or res.get('error'))[-400:]}", flush=True)
+                f.write(json.dumps(res, separators=(",", ":")) + "\n")
+                f.flush()
+                ran += 1
+                backs.append(time.time())
+                if not err and res.get("ok", True) is not False:
+                    have.add(tag)
+                if b in pend:
+                    pend[b].discard(tag)
+                    if not pend[b]:
+                        del pend[b]
+                        if berr.get(b):
+                            bad += berr[b]
+                            print(f"[{name}] block {b + 1}: {berr[b]} job errors - the block stays open; stopping (the same command runs it again)", flush=True)
+                            stopping = True
+                        else:
+                            C.mark_done(b)
+                            local_done.add(b)
+                            el = time.time() - t0
+                            print(f"[{name}] block {b + 1} done; {ran} jobs here in {el / 60:.0f} min ({ran / max(el, 1) * 60:.1f} jobs/min)", flush=True)
+                            _pool_lines(name, C)
+            if time.time() - last_hb > 240:
+                C.heartbeat()
+                last_hb = time.time()
+            # 2. after a job error: start nothing new, give back what has not started, let the running jobs finish
+            if stopping:
+                for b in claimed:
+                    C._write(f"drop {b} {C.now():.0f}")
+                claimed = []
+                waiting = {}
+                for j in feed.take_queued(lambda j: True):
+                    waiting[part_of.get(key(j))] = waiting.get(part_of.get(key(j)), 0) + 1
+                for b in [b for b in pend if waiting.get(b, 0) == size.get(b, -1)]:
+                    del pend[b]                            # none of its jobs started: give the part back
+                    C._write(f"drop {b} {C.now():.0f}")
+                if not feed.busy():
+                    return 4
+                continue
+            # 3. the claims travelling: keep them once two sync rounds have passed (the classic rule)
+            if claimed:
+                now = C.now()
+                sa = C.synced_at()
+                ready = False
+                if sa is None or now >= claim_lim:
+                    ready = True
+                elif claim_t1 is None:
+                    if sa >= claim_t0 + 1:
+                        claim_t1 = now
+                else:
+                    ready = sa >= claim_t1 + 1
+                if ready:
+                    hs_last[0] = max(0.0, now - claim_t0)
+                    done, held = C._state()
+                    mine_t = float(f"{claim_t0:.0f}")
+                    for b in claimed:
+                        # earliest claim keeps the part, the smaller machine name on a tie (the classic rule was the
+                        # name alone: when only one of two machines had seen the other's claim, both kept the part)
+                        if b in done or (b in held and (held[b][1], held[b][0]) < (mine_t, C.me)):
+                            C._write(f"drop {b} {C.now():.0f}")
+                            continue
+                        todo = [jobs[i] for i in blocks[b] if tags[i] not in have]
+                        print(f"[{name}] block {b + 1}/{len(blocks)} ({order_word}): {len(todo)} jobs", flush=True)
+                        if not todo:
+                            C.mark_done(b)
+                            local_done.add(b)
+                            print(f"[{name}] block {b + 1} done; {ran} jobs here in {(time.time() - t0) / 60:.0f} min "
+                                  f"({ran / max(time.time() - t0, 1) * 60:.1f} jobs/min)", flush=True)
+                            continue
+                        pend[b] = {key(j) for j in todo}
+                        size[b] = len(todo)
+                        for j in todo:
+                            feed.add(j)
+                    claimed = []
+            # 4. claim the next parts when fewer than `want` jobs wait to start
+            want = ahead()
+            if not claimed and feed.queued() < want:
+                new, left = pick(want)
+                if new:
+                    claim_t0 = C.now()
+                    for b in new:
+                        C._write(f"claim {b} {claim_t0:.0f}")
+                    claimed = new
+                    claim_t1, claim_lim = None, claim_t0 + C.wait_sync
+                    continue
+                if not left and not pend:
+                    print(f"[{name}] every block is done ({ran} jobs run here this time)", flush=True)
+                    return 4 if bad else 0
+                if pend and not feed.busy() and not feed.queued():
+                    print(f"[{name}] STOP (internal): parts {sorted(b + 1 for b in pend)} wait for rows no worker is running; "
+                          "the same command runs them again", flush=True)
+                    return 4
+                if not pend and not feed.busy():
+                    if time.time() - last_wait >= poll:
+                        print(f"[{name}] {len(left)} blocks left, all held by other machines: waiting (taken over if a machine "
+                              f"goes silent for {C.stale / 60:.0f} min)", flush=True)
+                        C.heartbeat()
+                        last_hb = last_wait = time.time()
+                    time.sleep(min(5.0, poll))
+    finally:
+        f.close()
+        feed.close()
 
 
 def read_plan(p):
