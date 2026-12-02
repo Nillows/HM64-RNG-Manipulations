@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 21:34 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-01 21:41 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-01 21:34 EST    (pool script 2026-11-27c)
 lab run going:   YES
@@ -36,8 +36,8 @@ newest log: pool-work2.log   (last written 21:27)
     | [FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 90 min)
     | ==> baby-walk-nohorse-rain-rainy-d90 block 0 of 1  (Tue 21:26)
 
-=== scotts-m4    reported 2026-12-01 21:30 EST    (pool script 2026-11-27c)
-lab run going:   YES
+=== scotts-m4    reported 2026-12-01 21:41 EST    (pool script 2026-11-27c)
+lab run going:   no
 work loop:       running (work bottomup)
 role:            helper (fetches from hm64-main)
 queue, as this machine sees it:
@@ -62,14 +62,14 @@ queue, as this machine sees it:
     casts-baby-walk-nohorse-rain (2026-12-01a)    to do
     casts-baby-crawl-nohorse-rain (2026-12-01a)    started; part of it waits for the main Mac
 next from the queue for this machine: casts-baby-walk-nohorse-rain
-newest log: pool-work2.log   (last written 21:28)
-    | [FD block 1] block 2 done; 665 jobs here in 34 min (19.4 jobs/min)
-    | [FD block 1] pool: 2 Mac(s), 34.5 jobs/min (desktop-4uutk80 13.8, scotts-m4 20.7) - 0 jobs left in this list: 0 min for the pool
-    | [FD block 1] campaign so far: 8 of 8 lists opened, 289 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
-    | ==> baby-walk-nohorse-rain-rainy-d90 block 0 of 1  (Tue 21:25)
-    | [FD block 0] block 50 done; 14 jobs here in 3 min (5.0 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 28.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 5.0, thomass-mac-mini 23.8) - 220 jobs left in this list: 8 min for the pool
-    | [FD block 0] campaign so far: 8 of 8 lists opened, 220 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 21:41)
+    | ==> 7/7 [1: baby-walk-nohorse-rain-lineup2-rainy-4847d919] the zips to send
+    |  GAME FILE baby-walk-nohorse-rain: DOG LINES AND CASTS DONE ON THIS MACHINE   [rainy ]   (313 min in all)
+    | ==> lab data 1/5  is a lab run going? (lab-data script 2026-11-28a)
+    | ==> lab data 2/5  the lab-data branch (your site clone and its main branch are not touched)
+    | ==> lab data 3/5  looking for results in /Users/thomaswollin/Documents/hm64/runs and /Users/thomaswollin/Downloads (table: built in + campaigns + campaigns + campaigns + 
+    | ==> lab data 4/5  README.md + MANIFEST.txt
+    | ==> lab data 5/5  commit and push to GitHub (branch lab-data only)
 
 === thomass-mac-mini    reported 2026-12-01 21:32 EST    (pool script 2026-11-28a)
 lab run going:   YES
