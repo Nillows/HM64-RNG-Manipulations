@@ -1,0 +1,49 @@
+{
+ "name": "zones-baby-walk-nohorse-rain",
+ "version": "2026-12-01a",
+ "title": "Game file baby-walk-nohorse-rain (rainy): pier zones, the Nut check - every recorded Nut cast from the middle and the south, held to the Nut (plan made by auto_plan.py + nut_plan.py)",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919",
+  "states/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919": "results/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919/.done_phase3",
+  "states/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919/b": "results/dogwatch/baby-walk-nohorse-rain-lineup2-rainy-4847d919/.done_phase3"
+ },
+ "shared": "one list per save (gaps-<label>.A), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself",
+ "plan_code": "nut-plan-1",
+ "runner": "run_hm64_zones.sh",
+ "plan_counts": {
+  "rainy": {
+   "recorded casts": 170477,
+   "recorded Nut casts (bites 1-6)": 7479,
+   "A casts": 14274,
+   "A casts middle": 7137,
+   "A casts south": 7137,
+   "Nut casts of lines that never stand in the middle zone (not planned)": 342,
+   "Nut casts of lines that never stand in the south zone (not planned)": 342,
+   "gate control casts": 12,
+   "gate line jobs": 0,
+   "A jobs": 2274
+  }
+ },
+ "presets": {
+  "preset": "dogwatch",
+  "zones": {
+   "middle": 176.4,
+   "south": 194.4
+  },
+  "plans": "plans/gap_plan_<label>.json.gz",
+  "parts": [
+   "A"
+  ],
+  "blocks_per_list": 50
+ }
+}
