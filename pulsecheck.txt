@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 17:44 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 17:48 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-02 17:43 EST    (pool script 2026-12-01a)
 lab run going:   no
@@ -79,7 +79,7 @@ newest log: pool-work2.log   (last written 17:36)
     | ==> waiting for [ zones-fix2-horse ]: next pass in 5 min  (Wed 17:31)
     | ==> nothing to do in the queue for this machine: looking again every 5 min  (Wed 17:36; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
 
-=== thomass-mac-mini    reported 2026-12-02 17:38 EST    (pool script 2026-12-01a)
+=== thomass-mac-mini    reported 2026-12-02 17:48 EST    (pool script 2026-12-01a)
 lab run going:   no
 work loop:       running (work topdown; pool script 2026-12-01a)
 role:            main Mac (or a machine with no main set)
@@ -107,8 +107,8 @@ queue, as this machine sees it:
     zones-baby-walk-nohorse-rain (2026-12-01a)    finished here 2026-12-02 10:11
     zones-baby-crawl-nohorse-rain (2026-12-02a)    finished here 2026-12-02 11:02
     zones-fix2-nohorse (2026-12-02a)    finished here 2026-12-02 17:34
-    zones-fix2-horse (2026-12-02a)    to do
-next from the queue for this machine: zones-fix2-horse
+    zones-fix2-horse (2026-12-02a)    LEFT OUT here after 3 errors (see pool/work-zones-fix2-horse.failed-*.log)
+next from the queue for this machine: nothing
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse-rain: 2026-12-02 10:02 zones-baby-crawl-nohorse-rain is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse: 2026-11-30 20:56 zones-baby-crawl-nohorse is on GitHub and in the queue
@@ -123,12 +123,12 @@ pier-zone plan fix-horse: 2026-12-01 04:02 zones-fix-horse is on GitHub and in t
 pier-zone plan fix-nohorse: 2026-12-01 04:28 zones-fix-nohorse is on GitHub and in the queue
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
 pier-zone plan ranch-open: 2026-12-01 03:08 already on GitHub
-newest log: pool-work.log   (last written 17:34)
+newest log: pool-work.log   (last written 17:44)
     | ==> campaign zones-fix2-horse (topdown) on Thomass-Mac-mini   pool script 2026-12-01a
     | ==> 1/4 the container
     | ==> 2/4 the lab code
     | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
     | ==> 4/4 the run
     | STOP: plans/gap_plan_fix-horse-lineup2-sunny-b0f2a284.json.gz is not next to this script
-    | ==> waiting for [ zones-fix2-horse ]: next pass in 5 min  (Wed 17:34)
+    | ==> waiting for [ zones-fix2-horse ]: next pass in 5 min  (Wed 17:44)
 
