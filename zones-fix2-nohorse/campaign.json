@@ -1,0 +1,50 @@
+{
+ "name": "zones-fix2-nohorse",
+ "version": "2026-12-02a",
+ "title": "Game file fix-nohorse (rainy): the FULL Nut check of the corrected tables - every recorded Nut cast of the re-run's dog lines (its own casts and the 2026-11-23 casts with the same cast state) from the middle and the south, held to the Nut (part B1; v32.42)",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75",
+  "states/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75": "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/.done_phase3",
+  "states/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/b": "results/dogwatch/fix-nohorse-lineup2-rainy-8e972d75/.done_phase3"
+ },
+ "shared": "one list per save (gaps-<label>.B1), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself",
+ "plan_code": "nut-plan-1",
+ "runner": "run_hm64_zones.sh",
+ "plan_counts": {
+  "rainy": {
+   "recorded casts": 356103,
+   "recorded Nut casts (bites 1-6)": 15010,
+   "A casts": 27694,
+   "A casts middle": 13847,
+   "A casts south": 13847,
+   "Nut casts of lines that never stand in the middle zone (not planned)": 1163,
+   "Nut casts of lines that never stand in the south zone (not planned)": 1163,
+   "gate control casts": 12,
+   "gate line jobs": 0,
+   "A jobs": 4242,
+   "B1 jobs": 4242
+  }
+ },
+ "presets": {
+  "preset": "dogwatch",
+  "zones": {
+   "middle": 176.4,
+   "south": 194.4
+  },
+  "plans": "plans/gap_plan_<label>.json.gz",
+  "parts": [
+   "B1"
+  ],
+  "blocks_per_list": 50
+ }
+}
