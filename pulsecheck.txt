@@ -1,8 +1,8 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 19:08 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-02 19:13 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-02 19:03 EST    (pool script 2026-12-01a)
-lab run going:   no
+=== desktop-4uutk80    reported 2026-12-02 19:13 EST    (pool script 2026-12-01a)
+lab run going:   YES
 work loop:       running (work middleout; pool script 2026-12-01a)
 role:            helper (fetches from hm64-main)
 queue, as this machine sees it:
@@ -29,16 +29,16 @@ queue, as this machine sees it:
     zones-baby-walk-nohorse-rain (2026-12-01a)    finished here 2026-12-02 09:52
     zones-baby-crawl-nohorse-rain (2026-12-02a)    finished here 2026-12-02 10:44
     zones-fix2-nohorse (2026-12-02a)    finished here 2026-12-02 17:16
-    zones-fix2-horse (2026-12-02a)    LEFT OUT here after 3 errors (see pool/work-zones-fix2-horse.failed-*.log)
-next from the queue for this machine: nothing
-newest log: pool-work2.log   (last written 17:31)
-    | ==> 1/4 the container
-    | ==> 2/4 the lab code
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | STOP: plans/gap_plan_fix-horse-lineup2-sunny-b0f2a284.json.gz is not next to this script
-    | ==> waiting for [ zones-fix2-horse ]: next pass in 5 min  (Wed 17:26)
-    | ==> nothing to do in the queue for this machine: looking again every 5 min  (Wed 17:31; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    zones-fix2-horse (2026-12-02b)    to do
+next from the queue for this machine: zones-fix2-horse
+newest log: pool-work2.log   (last written 19:13)
+    | ==> 4/5 the casts that can differ (part B1), sunny first
+    | [GB1] block 15 done; 93 jobs here in 3 min (32.7 jobs/min)
+    | [GB1] pool: 3 Mac(s), 93.5 jobs/min (desktop-4uutk80 32.7, scotts-m4 23.2, thomass-mac-mini 37.6) - 2418 jobs left in this list: 26 min for the pool
+    | [GB1] campaign so far: 1 of 1 lists opened, 2418 jobs left in them = 26 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [GB1] block 16 done; 186 jobs here in 6 min (29.4 jobs/min)
+    | [GB1] pool: 3 Mac(s), 111.6 jobs/min (desktop-4uutk80 29.4, scotts-m4 38.0, thomass-mac-mini 44.2) - 1953 jobs left in this list: 18 min for the pool
+    | [GB1] campaign so far: 1 of 1 lists opened, 1953 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
 
 === scotts-m4    reported 2026-12-02 19:04 EST    (pool script 2026-12-01a)
 lab run going:   no
