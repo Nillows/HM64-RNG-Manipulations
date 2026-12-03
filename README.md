@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.41
+# HM64 Power Nut Tool v32.42
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -32,7 +32,8 @@ since v32.38, sunny, a <b>lying baby</b> with the horse (affection under 50, or 
 since v32.39 a <b>crawling baby without the horse</b>; since v32.40 a <b>lying baby without the horse</b> (affection under 50,
 or 200 +) and <b>No horse, after spring of year 1</b> (untick <i>Spring of year 1</i>; married with no baby opens the same pages),
 and the sunny horse tables re-made with the corrected dog-watch; since v32.41 the <b>rainy babies</b>: walking and crawling,
-with and without the horse, and the lying baby (one table for both moods; without the horse the hub opens the same pages).
+with and without the horse, and the lying baby (one table for both moods; without the horse the hub opens the same pages);
+since v32.42 the four older rainy files (no horse, horse, married with and without the horse) on corrected tables.
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -276,8 +277,9 @@ those are out the zones hardly differ:
 | cast frames with a Power Nut on bites 1–6 | no horse | horse | married |
 |---|---|---|---|
 | v32.33: the table that holds from all three zones | 13,729 | 9,446 | 13,176 |
-| **v32.34: the same without the Nuts after the dog left the grid** (the table now) | **13,077** | **8,983** | **12,715** |
-| what a zone's own table would add to it now (North / Middle / South) | +208 / +362 / +220 | +201 / +285 / +152 | +553 / +420 / +282 |
+| v32.34: the same without the Nuts after the dog left the grid (the tables until v32.41) | 13,077 | 8,983 | 12,715 |
+| what a zone's own table would have added to it then (North / Middle / South) | +208 / +362 / +220 | +201 / +285 / +152 | +553 / +420 / +282 |
+| **v32.42: the corrected tables** (the tables now; [below](#the-four-older-rainy-files-corrected-v3242); the married pages use the single files') | **12,348** | **8,583** | **12,348** |
 
 That is 2–4% of the Power Nut frames, not worth a second setting, so the **2nd-cut buttons are gone from the rainy
 pages**: the Lucky plan keeps only your first step (Any / Clean / Small fix / Big fix), and the Casting tables and Dog
@@ -295,16 +297,16 @@ up to the **6th bite** and casts up to **120 s** after Jack stops. Rainy → No 
 - If you see **flapper** facing **↘ down-right** at **6–8 s**, cast at **31.1 s** for **30%** (1 in 3.3) — let go at the 1st bite (about 35 s).
 - If you see **Idle** facing **↘ down-right** at **8–10 s**, cast at **31.1 s** for **28%** (1 in 3.5) — let go at the 1st bite (about 35 s).
 - If you see **Idle** facing **↖ up-left** at **0.5–2 s**, cast at **85.9 s** for **20%** (1 in 5.0) — hold the first 2 bites, let go at the **3rd** (about 101 s) · push ↘ at 33 and 67 s.
-- If you see **stand** facing **↖ up-left** at **2–4 s**, cast at **85.9 s** for **20%** (1 in 5.0) — hold the first 2 bites, let go at the **3rd** (about 101 s) · push ↘ at 33 and 67 s.
+- If you see **mess** facing **↖ up-left** at **4–6 s**, cast at **85.9 s** for **20%** (1 in 5.0) — hold the first 2 bites, let go at the **3rd** (about 101 s) · push ↘ at 33 and 67 s.
 - If you see **run** facing **↙ down-left** at **0.5–2 s**, cast at **35.2 s** for **20%** (1 in 5.0) — let go at the 1st bite (about 48 s).
 - If you see **sniff-standing** facing **↙ down-left** at **4–6 s**, cast at **78.4 s** for **20%** (1 in 5.0) — hold the 1st bite, let go at the **2nd** (about 100 s) · push ↘ at 33 and 67 s.
 - If you see **shoulder-standing** facing **↙ down-left** at **6–8 s**, cast at **78.4 s** for **20%** (1 in 5.0) — hold the 1st bite, let go at the **2nd** (about 100 s) · push ↘ at 33 and 67 s.
 - If you see **sprint** facing **↘ down-right** at **2–4 s**, cast at **4.6 s** for **23%** (1 in 4.3) — hold the first 2 bites, let go at the **3rd** (about 26 s).
 - If you see **bork** facing **↘ down-right** at **4–6 s**, cast at **20.6 s** for **20%** (1 in 5.1) — hold the first 4 bites, let go at the **5th** (about 53 s).
 - If you see **smell** facing **↙ down-left** at **4–6 s**, cast at **24.3 s** for **18%** (1 in 5.4) — let go at the 1st bite (about 30 s).
-- If you see **none of these** by 10 s, cast at **54.2 s** for **7.9%** (1 in 13) — let go at the 1st bite (about 56 s) · push ↘ at 33 s.
+- If you see **none of these** by 10 s, cast at **54.2 s** for **7.7%** (1 in 13) — let go at the 1st bite (about 56 s) · push ↘ at 33 s.
 
-The app's list has 26 signs; these are its first ten. **Let go at the 5th** = keep B held while the rod dips four times
+The app's list has 25 signs; these are its first ten. **Let go at the 5th** = keep B held while the rod dips four times
 and let go on the fifth: count carefully. A cast after 73 s needs a second push at about 67 s, after 106 s a third at
 about 100 s.
 
@@ -318,22 +320,22 @@ the dog leaves the grid; L16, for one, used to show a cast at 107.6 s whose Nut 
 | L2 | 3.9% | Idle ↗ 0.0, sit ↗ 0.3, shoulder-sitting ↗ 0.6, sit ↗ 2.0 | 33.5 s | 1st | ~35 s | 28% |
 | L3 | 3.9% | run ↘ 0.0, Idle ↘ 0.8, sniff-standing ↘ 1.6, Idle ↘ 3.2 | 31.1 s | 1st | ~35 s | 46% |
 | L4 | 3.8% | sit ↙ 0.0, Idle ↙ 0.5, mess ↙ 0.9, Idle ↙ 2.9 | 46.2 s | 1st | ~54 s | 32% |
-| L5 | 3.6% | wiggle-bum ↙ 0.0, Idle ↙ 0.5, bork ↙ 1.2, stand ↙ 3.6 | 7.5 s | 2nd | ~19 s | 24% |
+| L5 | 3.0% | wiggle-bum ↙ 0.0, Idle ↙ 0.5, bork ↙ 1.3, stand ↙ 3.6 | 7.6 s | 2nd | ~18 s | 26% |
 | L6 | 2.7% | bark ↙ 0.0, Idle ↙ 1.0, run ↙ 1.4, Idle ↙ 1.9 | 35.4 s | 1st | ~48 s | 38% |
 | L7 | 2.3% | sit ↗ 0.0, shoulder-sitting ↗ 1.1, sit ↗ 3.2, shoulder-sitting ↗ 4.7 | 15.9 s | 6th | ~52 s | 34% |
 | L8 | 2.2% | shoulder-standing ↙ 0.0, Idle ↗ 0.5, Idle ↗ 0.9, bork ↗ 1.6 | 19.4 s | 2nd | ~52 s | 35% |
 | L9 | 2.2% | Idle ↗ 0.0, bark ↗ 0.1, Idle ↗ 1.3, sit ↗ 2.9 | 48.4 s | 1st | ~55 s | 65% |
-| L10 | 2.2% | walk ↘ 0.0, Idle ↘ 0.5, bork ↘ 1.6, stand ↘ 3.3 | 96.8 s | 2nd | ~123 s | 34% |
-| L11 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, shoulder-standing ↙ 1.3, Idle ↙ 2.3 | 78.5 s | 2nd | ~101 s | 42% |
-| L12 | 2.2% | Idle ↙ 0.0, Idle ↗ 0.1, stand ↗ 0.5, Idle ↗ 2.0 | 46.0 s | 1st | ~55 s | 42% |
-| L13 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, Idle ↖ 1.7, stand ↖ 2.1 | 86.2 s | 3rd | ~101 s | 42% |
+| L10 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, shoulder-standing ↙ 1.3, Idle ↙ 2.3 | 78.5 s | 2nd | ~101 s | 42% |
+| L11 | 2.2% | bark ↙ 0.0, Idle ↙ 0.6, Idle ↖ 1.7, stand ↖ 2.1 | 86.2 s | 3rd | ~101 s | 42% |
+| L12 | 2.2% | walk ↘ 0.0, Idle ↘ 0.5, bork ↘ 1.6, stand ↘ 3.3 | 96.8 s | 2nd | ~123 s | 34% |
+| L13 | 2.2% | Idle ↙ 0.0, Idle ↗ 0.1, stand ↗ 0.5, Idle ↗ 2.0 | 46.0 s | 1st | ~55 s | 42% |
 | L14 | 2.1% | Idle ↙ 0.0, Idle ↘ 0.1, run ↘ 0.4, sprint ↘ 2.6 | 4.7 s | 3rd | ~26 s | 39% |
 | L15 | 2.0% | Idle ↙ 0.0, walk ↙ 1.6, run ↙ 2.7, sprint ↙ 4.4 | 11.9 s | 1st | ~15 s | 35% |
 | L16 | 1.9% | mess ↙ 0.0, Idle ↙ 0.8, Idle ↑ 1.5, run ↑ 1.9 | 12.2 s | 1st | ~14 s | 30% |
 
 The rainy Casting tables have a **Wide windows** tab for this: per line, every run of 3 or more game frames in a row
 (0.1 s and up) in which at least half of the line's arrivals catch the Nut on the same bite, with its cast and odds — the
-long runs of one colour the Lucky Timer shows for a tuned dog (the longest: L56: 48.07–48.67 s, ×19 frames, the 1st bite, 64%; L9: 21.06–21.40 s, ×11 frames, the 1st bite, 62%; L33: 21.16–21.50 s, ×11 frames, the 1st bite, 62%).
+long runs of one colour the Lucky Timer shows for a tuned dog (the longest: L58: 48.07–48.67 s, ×19 frames, the 1st bite, 64%; L9: 21.06–21.40 s, ×11 frames, the 1st bite, 62%; L29: 21.16–21.50 s, ×11 frames, the 1st bite, 62%).
 
 <img src="media/app_wide.png" width="700" alt="The Wide windows tab of the rainy Casting tables">
 
@@ -388,10 +390,12 @@ there, out of the odds:
   until v32.29 the table builder would have copied its recorded casts there and handed its measurements to 7 sister lines
   that share its cast states, which the new build no longer does.
 
-Since v32.34 the rainy married page has one table (12,715 Power Nut frames: those that hold wherever Jack stops and
-bite before the dog leaves the grid, see [On a rainy morning](#on-a-rainy-morning-v3219-one-table-for-the-whole-pier-end-since-v3234));
-the 857 late frames and L14 away from the north end stay fish there. Its Lucky Timer opens on Any with its best cast at
-21.1 s after Jack stops (7.4%).
+From v32.34 to v32.41 the rainy married page had one table (12,715 Power Nut frames: those that hold wherever Jack stops
+and bite before the dog leaves the grid, see [On a rainy morning](#on-a-rainy-morning-v3219-one-table-for-the-whole-pier-end-since-v3234));
+the 857 late frames and L14 away from the north end stayed fish there, and its Lucky Timer opened on Any at 21.1 s after
+Jack stops (7.4%). **Since v32.42** the rainy married pages use the single files' corrected tables, with the Power Nuts
+after the dog leaves the grid on either dog spot left out ([below](#the-four-older-rainy-files-corrected-v3242)): married,
+no horse 12,348 Power Nut frames, Any 27.81 s · 7.5%.
 
 **What you cast into (v32.2).** Every row has a small picture of its window: the cast histogram of that row's arrivals
 from 2 s before the window to 2 s after, one column per game frame (1/30 s). Green = the Nut on the 1st bite, gold =
@@ -449,7 +453,7 @@ baby (30–119 days). Each is built like the other files and opens on **Any** (o
 | file | dog lines | Power Nut cast frames (bites 1–6) | built from | Lucky Timer, Any (sparrows at the door) |
 |---|---|---|---|---|
 | ☀ married + horse | 170 | 24,379 (since v32.40: the single horse file's corrected tables, below) | v32.37: its own dog-watch, casts to 120 s and a zone run; since v32.40 the horse file's re-run, casts to 80 s | 19.77 s · 11.1% (21.83 s · 12.6%) |
-| ☂ married + horse | 68 | 8,827 (11,402 recorded; 9,163 hold wherever Jack stops; 336 more bite after the dog leaves the grid) | the same, zone run 4,783 casts | 27.81 s · 7.8% |
+| ☂ married + horse | 68 | 8,583 (since v32.42: the single horse file's corrected tables, below) | v32.37: its own dog-watch, casts to 120 s and a zone run; since v32.42 the horse file's re-run and its Nut check | 27.81 s · 7.8% |
 | ☀ married + horse + walking baby | 79 | 11,185 | dog-watch, casts to 120 s; no zone run (below) | 20.63 s · 12.3% (20.49 s · 11.2%) |
 | ☀ married + horse + crawling baby | 269 | 33,850 | the same | 16.28 s · 9.3% (12.64 s · 11.1%) |
 
@@ -499,7 +503,7 @@ the plays sit on other dog lines than the old tables had them (on the main route
 8%). The best plain cast hardly moved (19.77 s, 11.1% instead of 11.3%); what changed is which dog you see and how likely
 it is, and that is what the Lucky Timer tunes on. Married + horse draws the single horse file's numbers on every frame, so
 since v32.40 it uses these tables too, as its page said it would. Both are now the recording, casts to 80 s, like every
-newer sunny file. The rainy fix files (horse, no horse) have their casts in and wait for their Nut checks.
+newer sunny file. The rainy fix files (horse, no horse) followed in v32.42 ([below](#the-four-older-rainy-files-corrected-v3242)).
 
 ### The rainy babies (v32.41)
 Since v32.41 the rainy babies have pages: tick **Rainy morning**, **Married** and the **Baby** box. Each is built like
@@ -537,6 +541,43 @@ involved (one cast hash each, on every line that carries it) are taken out of th
 MIT License): still one file that works offline, the same tables, about a quarter of the size. The whole site went from
 1,175 MB (v32.40) to about 450 MB with the five new files, under GitHub Pages' 1 GB.
 
+### The four older rainy files, corrected (v32.42)
+Since v32.42 **Rainy → No horse**, **Rainy → Horse** and the two rainy married files are on corrected tables. The re-runs
+casts-fix-nohorse and casts-fix-horse (2026-11-29 to 12-01) did each file's dog-watch again with the fixed join and cast
+only the cast states the run of 2026-11-23 had not cast (under 2% of the cast frames); every other frame reuses a cast of
+the old run with the same cast state, as the sunny horse file did in v32.40. Checked: every frame's bites equal the row
+they come from, and the re-runs' own dog-watch casts (45,893 and 44,002) equal the tables but 2 and
+3 (rain on a cast state, below). Unlike the sunny horse file, the rainy dog lines hardly moved with the fix:
+L1 is the same dog with the same share (5.0%), and the Lucky Timer's best plain cast stays at 27.81 s.
+
+| file | dog lines | Power Nut cast frames (bites 1–6) | Lucky Timer, Any |
+|---|---|---|---|
+| ☂ no horse (and married, no horse) | 99 | 12,348 (16,823 recorded; 13,302 hold wherever Jack stops; 954 more bite after the dog leaves the grid) | 27.81 s · 7.5% |
+| ☂ horse (and married + horse) | 68 | 8,583 (11,036 recorded; 9,234 hold wherever Jack stops; 651 more bite after the dog leaves the grid) | 27.81 s · 7.8% |
+
+Until v32.41: no horse 13,077, horse 8,983, married no horse 12,715, married + horse 8,827 Power Nut frames.
+
+**The Nut check, frame by frame.** The pier-zone check zones-fix2 (2026-12-02, all three machines) cast every recorded
+Power Nut of every dog line again from the middle and the south: 27,660 casts on no horse,
+18,407 on horse. It showed that two dog lines in the same cast state at the north end can still bite
+differently from the middle and the south: on no horse, line L56 (0.9% of the plays) against its sister lines on 117 cast
+states. So since v32.42 each cast frame keeps its own result from the middle and the south (until now one cast of a cast
+state stood for every frame in that state). The recorded Power Nuts the check did not cast again show as fish:
+1,670 cast frames per zone on no horse and 807 on horse, most of them later in the cast than the lab's
+recording of it; a later check can cast the rest of them (663 and 326) and add them back.
+
+**The married files.** A wife draws nothing, so a married file draws the single file's numbers on every frame until its
+dog walks off the camera's grid; the lab's married saves have their dog 1.8 units from the single files' spot, and that
+moves the moment. The married pages use the single files' tables under their own names, and a Power Nut counts only if it
+bites before the dog leaves the grid on both spots: the single file's (its recording and the Nut check) and the married
+file's (its recording of 2026-11-25 / 27, matched line by line by the dog with no cast). Since v32.42 that match also
+takes the lines whose two dogs part when one of them walks off the grid (6 of 99 lines on no horse, 2 of 68 on horse):
+their traces are equal up to that moment.
+
+**Rain on a cast state.** As in v32.41, a cast state that the dog-watch cast with two different futures is taken out of
+the tables (no data on those frames); since v32.42 also every frame of a cast state whose dog-watch cast disagrees with
+the table (7 frames on each file, none with a Power Nut).
+
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
 sunny mornings with the ranch open, the falling rain drops on rainy ones) and fixed it (zigzag-4f2). The dog lines and the
@@ -552,10 +593,10 @@ in its needs list until its re-run is in:
 | ☀ married + horse + walking / crawling baby | **corrected** (recorded 2026-11-28/29 with the fix) | – |
 | ☀ married + horse + lying baby (under 50, 200 +); ☀ married, no horse + walking / crawling baby | **corrected** (recorded 2026-11-29/30 with the fix) | – |
 | ☀ married, no horse + lying baby (under 50, 200 +); ☀ no horse, after spring of year 1 (v32.40) | **corrected** (recorded 2026-11-29 to 12-01 with the fix) | – |
-| ☂ no horse | old join (2026-11-23) | casts-fix-nohorse: casts and its Nut check in (2026-12-01); the re-made pages come in a later version |
-| ☂ horse | old join (2026-11-23) | casts-fix-horse: casts and its Nut check in (2026-12-01); the re-made pages come in a later version |
-| ☂ married, no horse | old join (2026-11-25) | casts-fix-nohorse: the same numbers on every frame until its dog leaves the grid |
-| ☂ married + horse | old join (2026-11-27) | casts-fix-horse: the same, until its dog leaves the grid |
+| ☂ no horse | **corrected** (v32.42: the re-run casts-fix-nohorse and its Nut check zones-fix2-nohorse) | – |
+| ☂ horse | **corrected** (v32.42: the re-run casts-fix-horse and its Nut check zones-fix2-horse) | – |
+| ☂ married, no horse | **corrected** (v32.42: the single no-horse file's corrected tables; the same numbers on every frame until its dog leaves the grid) | – |
+| ☂ married + horse | **corrected** (v32.42: the single horse file's corrected tables; the same, until its dog leaves the grid) | – |
 | ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby (v32.41) | **corrected** (recorded 2026-11-28 to 12-02 with the fix) | – |
 
 Every file collected from now on is recorded with the fix. (site.json keeps the same list per set, key `tables`.)
@@ -714,7 +755,7 @@ changing size, and two runs that are two numbers apart soon fall into step. It i
 people counting through one deck from different starting cards end up on the same card. It happens on most paths, not
 all: about 85% of the rainy horse file's plays end on a dog line the no-horse file also has, at the same moment, 7% on one
 a few frames apart and the rest elsewhere, so each rainy file still has its own tables. Rain also spreads the plays over
-more lines: the rainy L1 holds only 5% of them (sunny: 8–14%), 20 lines hold half and 50 hold 90%. In the hub you still
+more lines: the rainy L1 holds only 5% of them (sunny: 8–14%), 20 lines hold half and 50–51 hold 90%. In the hub you still
 just tick what is true of your file.
 
 ![L1 across game files: two cubes](media/forest_10_cubes.svg)
