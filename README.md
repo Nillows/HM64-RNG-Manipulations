@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.44
+# HM64 Power Nut Tool v32.45
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -35,7 +35,8 @@ and the sunny horse tables re-made with the corrected dog-watch; since v32.41 th
 with and without the horse, and the lying baby (one table for both moods; without the horse the hub opens the same pages);
 since v32.42 the four older rainy files (no horse, horse, married with and without the horse) on corrected tables;
 since v32.43 every rainy file with every recorded Power Nut checked from the middle and the south of the pier end;
-since v32.44 the sunny tables drop the Power Nuts that bite after the dog has left the screen, as the rainy ones do.
+since v32.44 the sunny tables drop the Power Nuts that bite after the dog has left the screen, as the rainy ones do, and
+since v32.45 a sunny Lucky Timer locks in your dog when it leaves the screen, as a rainy one does.
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -248,7 +249,7 @@ with it; each held as long as its recording) and a check sample of the rest (2,5
 | North (the recording) | 16,941 | 22,310 |
 | Middle, on the dog lines that reach it | 15,901 of 15,901 recorded | 21,286 of 21,287 |
 | South, on the dog lines that reach it | 15,889 of 15,901 | 21,262 of 21,287 |
-| hold from all three (the table since v32.36) | 16,929 | 22,285 |
+| hold from all three (the table since v32.36) | 16,929 (v32.45: 16,772, below) | 22,285 |
 | a fish in the zone (middle / south) | 0 / 12 | 1 / 25 |
 | not proven | 0 | 0 |
 
@@ -619,7 +620,7 @@ dog line (7, 120, 13, 5 and 474; most on the crawling baby without the horse, mo
 the first 40 s): they are fish now, and the frames' own casts give back Power Nuts the shared rule had lost. The Lucky
 Timer's best casts stay where they were (the same timing and the same odds to a tenth of a percent on all nine pages).
 
-### Sunny tables follow the rainy dog rule (v32.44)
+### Sunny tables follow the rainy dog rule (v32.44, v32.45)
 Since v32.44 the sunny tables drop the same kind of Power Nut the rainy ones do: **a Power Nut that bites after the dog has
 walked off the camera's grid shows as a fish.** A dog off the grid draws no random numbers, and the moment it walks off
 depends on exactly where your dog lies in its tile, so such a Nut comes for some players and not for others. The lab checks
@@ -634,11 +635,13 @@ unreliable Power Nuts made the tool more complicated for no gain, so they are go
 | ☀ married + horse + crawling baby | 33,846 (was 33,850) | 4 | the same, 28–35 s |
 | ☀ married + horse + lying baby, affection under 50 | 30,480 (was 30,495) | 15 | the same, 27–32 s |
 | ☀ married, no horse + crawling baby | 29,572 (was 29,578) | 6 | one Nut, the 6th bite (130–139 s), after the dog leaves in the recording |
+| ☀ no horse, spring of year 1 (v32.45) | 16,772 (was 16,929) | 157 | late Nuts (bites 5–6, 142–155 s) that come after the married file's dog has left; v32.44 had not paired this file's dog lines with the married file's (its 2026-11-20 recording keeps them in another zip) |
 
-The other seven sunny tables have no such Power Nut and are byte for byte v32.43's. The Lucky Timer's plans stay the same
+The other six sunny tables have no such Power Nut on any run the lab has for them. The Lucky Timer's plans stay the same
 apart from two Big fix cards: horse (and married + horse) 26.91 s → 19.79 s, still 12.2%; married + horse + crawling baby
-10.4% → 10.3% (10.56 → 10.55 s). The sunny tables still carry no exit moments for the dog, so a sunny Lucky Timer does not
-say when your dog has left the screen (the rainy pages do).
+10.4% → 10.3% (10.56 → 10.55 s); v32.45 changes no card. **Since v32.45 the sunny tables also carry the dog's exit
+moments** (from the same runs), so a sunny Lucky Timer, like a rainy one, says when your dog has left the viewing screen
+and locks in the dog you chose and its timing for the rest of the attempt.
 
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
