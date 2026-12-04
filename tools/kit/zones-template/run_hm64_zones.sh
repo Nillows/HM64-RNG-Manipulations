@@ -10,7 +10,7 @@
 #
 # Each machine uploads its own part: runs/hm64-gaps-<label>@<machine>.zip (and, every 30 min while running, its result
 # files to branch lab-parts-<machine>). Ctrl-C any time; the same command continues where it stopped.
-# Env: HM64_RUN_ROOT, HM64_SPOTS_ONLY=sunny|rainy, HM64_SPOTS_WAIT=0, HM64_SPOTS_NO_UPLOAD=1, HM64_GAP_PARTS (A; none = gate only),
+# Env: HM64_RUN_ROOT, HM64_SPOTS_ONLY=sunny|rainy|snowy (or several), HM64_SPOTS_WAIT=0, HM64_SPOTS_NO_UPLOAD=1, HM64_GAP_PARTS (A; none = gate only),
 # M64H_RECYCLE, HM64_FILE_BG=0 (upload in the foreground, as before 2026-12-01); test knobs (sandbox only): HM64_SPOTS_PRESET, HM64_GAP_MAX_JOBS, HM64_SPOTS_MIN_GB.
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
@@ -38,7 +38,9 @@ case "$ORDER" in up|down|middle) ;; *) die "say which way this machine works thr
 MACHINE=${HM64_MACHINE:-$(scutil --get LocalHostName 2>/dev/null || hostname -s 2>/dev/null || echo mac)}
 MACHINE=$(printf '%s' "$MACHINE" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
 [ -n "$MACHINE" ] || die "no machine name (set HM64_MACHINE)"
-case "$ONLY" in both) NAMES="sunny rainy" ;; sunny|rainy) NAMES=$ONLY ;; *) die "HM64_SPOTS_ONLY must be sunny, rainy or both (got $ONLY)" ;; esac
+case "$ONLY" in both) NAMES="sunny rainy" ;; *) NAMES=$ONLY ;; esac          # 2026-12-04: or the slots, space-separated (snowy: winter)
+[ -n "$NAMES" ] || die "HM64_SPOTS_ONLY must be both or one or more of sunny / rainy / snowy (got nothing)"
+for n in $NAMES; do case "$n" in sunny|rainy|snowy) ;; *) die "HM64_SPOTS_ONLY must be both or one or more of sunny / rainy / snowy (got $ONLY)" ;; esac; done
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 get() { eval "printf '%s' \"\${$1_$2:-}\""; }
 for f in lab/experiments/spot_jobs.py lab/experiments/gap_jobs.py lab/tools/spot_campaign.py lab/tools/gap_campaign.py lab/tools/coord.py lab/tools/pool_bench.py tools/hm64_coord_sync.sh tools/hm64_parts_sync.sh lab/experiments/fullday_jobs.py; do [ -f "$HERE/$f" ] || die "$f is not next to this script ($HERE)"; done

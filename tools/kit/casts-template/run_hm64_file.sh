@@ -7,7 +7,7 @@
 #      pier-zone plan and puts the campaign zones-@NAME@ on GitHub and in the queue.
 # Labels @PREFIX@-lineup2-<save>-<sha8>. This is run_hm64_married_horse.sh (2026-11-27b) with the saves as parameters.
 #   bash run_hm64_file.sh topdown|bottomup|middleout [workers]     (topdown = the main Mac)
-# Env: HM64_RUN_ROOT, HM64_MARRIED_ONLY=sunny|rainy, HM64_MARRIED_WAIT=0, HM64_MARRIED_SKIP_SMOKE=1, HM64_NO_AUTOPLAN=1.
+# Env: HM64_RUN_ROOT, HM64_MARRIED_ONLY=sunny|rainy|snowy (or several), HM64_MARRIED_WAIT=0, HM64_MARRIED_SKIP_SMOKE=1, HM64_NO_AUTOPLAN=1.
 # 2026-11-28 dog-watch first: HM64_FILE_DOGWATCH_ONLY=1 (the main Mac's work loop, pool script 2026-11-28a) = steps 1-3,
 #   then each save's dog-watch phases 1 + 3 only (done phases are skipped), no casts, no zips, no upload, no plan: the
 #   helpers take the cast blocks as soon as a save's phase 3 is done; this Mac casts in its normal pass later.
@@ -19,6 +19,8 @@
 #   instead of ~1-2.5 h). HM64_FILE_DOGWATCH_ONLY=p1 = phase 1 of each save only (the pool script's first pass).
 #   (2) The upload to lab-data and the main Mac's Nut-check plan run in the background (tools/hm64_after.sh, own copy of
 #   this folder in ~/Documents/hm64/pool/bg/), so the machine's next campaign starts at once. HM64_FILE_BG=0 = as before.
+# 2026-12-04 (winter): a third save slot, snowy (weather 3: winter only), cast like rainy (every window to 120 s, the
+#   Nut check after). ONLY is "both" (= sunny rainy) or the slots, space-separated (e.g. "sunny snowy").
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
@@ -40,8 +42,10 @@ SPRING9_SHA=db2c29ace807ab980ebbc7eccad11e30e37ea3dad53113c3fb1bdc073b759d63
 SUNNY_SHA=@SUNNY_SHA@
 SUNNY_ORIG_SHA=$SUNNY_SHA
 RAINY_SHA=@RAINY_SHA@
+SNOWY_SHA=@SNOWY_SHA@
 EXP_SUNNY="@EXP_SUNNY@"
 EXP_RAINY="@EXP_RAINY@"
+EXP_SNOWY="@EXP_SNOWY@"
 ONLY=${HM64_MARRIED_ONLY:-@ONLY@}
 PRESET=${HM64_DOGSPOTS_PRESET:-dogwatch}
 KIT="$HERE/hm64-fullday2-kit.tar.gz"
@@ -54,14 +58,16 @@ SRC="$HM64_DIR/sourcefiles/married"
 WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5"}
 # 2026-11-29 wave 1 (Thomas): a SUNNY save casts to 80 s only (d90 + d140c90 blocks 2-3). Casts after 80 s on a sunny
 # morning gave 2-6 Nut casts per file in the four sunny files collected (0.06-0.19%) for 36-40% of a sunny cast run.
-# Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s).
+# Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s). Snowy saves (2026-12-04) too.
 # 2026-11-29 wave 2 (Thomas): the pier-zone run made after the casts is the NUT CHECK (next/plan/nut_plan.py: every
 # recorded Nut cast from the middle and the south of the pier end, held to the Nut), about 1/17 of the old zone run.
 WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
-case "$ONLY" in both) NAMES="sunny rainy" ;; sunny|rainy) NAMES=$ONLY ;; *) die "HM64_MARRIED_ONLY must be sunny, rainy or both (got $ONLY)" ;; esac
+case "$ONLY" in both) NAMES="sunny rainy" ;; *) NAMES=$ONLY ;; esac
+[ -n "$NAMES" ] || die "HM64_MARRIED_ONLY must be both or one or more of sunny / rainy / snowy (got nothing)"
+for n in $NAMES; do case "$n" in sunny|rainy|snowy) ;; *) die "HM64_MARRIED_ONLY must be both or one or more of sunny / rainy / snowy (got $ONLY)" ;; esac; done
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 for f in "$KIT" "$HERE/save_check.py" "$HERE/married_z0_check.py" "$HERE/save_redate.py"; do [ -f "$f" ] || die "$(basename "$f") is not next to this script ($HERE)"; done
 
@@ -221,7 +227,7 @@ from_zip() {    # the saves inside married-nohorse*.zip (Downloads / sourcefiles
     unzip -q -o "$z" -d "$t" 2>/dev/null || { rm -rf "$t"; continue; }
     while IFS= read -r f; do
       case "$(sha "$f")" in
-        "$SUNNY_ORIG_SHA"|"$RAINY_SHA") cp -n "$f" "$SRC/" 2>/dev/null || true; n=$((n + 1)) ;;
+        "$SUNNY_ORIG_SHA"|"$RAINY_SHA"|"$SNOWY_SHA") cp -n "$f" "$SRC/" 2>/dev/null || true; n=$((n + 1)) ;;
       esac
     done < <(find "$t" -type f -iname '*.SaveRAM' ! -path '*/__MACOSX/*' 2>/dev/null)
     rm -rf "$t"
@@ -245,9 +251,12 @@ for n in $NAMES; do
     if [ -z "$f" ]; then
       die "the sunny save of this campaign (sha256 ${SUNNY_SHA:0:8}...) is not in ~/Documents/hm64/sourcefiles or ~/Downloads on this machine (a helper gets it from the main Mac: hm64_pool.sh pull)"
     fi
-  else
+  elif [ "$n" = rainy ]; then
     put EXPECT $n "$EXP_RAINY"; put WEATHER $n 2; want=$RAINY_SHA
     f=$(find_save "$RAINY_SHA") || die "the rainy save of this campaign (sha256 ${RAINY_SHA:0:8}...) is not in ~/Documents/hm64/sourcefiles or ~/Downloads on this machine (a helper gets it from the main Mac: hm64_pool.sh pull)"
+  else
+    put EXPECT $n "$EXP_SNOWY"; put WEATHER $n 3; want=$SNOWY_SHA
+    f=$(find_save "$SNOWY_SHA") || die "the snowy save of this campaign (sha256 ${SNOWY_SHA:0:8}...) is not in ~/Documents/hm64/sourcefiles or ~/Downloads on this machine (a helper gets it from the main Mac: hm64_pool.sh pull)"
   fi
   s=$(sha "$f")
   [ "$s" = "$want" ] || die "internal: $f is not sha256 $want"

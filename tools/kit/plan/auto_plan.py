@@ -15,6 +15,9 @@ For each save of the campaign (file.json):
      2026-11-29 zone_plan.py + sunny_plan.py planned whole zone tables: about 17x the casting). A sunny save casts to
      80 s since 2026-11-29 (file.json windows_sunny): its windows are read from there. A block with no jobs (a re-run
      that the published run already cast, HM64_FD_SEEN) counts as complete.
+2026-12-04 (winter kit): a SUNNY save gets no Nut check (Thomas's standing rule 99% = 100%, 2026-11-29: a sunny file's one
+table is its recording; the sunny parts of the older Nut checks were not needed); HM64_NUT_SUNNY=1 plans it anyway. Rainy
+and snowy saves (snowy: winter, cast like rain) get it. A campaign with sunny saves only: nothing to plan (exit 0).
 Then the campaign zones-<name> is built from next/zones-template, pushed (campaign-push) and queued (queue-add).
 Nothing is done for a save whose plan is already in a zones-<name> campaign on GitHub. Exit 0 = queued (or already
 there); 1 = not made (the message says why). Status file: ~/Documents/hm64/pool/autoplan/<name>.status
@@ -43,6 +46,11 @@ if os.path.isdir(os.path.join(HM, "pool", "campaigns", ZC)) and not a.no_push:
     note(f"{ZC} is already on GitHub: nothing to do"); status("already on GitHub"); sys.exit(0)
 names = [n for n in a.names.split() if n in fj["saves"]]
 if not names: stop("none of the saves named is in file.json")
+if os.environ.get("HM64_NUT_SUNNY", "0") != "1":            # 2026-12-04: 99% = 100% - no Nut check for a sunny save
+    if "sunny" in names: note("the sunny save gets no Nut check (99% = 100%: its table is the recording)")
+    names = [n for n in names if n != "sunny"]
+    if not names:
+        note("sunny saves only: no Nut check to make"); status("no Nut check: sunny saves only (99% = 100%)"); sys.exit(0)
 def windows_of(save):                                 # (window name, [block numbers]); 2026-11-29: a sunny save's own windows
     spec = fj.get("windows_sunny") if save == "sunny" and fj.get("windows_sunny") else fj["windows"]
     out = []
@@ -137,10 +145,11 @@ shutil.copytree(os.path.join(C, "next", "zones-template"), out)
 os.makedirs(os.path.join(out, "plans"))
 for save, gp in plans.items(): shutil.copy(gp, os.path.join(out, "plans"))
 zv = "".join(f"SHA_{s}={fj['saves'][s]['sha256']}\n" for s in names) + "".join(f"LABEL_{s}={fj['saves'][s]['label']}\n" for s in names)
-for s in ("sunny", "rainy"):
+for s in ("sunny", "rainy", "snowy"):
     if s not in names: zv += f"SHA_{s}=\nLABEL_{s}=\n"
 rp = os.path.join(out, "run_hm64_zones.sh"); t = open(rp).read()
-for k, v in {"NAME": NAME, "ZONE_VARS": zv.rstrip("\n"), "ONLY": "both" if len(names) == 2 else names[0]}.items(): t = t.replace("@" + k + "@", v)
+ONLY = "both" if names == ["sunny", "rainy"] else " ".join(names)        # 2026-12-04: or the slots, space-separated
+for k, v in {"NAME": NAME, "ZONE_VARS": zv.rstrip("\n"), "ONLY": ONLY}.items(): t = t.replace("@" + k + "@", v)
 assert not re.search(r"@[A-Z_]+@", t)
 open(rp, "w").write(t)
 labels = [fj["saves"][s]["label"] for s in names]

@@ -1,11 +1,13 @@
-"""HM64 lab pool: make the cast campaign of a NEW GAME FILE from its save(s) and put it in the queue (kit 2026-11-27; 2026-12-01: helpers start after phase 1).
+"""HM64 lab pool: make the cast campaign of a NEW GAME FILE from its save(s) and put it in the queue (kit 2026-11-27; 2026-12-01: helpers start after phase 1;
+2026-12-04: winter - a snowy save has a slot of its own, --snowy, weather 3; it is cast like a rainy save: every window to 120 s and the
+pier-zone Nut check).
 
-  bash hm64_pool.sh newfile NAME [--sunny SAVE] [--rainy SAVE] [--no-push]
+  bash hm64_pool.sh newfile NAME [--sunny SAVE] [--rainy SAVE] [--snowy SAVE] [--no-push]
   (= python3 -I kit/newfile.py --pool .../hm64_pool.sh --hm64 ~/Documents/hm64 NAME ...)      main Mac only
 
 NAME: short, lower case, letters / digits / '-': e.g. baby-walk-horse. It becomes the campaign casts-NAME, the labels
-NAME-lineup2-<sunny|rainy>-<sha8>, the cast folders NAME-<sunny|rainy>-<window>, the lab-data folders NAME-sunny /
-NAME-rainy and, when the casts are done, the refinement campaign zones-NAME (made by next/plan/auto_plan.py).
+NAME-lineup2-<sunny|rainy|snowy>-<sha8>, the cast folders NAME-<sunny|rainy|snowy>-<window>, the lab-data folders
+NAME-sunny / NAME-rainy / NAME-snowy and, when the casts are done, the refinement campaign zones-NAME (made by next/plan/auto_plan.py).
 
 What it does: reads each save (weather, horse, married, wife, baby and its age, year / season / day, dog, rod),
 refuses a save that is not usable (wrong weather for its slot, dog not on the lineup2 tile of the beach, no rod in
@@ -15,7 +17,7 @@ Every machine running "hm64_pool.sh work" then picks it up.
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--sunny"); ap.add_argument("--rainy")
+ap.add_argument("name"); ap.add_argument("--sunny"); ap.add_argument("--rainy"); ap.add_argument("--snowy")
 ap.add_argument("--pool", required=True); ap.add_argument("--hm64", required=True)
 ap.add_argument("--lab"); ap.add_argument("--no-push", action="store_true"); ap.add_argument("--out")
 a = ap.parse_args()
@@ -25,7 +27,7 @@ def die(m):
     print("\nSTOP (newfile): " + m); sys.exit(1)
 if not re.fullmatch(r"[a-z][a-z0-9-]{2,30}", a.name) or a.name.endswith("-") or "--" in a.name:
     die("the name must be 3-31 characters: lower-case letters, digits and single '-' (e.g. baby-walk-horse)")
-if not (a.sunny or a.rainy): die("give at least one save: --sunny SAVE and / or --rainy SAVE")
+if not (a.sunny or a.rainy or a.snowy): die("give at least one save: --sunny SAVE, --rainy SAVE and / or --snowy SAVE")
 if not os.path.isdir(os.path.join(LAB, "m64h")): die(f"no lab folder with the harness at {LAB}")
 sys.path.insert(0, LAB)
 from m64h import sram as S                                                     # noqa: E402
@@ -41,13 +43,16 @@ def read(path):
             "day": s[0x13], "weather": s[0x24], "married": bit(0), "baby": bit(1), "horse": bit(5), "wife": s[0xE6],
             "baby_age": s[0xE7], "fever_seen": bit(216), "wife_left": bit(217)}
 saves = {}
-for slot, path, wcode in (("sunny", a.sunny, 1), ("rainy", a.rainy, 2)):
+WNAME = {1: "sunny", 2: "rain", 3: "snow"}                                     # weather.h
+for slot, path, wcode in (("sunny", a.sunny, 1), ("rainy", a.rainy, 2), ("snowy", a.snowy, 3)):
     if not path: continue
     path = os.path.expanduser(path)
     if not os.path.isfile(path): die(f"no file {path}")
     i = read(path)
-    if i["weather"] != wcode: die(f"{os.path.basename(path)} was given as the {slot} save but its weather byte is {i['weather']} (1 = sunny, 2 = rain)")
-    exp = [f"weather={'sunny' if wcode == 1 else 'rain'}", f"horse={'yes' if i['horse'] else 'no'}", f"married={'yes' if i['married'] else 'no'}"]
+    if i["weather"] != wcode: die(f"{os.path.basename(path)} was given as the {slot} save but its weather byte is {i['weather']} (1 = sunny, 2 = rain, 3 = snow)")
+    # weather.c weatherForecastProbabilities: snow only in winter, rain never in winter
+    if (wcode == 3) != (i["season"] == "winter") and wcode != 1: die(f"{os.path.basename(path)}: {WNAME[wcode]} on a {i['season']} morning cannot happen in the game")
+    exp = [f"weather={WNAME[wcode]}", f"horse={'yes' if i['horse'] else 'no'}", f"married={'yes' if i['married'] else 'no'}"]
     if i["married"] and i["wife"] in WIVES: exp.append("wife=" + WIVES[i["wife"]])
     exp += [f"baby={'yes' if i['baby'] else 'no'}", "dog=beach", "tile=18:23", "rod=yes", f"season={i['season']}", f"day={i['day']}"]
     i["expect"] = ",".join(exp); i["path"] = path; i["file"] = os.path.basename(path)
@@ -68,7 +73,7 @@ for slot, i in saves.items():
         if 30 <= i["baby_age"] < 120 and not i["fever_seen"]: notes.append("WARNING: the baby-fever cutscene has not happened yet (life event 216): each night has a 1-in-11 roll for it")
     if i["year"] == 1 and i["season"] == "spring" and i["day"] >= 3 and not i["horse"] and i["weather"] == 1: notes.append("ranch CLOSED (spring of year 1, no horse: the horse offer is armed)")
     elif not i["horse"] and i["weather"] == 1: notes.append("ranch OPEN (no horse outside spring of year 1)")
-    if i["season"] == "winter": notes.append("WARNING: winter (no ranch animals, no sparrows): not one of the file kinds planned so far")
+    if i["season"] == "winter": notes.append("winter: no ranch animals, no farm sparrows (animals.c); a snowy morning draws through the rain-drop code (snow flakes)")
     i["notes"] = notes
     for n in notes: print("    note: " + n)
 shutil.rmtree(tmp, ignore_errors=True)
@@ -90,14 +95,18 @@ shutil.copytree(os.path.join(KIT, "casts-template"), out)
 shutil.copytree(os.path.join(KIT, "zones-template"), os.path.join(out, "next", "zones-template"))
 shutil.copytree(os.path.join(KIT, "plan"), os.path.join(out, "next", "plan"))
 rp = os.path.join(out, "run_hm64_file.sh"); t = open(rp).read()
-sub = {"NAME": name, "TAG": tag, "PREFIX": prefix, "ONLY": "both" if len(saves) == 2 else next(iter(saves)),
+# ONLY: "both" = sunny + rainy (as before 2026-12-04); otherwise the slots, space-separated (e.g. "sunny snowy")
+sub = {"NAME": name, "TAG": tag, "PREFIX": prefix, "ONLY": "both" if set(saves) == {"sunny", "rainy"} else " ".join(saves),
        "SUNNY_SHA": saves.get("sunny", {}).get("sha256", ""), "RAINY_SHA": saves.get("rainy", {}).get("sha256", ""),
-       "EXP_SUNNY": saves.get("sunny", {}).get("expect", ""), "EXP_RAINY": saves.get("rainy", {}).get("expect", "")}
+       "SNOWY_SHA": saves.get("snowy", {}).get("sha256", ""),
+       "EXP_SUNNY": saves.get("sunny", {}).get("expect", ""), "EXP_RAINY": saves.get("rainy", {}).get("expect", ""),
+       "EXP_SNOWY": saves.get("snowy", {}).get("expect", "")}
 for k, v in sub.items(): t = t.replace("@" + k + "@", v)
 assert not re.search(r"@[A-Z_]+@", t), re.findall(r"@[A-Z_]+@", t)
 open(rp, "w").write(t)
 WINDOWS = "d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5"
 WINDOWS_SUNNY = "d90:90:40:0-1 d140c90:140:90:2-3"                       # 2026-11-29 wave 1: sunny saves cast to 80 s
+# (rainy and snowy saves: WINDOWS, every window to 120 s; snow is cast like rain until its own data says otherwise)
 fj = {"name": name, "tag": tag, "prefix": prefix, "made": time.strftime("%Y-%m-%d %H:%M"), "windows": WINDOWS, "windows_sunny": WINDOWS_SUNNY,
       "saves": {slot: {"sha256": i["sha256"], "file": i["file"], "label": labels[slot], "expect": i["expect"], "year": i["year"],
                        "season": i["season"], "day": i["day"], "horse": i["horse"], "married": i["married"],

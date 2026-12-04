@@ -2,7 +2,7 @@
 """Married-table run, pre-flight (2026-11-25). The zigzag reference route (mash 10/s START>A, U276 V52 C80 D86 B134)
 from power-on on one save, twice in fresh emulators (zigzag_jobs.zz_record_job = the dog-spot lab's Z0 record).
 
-  HM64_SRAM=<save> python3 tools/married_z0_check.py --weather 1      (1 sunny, 2 rain)
+  HM64_SRAM=<save> python3 tools/married_z0_check.py --weather 1      (1 sunny, 2 rain, 3 snow)
 
 Always: the two cold boots must give the same record; the game must load the weather asked for with the rod in Jack's
 hand; the house load must come at VI 1036, draw 499 and the farm load at VI 1448, draw 704 (every save of the lab so
@@ -12,6 +12,8 @@ differ from 499 / 704 (a baby in the house draws random numbers before Jack leav
 crawling and walking always) - the VIs 1036 / 1448 must still hold. EXPECT now holds every save made by the native SaveRAM
 generator (tools/savegen.py, HM64_SAVEGEN_2026-11-28.md): sandbox x86 = Thomas's M4 (his run of 2026-11-28 13:12).
 Rev b (2026-11-28): + the 8 lying-high saves (baby affection 230), 56 in all.
+2026-12-04 (winter kit): + the 28 winter saves (winter 16 of year 2, sunny and snow, generator rev c), recorded on
+Thomas's M4; --weather 3 = snow.
 When Claude's sandbox has played the same save (EXPECT, by the save's sha256): the record must equal the sandbox's.
 
 What the sandbox found on Thomas's married no-horse saves (x86 mupen64plus 2.6.0 bundle, 2026-11-25):
@@ -226,12 +228,98 @@ EXPECT = {
     # beach-lineup2-nohorse-sunny-summer10-y1-native
     "4278427331e7faf89ea6ee3126a25e013fdf183c3646a4b79c762ca93b065c4b":
         {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1081], "wake": [213, 1188], "ready": [339, -92.0, 194.0, 1269]},
+    # ---- native SaveRAM generator rev c, winter 16 of year 2 (2026-12-04, tools/savegen.py --set winter): made and recorded on
+    # Thomas's M4 (ARM image, run 20261204-135130) from the two seeds; the sandbox's stand-in files gave the same records
+    # beach-lineup2-horse-married-baby-crawling-snowy-winter16-y2-native
+    "4558ec284bae78bbaad6e20006b29001d0d4be798f49e4d4836ce52f34fc81dc":
+        {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 2229], "wake": [213, 2634], "ready": [339, -92.0, 194.0, 2823]},
+    # beach-lineup2-horse-married-baby-crawling-sunny-winter16-y2-native
+    "46e08c005469fc9441957fdfd67d28f6c82e0a27337c616e1d1fdada139952f8":
+        {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 1383], "wake": [213, 1490], "ready": [339, -92.0, 194.0, 1571]},
+    # beach-lineup2-horse-married-baby-lying-high-snowy-winter16-y2-native
+    "bfb252c08302ec94a999346420d4303069f3e48e23eb8e157edb5277e21e627c":
+        {"house": [1036, 501], "farm": [1448, 894], "beach": [2264, 2027], "wake": [213, 2354], "ready": [339, -92.0, 194.0, 2587]},
+    # beach-lineup2-horse-married-baby-lying-high-sunny-winter16-y2-native
+    "cf853660e540283d4c57c59962b202e1ce1641f23c65c71f19e08b7e48344ee0":
+        {"house": [1036, 501], "farm": [1448, 894], "beach": [2264, 1261], "wake": [213, 1368], "ready": [339, -92.0, 194.0, 1439]},
+    # beach-lineup2-horse-married-baby-lying-low-snowy-winter16-y2-native
+    "579344821da07e9d3c3c83c0118f0270ae7ecf42c841e07f51cce3fc018da6fd":
+        {"house": [1036, 501], "farm": [1448, 898], "beach": [2264, 1965], "wake": [213, 2260], "ready": [339, -92.0, 194.0, 2481]},
+    # beach-lineup2-horse-married-baby-lying-low-sunny-winter16-y2-native
+    "5ed5d25115c5eef903be64b394102bc3ef8c189ee599d2969edbcdee9044c036":
+        {"house": [1036, 501], "farm": [1448, 898], "beach": [2264, 1269], "wake": [213, 1376], "ready": [339, -92.0, 194.0, 1451]},
+    # beach-lineup2-horse-married-baby-lying-mid-snowy-winter16-y2-native
+    "ae35d8898fe2ba9c5b73fef387dd07f4d71dad220c531c7a8688dccf84cc3d01":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-horse-married-baby-lying-mid-sunny-winter16-y2-native
+    "bef33bbd988b2b0148c58b667907d01058c3c901728b04fdccf704cb6bd89faf":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1071], "wake": [213, 1178], "ready": [339, -92.0, 194.0, 1255]},
+    # beach-lineup2-horse-married-baby-walking-snowy-winter16-y2-native
+    "6a93728f2e831ec1e36b7e6cc575d5a388d8a938323b982622feb6c695d2e620":
+        {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1975], "wake": [213, 2302], "ready": [339, -92.0, 194.0, 2559]},
+    # beach-lineup2-horse-married-baby-walking-sunny-winter16-y2-native
+    "b5b7b46950e9b11bbbacc699e473cb49c6629040555994e2e15348d37b66e684":
+        {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1095], "wake": [213, 1202], "ready": [339, -92.0, 194.0, 1271]},
+    # beach-lineup2-horse-married-snowy-winter16-y2-native
+    "c3246ce1fcdc318b44eb239729125cae90a10476dba513542c2db51faf48507e":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-horse-married-sunny-winter16-y2-native
+    "c2f3e35e370f3bb68939e6a2ce69d1b84f97706a4c90a170bae06e6f006061b4":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1071], "wake": [213, 1178], "ready": [339, -92.0, 194.0, 1255]},
+    # beach-lineup2-horse-snowy-winter16-y2-native
+    "16b463910aaa0acd2b6b5fcae0b7891607919395824c89d9760cbc2619f4518a":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-horse-sunny-winter16-y2-native
+    "9c32d14c9443687021af3856b12ce0e4ff124a1074e3e9246ac657801bd9ef3c":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1071], "wake": [213, 1178], "ready": [339, -92.0, 194.0, 1255]},
+    # beach-lineup2-nohorse-married-baby-crawling-snowy-winter16-y2-native
+    "7d8044bbbb3d9ebfabba5b9cba8a931f2999f1832f74b848d37120bf337c3937":
+        {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 2189], "wake": [213, 2590], "ready": [339, -92.0, 194.0, 2773]},
+    # beach-lineup2-nohorse-married-baby-crawling-sunny-winter16-y2-native
+    "6bf3ba7265de2c74f2b2bceefc3806c438ed8f2e9c8f6eb0458342ce050c356c":
+        {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 1381], "wake": [213, 1488], "ready": [339, -92.0, 194.0, 1563]},
+    # beach-lineup2-nohorse-married-baby-lying-high-snowy-winter16-y2-native
+    "55994d6f189d01baeeadd889e81ce0bd0c3ce3b98f220cd2acf6dadca1cb6599":
+        {"house": [1036, 501], "farm": [1448, 894], "beach": [2264, 2027], "wake": [213, 2354], "ready": [339, -92.0, 194.0, 2587]},
+    # beach-lineup2-nohorse-married-baby-lying-high-sunny-winter16-y2-native
+    "97c256500bdc1d01b2fe19e50c86c151ec7a791300f2936ff66b6dba7b5c5f03":
+        {"house": [1036, 501], "farm": [1448, 894], "beach": [2264, 1259], "wake": [213, 1366], "ready": [339, -92.0, 194.0, 1437]},
+    # beach-lineup2-nohorse-married-baby-lying-low-snowy-winter16-y2-native
+    "c2a07338f55e3a36dc295dc8bd2d42c55b639a566d4289b05a7c898ef232b51e":
+        {"house": [1036, 501], "farm": [1448, 898], "beach": [2264, 2013], "wake": [213, 2366], "ready": [339, -92.0, 194.0, 2583]},
+    # beach-lineup2-nohorse-married-baby-lying-low-sunny-winter16-y2-native
+    "d369d4043052ff23b53496a4fce509fc0c20a8b1d523ff888119029b5e16004f":
+        {"house": [1036, 501], "farm": [1448, 898], "beach": [2264, 1263], "wake": [213, 1370], "ready": [339, -92.0, 194.0, 1439]},
+    # beach-lineup2-nohorse-married-baby-lying-mid-snowy-winter16-y2-native
+    "b8ca84d9a032db6a88b3c5828a7d1740c920b45beffd5b54afaa88c2607bbacf":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-nohorse-married-baby-lying-mid-sunny-winter16-y2-native
+    "31064a352401fea0e400e520bc368441d45a00c075e3a3c661d5fdb536073cbf":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]},
+    # beach-lineup2-nohorse-married-baby-walking-snowy-winter16-y2-native
+    "391368a199056fe839cfc69bf7b11cf01b8a573605395ad4290bb790492b45f8":
+        {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1937], "wake": [213, 2284], "ready": [339, -92.0, 194.0, 2501]},
+    # beach-lineup2-nohorse-married-baby-walking-sunny-winter16-y2-native
+    "5e102ce781b1516a94d54fba4d8afbef3a3759eafd04ccb6e48ed3b7692cda6d":
+        {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1093], "wake": [213, 1200], "ready": [339, -92.0, 194.0, 1275]},
+    # beach-lineup2-nohorse-married-snowy-winter16-y2-native
+    "7de8ef53781d004cd0d9d7a5283f854bd758847b33caf593dcf12c662c9820b5":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-nohorse-married-sunny-winter16-y2-native
+    "800895332d1c9bbb4b48b204d891280e492111724a10534d91a209ca78c7bcd5":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]},
+    # beach-lineup2-nohorse-snowy-winter16-y2-native
+    "42950ae0c7267bb600a282a2f90b13a765f636460821d661942ca89c89abbe0f":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]},
+    # beach-lineup2-nohorse-sunny-winter16-y2-native
+    "a58534f66466347a7faf6228c892b015e674376d89522e17032b180f1f3c1e49":
+        {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]},
 }
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--weather", type=int, required=True, help="gWeather the save must load (weather.h: 1 sunny, 2 rain)")
+    ap.add_argument("--weather", type=int, required=True, help="gWeather the save must load (weather.h: 1 sunny, 2 rain, 3 snow)")
     a = ap.parse_args()
     sram = default_sram()
     if not sram or not Path(sram).is_file():
