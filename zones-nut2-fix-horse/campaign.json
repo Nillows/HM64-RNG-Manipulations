@@ -1,0 +1,42 @@
+{
+ "name": "zones-nut2-fix-horse",
+ "version": "2026-12-03a",
+ "title": "Game file fix-horse (rainy): the SECOND Nut check, wave 1 - every recorded Power Nut frame (bites 1-6) the first Nut check left unproven, frame by frame, from the middle and the south, held to the Nut (part B2; v32.43)",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch/fix-horse-lineup2-rainy-287c11a6",
+  "states/dogwatch/fix-horse-lineup2-rainy-287c11a6/b"
+ ],
+ "needs_when": {
+  "results/dogwatch/fix-horse-lineup2-rainy-287c11a6": "results/dogwatch/fix-horse-lineup2-rainy-287c11a6/.done_phase3",
+  "states/dogwatch/fix-horse-lineup2-rainy-287c11a6/b": "results/dogwatch/fix-horse-lineup2-rainy-287c11a6/.done_phase3"
+ },
+ "shared": "one list per save (gaps-<label>.B2), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself",
+ "plan_code": "nut-plan-1",
+ "runner": "run_hm64_zones.sh",
+ "plan_counts": {
+  "rainy": {
+   "B2 jobs": 346,
+   "B2 casts": 1614,
+   "gate control casts": 12
+  }
+ },
+ "presets": {
+  "preset": "dogwatch",
+  "zones": {
+   "middle": 176.4,
+   "south": 194.4
+  },
+  "plans": "plans/gap_plan_<label>.json.gz",
+  "parts": [
+   "B2"
+  ],
+  "blocks_per_list": 50
+ }
+}
