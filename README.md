@@ -27,7 +27,7 @@ Get only this branch:
 
 Then check: `cd hm64-lab-data && shasum -a 256 -c <(awk 'NR>1 {print $1"  "$3}' MANIFEST.txt)`
 
-Last update: 2026-12-02.
+Last update: 2026-12-03.
 Not on the Mac at the last update: nothing missing
 Left out as unfinished at the last update: none
 No lab run was going at the last update.
