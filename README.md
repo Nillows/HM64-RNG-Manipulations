@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.43
+# HM64 Power Nut Tool v32.44
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -34,7 +34,8 @@ or 200 +) and <b>No horse, after spring of year 1</b> (untick <i>Spring of year 
 and the sunny horse tables re-made with the corrected dog-watch; since v32.41 the <b>rainy babies</b>: walking and crawling,
 with and without the horse, and the lying baby (one table for both moods; without the horse the hub opens the same pages);
 since v32.42 the four older rainy files (no horse, horse, married with and without the horse) on corrected tables;
-since v32.43 every rainy file with every recorded Power Nut checked from the middle and the south of the pier end.
+since v32.43 every rainy file with every recorded Power Nut checked from the middle and the south of the pier end;
+since v32.44 the sunny tables drop the Power Nuts that bite after the dog has left the screen, as the rainy ones do.
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -455,10 +456,10 @@ baby (30–119 days). Each is built like the other files and opens on **Any** (o
 
 | file | dog lines | Power Nut cast frames (bites 1–6) | built from | Lucky Timer, Any (sparrows at the door) |
 |---|---|---|---|---|
-| ☀ married + horse | 170 | 24,379 (since v32.40: the single horse file's corrected tables, below) | v32.37: its own dog-watch, casts to 120 s and a zone run; since v32.40 the horse file's re-run, casts to 80 s | 19.77 s · 11.1% (21.83 s · 12.6%) |
+| ☀ married + horse | 170 | 24,075 (v32.44; 24,379 until v32.43) (since v32.40: the single horse file's corrected tables, below) | v32.37: its own dog-watch, casts to 120 s and a zone run; since v32.40 the horse file's re-run, casts to 80 s | 19.77 s · 11.1% (21.83 s · 12.6%) |
 | ☂ married + horse | 68 | 8,728 (since v32.42: the single horse file's corrected tables, below; v32.42: 8,583) | v32.37: its own dog-watch, casts to 120 s and a zone run; since v32.42 the horse file's re-run and its Nut check | 27.81 s · 7.8% |
-| ☀ married + horse + walking baby | 79 | 11,185 | dog-watch, casts to 120 s; no zone run (below) | 20.63 s · 12.3% (20.49 s · 11.2%) |
-| ☀ married + horse + crawling baby | 269 | 33,850 | the same | 16.28 s · 9.3% (12.64 s · 11.1%) |
+| ☀ married + horse + walking baby | 79 | 11,177 (v32.44; 11,185 until v32.43) | dog-watch, casts to 120 s; no zone run (below) | 20.63 s · 12.3% (20.49 s · 11.2%) |
+| ☀ married + horse + crawling baby | 269 | 33,846 (v32.44; 33,850 until v32.43) | the same | 16.28 s · 9.3% (12.64 s · 11.1%) |
 
 **No pier-zone run for the baby files.** On the four sunny files the lab cast from all three spots on the end of the pier,
 where Jack stops changed 12–41 of 17,000–22,000 Power Nut cast frames (0.07–0.19%). The project's rule is that 99% counts as
@@ -476,10 +477,10 @@ the lab stops sunny files at 80 s; the tools show where the cast data ends.
 
 | file | dog lines | Power Nut cast frames (bites 1–6, casts to 80 s) | built from |
 |---|---|---|---|
-| ☀ married + horse + lying baby, affection under 50 | 226 | 30,495 | dog-watch, casts to 80 s (bites to 140 s); the recording |
+| ☀ married + horse + lying baby, affection under 50 | 226 | 30,480 (v32.44; 30,495 until v32.43) | dog-watch, casts to 80 s (bites to 140 s); the recording |
 | ☀ married + horse + lying baby, affection 200 + | 183 | 25,822 | the same |
 | ☀ married, no horse + walking baby | 106 | 14,999 | the same |
-| ☀ married, no horse + crawling baby (v32.39) | 230 | 29,578 | the same |
+| ☀ married, no horse + crawling baby (v32.39) | 230 | 29,572 (v32.44; 29,578 until v32.43) | the same |
 
 Put any farm animals inside the night before (the lab's files have none outside): an animal out on the farm can come on
 screen and draw random numbers on the way. The hub's setup says so on every baby file.
@@ -496,7 +497,7 @@ for a wife who left. Built like v32.38's files: one table from the recording, ca
 | ☀ married, no horse + lying baby, affection under 50 | 202 | 26,637 | 15.38 s · 10.3% (14.76 s · 10.7%) |
 | ☀ married, no horse + lying baby, affection 200 + | 221 | 29,106 | 15.41 s · 10.8% (15.19 s · 12.1%) |
 | ☀ no horse, after spring of year 1 (married with no baby too) | 146 | 20,430 | 19.79 s · 11.3% (22.06 s · 12.8%) |
-| ☀ horse, re-made (married + horse too) | 170 | 24,379 | 19.77 s · 11.1% (21.83 s · 12.6%); before: 19.76 s · 11.3% (21.80 s · 11.8%) |
+| ☀ horse, re-made (married + horse too) | 170 | 24,075 (v32.44; 24,379 until v32.43) | 19.77 s · 11.1% (21.83 s · 12.6%); before: 19.76 s · 11.3% (21.80 s · 11.8%) |
 
 **The horse tables, corrected.** The re-run casts-fix-horse (2026-12-01) did the sunny horse file's dog-watch again with
 the fixed join, and cast only the cast states the run of 2026-11-23 had not cast: 0.8% of the 407,490 cast frames to 80 s.
@@ -617,6 +618,27 @@ cast state) had kept 619 Power Nut frames that do not hold from the middle or th
 dog line (7, 120, 13, 5 and 474; most on the crawling baby without the horse, most in
 the first 40 s): they are fish now, and the frames' own casts give back Power Nuts the shared rule had lost. The Lucky
 Timer's best casts stay where they were (the same timing and the same odds to a tenth of a percent on all nine pages).
+
+### Sunny tables follow the rainy dog rule (v32.44)
+Since v32.44 the sunny tables drop the same kind of Power Nut the rainy ones do: **a Power Nut that bites after the dog has
+walked off the camera's grid shows as a fish.** A dog off the grid draws no random numbers, and the moment it walks off
+depends on exactly where your dog lies in its tile, so such a Nut comes for some players and not for others. The lab checks
+each file against every run it has for it: its recording, its pier-zone runs (Jack stopped in the middle or at the south
+end) and the other dog spot (the married files' dog lies 1.76 units from the single file's, in the same tile). These
+unreliable Power Nuts made the tool more complicated for no gain, so they are gone.
+
+| file | Power Nut cast frames (bites 1–6) | dropped | when the dog had left |
+|---|---|---|---|
+| ☀ horse (and married + horse) | 24,075 (was 24,379) | 304 | 102 Nuts on bites 1–3 (30–62 s after READY) and 174 late ones (bites 5–6, 142–150 s) come after the married file's dog has left; 28 first-bite Nuts (31–38 s) come after the dog leaves with Jack at the south end |
+| ☀ married + horse + walking baby | 11,177 (was 11,185) | 8 | first-bite Nuts at 31–37 s, after the dog leaves with Jack at the south end |
+| ☀ married + horse + crawling baby | 33,846 (was 33,850) | 4 | the same, 28–35 s |
+| ☀ married + horse + lying baby, affection under 50 | 30,480 (was 30,495) | 15 | the same, 27–32 s |
+| ☀ married, no horse + crawling baby | 29,572 (was 29,578) | 6 | one Nut, the 6th bite (130–139 s), after the dog leaves in the recording |
+
+The other seven sunny tables have no such Power Nut and are byte for byte v32.43's. The Lucky Timer's plans stay the same
+apart from two Big fix cards: horse (and married + horse) 26.91 s → 19.79 s, still 12.2%; married + horse + crawling baby
+10.4% → 10.3% (10.56 → 10.55 s). The sunny tables still carry no exit moments for the dog, so a sunny Lucky Timer does not
+say when your dog has left the screen (the rainy pages do).
 
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
