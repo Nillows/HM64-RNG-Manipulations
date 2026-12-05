@@ -46,7 +46,7 @@ SNOWY_SHA=42950ae0c7267bb600a282a2f90b13a765f636460821d661942ca89c89abbe0f
 EXP_SUNNY="weather=sunny,horse=no,married=no,baby=no,dog=beach,tile=18:23,rod=yes,season=winter,day=16"
 EXP_RAINY=""
 EXP_SNOWY="weather=snow,horse=no,married=no,baby=no,dog=beach,tile=18:23,rod=yes,season=winter,day=16"
-ONLY=${HM64_MARRIED_ONLY:-sunny snowy}
+ONLY=${HM64_MARRIED_ONLY:-sunny}
 PRESET=${HM64_DOGSPOTS_PRESET:-dogwatch}
 KIT="$HERE/hm64-fullday2-kit.tar.gz"
 HM64_DIR="$HOME/Documents/hm64"
