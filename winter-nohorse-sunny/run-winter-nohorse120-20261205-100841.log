@@ -1,0 +1,148 @@
+
+==> SHARED run: this Mac = scotts-m4, direction down (helper: cast blocks only, of the saves whose dog-watch is already here)
+
+==> GAME FILE winter-nohorse, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Sat 10:08
+  lab code: ZZ_CODE = "zigzag-4f (2026-11-16: every bite to 90 s after READY; dogwatch menus...
+  keeping the Mac awake: caffeinate -dims (pid 78905) until this script ends - display, idle, disk and system sleep held off
+  free disk: 92 GB
+
+==> 1/7 lab files
+  [coord 10:08:41] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 80885)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 80887)
+  [coord 10:08:45] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 10:08:45] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     winter-nohorse-lineup2-sunny-a58534f6   <- /Users/thomaswollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-sunny-winter16-y2-native.SaveRAM
+    winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  sha256 a58534f66466  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-nohorse-lineup2-sunny-a58534f6:
+  save a58534f66466: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> [1: winter-nohorse-lineup2-sunny-a58534f6] dog-watch: the main Mac's phase-1 files (results/dogwatch-p1/winter-nohorse-lineup2-sunny-a58534f6, made 2026-12-04 14:45)
+
+==> 6/7 [1: winter-nohorse-lineup2-sunny-a58534f6] dog after the cast: 2 windows (Sat 10:09)
+
+==> winter-nohorse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Sat 10:09)
+  lines: done before
+lines followed to 8398 VIs (140 s) after READY; 12 heavy lines (90.6% of the route weight), 50 others; 39185 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 12):   9319 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 50):  15019 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 12):   6090 casts  (6090 done)
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 50):   6357 casts  (6357 done)
+  block  4: casts  80.2- 90.3 s after READY, heavy lines (  5):   1118 casts
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 14):   1282 casts
+
+==> winter-nohorse-sunny-d140c90 block 3 of 5  (done before: only telling the other Macs)  (Sat 10:09)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (50), 6357 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 524 jobs, 524 already done, 0 to run
+[FD block 3] shared run: machine scotts-m4, order down, 524 jobs in 48 blocks; other machines: none seen yet
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 40.1 – 80.2 · heavy | 12 | 6090 | 6090 | 0 | 5838 / 0 / 252 | 6090 / 0 / 0 | 5.4 | 260 (4.3%) |
+| 3 | 40.1 – 80.2 · other | 50 | 6357 | 6357 | 0 | 5307 / 0 / 1050 | 6357 / 0 / 0 | 5.3 | 285 (4.5%) |
+
+  this Mac's part of block 3: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-winter-nohorse-sunny-d140c90-b03@scotts-m4.zip
+
+==> winter-nohorse-sunny-d140c90 block 2 of 5  (done before: only telling the other Macs)  (Sat 10:09)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (12), 6090 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 281 jobs, 281 already done, 0 to run
+[FD block 2] shared run: machine scotts-m4, order down, 281 jobs in 47 blocks; other machines: none seen yet
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 40.1 – 80.2 · heavy | 12 | 6090 | 6090 | 0 | 5838 / 0 / 252 | 6090 / 0 / 0 | 5.4 | 260 (4.3%) |
+| 3 | 40.1 – 80.2 · other | 50 | 6357 | 6357 | 0 | 5307 / 0 / 1050 | 6357 / 0 / 0 | 5.3 | 285 (4.5%) |
+
+  this Mac's part of block 2: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-winter-nohorse-sunny-d140c90-b02@scotts-m4.zip
+
+==> winter-nohorse-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Sat 10:09)
+  lines: done before
+lines followed to 5398 VIs (90 s) after READY; 12 heavy lines (90.6% of the route weight), 50 others; 24338 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 12):   9319 casts  (9319 done)
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 50):  15019 casts  (15019 done)
+
+==> winter-nohorse-sunny-d90 block 1 of 1  (done before: only telling the other Macs)  (Sat 10:09)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (50), 15019 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1703 jobs, 1703 already done, 0 to run
+[FD block 1] shared run: machine scotts-m4, order down, 1703 jobs in 49 blocks; other machines: none seen yet
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 12 | 9319 | 9319 | 0 | 9067 / 0 / 252 | 9319 / 0 / 0 | 4.6 | 608 (6.5%) |
+| 1 | 0.1 – 40.1 · other | 50 | 15019 | 15019 | 0 | 13969 / 0 / 1050 | 15019 / 0 / 0 | 4.7 | 845 (5.6%) |
+
+  this Mac's part of block 1: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-winter-nohorse-sunny-d90-b01@scotts-m4.zip
+
+==> winter-nohorse-sunny-d90 block 0 of 1  (done before: only telling the other Macs)  (Sat 10:09)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (12), 9319 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 530 jobs, 530 already done, 0 to run
+[FD block 0] shared run: machine scotts-m4, order down, 530 jobs in 49 blocks; other machines: none seen yet
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.1 – 40.1 · heavy | 12 | 9319 | 9319 | 0 | 9067 / 0 / 252 | 9319 / 0 / 0 | 4.6 | 608 (6.5%) |
+| 1 | 0.1 – 40.1 · other | 50 | 15019 | 15019 | 0 | 13969 / 0 / 1050 | 15019 / 0 / 0 | 4.7 | 845 (5.6%) |
+
+  this Mac's part of block 0: /Users/thomaswollin/Documents/hm64/runs/hm64-fullday-winter-nohorse-sunny-d90-b00@scotts-m4.zip
+
+==> 7/7 [1: winter-nohorse-lineup2-sunny-a58534f6] the zips to send
+  winter-nohorse-lineup2-sunny-a58534f6 done: its zips are in /Users/thomaswollin/Documents/hm64/runs/hm64-winter-nohorse120-20261205-100841
+
+------------------------------------------------------------------------------------------------
+ GAME FILE winter-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny ]   (0 min in all)
+------------------------------------------------------------------------------------------------
+  winter-nohorse-lineup2-sunny-a58534f6:
+
+  send these (no ROM / saves / savestates inside):
+    hm64-fullday-winter-nohorse-sunny-d140c90@scotts-m4.zip         4.5 MB
+    hm64-fullday-winter-nohorse-sunny-d90@scotts-m4.zip             4.9 MB
+    run-winter-nohorse120-20261205-100841.log                       0.0 MB
+  folder: /Users/thomaswollin/Documents/hm64/runs/hm64-winter-nohorse120-20261205-100841
+  [parts 10:09:49] 6 result files on GitHub (branch lab-parts-scotts-m4)
+  [parts 10:09:49] ended
+  [coord 10:09:58] ended
+  upload to lab-data going on in the background (pid 89122, log /Users/thomaswollin/Documents/hm64/pool/bg/casts-winter-nohorse-20261205-100841/after.log; the pulse shows it)
