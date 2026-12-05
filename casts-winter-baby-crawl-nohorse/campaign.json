@@ -1,7 +1,7 @@
 {
  "name": "casts-winter-baby-crawl-nohorse",
- "version": "2026-12-04a",
- "title": "Game file winter-baby-crawl-nohorse (sunny + snowy): dog-watch on the main Mac, casts to 120 s shared; then zones-winter-baby-crawl-nohorse is made by itself",
+ "version": "2026-12-05a",
+ "title": "Game file winter-baby-crawl-nohorse (sunny only for now - Thomas 2026-12-05: sunny first; snow comes back as a later version): dog-watch on the main Mac, casts to 120 s shared; then zones-winter-baby-crawl-nohorse is made by itself",
  "image": {
   "tag": "hm64-lab:arm64",
   "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
@@ -11,15 +11,11 @@
  "saves": [],
  "needs": [
   "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72",
-  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/b",
-  "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb",
-  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb/b"
+  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/b"
  ],
  "needs_when": {
   "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72": "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/.done_phase1",
-  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/b": "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/.done_phase1",
-  "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb": "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb/.done_phase1",
-  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb/b": "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb/.done_phase1"
+  "states/dogwatch/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/b": "results/dogwatch-p1/winter-baby-crawl-nohorse-lineup2-sunny-6bf3ba72/.done_phase1"
  },
  "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord",
  "runner": "run_hm64_file.sh",
