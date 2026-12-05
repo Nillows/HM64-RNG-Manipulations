@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-05 14:40 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-05 14:42 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-05 14:38 EST    (pool script 2026-12-01a)
 lab run going:   YES
@@ -64,7 +64,7 @@ newest log: pool-work2.log   (last written 14:33)
     | [FD block 0] pool: 2 Mac(s), 32.3 jobs/min (desktop-4uutk80 15.3, scotts-m4 17.0) - 153 jobs left in this list: 5 min for the pool
     | [FD block 0] campaign so far: 4 of 4 lists opened, 153 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
 
-=== scotts-m4    reported 2026-12-05 14:32 EST    (pool script 2026-12-01a)
+=== scotts-m4    reported 2026-12-05 14:42 EST    (pool script 2026-12-01a)
 lab run going:   YES
 work loop:       running (work bottomup; pool script 2026-12-01a)
 role:            helper (fetches from hm64-main)
@@ -107,7 +107,7 @@ queue, as this machine sees it:
     zones-nut3-baby-crawl-nohorse-rain (2026-12-03a)    finished here 2026-12-04 05:13
     casts-winter-nohorse (2026-12-05a)    finished here 2026-12-05 10:09
     casts-winter-horse (2026-12-05a)    finished here 2026-12-05 12:13
-    casts-winter-baby-walk-horse (2026-12-05a)    to do
+    casts-winter-baby-walk-horse (2026-12-05a)    finished here 2026-12-05 14:41
     casts-winter-baby-crawl-horse (2026-12-05a)    to do
     casts-winter-baby-lie-horse (2026-12-05a)    to do
     casts-winter-baby-liehigh-horse (2026-12-05a)    to do
@@ -115,17 +115,18 @@ queue, as this machine sees it:
     casts-winter-baby-crawl-nohorse (2026-12-05a)    to do
     casts-winter-baby-lie-nohorse (2026-12-05a)    to do
     casts-winter-baby-liehigh-nohorse (2026-12-05a)    to do
-next from the queue for this machine: casts-winter-baby-walk-horse
+next from the queue for this machine: casts-winter-baby-crawl-horse
+after-run casts-winter-baby-walk-horse-20261205-121320: running 12-05 14:41 pid 11204
 after-run casts-winter-horse-20261205-101008: done 12-05 12:47: upload ok, plan none
 after-run casts-winter-nohorse-20261205-100841: done 12-05 10:29: upload ok, plan none
-newest log: pool-work2.log   (last written 14:31)
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 408 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 0] block 7 done; 1470 jobs here in 54 min (27.2 jobs/min)
-    | [FD block 0] pool: 2 Mac(s), 35.7 jobs/min (desktop-4uutk80 13.6, scotts-m4 22.1) - 306 jobs left in this list: 9 min for the pool
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 306 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 0] block 4 done; 1521 jobs here in 58 min (26.4 jobs/min)
-    | [FD block 0] pool: 2 Mac(s), 35.7 jobs/min (desktop-4uutk80 15.3, scotts-m4 20.4) - 204 jobs left in this list: 6 min for the pool
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 204 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 14:42)
+    | [FD1 lines] 115/213  266.6 jobs/min  eta 0 min
+    | [FD1 lines] 120/213  265.1 jobs/min  eta 0 min
+    | [FD1 lines] 125/213  267.7 jobs/min  eta 0 min
+    | [FD1 lines] 130/213  267.5 jobs/min  eta 0 min
+    | [FD1 lines] 135/213  268.5 jobs/min  eta 0 min
+    | [FD1 lines] 140/213  266.1 jobs/min  eta 0 min
+    | [FD1 lines] 145/213  268.7 jobs/min  eta 0 min
 
 === thomass-mac-mini    reported 2026-12-05 14:40 EST    (pool script 2026-12-01a)
 lab run going:   YES
