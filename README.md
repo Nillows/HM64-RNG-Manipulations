@@ -1,9 +1,10 @@
-# HM64 Power Nut Tool v32.45
+# HM64 Power Nut Tool v32.46
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
-Open the site and you land on the **hub** (`index.html`). Tick what is true of your game file (a rainy morning, the
-horse, spring of year 1, married or wife left, a baby and its age) and three buttons open that file's pages:
+Open the site and you land on the **hub** (`index.html`). Pick the morning's weather (sunny, rainy or snowy), tick what
+is true of your game file (winter, the horse, spring of year 1, married or wife left, a baby and its age) and three
+buttons open that file's pages:
 
 - **Lucky Timer**: watch your dog, line the app up with it, and get counted down to the frame to press B on.
 - **Casting tables**: the same data as a list, for when you only want a stopwatch.
@@ -22,10 +23,10 @@ timing, practice drills and attempt count live on the **Settings** page (`settin
 
 <img src="media/hub.png" width="620" alt="The hub: tick boxes for the game file, then three buttons for its pages">
 
-<sub><b>The hub (v32.38).</b> Under the intro, one small link: <i>What problem does this solve?</i> (its own page,
+<sub><b>The hub (v32.46).</b> Under the intro, one small link: <i>What problem does this solve?</i> (its own page,
 <code>problem.html</code>, which ends at the deck page, below). Since v32.38 the deck and the fingerprints are not in any
-page's header: they are found where they are explained (the problem page, and How it works). As it opens (only <i>Spring of year 1</i> ticked) = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
-(tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (tick <i>Rainy morning</i>; v32.18), each with
+page's header: they are found where they are explained (the problem page, and How it works). As it opens (Sunny, only <i>Spring of year 1</i> ticked) = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
+(tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (pick <i>Rainy</i> as the weather; v32.18), each with
 Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
 since v32.37 <b>Married, horse</b>, sunny and rainy, and, sunny with the horse, a <b>walking</b> or a <b>crawling baby</b>;
 since v32.38, sunny, a <b>lying baby</b> with the horse (affection under 50, or 200 +) and a <b>walking baby without the horse</b>;
@@ -37,6 +38,10 @@ since v32.42 the four older rainy files (no horse, horse, married with and witho
 since v32.43 every rainy file with every recorded Power Nut checked from the middle and the south of the pier end;
 since v32.44 the sunny tables drop the Power Nuts that bite after the dog has left the screen, as the rainy ones do, and
 since v32.45 a sunny Lucky Timer locks in your dog when it leaves the screen, as a rainy one does.
+Since v32.46 the weather is a choice of <b>Sunny</b>, <b>Rainy</b> or <b>Snowy</b> (until v32.45 a <i>Rainy morning</i> tick box), with a
+<b>Winter</b> box that only a sunny morning uses (snow is always winter, and it never rains in winter), and a <b>sunny
+winter morning</b> has pages of its own, without and with the horse; every other winter file has its place on the hub,
+marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -127,7 +132,7 @@ out](#how-the-odds-are-worked-out).** **Your keys, timing and practice? [Setting
 ---
 
 ## 1. Quick start
-1. Open the hub in a **desktop browser with a keyboard** (Chrome recommended for now), tick what is true of your file
+1. Open the hub in a **desktop browser with a keyboard** (Chrome recommended for now), pick the weather, tick what is true of your file
    (nothing ticked = Sunny → No horse) and press **Lucky Timer**. A page is 24–50 MB and takes a few seconds to load.
 2. Make the game file described in section 2 (or get a copy of one).
 3. Nothing to set up: the page opens ready (section 4).
@@ -347,7 +352,7 @@ long runs of one colour the Lucky Timer shows for a tuned dog (the longest: L58:
 gold = 2nd, purple = 3rd, red = 4th, orange = 5th, blue = 6th; ×n = frames in a row), the cast, the bite to let go at and when it comes, the odds.</sub>
 
 ### Married, no horse (v32.29)
-Tick **Married** on the hub (and **Rainy morning** if it rains). The married files have pages of their own, built the same
+Tick **Married** on the hub (and pick **Rainy** if it rains). The married files have pages of their own, built the same
 way as the single files' and with the same three buttons: Casting tables, Lucky Timer and Dog practice, sunny and rainy.
 The file is the single no-horse file with Jack married and no baby yet (section 2).
 
@@ -451,7 +456,7 @@ blue glow is the press's bell curve, the white line the odds for every aim (best
 ---
 
 ### Married with the horse, and the first babies (v32.37)
-Tick **Married** and **I own the horse** (and **Rainy morning** if it rains): since v32.37 that file has its pages, sunny and
+Tick **Married** and **I own the horse** (and pick **Rainy** if it rains): since v32.37 that file has its pages, sunny and
 rainy. Sunny with the horse, the **Baby** box also opens pages for a **walking** baby (120 days or more) and a **crawling**
 baby (30–119 days). Each is built like the other files and opens on **Any** (one table for the whole pier end):
 
@@ -511,7 +516,7 @@ since v32.40 it uses these tables too, as its page said it would. Both are now t
 newer sunny file. The rainy fix files (horse, no horse) followed in v32.42 ([below](#the-four-older-rainy-files-corrected-v3242)).
 
 ### The rainy babies (v32.41)
-Since v32.41 the rainy babies have pages: tick **Rainy morning**, **Married** and the **Baby** box. Each is built like
+Since v32.41 the rainy babies have pages: pick **Rainy**, tick **Married** and set the **Baby** box. Each is built like
 the rainy married + horse file (v32.37): the lab's recording, casts to 120 s, every recorded Power Nut cast again from the
 middle and the south of the pier end, and only the Power Nuts that come on the same bite wherever Jack stops and before
 the dog leaves the camera's grid; one table, the dog's exit marked beside its card. The numbers below are v32.43's, where
@@ -643,6 +648,42 @@ apart from two Big fix cards: horse (and married + horse) 26.91 s → 19.79 s, s
 moments** (from the same runs), so a sunny Lucky Timer, like a rainy one, says when your dog has left the viewing screen
 and locks in the dog you chose and its timing for the rest of the attempt.
 
+### Winter mornings (v32.46)
+Since v32.46 the hub asks for the morning's **weather**: **Sunny**, **Rainy** or **Snowy** (until v32.45 a *Rainy morning*
+tick box; a stored rainy pick opens as Rainy). A sunny morning has one more box, **Winter**. Snow falls only in winter and
+rain never does (the game's weather code), so Snowy ticks Winter by itself and Rainy greys it out. In winter
+**Spring of year 1** greys out too: it is not spring.
+
+**Why winter needs tables of its own.** In winter no sparrows come to the farm and the ranch's animals stay in the barn, so
+the farm and the ranch draw other random numbers than on any other sunny morning, and every dog line after them is
+another. With no sparrows, nothing on the route tells menus 0–4 from 5–6 frames late: like the rainy pages, a winter page
+has **one table for menus 0–6 frames late and no Sparrows box**. Married with no baby at home, or a lying baby with
+affection 50–199, opens the single file's pages: on the winter files the lab found single, married and such a baby draw the
+same numbers on all 9 route timings it checked (a wife draws nothing). The lab's winter files are winter 16 of year 2; with
+the horse it is a grown horse (a pony grows up after 20 days, and the game moves a pony with other rolls). Like every
+sunny file, the casts reach 80 s after Jack stops, and a Power Nut that bites after the dog has walked off the camera's grid
+would show as a fish (on these two files none does).
+
+<img src="media/hub_winter.png" width="620" alt="The hub on a sunny winter morning with the horse: Sunny picked, Winter and I own the horse ticked, the pages ready">
+
+<sub><b>The hub on a sunny winter morning with the horse (v32.46).</b> Sunny picked, <i>Winter</i> and <i>I own the horse</i>
+ticked; <i>Spring of year 1</i> greys out (not in winter). On <i>Snowy</i> the Winter box is ticked and greyed (snow is
+always winter), and the three buttons are greyed with <i>Being collected</i> until the lab's tables are in.</sub>
+
+| ☀ winter file | dog lines | cast frames 0.1–80 s | Power Nut cast frames (bites 1–6) | after the dog left | Lucky Timer: Any (best cast after Jack stops) |
+|---|---:|---:|---:|---:|---|
+| no horse (single, married, lying baby 50–199, wife left) | 62 | 148,614 | 7,998 | 0 | 36.91 s, 11.5% |
+| horse (the same) | 82 | 196,554 | 10,904 | 0 | 20.12 s, 11.2% |
+
+Both were recorded with the dog-watch fix (zigzag-4f2): the dog lines on Thomas's M4, the casts by Scott's M4 and the PC
+(2026-12-04/05). The pages' cast data was checked against the lab's raw rows (0 differences), and the dog's exit
+moments come from the same runs, so the winter Lucky Timer says when your dog has left the viewing screen and locks it in.
+
+**Being collected** (each has its place on the hub, greyed until its tables are in): on a sunny winter morning the walking,
+crawling and lying babies (affection under 50, and 200 +), without and with the horse; and every snowy file (no horse,
+horse and the same babies). The falling snow draws random numbers all the way to the pier, so the snowy tables are built
+like the rainy ones (casts to 120 s, every Power Nut checked from the middle and the south of the pier end).
+
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
 sunny mornings with the ranch open, the falling rain drops on rainy ones) and fixed it (zigzag-4f2). The dog lines and the
@@ -663,6 +704,7 @@ in its needs list until its re-run is in:
 | ☂ married, no horse | **corrected** (v32.42: the single no-horse file's corrected tables; the same numbers on every frame until its dog leaves the grid) | – |
 | ☂ married + horse | **corrected** (v32.42: the single horse file's corrected tables; the same, until its dog leaves the grid) | – |
 | ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby (v32.41) | **corrected** (recorded 2026-11-28 to 12-02 with the fix) | – |
+| ☀ winter, no horse; ☀ winter, horse (v32.46) | **corrected** (recorded 2026-12-04/05 with the fix) | – |
 
 Every file collected from now on is recorded with the fix. (site.json keeps the same list per set, key `tables`.)
 
@@ -873,7 +915,7 @@ it means for the tables:
 
 | tick box | in the game | on the route | tables |
 |---|---|---|---|
-| **Rainy morning** (on the hub) | the weather | From the farm on, raindrops fall on every outdoor screen. Every drop that is not falling rolls the dice each frame (one in five starts it, and a drop that starts rolls twice more for where it lands): about 17× the sunlight, 23 → 397 numbers a second on the farm. The house is indoors: the same in sun and rain. | Its own tables. |
+| **Weather: Rainy** (on the hub; a tick box until v32.45) | the weather | From the farm on, raindrops fall on every outdoor screen. Every drop that is not falling rolls the dice each frame (one in five starts it, and a drop that starts rolls twice more for where it lands): about 17× the sunlight, 23 → 397 numbers a second on the farm. The house is indoors: the same in sun and rain. | Its own tables. |
 | **I own the horse** (on the hub) | the pony on the farm | Sunny: 2 more on the farm, and the ranch is open (8 more as it loads). Rain: the pony's numbers are swallowed by the rain; the two lines meet again 3.3 s after the farm loads. | Its own tables (sunny). Rainy too: the two lines meet on most route timings, not all (8 of 9). |
 | **Spring of year 1** (on the hub, for files without the horse) | from spring day 3 of year 1, with no horse, the horse offer waits at the ranch | The ranch's people and animals are not set up: 8 fewer numbers as the ranch loads. | The Sunny → No horse pages are this file. After spring of year 1 (ranch open) it needs the ranch-open tables: Sunny → No horse, after spring of year 1 (v32.40). |
 | **Married** (on the hub) | a wife | None. Every wife stands still in the house until 8:00 and draws nothing. | The single file's tables, if the dog lies on the same 32 × 32 tile (see [Married, no horse](#married-no-horse-v3229)). |
@@ -881,7 +923,9 @@ it means for the tables:
 | **Baby: lying, crawling, walking** (on the hub: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age: sunny all ready (v32.40), rainy being collected. In the rain, the same baby with and without the horse meet again before READY. |
 | **Baby's affection** (on the hub, with the age: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
 | **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12 without the horse, +10 with it (both land on 145). Where the ranch is open (the horse, or no horse after spring of year 1) it also adds 6 on the ranch. | Its own table (on every sunny page). With the door pair, a file without the horse after spring of year 1 meets the horse's line for good, 2.9 s after the farm loads (one route timing so far). |
-| the season (no box) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter is not covered (no ranch animals, no sparrows). |
+| **Winter** (on the hub, v32.46; for a sunny morning) | the season | No sparrows come to the farm and the ranch's animals stay in the barn: the farm and the ranch draw other numbers than on any other sunny morning. | Its own tables: one per file over menus 0–6 frames late (no sparrows), as rain. No horse and horse ready (v32.46); the babies being collected. |
+| **Weather: Snowy** (on the hub, v32.46) | snow, which falls only in winter | The falling snowflakes draw random numbers on every outdoor screen: about 96 a second at the pier (a sunny morning about 34, the rain about 559). | Its own tables: being collected. |
+| the season (no box but Winter) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter: the Winter box (above). |
 
 ### Melody and counterpoint: the fingerprints page (v32.31)
 [![The route's fingerprints: melody and counterpoint. Sunny above, rainy below; click to open the page](media/fingerprints_preview.png)](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html)
@@ -1118,7 +1162,7 @@ tool's dog lines will not match your game.
   (the lab's file is such a morning). On any other sunny morning without the horse they are set up and draw random numbers,
   and these tables do not hold: use **Sunny → No horse, after spring of year 1** (v32.40; untick *Spring of year 1* on the
   hub). With the horse, or on a rainy morning, the date does not matter
-  for this. Winter mornings are not covered by any table yet (the ranch animals stay in and no sparrows come).
+  for this. Winter mornings have tables of their own: tick **Winter** on the hub (v32.46, [Winter mornings](#winter-mornings-v3246)).
 - **The fishing rod in Jack's hand** (equipped), not in the rucksack. Without it, B does nothing at the pier.
 - **The dog left on the beach, in the far south-west corner** (bottom-left on screen), not carried anywhere on the
   day you play. From the end of the pier it sits at the lower-left edge of the screen.
@@ -1129,7 +1173,7 @@ tool's dog lines will not match your game.
 2. Make sure the rod is in Jack's hand and you have no horse.
 3. Go home, go to bed and save in the diary, in the **first diary slot** (the lab's file is there; another slot needs
    extra menu presses, which makes you later than the tables).
-4. The next morning must be sunny, with no cutscene when you wake up. If it rains, tick **Rainy morning** on the hub and
+4. The next morning must be sunny, with no cutscene when you wake up. If it rains, pick **Rainy** as the weather on the hub and
    use the rainy pages (the same file, below), or reload the day before and try again.
 
 **With a horse (Sunny → Horse).** The same file and the same route, with two differences. A file with the horse draws a
@@ -1157,8 +1201,8 @@ Married with the horse uses the single horse file's tables since v32.40. If your
 morning, and the lab's traces of such files draw the same random numbers as the single file on every frame (9 route
 timings), so the hub opens the single pages (no dog-watch run of its own).
 
-**On a rainy morning (Rainy → No horse, Rainy → Horse).** The same file and the same route on a morning when it rains: tick
-**Rainy morning** on the hub. Outdoors the rain draws 13 to 19 random numbers a frame (READY comes at draw 10,593 instead of
+**On a rainy morning (Rainy → No horse, Rainy → Horse).** The same file and the same route on a morning when it rains: pick
+**Rainy** as the weather on the hub. Outdoors the rain draws 13 to 19 random numbers a frame (READY comes at draw 10,593 instead of
 1,259), so the rainy tables are other dog lines, and the sunny pages are wrong on a rainy morning (and the other way round).
 No sparrows come to the farm in the rain, so nothing tells 0–4 from 5–6 frames late: the rainy pages have one table for menus
 0–6 frames late and no sparrow box. With the horse, the two extra numbers the pony draws on the farm get swallowed by the
@@ -1195,7 +1239,8 @@ late with the sparrow table (next). On a rainy morning one table covers all of t
 <sub>Power-on to the house at full speed. The badge shows the button being pressed: mash **Start** through the logos and the title, then **A** through the diary.</sub>
 
 ### 3.2 Sparrows at the door
-*Sunny mornings only: no sparrows come to the farm in the rain, and the rainy pages have no sparrow box.*
+*Sunny mornings outside winter only: no sparrows come to the farm in the rain or in winter, and the rainy and winter pages
+have no sparrow box.*
 
 As Jack walks out of the house, look at the door: **two sparrows by the door** mean your menus were 5–6 frames late.
 That morning has its own table (its own set of the lab's plays, section [How the odds are worked out](#how-the-odds-are-worked-out)). Tick **Sparrows at the door** on the page (or press **S**) before the pier. No sparrows
