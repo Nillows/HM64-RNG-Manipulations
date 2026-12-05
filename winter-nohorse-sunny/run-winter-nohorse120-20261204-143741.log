@@ -1,0 +1,683 @@
+
+==> SHARED run: this Mac = thomass-mac-mini, direction up (main Mac)
+
+==> GAME FILE winter-nohorse, tables to 120 s: saves [sunny snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Fri 14:37
+
+==> DOG-WATCH PHASE-1 PASS (dog-watch first): phase 1 of each save here (the helpers cast from it), phase 3 and the casts later
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 16204) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 46 GB
+
+==> 1/7 lab files
+  table sync with GitHub (branch lab-coord): not needed in the dog-watch-only pass
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-nohorse-lineup2-sunny-a58534f6   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-sunny-winter16-y2-native.SaveRAM
+    winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  sha256 a58534f66466  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  save     winter-nohorse-lineup2-snowy-42950ae0   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-snowy-winter16-y2-native.SaveRAM
+    winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  sha256 42950ae0c726  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather snow, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want snow     got snow
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-nohorse-lineup2-sunny-a58534f6:
+  save a58534f66466: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+  winter-nohorse-lineup2-snowy-42950ae0:
+  save 42950ae0c726: winter 16 year 2, weather 3, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: winter-nohorse-lineup2-sunny-a58534f6] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Fri 14:38)
+zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  sha256 a58534f66466  winter 16 year 2  weather 1  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  3.64 jobs/s  eta 0.0 min
+[Z1 menus] 18/18  5.34 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.13 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 11 farm states within 8
+[Z3 cross] 11 jobs, 0 already done, 11 to run
+[Z3 cross] 10/11  1.19 jobs/s  eta 0.0 min
+[Z3 cross] 11/11  1.29 jobs/s  eta 0.0 min
+[Z3] fastest ranch arrival 586 VIs after the farm load; 44 ranch states
+[Z4 ranch] 44 jobs, 0 already done, 44 to run
+[Z4 ranch] 10/44  14.31 jobs/s  eta 0.0 min
+[Z4 ranch] 20/44  20.67 jobs/s  eta 0.0 min
+[Z4 ranch] 30/44  28.85 jobs/s  eta 0.0 min
+[Z4 ranch] 40/44  33.15 jobs/s  eta 0.0 min
+[Z4 ranch] 44/44  35.95 jobs/s  eta 0.0 min
+[Z4] 44 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 704 beach starts
+[Z5] 704 beach states, 0 already decided for D 84-86
+[Z5 beach] 704 jobs, 0 already done, 704 to run
+[Z5 beach] 10/704  1.55 jobs/s  eta 7.5 min
+[Z5 beach] 20/704  1.91 jobs/s  eta 6.0 min
+[Z5 beach] 30/704  2.29 jobs/s  eta 4.9 min
+[Z5 beach] 40/704  2.35 jobs/s  eta 4.7 min
+[Z5 beach] 50/704  2.60 jobs/s  eta 4.2 min
+[Z5 beach] 60/704  2.61 jobs/s  eta 4.1 min
+[Z5 beach] 70/704  2.68 jobs/s  eta 3.9 min
+[Z5 beach] 80/704  2.75 jobs/s  eta 3.8 min
+[Z5 beach] 90/704  2.72 jobs/s  eta 3.8 min
+[Z5 beach] 100/704  2.84 jobs/s  eta 3.5 min
+[Z5 beach] 110/704  2.80 jobs/s  eta 3.5 min
+[Z5 beach] 120/704  2.85 jobs/s  eta 3.4 min
+[Z5 beach] 130/704  2.85 jobs/s  eta 3.4 min
+[Z5 beach] 140/704  2.90 jobs/s  eta 3.2 min
+[Z5 beach] 150/704  2.89 jobs/s  eta 3.2 min
+[Z5 beach] 160/704  2.84 jobs/s  eta 3.2 min
+[Z5 beach] 170/704  2.90 jobs/s  eta 3.1 min
+[Z5 beach] 180/704  2.82 jobs/s  eta 3.1 min
+[Z5 beach] 190/704  2.84 jobs/s  eta 3.0 min
+[Z5 beach] 200/704  2.79 jobs/s  eta 3.0 min
+[Z5 beach] 210/704  2.79 jobs/s  eta 2.9 min
+[Z5 beach] 220/704  2.77 jobs/s  eta 2.9 min
+[Z5 beach] 230/704  2.77 jobs/s  eta 2.9 min
+[Z5 beach] 240/704  2.73 jobs/s  eta 2.8 min
+[Z5 beach] 250/704  2.73 jobs/s  eta 2.8 min
+[Z5 beach] 260/704  2.69 jobs/s  eta 2.7 min
+[Z5 beach] 270/704  2.69 jobs/s  eta 2.7 min
+[Z5 beach] 280/704  2.66 jobs/s  eta 2.7 min
+[Z5 beach] 290/704  2.68 jobs/s  eta 2.6 min
+[Z5 beach] 300/704  2.64 jobs/s  eta 2.5 min
+[Z5 beach] 310/704  2.64 jobs/s  eta 2.5 min
+[Z5 beach] 320/704  2.65 jobs/s  eta 2.4 min
+[Z5 beach] 330/704  2.62 jobs/s  eta 2.4 min
+[Z5 beach] 340/704  2.66 jobs/s  eta 2.3 min
+[Z5 beach] 350/704  2.64 jobs/s  eta 2.2 min
+[Z5 beach] 360/704  2.68 jobs/s  eta 2.1 min
+[Z5 beach] 370/704  2.66 jobs/s  eta 2.1 min
+[Z5 beach] 380/704  2.67 jobs/s  eta 2.0 min
+[Z5 beach] 390/704  2.67 jobs/s  eta 2.0 min
+[Z5 beach] 400/704  2.70 jobs/s  eta 1.9 min
+[Z5 beach] 410/704  2.69 jobs/s  eta 1.8 min
+[Z5 beach] 420/704  2.71 jobs/s  eta 1.7 min
+[Z5 beach] 430/704  2.72 jobs/s  eta 1.7 min
+[Z5 beach] 440/704  2.73 jobs/s  eta 1.6 min
+[Z5 beach] 450/704  2.74 jobs/s  eta 1.5 min
+[Z5 beach] 460/704  2.75 jobs/s  eta 1.5 min
+[Z5 beach] 470/704  2.75 jobs/s  eta 1.4 min
+[Z5 beach] 480/704  2.77 jobs/s  eta 1.3 min
+[Z5 beach] 490/704  2.78 jobs/s  eta 1.3 min
+[Z5 beach] 500/704  2.78 jobs/s  eta 1.2 min
+[Z5 beach] 510/704  2.80 jobs/s  eta 1.2 min
+[Z5 beach] 520/704  2.80 jobs/s  eta 1.1 min
+[Z5 beach] 530/704  2.81 jobs/s  eta 1.0 min
+[Z5 beach] 540/704  2.81 jobs/s  eta 1.0 min
+[Z5 beach] 550/704  2.83 jobs/s  eta 0.9 min
+[Z5 beach] 560/704  2.82 jobs/s  eta 0.8 min
+[Z5 beach] 570/704  2.83 jobs/s  eta 0.8 min
+[Z5 beach] 580/704  2.85 jobs/s  eta 0.7 min
+[Z5 beach] 590/704  2.85 jobs/s  eta 0.7 min
+[Z5 beach] 600/704  2.86 jobs/s  eta 0.6 min
+[Z5 beach] 610/704  2.87 jobs/s  eta 0.5 min
+[Z5 beach] 620/704  2.87 jobs/s  eta 0.5 min
+[Z5 beach] 630/704  2.88 jobs/s  eta 0.4 min
+[Z5 beach] 640/704  2.88 jobs/s  eta 0.4 min
+[Z5 beach] 650/704  2.89 jobs/s  eta 0.3 min
+[Z5 beach] 660/704  2.89 jobs/s  eta 0.3 min
+[Z5 beach] 670/704  2.89 jobs/s  eta 0.2 min
+[Z5 beach] 680/704  2.89 jobs/s  eta 0.1 min
+[Z5 beach] 690/704  2.90 jobs/s  eta 0.1 min
+[Z5 beach] 700/704  2.92 jobs/s  eta 0.0 min
+[Z5 beach] 704/704  2.93 jobs/s  eta 0.0 min
+[Z5] scan jobs: 704, walks 30976, fell back to the full grid: 0
+[Z5] 704 dog lines (line keys) from 30976 (beach state, D, B) members
+[Z6 lines r0] 704 jobs, 0 already done, 704 to run
+[Z6 lines r0] 10/704  8.44 jobs/s  eta 1.4 min
+[Z6 lines r0] 20/704  10.96 jobs/s  eta 1.0 min
+[Z6 lines r0] 30/704  13.12 jobs/s  eta 0.9 min
+[Z6 lines r0] 40/704  13.72 jobs/s  eta 0.8 min
+[Z6 lines r0] 50/704  14.42 jobs/s  eta 0.8 min
+[Z6 lines r0] 60/704  15.38 jobs/s  eta 0.7 min
+[Z6 lines r0] 70/704  15.94 jobs/s  eta 0.7 min
+[Z6 lines r0] 80/704  15.84 jobs/s  eta 0.7 min
+[Z6 lines r0] 90/704  16.39 jobs/s  eta 0.6 min
+[Z6 lines r0] 100/704  16.58 jobs/s  eta 0.6 min
+[Z6 lines r0] 110/704  16.39 jobs/s  eta 0.6 min
+[Z6 lines r0] 120/704  16.50 jobs/s  eta 0.6 min
+[Z6 lines r0] 130/704  16.96 jobs/s  eta 0.6 min
+[Z6 lines r0] 140/704  16.88 jobs/s  eta 0.6 min
+[Z6 lines r0] 150/704  17.15 jobs/s  eta 0.5 min
+[Z6 lines r0] 160/704  17.20 jobs/s  eta 0.5 min
+[Z6 lines r0] 170/704  17.27 jobs/s  eta 0.5 min
+[Z6 lines r0] 180/704  17.42 jobs/s  eta 0.5 min
+[Z6 lines r0] 190/704  17.43 jobs/s  eta 0.5 min
+[Z6 lines r0] 200/704  17.49 jobs/s  eta 0.5 min
+[Z6 lines r0] 210/704  17.42 jobs/s  eta 0.5 min
+[Z6 lines r0] 220/704  17.29 jobs/s  eta 0.5 min
+[Z6 lines r0] 230/704  17.56 jobs/s  eta 0.4 min
+[Z6 lines r0] 240/704  17.57 jobs/s  eta 0.4 min
+[Z6 lines r0] 250/704  17.57 jobs/s  eta 0.4 min
+[Z6 lines r0] 260/704  17.42 jobs/s  eta 0.4 min
+[Z6 lines r0] 270/704  17.55 jobs/s  eta 0.4 min
+[Z6 lines r0] 280/704  17.58 jobs/s  eta 0.4 min
+[Z6 lines r0] 290/704  17.59 jobs/s  eta 0.4 min
+[Z6 lines r0] 300/704  17.53 jobs/s  eta 0.4 min
+[Z6 lines r0] 310/704  17.57 jobs/s  eta 0.4 min
+[Z6 lines r0] 320/704  17.59 jobs/s  eta 0.4 min
+[Z6 lines r0] 330/704  17.69 jobs/s  eta 0.4 min
+[Z6 lines r0] 340/704  17.53 jobs/s  eta 0.3 min
+[Z6 lines r0] 350/704  17.69 jobs/s  eta 0.3 min
+[Z6 lines r0] 360/704  17.65 jobs/s  eta 0.3 min
+[Z6 lines r0] 370/704  17.73 jobs/s  eta 0.3 min
+[Z6 lines r0] 380/704  17.71 jobs/s  eta 0.3 min
+[Z6 lines r0] 390/704  17.61 jobs/s  eta 0.3 min
+[Z6 lines r0] 400/704  17.76 jobs/s  eta 0.3 min
+[Z6 lines r0] 410/704  17.74 jobs/s  eta 0.3 min
+[Z6 lines r0] 420/704  17.81 jobs/s  eta 0.3 min
+[Z6 lines r0] 430/704  17.85 jobs/s  eta 0.3 min
+[Z6 lines r0] 440/704  17.67 jobs/s  eta 0.2 min
+[Z6 lines r0] 450/704  17.86 jobs/s  eta 0.2 min
+[Z6 lines r0] 460/704  17.80 jobs/s  eta 0.2 min
+[Z6 lines r0] 470/704  17.81 jobs/s  eta 0.2 min
+[Z6 lines r0] 480/704  17.90 jobs/s  eta 0.2 min
+[Z6 lines r0] 490/704  17.84 jobs/s  eta 0.2 min
+[Z6 lines r0] 500/704  17.91 jobs/s  eta 0.2 min
+[Z6 lines r0] 510/704  17.82 jobs/s  eta 0.2 min
+[Z6 lines r0] 520/704  17.91 jobs/s  eta 0.2 min
+[Z6 lines r0] 530/704  17.88 jobs/s  eta 0.2 min
+[Z6 lines r0] 540/704  17.87 jobs/s  eta 0.2 min
+[Z6 lines r0] 550/704  17.90 jobs/s  eta 0.1 min
+[Z6 lines r0] 560/704  17.91 jobs/s  eta 0.1 min
+[Z6 lines r0] 570/704  17.99 jobs/s  eta 0.1 min
+[Z6 lines r0] 580/704  17.95 jobs/s  eta 0.1 min
+[Z6 lines r0] 590/704  18.00 jobs/s  eta 0.1 min
+[Z6 lines r0] 600/704  17.98 jobs/s  eta 0.1 min
+[Z6 lines r0] 610/704  18.08 jobs/s  eta 0.1 min
+[Z6 lines r0] 620/704  18.04 jobs/s  eta 0.1 min
+[Z6 lines r0] 630/704  18.07 jobs/s  eta 0.1 min
+[Z6 lines r0] 640/704  17.98 jobs/s  eta 0.1 min
+[Z6 lines r0] 650/704  18.11 jobs/s  eta 0.0 min
+[Z6 lines r0] 660/704  18.11 jobs/s  eta 0.0 min
+[Z6 lines r0] 670/704  18.04 jobs/s  eta 0.0 min
+[Z6 lines r0] 680/704  18.12 jobs/s  eta 0.0 min
+[Z6 lines r0] 690/704  18.14 jobs/s  eta 0.0 min
+[Z6 lines r0] 700/704  18.16 jobs/s  eta 0.0 min
+[Z6 lines r0] 704/704  18.16 jobs/s  eta 0.0 min
+[Z6] round 0: 1192 lines (488 new, their paths run next round); 18304 members on another line's path or not matched yet
+[Z6 lines r1] 1192 jobs, 704 already done, 488 to run
+[Z6 lines r1] 10/488  9.31 jobs/s  eta 0.9 min
+[Z6 lines r1] 20/488  11.96 jobs/s  eta 0.7 min
+[Z6 lines r1] 30/488  14.01 jobs/s  eta 0.5 min
+[Z6 lines r1] 40/488  15.46 jobs/s  eta 0.5 min
+[Z6 lines r1] 50/488  15.99 jobs/s  eta 0.5 min
+[Z6 lines r1] 60/488  17.07 jobs/s  eta 0.4 min
+[Z6 lines r1] 70/488  17.31 jobs/s  eta 0.4 min
+[Z6 lines r1] 80/488  17.09 jobs/s  eta 0.4 min
+[Z6 lines r1] 90/488  18.26 jobs/s  eta 0.4 min
+[Z6 lines r1] 100/488  17.70 jobs/s  eta 0.4 min
+[Z6 lines r1] 110/488  17.63 jobs/s  eta 0.4 min
+[Z6 lines r1] 120/488  17.50 jobs/s  eta 0.4 min
+[Z6 lines r1] 130/488  17.53 jobs/s  eta 0.3 min
+[Z6 lines r1] 140/488  18.20 jobs/s  eta 0.3 min
+[Z6 lines r1] 150/488  17.87 jobs/s  eta 0.3 min
+[Z6 lines r1] 160/488  17.83 jobs/s  eta 0.3 min
+[Z6 lines r1] 170/488  18.22 jobs/s  eta 0.3 min
+[Z6 lines r1] 180/488  17.88 jobs/s  eta 0.3 min
+[Z6 lines r1] 190/488  18.39 jobs/s  eta 0.3 min
+[Z6 lines r1] 200/488  18.30 jobs/s  eta 0.3 min
+[Z6 lines r1] 210/488  18.26 jobs/s  eta 0.3 min
+[Z6 lines r1] 220/488  18.25 jobs/s  eta 0.2 min
+[Z6 lines r1] 230/488  18.33 jobs/s  eta 0.2 min
+[Z6 lines r1] 240/488  18.45 jobs/s  eta 0.2 min
+[Z6 lines r1] 250/488  18.37 jobs/s  eta 0.2 min
+[Z6 lines r1] 260/488  18.41 jobs/s  eta 0.2 min
+[Z6 lines r1] 270/488  18.46 jobs/s  eta 0.2 min
+[Z6 lines r1] 280/488  18.64 jobs/s  eta 0.2 min
+[Z6 lines r1] 290/488  18.55 jobs/s  eta 0.2 min
+[Z6 lines r1] 300/488  18.62 jobs/s  eta 0.2 min
+[Z6 lines r1] 310/488  18.62 jobs/s  eta 0.2 min
+[Z6 lines r1] 320/488  18.70 jobs/s  eta 0.1 min
+[Z6 lines r1] 330/488  18.63 jobs/s  eta 0.1 min
+[Z6 lines r1] 340/488  18.51 jobs/s  eta 0.1 min
+[Z6 lines r1] 350/488  18.48 jobs/s  eta 0.1 min
+[Z6 lines r1] 360/488  18.63 jobs/s  eta 0.1 min
+[Z6 lines r1] 370/488  18.62 jobs/s  eta 0.1 min
+[Z6 lines r1] 380/488  18.68 jobs/s  eta 0.1 min
+[Z6 lines r1] 390/488  18.81 jobs/s  eta 0.1 min
+[Z6 lines r1] 400/488  18.68 jobs/s  eta 0.1 min
+[Z6 lines r1] 410/488  18.81 jobs/s  eta 0.1 min
+[Z6 lines r1] 420/488  18.80 jobs/s  eta 0.1 min
+[Z6 lines r1] 430/488  18.86 jobs/s  eta 0.1 min
+[Z6 lines r1] 440/488  18.84 jobs/s  eta 0.0 min
+[Z6 lines r1] 450/488  18.83 jobs/s  eta 0.0 min
+[Z6 lines r1] 460/488  18.82 jobs/s  eta 0.0 min
+[Z6 lines r1] 470/488  18.66 jobs/s  eta 0.0 min
+[Z6 lines r1] 480/488  18.91 jobs/s  eta 0.0 min
+[Z6 lines r1] 488/488  18.69 jobs/s  eta 0.0 min
+[Z6] round 1: 1210 lines (18 new, their paths run next round); 440 members on another line's path or not matched yet
+[Z6 lines r2] 1210 jobs, 1192 already done, 18 to run
+[Z6 lines r2] 10/18  10.13 jobs/s  eta 0.0 min
+[Z6 lines r2] 18/18  13.82 jobs/s  eta 0.0 min
+[Z6] round 2: 1218 lines (8 new, their paths run next round); 48 members on another line's path or not matched yet
+[Z6 lines r3] 1218 jobs, 1210 already done, 8 to run
+[Z6 lines r3] 8/8  7.47 jobs/s  eta 0.0 min
+[Z6] round 3: 1226 lines (8 new, their paths run next round); 32 members on another line's path or not matched yet
+[Z6 lines r4] 1226 jobs, 1218 already done, 8 to run
+[Z6 lines r4] 8/8  7.44 jobs/s  eta 0.0 min
+[Z6] round 4: 1234 lines (8 new, their paths run next round); 16 members on another line's path or not matched yet
+[Z6 lines r5] 1234 jobs, 1226 already done, 8 to run
+[Z6 lines r5] 8/8  7.47 jobs/s  eta 0.0 min
+[Z6] round 5: 62 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+stopping after Z6 (--stop-after)
+[dogwatch] gear           3 s: right line on top 34%, posterior on it 24%, >= 90% sure 1%, lines left 26.8
+[dogwatch] gear           5 s: right line on top 36%, posterior on it 26%, >= 90% sure 3%, lines left 26.4
+[dogwatch] gear          10 s: right line on top 52%, posterior on it 44%, >= 90% sure 18%, lines left 19.3
+[dogwatch] gear          15 s: right line on top 68%, posterior on it 59%, >= 90% sure 38%, lines left 16.0
+[dogwatch] gear          20 s: right line on top 71%, posterior on it 62%, >= 90% sure 42%, lines left 14.5
+[dogwatch] gear-arrows    3 s: right line on top 35%, posterior on it 24%, >= 90% sure 2%, lines left 26.1
+[dogwatch] gear-arrows    5 s: right line on top 33%, posterior on it 25%, >= 90% sure 1%, lines left 24.2
+[dogwatch] gear-arrows   10 s: right line on top 48%, posterior on it 40%, >= 90% sure 14%, lines left 19.9
+[dogwatch] gear-arrows   15 s: right line on top 66%, posterior on it 56%, >= 90% sure 37%, lines left 17.0
+[dogwatch] gear-arrows   20 s: right line on top 62%, posterior on it 56%, >= 90% sure 36%, lines left 15.6
+[dogwatch] thomas         3 s: right line on top 24%, posterior on it 16%, >= 90% sure 2%, lines left 51.0
+[dogwatch] thomas         5 s: right line on top 29%, posterior on it 18%, >= 90% sure 2%, lines left 50.0
+[dogwatch] thomas        10 s: right line on top 46%, posterior on it 33%, >= 90% sure 15%, lines left 39.1
+[dogwatch] thomas        15 s: right line on top 57%, posterior on it 43%, >= 90% sure 26%, lines left 32.6
+[dogwatch] thomas        20 s: right line on top 67%, posterior on it 54%, >= 90% sure 36%, lines left 24.1
+[dogwatch] facing         3 s: right line on top 17%, posterior on it 9%, >= 90% sure 2%, lines left 61.1
+[dogwatch] facing         5 s: right line on top 15%, posterior on it 10%, >= 90% sure 2%, lines left 60.6
+[dogwatch] facing        10 s: right line on top 31%, posterior on it 20%, >= 90% sure 10%, lines left 52.3
+[dogwatch] facing        15 s: right line on top 45%, posterior on it 36%, >= 90% sure 26%, lines left 42.2
+[dogwatch] facing        20 s: right line on top 57%, posterior on it 46%, >= 90% sure 36%, lines left 34.6
+[dogwatch] anim+facing    3 s: right line on top 72%, posterior on it 67%, >= 90% sure 46%, lines left 10.6
+[dogwatch] anim+facing    5 s: right line on top 90%, posterior on it 87%, >= 90% sure 75%, lines left 2.2
+[dogwatch] anim+facing   10 s: right line on top 92%, posterior on it 90%, >= 90% sure 80%, lines left 1.4
+[dogwatch] anim+facing   15 s: right line on top 93%, posterior on it 91%, >= 90% sure 81%, lines left 1.4
+[dogwatch] anim+facing   20 s: right line on top 93%, posterior on it 91%, >= 90% sure 83%, lines left 1.3
+[dogwatch] anim           3 s: right line on top 74%, posterior on it 68%, >= 90% sure 50%, lines left 8.7
+[dogwatch] anim           5 s: right line on top 90%, posterior on it 86%, >= 90% sure 73%, lines left 2.4
+[dogwatch] anim          10 s: right line on top 93%, posterior on it 90%, >= 90% sure 81%, lines left 1.4
+[dogwatch] anim          15 s: right line on top 93%, posterior on it 90%, >= 90% sure 80%, lines left 1.4
+[dogwatch] anim          20 s: right line on top 94%, posterior on it 90%, >= 90% sure 80%, lines left 1.4
+[dogwatch] tap            3 s: right line on top 39%, posterior on it 23%, >= 90% sure 0%, lines left 35.7
+[dogwatch] tap            5 s: right line on top 60%, posterior on it 45%, >= 90% sure 11%, lines left 17.9
+[dogwatch] tap           10 s: right line on top 90%, posterior on it 83%, >= 90% sure 66%, lines left 3.2
+[dogwatch] tap           15 s: right line on top 94%, posterior on it 89%, >= 90% sure 80%, lines left 2.1
+[dogwatch] tap           20 s: right line on top 92%, posterior on it 89%, >= 90% sure 78%, lines left 2.1
+[dogwatch] wrote results/dogwatch/winter-nohorse-lineup2-sunny-a58534f6/DOGWATCH.md
+# Dog-watch report: winter-nohorse-lineup2-sunny-a58534f6
+
+62 dog lines with traces (40 s after READY), 641 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+
+## What the dog does while you wait (after READY, route-weighted)
+
+- dog's tile on the visibility grid (it animates only then): 100% of the time
+- visible changes per minute: 59; changes lasting >= 12 VI: 91%
+- facing on screen (share of the wait): SW 40%, SE 20%, E 14%, NE 12%, NW 9%, N 4%, W 1%; animations readable (dog faces S / N / NE / E / SE): 50%
+- the dog moves (units, max over the trace): median 0.0
+- decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+
+## Telling the lines apart (simulated runners)
+
+| logging | window | right line on top | posterior on it | >= 90% sure | lines left | logs |
+|---|---|---|---|---|---|---|
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 3 s | 34% | 24% | 1% | 26.8 | 0.3 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 5 s | 36% | 26% | 3% | 26.4 | 0.4 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 10 s | 52% | 44% | 18% | 19.3 | 1.2 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 15 s | 68% | 59% | 38% | 16.0 | 2.1 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 20 s | 71% | 62% | 42% | 14.5 | 3.8 |
+| gear, arrows only (no arrow = same facing) | 3 s | 35% | 24% | 2% | 26.1 | 0.0 |
+| gear, arrows only (no arrow = same facing) | 5 s | 33% | 25% | 1% | 24.2 | 0.0 |
+| gear, arrows only (no arrow = same facing) | 10 s | 48% | 40% | 14% | 19.9 | 0.2 |
+| gear, arrows only (no arrow = same facing) | 15 s | 66% | 56% | 37% | 17.0 | 0.5 |
+| gear, arrows only (no arrow = same facing) | 20 s | 62% | 56% | 36% | 15.6 | 0.8 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 3 s | 24% | 16% | 2% | 51.0 | 0.2 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 5 s | 29% | 18% | 2% | 50.0 | 0.5 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 10 s | 46% | 33% | 15% | 39.1 | 1.2 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 15 s | 57% | 43% | 26% | 32.6 | 2.1 |
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-dogwatch-early-winter-nohorse-lineup2-sunny-a58534f6-20261204-143741.zip
+  phase 1: 7 min
+  phase-1 files for the cast lists: /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab/results/dogwatch-p1/winter-nohorse-lineup2-sunny-a58534f6 (the helpers can cast winter-nohorse-lineup2-sunny-a58534f6 from now on)
+  [1: winter-nohorse-lineup2-sunny-a58534f6] phase 1 done (Fri 14:45, 44 beach savestates): the helpers can take its cast blocks now; phase 3 comes in this Mac's next pass
+
+==> 4/7 [2: winter-nohorse-lineup2-snowy-42950ae0] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Fri 14:45)
+zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  sha256 42950ae0c726  winter 16 year 2  weather 3  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  4.40 jobs/s  eta 0.0 min
+[Z1 menus] 18/18  6.50 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.17 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 11 farm states within 8
+[Z3 cross] 11 jobs, 0 already done, 11 to run
+[Z3 cross] 10/11  1.38 jobs/s  eta 0.0 min
+[Z3 cross] 11/11  1.50 jobs/s  eta 0.0 min
+[Z3] fastest ranch arrival 586 VIs after the farm load; 42 ranch states
+[Z4 ranch] 42 jobs, 0 already done, 42 to run
+[Z4 ranch] 10/42  16.48 jobs/s  eta 0.0 min
+[Z4 ranch] 20/42  24.89 jobs/s  eta 0.0 min
+[Z4 ranch] 30/42  33.84 jobs/s  eta 0.0 min
+[Z4 ranch] 40/42  41.44 jobs/s  eta 0.0 min
+[Z4 ranch] 42/42  41.41 jobs/s  eta 0.0 min
+[Z4] 34 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 544 beach starts
+[Z5] 544 beach states, 0 already decided for D 84-86
+[Z5 beach] 544 jobs, 0 already done, 544 to run
+[Z5 beach] 10/544  1.72 jobs/s  eta 5.2 min
+[Z5 beach] 20/544  1.93 jobs/s  eta 4.5 min
+[Z5 beach] 30/544  2.60 jobs/s  eta 3.3 min
+[Z5 beach] 40/544  2.48 jobs/s  eta 3.4 min
+[Z5 beach] 50/544  2.82 jobs/s  eta 2.9 min
+[Z5 beach] 60/544  2.69 jobs/s  eta 3.0 min
+[Z5 beach] 70/544  2.86 jobs/s  eta 2.8 min
+[Z5 beach] 80/544  2.81 jobs/s  eta 2.8 min
+[Z5 beach] 90/544  2.90 jobs/s  eta 2.6 min
+[Z5 beach] 100/544  2.87 jobs/s  eta 2.6 min
+[Z5 beach] 110/544  2.87 jobs/s  eta 2.5 min
+[Z5 beach] 120/544  2.87 jobs/s  eta 2.5 min
+[Z5 beach] 130/544  2.88 jobs/s  eta 2.4 min
+[Z5 beach] 140/544  2.89 jobs/s  eta 2.3 min
+[Z5 beach] 150/544  2.92 jobs/s  eta 2.2 min
+[Z5 beach] 160/544  2.92 jobs/s  eta 2.2 min
+[Z5 beach] 170/544  2.95 jobs/s  eta 2.1 min
+[Z5 beach] 180/544  2.95 jobs/s  eta 2.1 min
+[Z5 beach] 190/544  2.96 jobs/s  eta 2.0 min
+[Z5 beach] 200/544  2.97 jobs/s  eta 1.9 min
+[Z5 beach] 210/544  2.97 jobs/s  eta 1.9 min
+[Z5 beach] 220/544  2.97 jobs/s  eta 1.8 min
+[Z5 beach] 230/544  3.00 jobs/s  eta 1.7 min
+[Z5 beach] 240/544  2.96 jobs/s  eta 1.7 min
+[Z5 beach] 250/544  3.00 jobs/s  eta 1.6 min
+[Z5 beach] 260/544  2.99 jobs/s  eta 1.6 min
+[Z5 beach] 270/544  3.03 jobs/s  eta 1.5 min
+[Z5 beach] 280/544  3.02 jobs/s  eta 1.5 min
+[Z5 beach] 290/544  3.00 jobs/s  eta 1.4 min
+[Z5 beach] 300/544  3.04 jobs/s  eta 1.3 min
+[Z5 beach] 310/544  3.03 jobs/s  eta 1.3 min
+[Z5 beach] 320/544  3.06 jobs/s  eta 1.2 min
+[Z5 beach] 330/544  3.03 jobs/s  eta 1.2 min
+[Z5 beach] 340/544  3.05 jobs/s  eta 1.1 min
+[Z5 beach] 350/544  3.06 jobs/s  eta 1.1 min
+[Z5 beach] 360/544  3.07 jobs/s  eta 1.0 min
+[Z5 beach] 370/544  3.07 jobs/s  eta 0.9 min
+[Z5 beach] 380/544  3.07 jobs/s  eta 0.9 min
+[Z5 beach] 390/544  3.07 jobs/s  eta 0.8 min
+[Z5 beach] 400/544  3.10 jobs/s  eta 0.8 min
+[Z5 beach] 410/544  3.08 jobs/s  eta 0.7 min
+[Z5 beach] 420/544  3.11 jobs/s  eta 0.7 min
+[Z5 beach] 430/544  3.09 jobs/s  eta 0.6 min
+[Z5 beach] 440/544  3.11 jobs/s  eta 0.6 min
+[Z5 beach] 450/544  3.09 jobs/s  eta 0.5 min
+[Z5 beach] 460/544  3.10 jobs/s  eta 0.5 min
+[Z5 beach] 470/544  3.09 jobs/s  eta 0.4 min
+[Z5 beach] 480/544  3.11 jobs/s  eta 0.3 min
+[Z5 beach] 490/544  3.11 jobs/s  eta 0.3 min
+[Z5 beach] 500/544  3.12 jobs/s  eta 0.2 min
+[Z5 beach] 510/544  3.11 jobs/s  eta 0.2 min
+[Z5 beach] 520/544  3.11 jobs/s  eta 0.1 min
+[Z5 beach] 530/544  3.12 jobs/s  eta 0.1 min
+[Z5 beach] 540/544  3.13 jobs/s  eta 0.0 min
+[Z5 beach] 544/544  3.14 jobs/s  eta 0.0 min
+[Z5] scan jobs: 544, walks 23936, fell back to the full grid: 0
+[Z5] 544 dog lines (line keys) from 23936 (beach state, D, B) members
+[Z6 lines r0] 544 jobs, 0 already done, 544 to run
+[Z6 lines r0] 10/544  7.78 jobs/s  eta 1.1 min
+[Z6 lines r0] 20/544  11.17 jobs/s  eta 0.8 min
+[Z6 lines r0] 30/544  13.43 jobs/s  eta 0.6 min
+[Z6 lines r0] 40/544  13.57 jobs/s  eta 0.6 min
+[Z6 lines r0] 50/544  14.87 jobs/s  eta 0.6 min
+[Z6 lines r0] 60/544  15.06 jobs/s  eta 0.5 min
+[Z6 lines r0] 70/544  15.43 jobs/s  eta 0.5 min
+[Z6 lines r0] 80/544  15.85 jobs/s  eta 0.5 min
+[Z6 lines r0] 90/544  16.16 jobs/s  eta 0.5 min
+[Z6 lines r0] 100/544  15.99 jobs/s  eta 0.5 min
+[Z6 lines r0] 110/544  16.02 jobs/s  eta 0.5 min
+[Z6 lines r0] 120/544  16.35 jobs/s  eta 0.4 min
+[Z6 lines r0] 130/544  16.27 jobs/s  eta 0.4 min
+[Z6 lines r0] 140/544  16.57 jobs/s  eta 0.4 min
+[Z6 lines r0] 150/544  16.54 jobs/s  eta 0.4 min
+[Z6 lines r0] 160/544  16.82 jobs/s  eta 0.4 min
+[Z6 lines r0] 170/544  16.62 jobs/s  eta 0.4 min
+[Z6 lines r0] 180/544  16.81 jobs/s  eta 0.4 min
+[Z6 lines r0] 190/544  16.84 jobs/s  eta 0.4 min
+[Z6 lines r0] 200/544  16.88 jobs/s  eta 0.3 min
+[Z6 lines r0] 210/544  16.78 jobs/s  eta 0.3 min
+[Z6 lines r0] 220/544  16.72 jobs/s  eta 0.3 min
+[Z6 lines r0] 230/544  16.70 jobs/s  eta 0.3 min
+[Z6 lines r0] 240/544  16.75 jobs/s  eta 0.3 min
+[Z6 lines r0] 250/544  16.91 jobs/s  eta 0.3 min
+[Z6 lines r0] 260/544  16.88 jobs/s  eta 0.3 min
+[Z6 lines r0] 270/544  16.95 jobs/s  eta 0.3 min
+[Z6 lines r0] 280/544  16.90 jobs/s  eta 0.3 min
+[Z6 lines r0] 290/544  17.16 jobs/s  eta 0.2 min
+[Z6 lines r0] 300/544  17.14 jobs/s  eta 0.2 min
+[Z6 lines r0] 310/544  17.07 jobs/s  eta 0.2 min
+[Z6 lines r0] 320/544  17.25 jobs/s  eta 0.2 min
+[Z6 lines r0] 330/544  17.16 jobs/s  eta 0.2 min
+[Z6 lines r0] 340/544  17.14 jobs/s  eta 0.2 min
+[Z6 lines r0] 350/544  17.19 jobs/s  eta 0.2 min
+[Z6 lines r0] 360/544  17.18 jobs/s  eta 0.2 min
+[Z6 lines r0] 370/544  17.17 jobs/s  eta 0.2 min
+[Z6 lines r0] 380/544  17.15 jobs/s  eta 0.2 min
+[Z6 lines r0] 390/544  17.33 jobs/s  eta 0.1 min
+[Z6 lines r0] 400/544  17.29 jobs/s  eta 0.1 min
+[Z6 lines r0] 410/544  17.32 jobs/s  eta 0.1 min
+[Z6 lines r0] 420/544  17.33 jobs/s  eta 0.1 min
+[Z6 lines r0] 430/544  17.26 jobs/s  eta 0.1 min
+[Z6 lines r0] 440/544  17.32 jobs/s  eta 0.1 min
+[Z6 lines r0] 450/544  17.30 jobs/s  eta 0.1 min
+[Z6 lines r0] 460/544  17.24 jobs/s  eta 0.1 min
+[Z6 lines r0] 470/544  17.28 jobs/s  eta 0.1 min
+[Z6 lines r0] 480/544  17.27 jobs/s  eta 0.1 min
+[Z6 lines r0] 490/544  17.35 jobs/s  eta 0.1 min
+[Z6 lines r0] 500/544  17.33 jobs/s  eta 0.0 min
+[Z6 lines r0] 510/544  17.33 jobs/s  eta 0.0 min
+[Z6 lines r0] 520/544  17.31 jobs/s  eta 0.0 min
+[Z6 lines r0] 530/544  17.31 jobs/s  eta 0.0 min
+[Z6 lines r0] 540/544  17.43 jobs/s  eta 0.0 min
+[Z6 lines r0] 544/544  17.36 jobs/s  eta 0.0 min
+[Z6] round 0: 1072 lines (528 new, their paths run next round); 14130 members on another line's path or not matched yet
+[Z6 lines r1] 1072 jobs, 544 already done, 528 to run
+[Z6 lines r1] 10/528  9.17 jobs/s  eta 0.9 min
+[Z6 lines r1] 20/528  11.94 jobs/s  eta 0.7 min
+[Z6 lines r1] 30/528  13.58 jobs/s  eta 0.6 min
+[Z6 lines r1] 40/528  14.89 jobs/s  eta 0.5 min
+[Z6 lines r1] 50/528  15.30 jobs/s  eta 0.5 min
+[Z6 lines r1] 60/528  16.45 jobs/s  eta 0.5 min
+[Z6 lines r1] 70/528  17.30 jobs/s  eta 0.4 min
+[Z6 lines r1] 80/528  17.42 jobs/s  eta 0.4 min
+[Z6 lines r1] 90/528  17.27 jobs/s  eta 0.4 min
+[Z6 lines r1] 100/528  17.62 jobs/s  eta 0.4 min
+[Z6 lines r1] 110/528  17.26 jobs/s  eta 0.4 min
+[Z6 lines r1] 120/528  17.39 jobs/s  eta 0.4 min
+[Z6 lines r1] 130/528  17.11 jobs/s  eta 0.4 min
+[Z6 lines r1] 140/528  17.44 jobs/s  eta 0.4 min
+[Z6 lines r1] 150/528  17.42 jobs/s  eta 0.4 min
+[Z6 lines r1] 160/528  17.38 jobs/s  eta 0.4 min
+[Z6 lines r1] 170/528  17.60 jobs/s  eta 0.3 min
+[Z6 lines r1] 180/528  17.54 jobs/s  eta 0.3 min
+[Z6 lines r1] 190/528  17.72 jobs/s  eta 0.3 min
+[Z6 lines r1] 200/528  17.75 jobs/s  eta 0.3 min
+[Z6 lines r1] 210/528  17.86 jobs/s  eta 0.3 min
+[Z6 lines r1] 220/528  17.87 jobs/s  eta 0.3 min
+[Z6 lines r1] 230/528  17.64 jobs/s  eta 0.3 min
+[Z6 lines r1] 240/528  17.75 jobs/s  eta 0.3 min
+[Z6 lines r1] 250/528  17.76 jobs/s  eta 0.3 min
+[Z6 lines r1] 260/528  17.85 jobs/s  eta 0.3 min
+[Z6 lines r1] 270/528  17.91 jobs/s  eta 0.2 min
+[Z6 lines r1] 280/528  17.84 jobs/s  eta 0.2 min
+[Z6 lines r1] 290/528  17.90 jobs/s  eta 0.2 min
+[Z6 lines r1] 300/528  17.89 jobs/s  eta 0.2 min
+[Z6 lines r1] 310/528  17.96 jobs/s  eta 0.2 min
+[Z6 lines r1] 320/528  18.05 jobs/s  eta 0.2 min
+[Z6 lines r1] 330/528  18.00 jobs/s  eta 0.2 min
+[Z6 lines r1] 340/528  17.90 jobs/s  eta 0.2 min
+[Z6 lines r1] 350/528  17.92 jobs/s  eta 0.2 min
+[Z6 lines r1] 360/528  18.03 jobs/s  eta 0.2 min
+[Z6 lines r1] 370/528  17.99 jobs/s  eta 0.1 min
+[Z6 lines r1] 380/528  17.96 jobs/s  eta 0.1 min
+[Z6 lines r1] 390/528  18.17 jobs/s  eta 0.1 min
+[Z6 lines r1] 400/528  18.20 jobs/s  eta 0.1 min
+[Z6 lines r1] 410/528  18.17 jobs/s  eta 0.1 min
+[Z6 lines r1] 420/528  18.20 jobs/s  eta 0.1 min
+[Z6 lines r1] 430/528  18.04 jobs/s  eta 0.1 min
+[Z6 lines r1] 440/528  18.17 jobs/s  eta 0.1 min
+[Z6 lines r1] 450/528  18.23 jobs/s  eta 0.1 min
+[Z6 lines r1] 460/528  18.19 jobs/s  eta 0.1 min
+[Z6 lines r1] 470/528  18.11 jobs/s  eta 0.1 min
+[Z6 lines r1] 480/528  18.33 jobs/s  eta 0.0 min
+[Z6 lines r1] 490/528  18.33 jobs/s  eta 0.0 min
+[Z6 lines r1] 500/528  18.30 jobs/s  eta 0.0 min
+[Z6 lines r1] 510/528  18.38 jobs/s  eta 0.0 min
+[Z6 lines r1] 520/528  18.39 jobs/s  eta 0.0 min
+[Z6 lines r1] 528/528  18.56 jobs/s  eta 0.0 min
+[Z6] round 1: 1137 lines (65 new, their paths run next round); 1110 members on another line's path or not matched yet
+[Z6 lines r2] 1137 jobs, 1072 already done, 65 to run
+[Z6 lines r2] 10/65  9.86 jobs/s  eta 0.1 min
+[Z6 lines r2] 20/65  13.34 jobs/s  eta 0.1 min
+[Z6 lines r2] 30/65  14.63 jobs/s  eta 0.0 min
+[Z6 lines r2] 40/65  15.61 jobs/s  eta 0.0 min
+[Z6 lines r2] 50/65  17.49 jobs/s  eta 0.0 min
+[Z6 lines r2] 60/65  17.61 jobs/s  eta 0.0 min
+[Z6 lines r2] 65/65  18.38 jobs/s  eta 0.0 min
+[Z6] round 2: 1169 lines (32 new, their paths run next round); 182 members on another line's path or not matched yet
+[Z6 lines r3] 1169 jobs, 1137 already done, 32 to run
+[Z6 lines r3] 10/32  9.75 jobs/s  eta 0.0 min
+[Z6 lines r3] 20/32  12.50 jobs/s  eta 0.0 min
+[Z6 lines r3] 30/32  15.31 jobs/s  eta 0.0 min
+[Z6 lines r3] 32/32  15.87 jobs/s  eta 0.0 min
+[Z6] round 3: 1201 lines (32 new, their paths run next round); 116 members on another line's path or not matched yet
+[Z6 lines r4] 1201 jobs, 1169 already done, 32 to run
+[Z6 lines r4] 10/32  9.88 jobs/s  eta 0.0 min
+[Z6 lines r4] 20/32  12.97 jobs/s  eta 0.0 min
+[Z6 lines r4] 30/32  15.28 jobs/s  eta 0.0 min
+[Z6 lines r4] 32/32  15.32 jobs/s  eta 0.0 min
+[Z6] round 4: 1227 lines (26 new, their paths run next round); 52 members on another line's path or not matched yet
+[Z6 lines r5] 1227 jobs, 1201 already done, 26 to run
+[Z6 lines r5] 10/26  9.02 jobs/s  eta 0.0 min
+[Z6 lines r5] 20/26  12.98 jobs/s  eta 0.0 min
+[Z6 lines r5] 26/26  14.36 jobs/s  eta 0.0 min
+[Z6] round 5: 347 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+stopping after Z6 (--stop-after)
+[dogwatch] gear           3 s: right line on top 28%, posterior on it 24%, >= 90% sure 15%, lines left 98.8
+[dogwatch] gear           5 s: right line on top 39%, posterior on it 36%, >= 90% sure 28%, lines left 87.6
+[dogwatch] gear          10 s: right line on top 57%, posterior on it 53%, >= 90% sure 46%, lines left 66.4
+[dogwatch] gear          15 s: right line on top 72%, posterior on it 70%, >= 90% sure 64%, lines left 41.6
+[dogwatch] gear          20 s: right line on top 80%, posterior on it 77%, >= 90% sure 74%, lines left 33.3
+[dogwatch] gear-arrows    3 s: right line on top 20%, posterior on it 16%, >= 90% sure 8%, lines left 99.4
+[dogwatch] gear-arrows    5 s: right line on top 24%, posterior on it 21%, >= 90% sure 12%, lines left 94.2
+[dogwatch] gear-arrows   10 s: right line on top 41%, posterior on it 35%, >= 90% sure 26%, lines left 77.9
+[dogwatch] gear-arrows   15 s: right line on top 53%, posterior on it 49%, >= 90% sure 38%, lines left 63.0
+[dogwatch] gear-arrows   20 s: right line on top 67%, posterior on it 62%, >= 90% sure 52%, lines left 40.5
+[dogwatch] thomas         3 s: right line on top 25%, posterior on it 19%, >= 90% sure 11%, lines left 235.1
+[dogwatch] thomas         5 s: right line on top 37%, posterior on it 34%, >= 90% sure 26%, lines left 199.1
+[dogwatch] thomas        10 s: right line on top 54%, posterior on it 51%, >= 90% sure 46%, lines left 146.2
+[dogwatch] thomas        15 s: right line on top 62%, posterior on it 59%, >= 90% sure 54%, lines left 117.5
+[dogwatch] thomas        20 s: right line on top 71%, posterior on it 70%, >= 90% sure 66%, lines left 86.2
+[dogwatch] facing         3 s: right line on top 8%, posterior on it 6%, >= 90% sure 1%, lines left 306.0
+[dogwatch] facing         5 s: right line on top 15%, posterior on it 12%, >= 90% sure 5%, lines left 276.0
+[dogwatch] facing        10 s: right line on top 25%, posterior on it 22%, >= 90% sure 12%, lines left 233.7
+[dogwatch] facing        15 s: right line on top 40%, posterior on it 35%, >= 90% sure 23%, lines left 179.4
+[dogwatch] facing        20 s: right line on top 42%, posterior on it 40%, >= 90% sure 26%, lines left 155.2
+[dogwatch] anim+facing    3 s: right line on top 61%, posterior on it 54%, >= 90% sure 35%, lines left 50.4
+[dogwatch] anim+facing    5 s: right line on top 91%, posterior on it 88%, >= 90% sure 77%, lines left 4.7
+[dogwatch] anim+facing   10 s: right line on top 98%, posterior on it 98%, >= 90% sure 95%, lines left 2.0
+[dogwatch] anim+facing   15 s: right line on top 100%, posterior on it 99%, >= 90% sure 98%, lines left 1.0
+[dogwatch] anim+facing   20 s: right line on top 100%, posterior on it 99%, >= 90% sure 97%, lines left 1.0
+[dogwatch] anim           3 s: right line on top 58%, posterior on it 53%, >= 90% sure 35%, lines left 57.3
+[dogwatch] anim           5 s: right line on top 86%, posterior on it 84%, >= 90% sure 71%, lines left 10.9
+[dogwatch] anim          10 s: right line on top 99%, posterior on it 99%, >= 90% sure 97%, lines left 1.1
+[dogwatch] anim          15 s: right line on top 99%, posterior on it 98%, >= 90% sure 97%, lines left 2.8
+[dogwatch] anim          20 s: right line on top 100%, posterior on it 99%, >= 90% sure 97%, lines left 1.9
+[dogwatch] tap            3 s: right line on top 4%, posterior on it 3%, >= 90% sure 0%, lines left 173.9
+[dogwatch] tap            5 s: right line on top 13%, posterior on it 10%, >= 90% sure 0%, lines left 77.4
+[dogwatch] tap           10 s: right line on top 74%, posterior on it 62%, >= 90% sure 35%, lines left 6.9
+[dogwatch] tap           15 s: right line on top 90%, posterior on it 86%, >= 90% sure 72%, lines left 3.3
+[dogwatch] tap           20 s: right line on top 100%, posterior on it 97%, >= 90% sure 94%, lines left 2.0
+[dogwatch] wrote results/dogwatch/winter-nohorse-lineup2-snowy-42950ae0/DOGWATCH.md
+# Dog-watch report: winter-nohorse-lineup2-snowy-42950ae0
+
+347 dog lines with traces (40 s after READY), 3121 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+
+## What the dog does while you wait (after READY, route-weighted)
+
+- dog's tile on the visibility grid (it animates only then): 98% of the time
+- visible changes per minute: 62; changes lasting >= 12 VI: 87%
+- facing on screen (share of the wait): SW 28%, NE 16%, SE 16%, NW 15%, W 11%, E 8%, N 7%; animations readable (dog faces S / N / NE / E / SE): 46%
+- the dog moves (units, max over the trace): median 0.0
+- decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+
+## Telling the lines apart (simulated runners)
+
+| logging | window | right line on top | posterior on it | >= 90% sure | lines left | logs |
+|---|---|---|---|---|---|---|
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 3 s | 28% | 24% | 15% | 98.8 | 0.4 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 5 s | 39% | 36% | 28% | 87.6 | 0.7 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 10 s | 57% | 53% | 46% | 66.4 | 1.8 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 15 s | 72% | 70% | 64% | 41.6 | 3.1 |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 20 s | 80% | 77% | 74% | 33.3 | 4.4 |
+| gear, arrows only (no arrow = same facing) | 3 s | 20% | 16% | 8% | 99.4 | 0.2 |
+| gear, arrows only (no arrow = same facing) | 5 s | 24% | 21% | 12% | 94.2 | 0.3 |
+| gear, arrows only (no arrow = same facing) | 10 s | 41% | 35% | 26% | 77.9 | 0.5 |
+| gear, arrows only (no arrow = same facing) | 15 s | 53% | 49% | 38% | 63.0 | 0.8 |
+| gear, arrows only (no arrow = same facing) | 20 s | 67% | 62% | 52% | 40.5 | 1.1 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 3 s | 25% | 19% | 11% | 235.1 | 0.4 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 5 s | 37% | 34% | 26% | 199.1 | 0.8 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 10 s | 54% | 51% | 46% | 146.2 | 1.9 |
+| your logging (arrows always, letters for long animations facing S/N/E) | 15 s | 62% | 59% | 54% | 117.5 | 2.9 |
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-dogwatch-early-winter-nohorse-lineup2-snowy-42950ae0-20261204-143741.zip
+  phase 1: 7 min
+  phase-1 files for the cast lists: /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab/results/dogwatch-p1/winter-nohorse-lineup2-snowy-42950ae0 (the helpers can cast winter-nohorse-lineup2-snowy-42950ae0 from now on)
+  [2: winter-nohorse-lineup2-snowy-42950ae0] phase 1 done (Fri 14:52, 34 beach savestates): the helpers can take its cast blocks now; phase 3 comes in this Mac's next pass
+
+==> DOG-WATCH PHASE-1 PASS DONE: GAME FILE winter-nohorse [sunny snowy]  (15 min) - the helpers can cast; phase 3 and this Mac's casts come later

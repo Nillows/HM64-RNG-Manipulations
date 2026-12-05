@@ -1,0 +1,109 @@
+
+==> SHARED run: this Mac = thomass-mac-mini, direction up (main Mac)
+
+==> GAME FILE winter-baby-walk-nohorse, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Sat 18:23
+
+==> DOG-WATCH-ONLY PASS (dog-watch first): phases 1 + 3 of each save here, the casts in this Mac's normal pass
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 21150) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 177 GB
+
+==> 1/7 lab files
+  table sync with GitHub (branch lab-coord): not needed in the dog-watch-only pass
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-baby-walk-nohorse-lineup2-sunny-5e102ce7   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-walking-sunny-winter16-y2-native.SaveRAM
+    winter-baby-walk-nohorse-lineup2-sunny-5e102ce7.SaveRAM  sha256 5e102ce781b1  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 44, 45, 62, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-baby-walk-nohorse-lineup2-sunny-5e102ce7:
+  save 5e102ce781b1: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1093], "wake": [213, 1200], "ready": [339, -92.0, 194.0, 1275]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: winter-baby-walk-nohorse-lineup2-sunny-5e102ce7] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Sat 18:23)
+  done before
+
+==> 5/7 [1: winter-baby-walk-nohorse-lineup2-sunny-5e102ce7] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Sat 18:23)
+zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-baby-walk-nohorse-lineup2-sunny-5e102ce7.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-baby-walk-nohorse-lineup2-sunny-5e102ce7.SaveRAM  sha256 5e102ce781b1  winter 16 year 2  weather 1  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 18 already done, 0 to run
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 7 already done, 0 to run
+[Z2] fastest farm arrival 412 VIs after the house load; 16 farm states within 8
+[Z3 cross] 16 jobs, 16 already done, 0 to run
+[Z3] fastest ranch arrival 586 VIs after the farm load; 64 ranch states
+[Z4 ranch] 64 jobs, 64 already done, 0 to run
+[Z4] 64 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 1024 beach starts
+[Z5] 1024 beach states, 1024 already decided for D 84-86
+[Z5 beach] 0 jobs, 1024 already done, 0 to run
+[Z5] scan jobs: 1024, walks 45056, fell back to the full grid: 0
+[Z5] 1024 dog lines (line keys) from 45056 (beach state, D, B) members
+[Z6 lines r0] 1024 jobs, 1817 already done, 0 to run
+[Z6] round 0: 1707 lines (683 new, their paths run next round); 26528 members on another line's path or not matched yet
+[Z6 lines r1] 1707 jobs, 1817 already done, 0 to run
+[Z6] round 1: 1754 lines (47 new, their paths run next round); 940 members on another line's path or not matched yet
+[Z6 lines r2] 1754 jobs, 1817 already done, 0 to run
+[Z6] round 2: 1778 lines (24 new, their paths run next round); 126 members on another line's path or not matched yet
+[Z6 lines r3] 1778 jobs, 1817 already done, 0 to run
+[Z6] round 3: 1798 lines (20 new, their paths run next round); 78 members on another line's path or not matched yet
+[Z6 lines r4] 1798 jobs, 1817 already done, 0 to run
+[Z6] round 4: 1817 lines (19 new, their paths run next round); 38 members on another line's path or not matched yet
+[Z6 lines r5] 1817 jobs, 1817 already done, 0 to run
+[Z6] round 5: 119 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+[Z7] casting 54 of 119 dog lines (90.1% of the route weight)
+[Z7] every bite up to 90 s after READY (bites 1-2 always)
+[Z7 casts 0-20 s] 938 jobs, 0 already done, 938 to run
+[Z7 casts 0-20 s] 10/938  0.15 jobs/s  eta 102.0 min
+[Z7 casts 0-20 s] 20/938  0.16 jobs/s  eta 97.0 min
+[Z7 casts 0-20 s] 30/938  0.23 jobs/s  eta 66.9 min
+[Z7 casts 0-20 s] 40/938  0.22 jobs/s  eta 69.3 min
+[Z7 casts 0-20 s] 50/938  0.26 jobs/s  eta 56.7 min
+[Z7 casts 0-20 s] 60/938  0.24 jobs/s  eta 60.0 min
+[Z7 casts 0-20 s] 70/938  0.27 jobs/s  eta 54.2 min
+[Z7 casts 0-20 s] 80/938  0.26 jobs/s  eta 55.8 min
+[Z7 casts 0-20 s] 90/938  0.28 jobs/s  eta 51.0 min
+[Z7 casts 0-20 s] 100/938  0.27 jobs/s  eta 51.9 min
+[Z7 casts 0-20 s] 110/938  0.26 jobs/s  eta 53.7 min
+[Z7 casts 0-20 s] 120/938  0.27 jobs/s  eta 51.0 min
+[Z7 casts 0-20 s] 130/938  0.25 jobs/s  eta 52.9 min
+[Z7 casts 0-20 s] 140/938  0.27 jobs/s  eta 49.3 min
+[Z7 casts 0-20 s] 150/938  0.26 jobs/s  eta 50.8 min

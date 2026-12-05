@@ -1,0 +1,1332 @@
+
+==> SHARED run: this Mac = thomass-mac-mini, direction up (main Mac)
+
+==> GAME FILE winter-nohorse, tables to 120 s: saves [sunny snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Fri 18:17
+
+==> DOG-WATCH-ONLY PASS (dog-watch first): phases 1 + 3 of each save here, the casts in this Mac's normal pass
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 56363) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 33 GB
+
+==> 1/7 lab files
+  table sync with GitHub (branch lab-coord): not needed in the dog-watch-only pass
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-nohorse-lineup2-sunny-a58534f6   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-sunny-winter16-y2-native.SaveRAM
+    winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  sha256 a58534f66466  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  save     winter-nohorse-lineup2-snowy-42950ae0   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-snowy-winter16-y2-native.SaveRAM
+    winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  sha256 42950ae0c726  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather snow, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want snow     got snow
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-nohorse-lineup2-sunny-a58534f6:
+  save a58534f66466: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1065], "wake": [213, 1172], "ready": [339, -92.0, 194.0, 1247]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+  winter-nohorse-lineup2-snowy-42950ae0:
+  save 42950ae0c726: winter 16 year 2, weather 3, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: winter-nohorse-lineup2-sunny-a58534f6] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Fri 18:17)
+  done before
+
+==> 5/7 [1: winter-nohorse-lineup2-sunny-a58534f6] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Fri 18:17)
+zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-nohorse-lineup2-sunny-a58534f6.SaveRAM  sha256 a58534f66466  winter 16 year 2  weather 1  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 18 already done, 0 to run
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 7 already done, 0 to run
+[Z2] fastest farm arrival 412 VIs after the house load; 11 farm states within 8
+[Z3 cross] 11 jobs, 11 already done, 0 to run
+[Z3] fastest ranch arrival 586 VIs after the farm load; 44 ranch states
+[Z4 ranch] 44 jobs, 44 already done, 0 to run
+[Z4] 44 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 704 beach starts
+[Z5] 704 beach states, 704 already decided for D 84-86
+[Z5 beach] 0 jobs, 704 already done, 0 to run
+[Z5] scan jobs: 704, walks 30976, fell back to the full grid: 0
+[Z5] 704 dog lines (line keys) from 30976 (beach state, D, B) members
+[Z6 lines r0] 704 jobs, 1234 already done, 0 to run
+[Z6] round 0: 1192 lines (488 new, their paths run next round); 18304 members on another line's path or not matched yet
+[Z6 lines r1] 1192 jobs, 1234 already done, 0 to run
+[Z6] round 1: 1210 lines (18 new, their paths run next round); 440 members on another line's path or not matched yet
+[Z6 lines r2] 1210 jobs, 1234 already done, 0 to run
+[Z6] round 2: 1218 lines (8 new, their paths run next round); 48 members on another line's path or not matched yet
+[Z6 lines r3] 1218 jobs, 1234 already done, 0 to run
+[Z6] round 3: 1226 lines (8 new, their paths run next round); 32 members on another line's path or not matched yet
+[Z6 lines r4] 1226 jobs, 1234 already done, 0 to run
+[Z6] round 4: 1234 lines (8 new, their paths run next round); 16 members on another line's path or not matched yet
+[Z6 lines r5] 1234 jobs, 1234 already done, 0 to run
+[Z6] round 5: 62 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+[Z7] casting 12 of 62 dog lines (90.6% of the route weight)
+[Z7] every bite up to 90 s after READY (bites 1-2 always)
+[Z7 casts 0-20 s] 256 jobs, 0 already done, 256 to run
+[Z7 casts 0-20 s] 10/256  0.17 jobs/s  eta 24.1 min
+[Z7 casts 0-20 s] 20/256  0.19 jobs/s  eta 21.1 min
+[Z7 casts 0-20 s] 30/256  0.24 jobs/s  eta 15.4 min
+[Z7 casts 0-20 s] 40/256  0.24 jobs/s  eta 15.0 min
+[Z7 casts 0-20 s] 50/256  0.29 jobs/s  eta 12.0 min
+[Z7 casts 0-20 s] 60/256  0.26 jobs/s  eta 12.4 min
+[Z7 casts 0-20 s] 70/256  0.28 jobs/s  eta 11.1 min
+[Z7 casts 0-20 s] 80/256  0.27 jobs/s  eta 10.7 min
+[Z7 casts 0-20 s] 90/256  0.29 jobs/s  eta 9.5 min
+[Z7 casts 0-20 s] 100/256  0.28 jobs/s  eta 9.3 min
+[Z7 casts 0-20 s] 110/256  0.28 jobs/s  eta 8.7 min
+[Z7 casts 0-20 s] 120/256  0.29 jobs/s  eta 7.9 min
+[Z7 casts 0-20 s] 130/256  0.28 jobs/s  eta 7.4 min
+[Z7 casts 0-20 s] 140/256  0.28 jobs/s  eta 6.9 min
+[Z7 casts 0-20 s] 150/256  0.29 jobs/s  eta 6.1 min
+[Z7 casts 0-20 s] 160/256  0.28 jobs/s  eta 5.7 min
+[Z7 casts 0-20 s] 170/256  0.29 jobs/s  eta 4.9 min
+[Z7 casts 0-20 s] 180/256  0.29 jobs/s  eta 4.4 min
+[Z7 casts 0-20 s] 190/256  0.29 jobs/s  eta 3.7 min
+[Z7 casts 0-20 s] 200/256  0.29 jobs/s  eta 3.2 min
+[Z7 casts 0-20 s] 210/256  0.29 jobs/s  eta 2.6 min
+[Z7 casts 0-20 s] 220/256  0.29 jobs/s  eta 2.0 min
+[Z7 casts 0-20 s] 230/256  0.30 jobs/s  eta 1.4 min
+[Z7 casts 0-20 s] 240/256  0.32 jobs/s  eta 0.8 min
+[Z7 casts 0-20 s] 250/256  0.32 jobs/s  eta 0.3 min
+[Z7 casts 0-20 s] 256/256  0.32 jobs/s  eta 0.0 min
+[Z8 member checks 0] 240 jobs, 0 already done, 240 to run
+[Z8 member checks 0] 10/240  2.16 jobs/s  eta 1.8 min
+[Z8 member checks 0] 20/240  2.55 jobs/s  eta 1.4 min
+[Z8 member checks 0] 30/240  3.31 jobs/s  eta 1.1 min
+[Z8 member checks 0] 40/240  3.27 jobs/s  eta 1.0 min
+[Z8 member checks 0] 50/240  3.75 jobs/s  eta 0.8 min
+[Z8 member checks 0] 60/240  3.60 jobs/s  eta 0.8 min
+[Z8 member checks 0] 70/240  3.68 jobs/s  eta 0.8 min
+[Z8 member checks 0] 80/240  3.76 jobs/s  eta 0.7 min
+[Z8 member checks 0] 90/240  3.77 jobs/s  eta 0.7 min
+[Z8 member checks 0] 100/240  3.96 jobs/s  eta 0.6 min
+[Z8 member checks 0] 110/240  3.79 jobs/s  eta 0.6 min
+[Z8 member checks 0] 120/240  3.88 jobs/s  eta 0.5 min
+[Z8 member checks 0] 130/240  3.84 jobs/s  eta 0.5 min
+[Z8 member checks 0] 140/240  3.95 jobs/s  eta 0.4 min
+[Z8 member checks 0] 150/240  3.92 jobs/s  eta 0.4 min
+[Z8 member checks 0] 160/240  3.92 jobs/s  eta 0.3 min
+[Z8 member checks 0] 170/240  3.96 jobs/s  eta 0.3 min
+[Z8 member checks 0] 180/240  3.95 jobs/s  eta 0.3 min
+[Z8 member checks 0] 190/240  4.04 jobs/s  eta 0.2 min
+[Z8 member checks 0] 200/240  4.02 jobs/s  eta 0.2 min
+[Z8 member checks 0] 210/240  4.06 jobs/s  eta 0.1 min
+[Z8 member checks 0] 220/240  4.05 jobs/s  eta 0.1 min
+[Z8 member checks 0] 230/240  4.05 jobs/s  eta 0.0 min
+[Z8 member checks 0] 240/240  4.11 jobs/s  eta 0.0 min
+[Z7 casts 20-40 s] 177 jobs, 256 already done, 177 to run
+[Z7 casts 20-40 s] 10/177  0.22 jobs/s  eta 12.9 min
+[Z7 casts 20-40 s] 20/177  0.26 jobs/s  eta 10.2 min
+[Z7 casts 20-40 s] 30/177  0.31 jobs/s  eta 7.8 min
+[Z7 casts 20-40 s] 40/177  0.32 jobs/s  eta 7.2 min
+[Z7 casts 20-40 s] 50/177  0.36 jobs/s  eta 5.9 min
+[Z7 casts 20-40 s] 60/177  0.35 jobs/s  eta 5.6 min
+[Z7 casts 20-40 s] 70/177  0.37 jobs/s  eta 4.8 min
+[Z7 casts 20-40 s] 80/177  0.35 jobs/s  eta 4.6 min
+[Z7 casts 20-40 s] 90/177  0.37 jobs/s  eta 3.9 min
+[Z7 casts 20-40 s] 100/177  0.37 jobs/s  eta 3.4 min
+[Z7 casts 20-40 s] 110/177  0.37 jobs/s  eta 3.0 min
+[Z7 casts 20-40 s] 120/177  0.38 jobs/s  eta 2.5 min
+[Z7 casts 20-40 s] 130/177  0.37 jobs/s  eta 2.1 min
+[Z7 casts 20-40 s] 140/177  0.38 jobs/s  eta 1.6 min
+[Z7 casts 20-40 s] 150/177  0.40 jobs/s  eta 1.1 min
+[Z7 casts 20-40 s] 160/177  0.43 jobs/s  eta 0.7 min
+[Z7 casts 20-40 s] 170/177  0.45 jobs/s  eta 0.3 min
+[Z7 casts 20-40 s] 177/177  0.45 jobs/s  eta 0.0 min
+[Z8 member checks 1] 240 jobs, 240 already done, 240 to run
+[Z8 member checks 1] 10/240  1.89 jobs/s  eta 2.0 min
+[Z8 member checks 1] 20/240  2.24 jobs/s  eta 1.6 min
+[Z8 member checks 1] 30/240  2.86 jobs/s  eta 1.2 min
+[Z8 member checks 1] 40/240  2.83 jobs/s  eta 1.2 min
+[Z8 member checks 1] 50/240  3.08 jobs/s  eta 1.0 min
+[Z8 member checks 1] 60/240  3.06 jobs/s  eta 1.0 min
+[Z8 member checks 1] 70/240  3.17 jobs/s  eta 0.9 min
+[Z8 member checks 1] 80/240  3.22 jobs/s  eta 0.8 min
+[Z8 member checks 1] 90/240  3.32 jobs/s  eta 0.8 min
+[Z8 member checks 1] 100/240  3.25 jobs/s  eta 0.7 min
+[Z8 member checks 1] 110/240  3.29 jobs/s  eta 0.7 min
+[Z8 member checks 1] 120/240  3.32 jobs/s  eta 0.6 min
+[Z8 member checks 1] 130/240  3.29 jobs/s  eta 0.6 min
+[Z8 member checks 1] 140/240  3.32 jobs/s  eta 0.5 min
+[Z8 member checks 1] 150/240  3.34 jobs/s  eta 0.4 min
+[Z8 member checks 1] 160/240  3.37 jobs/s  eta 0.4 min
+[Z8 member checks 1] 170/240  3.37 jobs/s  eta 0.3 min
+[Z8 member checks 1] 180/240  3.39 jobs/s  eta 0.3 min
+[Z8 member checks 1] 190/240  3.37 jobs/s  eta 0.2 min
+[Z8 member checks 1] 200/240  3.39 jobs/s  eta 0.2 min
+[Z8 member checks 1] 210/240  3.44 jobs/s  eta 0.1 min
+[Z8 member checks 1] 220/240  3.43 jobs/s  eta 0.1 min
+[Z8 member checks 1] 230/240  3.46 jobs/s  eta 0.0 min
+[Z8 member checks 1] 240/240  3.51 jobs/s  eta 0.0 min
+zigzag campaign done in 25.1 min -> results/dogwatch/winter-nohorse-lineup2-sunny-a58534f6/ZIGZAG.md
+[dogwatch] gear           3 s: right line on top 34%, posterior on it 24%, >= 90% sure 1%, lines left 26.8, Nut 8.7% -> 12.1% (known line 21.4%)
+[dogwatch] gear           5 s: right line on top 36%, posterior on it 26%, >= 90% sure 3%, lines left 26.4, Nut 8.5% -> 12.4% (known line 21.7%)
+[dogwatch] gear          10 s: right line on top 52%, posterior on it 44%, >= 90% sure 18%, lines left 19.3, Nut 8.6% -> 16.1% (known line 21.2%)
+[dogwatch] gear          15 s: right line on top 68%, posterior on it 59%, >= 90% sure 38%, lines left 16.0, Nut 8.9% -> 15.7% (known line 19.1%)
+[dogwatch] gear          20 s: right line on top 71%, posterior on it 62%, >= 90% sure 42%, lines left 14.5, Nut 8.2% -> 15.5% (known line 18.4%)
+[dogwatch] gear-arrows    3 s: right line on top 35%, posterior on it 24%, >= 90% sure 2%, lines left 26.1, Nut 8.4% -> 11.9% (known line 21.6%)
+[dogwatch] gear-arrows    5 s: right line on top 33%, posterior on it 25%, >= 90% sure 1%, lines left 24.2, Nut 8.5% -> 12.2% (known line 21.4%)
+[dogwatch] gear-arrows   10 s: right line on top 48%, posterior on it 40%, >= 90% sure 14%, lines left 19.9, Nut 8.4% -> 15.1% (known line 21.3%)
+[dogwatch] gear-arrows   15 s: right line on top 66%, posterior on it 56%, >= 90% sure 37%, lines left 17.0, Nut 9.4% -> 16.6% (known line 20.1%)
+[dogwatch] gear-arrows   20 s: right line on top 62%, posterior on it 56%, >= 90% sure 36%, lines left 15.6, Nut 8.4% -> 15.4% (known line 19.4%)
+[dogwatch] thomas         3 s: right line on top 24%, posterior on it 16%, >= 90% sure 2%, lines left 51.0, Nut 9.1% -> 11.7% (known line 22.2%)
+[dogwatch] thomas         5 s: right line on top 29%, posterior on it 18%, >= 90% sure 2%, lines left 50.0, Nut 8.4% -> 11.1% (known line 21.4%)
+[dogwatch] thomas        10 s: right line on top 46%, posterior on it 33%, >= 90% sure 15%, lines left 39.1, Nut 8.9% -> 14.7% (known line 21.2%)
+[dogwatch] thomas        15 s: right line on top 57%, posterior on it 43%, >= 90% sure 26%, lines left 32.6, Nut 9.6% -> 15.5% (known line 19.8%)
+[dogwatch] thomas        20 s: right line on top 67%, posterior on it 54%, >= 90% sure 36%, lines left 24.1, Nut 8.2% -> 15.8% (known line 18.9%)
+[dogwatch] facing         3 s: right line on top 17%, posterior on it 9%, >= 90% sure 2%, lines left 61.1, Nut 8.7% -> 9.0% (known line 22.1%)
+[dogwatch] facing         5 s: right line on top 15%, posterior on it 10%, >= 90% sure 2%, lines left 60.6, Nut 8.3% -> 8.7% (known line 21.2%)
+[dogwatch] facing        10 s: right line on top 31%, posterior on it 20%, >= 90% sure 10%, lines left 52.3, Nut 8.6% -> 11.4% (known line 21.3%)
+[dogwatch] facing        15 s: right line on top 45%, posterior on it 36%, >= 90% sure 26%, lines left 42.2, Nut 8.5% -> 13.9% (known line 19.8%)
+[dogwatch] facing        20 s: right line on top 57%, posterior on it 46%, >= 90% sure 36%, lines left 34.6, Nut 8.0% -> 14.0% (known line 18.4%)
+[dogwatch] anim+facing    3 s: right line on top 72%, posterior on it 67%, >= 90% sure 46%, lines left 10.6, Nut 8.8% -> 17.5% (known line 21.3%)
+[dogwatch] anim+facing    5 s: right line on top 90%, posterior on it 87%, >= 90% sure 75%, lines left 2.2, Nut 9.0% -> 20.7% (known line 21.9%)
+[dogwatch] anim+facing   10 s: right line on top 92%, posterior on it 90%, >= 90% sure 80%, lines left 1.4, Nut 8.9% -> 20.2% (known line 21.0%)
+[dogwatch] anim+facing   15 s: right line on top 93%, posterior on it 91%, >= 90% sure 81%, lines left 1.4, Nut 8.8% -> 18.9% (known line 19.4%)
+[dogwatch] anim+facing   20 s: right line on top 93%, posterior on it 91%, >= 90% sure 83%, lines left 1.3, Nut 8.8% -> 19.1% (known line 19.6%)
+[dogwatch] anim           3 s: right line on top 74%, posterior on it 68%, >= 90% sure 50%, lines left 8.7, Nut 9.1% -> 18.5% (known line 21.9%)
+[dogwatch] anim           5 s: right line on top 90%, posterior on it 86%, >= 90% sure 73%, lines left 2.4, Nut 8.7% -> 19.8% (known line 21.1%)
+[dogwatch] anim          10 s: right line on top 93%, posterior on it 90%, >= 90% sure 81%, lines left 1.4, Nut 9.1% -> 20.8% (known line 21.3%)
+[dogwatch] anim          15 s: right line on top 93%, posterior on it 90%, >= 90% sure 80%, lines left 1.4, Nut 8.4% -> 19.0% (known line 19.6%)
+[dogwatch] anim          20 s: right line on top 94%, posterior on it 90%, >= 90% sure 80%, lines left 1.4, Nut 8.6% -> 18.4% (known line 19.0%)
+[dogwatch] tap            3 s: right line on top 39%, posterior on it 23%, >= 90% sure 0%, lines left 35.7, Nut 8.2% -> 12.1% (known line 21.7%)
+[dogwatch] tap            5 s: right line on top 60%, posterior on it 45%, >= 90% sure 11%, lines left 17.9, Nut 9.3% -> 15.7% (known line 21.6%)
+[dogwatch] tap           10 s: right line on top 90%, posterior on it 83%, >= 90% sure 66%, lines left 3.2, Nut 8.9% -> 20.1% (known line 21.2%)
+[dogwatch] tap           15 s: right line on top 94%, posterior on it 89%, >= 90% sure 80%, lines left 2.1, Nut 8.9% -> 18.9% (known line 19.5%)
+[dogwatch] tap           20 s: right line on top 92%, posterior on it 89%, >= 90% sure 78%, lines left 2.1, Nut 8.7% -> 18.2% (known line 18.9%)
+[dogwatch] wrote results/dogwatch/winter-nohorse-lineup2-sunny-a58534f6/DOGWATCH.md
+# Dog-watch report: winter-nohorse-lineup2-sunny-a58534f6
+
+62 dog lines with traces (40 s after READY), 641 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+
+## What the dog does while you wait (after READY, route-weighted)
+
+- dog's tile on the visibility grid (it animates only then): 100% of the time
+- visible changes per minute: 59; changes lasting >= 12 VI: 91%
+- facing on screen (share of the wait): SW 40%, SE 20%, E 14%, NE 12%, NW 9%, N 4%, W 1%; animations readable (dog faces S / N / NE / E / SE): 50%
+- the dog moves (units, max over the trace): median 0.0
+- decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+
+## Telling the lines apart (simulated runners)
+
+| logging | window | right line on top | posterior on it | >= 90% sure | lines left | logs | Nut (no logs -> logs) | known line |
+|---|---|---|---|---|---|---|---|---|
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 3 s | 34% | 24% | 1% | 26.8 | 0.3 | 8.7% -> 12.1% | 21.4% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 5 s | 36% | 26% | 3% | 26.4 | 0.4 | 8.5% -> 12.4% | 21.7% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 10 s | 52% | 44% | 18% | 19.3 | 1.2 | 8.6% -> 16.1% | 21.2% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 15 s | 68% | 59% | 38% | 16.0 | 2.1 | 8.9% -> 15.7% | 19.1% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 20 s | 71% | 62% | 42% | 14.5 | 3.8 | 8.2% -> 15.5% | 18.4% |
+| gear, arrows only (no arrow = same facing) | 3 s | 35% | 24% | 2% | 26.1 | 0.0 | 8.4% -> 11.9% | 21.6% |
+| gear, arrows only (no arrow = same facing) | 5 s | 33% | 25% | 1% | 24.2 | 0.0 | 8.5% -> 12.2% | 21.4% |
+| gear, arrows only (no arrow = same facing) | 10 s | 48% | 40% | 14% | 19.9 | 0.2 | 8.4% -> 15.1% | 21.3% |
+| gear, arrows only (no arrow = same facing) | 15 s | 66% | 56% | 37% | 17.0 | 0.5 | 9.4% -> 16.6% | 20.1% |
+| gear, arrows only (no arrow = same facing) | 20 s | 62% | 56% | 36% | 15.6 | 0.8 | 8.4% -> 15.4% | 19.4% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 3 s | 24% | 16% | 2% | 51.0 | 0.2 | 9.1% -> 11.7% | 22.2% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 5 s | 29% | 18% | 2% | 50.0 | 0.5 | 8.4% -> 11.1% | 21.4% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 10 s | 46% | 33% | 15% | 39.1 | 1.2 | 8.9% -> 14.7% | 21.2% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 15 s | 57% | 43% | 26% | 32.6 | 2.1 | 9.6% -> 15.5% | 19.8% |
+  phase 3: 26 min
+  [1: winter-nohorse-lineup2-sunny-a58534f6] dog-watch done (Fri 18:43, 44 beach savestates): the helpers can take its cast blocks now; this Mac casts in its normal pass
+
+==> 4/7 [2: winter-nohorse-lineup2-snowy-42950ae0] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Fri 18:43)
+  done before
+
+==> 5/7 [2: winter-nohorse-lineup2-snowy-42950ae0] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Fri 18:43)
+zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-nohorse-lineup2-snowy-42950ae0.SaveRAM  sha256 42950ae0c726  winter 16 year 2  weather 3  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 18 already done, 0 to run
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 7 already done, 0 to run
+[Z2] fastest farm arrival 412 VIs after the house load; 11 farm states within 8
+[Z3 cross] 11 jobs, 11 already done, 0 to run
+[Z3] fastest ranch arrival 586 VIs after the farm load; 42 ranch states
+[Z4 ranch] 42 jobs, 42 already done, 0 to run
+[Z4] 34 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 544 beach starts
+[Z5] 544 beach states, 544 already decided for D 84-86
+[Z5 beach] 0 jobs, 544 already done, 0 to run
+[Z5] scan jobs: 544, walks 23936, fell back to the full grid: 0
+[Z5] 544 dog lines (line keys) from 23936 (beach state, D, B) members
+[Z6 lines r0] 544 jobs, 1227 already done, 0 to run
+[Z6] round 0: 1072 lines (528 new, their paths run next round); 14130 members on another line's path or not matched yet
+[Z6 lines r1] 1072 jobs, 1227 already done, 0 to run
+[Z6] round 1: 1137 lines (65 new, their paths run next round); 1110 members on another line's path or not matched yet
+[Z6 lines r2] 1137 jobs, 1227 already done, 0 to run
+[Z6] round 2: 1169 lines (32 new, their paths run next round); 182 members on another line's path or not matched yet
+[Z6 lines r3] 1169 jobs, 1227 already done, 0 to run
+[Z6] round 3: 1201 lines (32 new, their paths run next round); 116 members on another line's path or not matched yet
+[Z6 lines r4] 1201 jobs, 1227 already done, 0 to run
+[Z6] round 4: 1227 lines (26 new, their paths run next round); 52 members on another line's path or not matched yet
+[Z6 lines r5] 1227 jobs, 1227 already done, 0 to run
+[Z6] round 5: 347 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+[Z7] casting 177 of 347 dog lines (90.1% of the route weight)
+[Z7] every bite up to 90 s after READY (bites 1-2 always)
+[Z7 casts 0-20 s] 4382 jobs, 0 already done, 4382 to run
+[Z7 casts 0-20 s] 10/4382  0.15 jobs/s  eta 473.8 min
+[Z7 casts 0-20 s] 20/4382  0.18 jobs/s  eta 405.7 min
+[Z7 casts 0-20 s] 30/4382  0.22 jobs/s  eta 322.6 min
+[Z7 casts 0-20 s] 40/4382  0.23 jobs/s  eta 316.2 min
+[Z7 casts 0-20 s] 50/4382  0.26 jobs/s  eta 277.3 min
+[Z7 casts 0-20 s] 60/4382  0.25 jobs/s  eta 292.8 min
+[Z7 casts 0-20 s] 70/4382  0.27 jobs/s  eta 269.7 min
+[Z7 casts 0-20 s] 80/4382  0.25 jobs/s  eta 281.9 min
+[Z7 casts 0-20 s] 90/4382  0.27 jobs/s  eta 261.6 min
+[Z7 casts 0-20 s] 100/4382  0.27 jobs/s  eta 263.0 min
+[Z7 casts 0-20 s] 110/4382  0.26 jobs/s  eta 279.2 min
+[Z7 casts 0-20 s] 120/4382  0.27 jobs/s  eta 264.0 min
+[Z7 casts 0-20 s] 130/4382  0.26 jobs/s  eta 276.4 min
+[Z7 casts 0-20 s] 140/4382  0.27 jobs/s  eta 260.3 min
+[Z7 casts 0-20 s] 150/4382  0.26 jobs/s  eta 267.9 min
+[Z7 casts 0-20 s] 160/4382  0.27 jobs/s  eta 259.8 min
+[Z7 casts 0-20 s] 170/4382  0.27 jobs/s  eta 263.4 min
+[Z7 casts 0-20 s] 180/4382  0.27 jobs/s  eta 261.1 min
+[Z7 casts 0-20 s] 190/4382  0.27 jobs/s  eta 261.4 min
+[Z7 casts 0-20 s] 200/4382  0.26 jobs/s  eta 263.7 min
+[Z7 casts 0-20 s] 210/4382  0.27 jobs/s  eta 260.8 min
+[Z7 casts 0-20 s] 220/4382  0.26 jobs/s  eta 264.9 min
+[Z7 casts 0-20 s] 230/4382  0.27 jobs/s  eta 260.7 min
+[Z7 casts 0-20 s] 240/4382  0.26 jobs/s  eta 264.2 min
+[Z7 casts 0-20 s] 250/4382  0.27 jobs/s  eta 257.2 min
+[Z7 casts 0-20 s] 260/4382  0.26 jobs/s  eta 261.1 min
+[Z7 casts 0-20 s] 270/4382  0.27 jobs/s  eta 258.1 min
+[Z7 casts 0-20 s] 280/4382  0.26 jobs/s  eta 259.5 min
+[Z7 casts 0-20 s] 290/4382  0.26 jobs/s  eta 258.6 min
+[Z7 casts 0-20 s] 300/4382  0.27 jobs/s  eta 256.0 min
+[Z7 casts 0-20 s] 310/4382  0.27 jobs/s  eta 255.9 min
+[Z7 casts 0-20 s] 320/4382  0.27 jobs/s  eta 254.8 min
+[Z7 casts 0-20 s] 330/4382  0.26 jobs/s  eta 257.2 min
+[Z7 casts 0-20 s] 340/4382  0.27 jobs/s  eta 254.0 min
+[Z7 casts 0-20 s] 350/4382  0.26 jobs/s  eta 255.4 min
+[Z7 casts 0-20 s] 360/4382  0.26 jobs/s  eta 255.9 min
+[Z7 casts 0-20 s] 370/4382  0.26 jobs/s  eta 254.8 min
+[Z7 casts 0-20 s] 380/4382  0.26 jobs/s  eta 256.8 min
+[Z7 casts 0-20 s] 390/4382  0.26 jobs/s  eta 252.8 min
+[Z7 casts 0-20 s] 400/4382  0.26 jobs/s  eta 253.3 min
+[Z7 casts 0-20 s] 410/4382  0.26 jobs/s  eta 252.2 min
+[Z7 casts 0-20 s] 420/4382  0.26 jobs/s  eta 252.0 min
+[Z7 casts 0-20 s] 430/4382  0.26 jobs/s  eta 253.8 min
+[Z7 casts 0-20 s] 440/4382  0.26 jobs/s  eta 250.9 min
+[Z7 casts 0-20 s] 450/4382  0.26 jobs/s  eta 251.1 min
+[Z7 casts 0-20 s] 460/4382  0.26 jobs/s  eta 249.7 min
+[Z7 casts 0-20 s] 470/4382  0.26 jobs/s  eta 249.6 min
+[Z7 casts 0-20 s] 480/4382  0.26 jobs/s  eta 249.6 min
+[Z7 casts 0-20 s] 490/4382  0.26 jobs/s  eta 248.8 min
+[Z7 casts 0-20 s] 500/4382  0.26 jobs/s  eta 248.5 min
+[Z7 casts 0-20 s] 510/4382  0.26 jobs/s  eta 248.0 min
+[Z7 casts 0-20 s] 520/4382  0.26 jobs/s  eta 246.5 min
+[Z7 casts 0-20 s] 530/4382  0.26 jobs/s  eta 248.0 min
+[Z7 casts 0-20 s] 540/4382  0.26 jobs/s  eta 246.3 min
+[Z7 casts 0-20 s] 550/4382  0.26 jobs/s  eta 245.3 min
+[Z7 casts 0-20 s] 560/4382  0.26 jobs/s  eta 245.0 min
+[Z7 casts 0-20 s] 570/4382  0.26 jobs/s  eta 243.5 min
+[Z7 casts 0-20 s] 580/4382  0.26 jobs/s  eta 244.5 min
+[Z7 casts 0-20 s] 590/4382  0.26 jobs/s  eta 242.7 min
+[Z7 casts 0-20 s] 600/4382  0.26 jobs/s  eta 241.4 min
+[Z7 casts 0-20 s] 610/4382  0.26 jobs/s  eta 240.7 min
+[Z7 casts 0-20 s] 620/4382  0.26 jobs/s  eta 239.5 min
+[Z7 casts 0-20 s] 630/4382  0.26 jobs/s  eta 239.6 min
+[Z7 casts 0-20 s] 640/4382  0.26 jobs/s  eta 238.1 min
+[Z7 casts 0-20 s] 650/4382  0.26 jobs/s  eta 237.6 min
+[Z7 casts 0-20 s] 660/4382  0.26 jobs/s  eta 236.5 min
+[Z7 casts 0-20 s] 670/4382  0.26 jobs/s  eta 235.6 min
+[Z7 casts 0-20 s] 680/4382  0.26 jobs/s  eta 235.6 min
+[Z7 casts 0-20 s] 690/4382  0.26 jobs/s  eta 234.5 min
+[Z7 casts 0-20 s] 700/4382  0.26 jobs/s  eta 233.1 min
+[Z7 casts 0-20 s] 710/4382  0.26 jobs/s  eta 232.8 min
+[Z7 casts 0-20 s] 720/4382  0.26 jobs/s  eta 231.3 min
+[Z7 casts 0-20 s] 730/4382  0.26 jobs/s  eta 231.6 min
+[Z7 casts 0-20 s] 740/4382  0.26 jobs/s  eta 231.0 min
+[Z7 casts 0-20 s] 750/4382  0.26 jobs/s  eta 229.2 min
+[Z7 casts 0-20 s] 760/4382  0.26 jobs/s  eta 229.6 min
+[Z7 casts 0-20 s] 770/4382  0.27 jobs/s  eta 226.9 min
+[Z7 casts 0-20 s] 780/4382  0.26 jobs/s  eta 228.2 min
+[Z7 casts 0-20 s] 790/4382  0.26 jobs/s  eta 226.3 min
+[Z7 casts 0-20 s] 800/4382  0.26 jobs/s  eta 225.9 min
+[Z7 casts 0-20 s] 810/4382  0.26 jobs/s  eta 224.8 min
+[Z7 casts 0-20 s] 820/4382  0.26 jobs/s  eta 224.1 min
+[Z7 casts 0-20 s] 830/4382  0.26 jobs/s  eta 223.9 min
+[Z7 casts 0-20 s] 840/4382  0.27 jobs/s  eta 222.3 min
+[Z7 casts 0-20 s] 850/4382  0.27 jobs/s  eta 221.4 min
+[Z7 casts 0-20 s] 860/4382  0.27 jobs/s  eta 220.9 min
+[Z7 casts 0-20 s] 870/4382  0.27 jobs/s  eta 219.4 min
+[Z7 casts 0-20 s] 880/4382  0.27 jobs/s  eta 219.7 min
+[Z7 casts 0-20 s] 890/4382  0.27 jobs/s  eta 218.3 min
+[Z7 casts 0-20 s] 900/4382  0.27 jobs/s  eta 217.3 min
+[Z7 casts 0-20 s] 910/4382  0.27 jobs/s  eta 216.7 min
+[Z7 casts 0-20 s] 920/4382  0.27 jobs/s  eta 215.1 min
+[Z7 casts 0-20 s] 930/4382  0.27 jobs/s  eta 215.1 min
+[Z7 casts 0-20 s] 940/4382  0.27 jobs/s  eta 213.8 min
+[Z7 casts 0-20 s] 950/4382  0.27 jobs/s  eta 212.8 min
+[Z7 casts 0-20 s] 960/4382  0.27 jobs/s  eta 212.3 min
+[Z7 casts 0-20 s] 970/4382  0.27 jobs/s  eta 211.4 min
+[Z7 casts 0-20 s] 980/4382  0.27 jobs/s  eta 211.1 min
+[Z7 casts 0-20 s] 990/4382  0.27 jobs/s  eta 209.9 min
+[Z7 casts 0-20 s] 1000/4382  0.27 jobs/s  eta 208.9 min
+[Z7 casts 0-20 s] 1010/4382  0.27 jobs/s  eta 208.2 min
+[Z7 casts 0-20 s] 1020/4382  0.27 jobs/s  eta 207.0 min
+[Z7 casts 0-20 s] 1030/4382  0.27 jobs/s  eta 207.0 min
+[Z7 casts 0-20 s] 1040/4382  0.27 jobs/s  eta 205.9 min
+[Z7 casts 0-20 s] 1050/4382  0.27 jobs/s  eta 204.7 min
+[Z7 casts 0-20 s] 1060/4382  0.27 jobs/s  eta 204.4 min
+[Z7 casts 0-20 s] 1070/4382  0.27 jobs/s  eta 203.0 min
+[Z7 casts 0-20 s] 1080/4382  0.27 jobs/s  eta 203.0 min
+[Z7 casts 0-20 s] 1090/4382  0.27 jobs/s  eta 201.4 min
+[Z7 casts 0-20 s] 1100/4382  0.27 jobs/s  eta 202.0 min
+[Z7 casts 0-20 s] 1110/4382  0.27 jobs/s  eta 200.6 min
+[Z7 casts 0-20 s] 1120/4382  0.27 jobs/s  eta 200.0 min
+[Z7 casts 0-20 s] 1130/4382  0.27 jobs/s  eta 199.2 min
+[Z7 casts 0-20 s] 1140/4382  0.27 jobs/s  eta 198.5 min
+[Z7 casts 0-20 s] 1150/4382  0.27 jobs/s  eta 197.9 min
+[Z7 casts 0-20 s] 1160/4382  0.27 jobs/s  eta 197.3 min
+[Z7 casts 0-20 s] 1170/4382  0.27 jobs/s  eta 196.6 min
+[Z7 casts 0-20 s] 1180/4382  0.27 jobs/s  eta 196.2 min
+[Z7 casts 0-20 s] 1190/4382  0.27 jobs/s  eta 195.2 min
+[Z7 casts 0-20 s] 1200/4382  0.27 jobs/s  eta 194.6 min
+[Z7 casts 0-20 s] 1210/4382  0.27 jobs/s  eta 194.0 min
+[Z7 casts 0-20 s] 1220/4382  0.27 jobs/s  eta 193.2 min
+[Z7 casts 0-20 s] 1230/4382  0.27 jobs/s  eta 192.9 min
+[Z7 casts 0-20 s] 1240/4382  0.27 jobs/s  eta 192.2 min
+[Z7 casts 0-20 s] 1250/4382  0.27 jobs/s  eta 191.4 min
+[Z7 casts 0-20 s] 1260/4382  0.27 jobs/s  eta 190.9 min
+[Z7 casts 0-20 s] 1270/4382  0.27 jobs/s  eta 190.1 min
+[Z7 casts 0-20 s] 1280/4382  0.27 jobs/s  eta 189.7 min
+[Z7 casts 0-20 s] 1290/4382  0.27 jobs/s  eta 189.3 min
+[Z7 casts 0-20 s] 1300/4382  0.27 jobs/s  eta 188.8 min
+[Z7 casts 0-20 s] 1310/4382  0.27 jobs/s  eta 188.0 min
+[Z7 casts 0-20 s] 1320/4382  0.27 jobs/s  eta 187.3 min
+[Z7 casts 0-20 s] 1330/4382  0.27 jobs/s  eta 186.7 min
+[Z7 casts 0-20 s] 1340/4382  0.27 jobs/s  eta 186.1 min
+[Z7 casts 0-20 s] 1350/4382  0.27 jobs/s  eta 185.3 min
+[Z7 casts 0-20 s] 1360/4382  0.27 jobs/s  eta 184.6 min
+[Z7 casts 0-20 s] 1370/4382  0.27 jobs/s  eta 183.5 min
+[Z7 casts 0-20 s] 1380/4382  0.27 jobs/s  eta 183.2 min
+[Z7 casts 0-20 s] 1390/4382  0.27 jobs/s  eta 182.2 min
+[Z7 casts 0-20 s] 1400/4382  0.27 jobs/s  eta 181.9 min
+[Z7 casts 0-20 s] 1410/4382  0.27 jobs/s  eta 181.1 min
+[Z7 casts 0-20 s] 1420/4382  0.27 jobs/s  eta 180.1 min
+[Z7 casts 0-20 s] 1430/4382  0.27 jobs/s  eta 180.0 min
+[Z7 casts 0-20 s] 1440/4382  0.27 jobs/s  eta 178.8 min
+[Z7 casts 0-20 s] 1450/4382  0.27 jobs/s  eta 178.6 min
+[Z7 casts 0-20 s] 1460/4382  0.27 jobs/s  eta 177.6 min
+[Z7 casts 0-20 s] 1470/4382  0.27 jobs/s  eta 177.3 min
+[Z7 casts 0-20 s] 1480/4382  0.27 jobs/s  eta 176.7 min
+[Z7 casts 0-20 s] 1490/4382  0.27 jobs/s  eta 175.7 min
+[Z7 casts 0-20 s] 1500/4382  0.27 jobs/s  eta 175.2 min
+[Z7 casts 0-20 s] 1510/4382  0.27 jobs/s  eta 174.4 min
+[Z7 casts 0-20 s] 1520/4382  0.27 jobs/s  eta 173.7 min
+[Z7 casts 0-20 s] 1530/4382  0.27 jobs/s  eta 173.2 min
+[Z7 casts 0-20 s] 1540/4382  0.27 jobs/s  eta 172.4 min
+[Z7 casts 0-20 s] 1550/4382  0.27 jobs/s  eta 172.0 min
+[Z7 casts 0-20 s] 1560/4382  0.27 jobs/s  eta 171.2 min
+[Z7 casts 0-20 s] 1570/4382  0.28 jobs/s  eta 170.3 min
+[Z7 casts 0-20 s] 1580/4382  0.27 jobs/s  eta 169.9 min
+[Z7 casts 0-20 s] 1590/4382  0.28 jobs/s  eta 168.7 min
+[Z7 casts 0-20 s] 1600/4382  0.27 jobs/s  eta 168.7 min
+[Z7 casts 0-20 s] 1610/4382  0.28 jobs/s  eta 167.4 min
+[Z7 casts 0-20 s] 1620/4382  0.28 jobs/s  eta 167.0 min
+[Z7 casts 0-20 s] 1630/4382  0.28 jobs/s  eta 166.3 min
+[Z7 casts 0-20 s] 1640/4382  0.28 jobs/s  eta 165.4 min
+[Z7 casts 0-20 s] 1650/4382  0.28 jobs/s  eta 165.2 min
+[Z7 casts 0-20 s] 1660/4382  0.28 jobs/s  eta 164.1 min
+[Z7 casts 0-20 s] 1670/4382  0.28 jobs/s  eta 163.5 min
+[Z7 casts 0-20 s] 1680/4382  0.28 jobs/s  eta 163.3 min
+[Z7 casts 0-20 s] 1690/4382  0.28 jobs/s  eta 162.0 min
+[Z7 casts 0-20 s] 1700/4382  0.28 jobs/s  eta 162.0 min
+[Z7 casts 0-20 s] 1710/4382  0.28 jobs/s  eta 161.0 min
+[Z7 casts 0-20 s] 1720/4382  0.28 jobs/s  eta 160.3 min
+[Z7 casts 0-20 s] 1730/4382  0.28 jobs/s  eta 159.7 min
+[Z7 casts 0-20 s] 1740/4382  0.28 jobs/s  eta 159.0 min
+[Z7 casts 0-20 s] 1750/4382  0.28 jobs/s  eta 158.5 min
+[Z7 casts 0-20 s] 1760/4382  0.28 jobs/s  eta 157.7 min
+[Z7 casts 0-20 s] 1770/4382  0.28 jobs/s  eta 157.1 min
+[Z7 casts 0-20 s] 1780/4382  0.28 jobs/s  eta 156.5 min
+[Z7 casts 0-20 s] 1790/4382  0.28 jobs/s  eta 155.7 min
+[Z7 casts 0-20 s] 1800/4382  0.28 jobs/s  eta 155.4 min
+[Z7 casts 0-20 s] 1810/4382  0.28 jobs/s  eta 154.6 min
+[Z7 casts 0-20 s] 1820/4382  0.28 jobs/s  eta 153.9 min
+[Z7 casts 0-20 s] 1830/4382  0.28 jobs/s  eta 153.5 min
+[Z7 casts 0-20 s] 1840/4382  0.28 jobs/s  eta 152.9 min
+[Z7 casts 0-20 s] 1850/4382  0.28 jobs/s  eta 152.4 min
+[Z7 casts 0-20 s] 1860/4382  0.28 jobs/s  eta 151.5 min
+[Z7 casts 0-20 s] 1870/4382  0.28 jobs/s  eta 150.9 min
+[Z7 casts 0-20 s] 1880/4382  0.28 jobs/s  eta 150.2 min
+[Z7 casts 0-20 s] 1890/4382  0.28 jobs/s  eta 149.7 min
+[Z7 casts 0-20 s] 1900/4382  0.28 jobs/s  eta 149.1 min
+[Z7 casts 0-20 s] 1910/4382  0.28 jobs/s  eta 148.3 min
+[Z7 casts 0-20 s] 1920/4382  0.28 jobs/s  eta 147.9 min
+[Z7 casts 0-20 s] 1930/4382  0.28 jobs/s  eta 147.2 min
+[Z7 casts 0-20 s] 1940/4382  0.28 jobs/s  eta 146.4 min
+[Z7 casts 0-20 s] 1950/4382  0.28 jobs/s  eta 146.1 min
+[Z7 casts 0-20 s] 1960/4382  0.28 jobs/s  eta 145.2 min
+[Z7 casts 0-20 s] 1970/4382  0.28 jobs/s  eta 144.9 min
+[Z7 casts 0-20 s] 1980/4382  0.28 jobs/s  eta 143.9 min
+[Z7 casts 0-20 s] 1990/4382  0.28 jobs/s  eta 143.5 min
+[Z7 casts 0-20 s] 2000/4382  0.28 jobs/s  eta 143.1 min
+[Z7 casts 0-20 s] 2010/4382  0.28 jobs/s  eta 142.3 min
+[Z7 casts 0-20 s] 2020/4382  0.28 jobs/s  eta 142.0 min
+[Z7 casts 0-20 s] 2030/4382  0.28 jobs/s  eta 141.1 min
+[Z7 casts 0-20 s] 2040/4382  0.28 jobs/s  eta 140.6 min
+[Z7 casts 0-20 s] 2050/4382  0.28 jobs/s  eta 140.0 min
+[Z7 casts 0-20 s] 2060/4382  0.28 jobs/s  eta 139.3 min
+[Z7 casts 0-20 s] 2070/4382  0.28 jobs/s  eta 138.9 min
+[Z7 casts 0-20 s] 2080/4382  0.28 jobs/s  eta 138.1 min
+[Z7 casts 0-20 s] 2090/4382  0.28 jobs/s  eta 137.7 min
+[Z7 casts 0-20 s] 2100/4382  0.28 jobs/s  eta 137.0 min
+[Z7 casts 0-20 s] 2110/4382  0.28 jobs/s  eta 136.4 min
+[Z7 casts 0-20 s] 2120/4382  0.28 jobs/s  eta 135.9 min
+[Z7 casts 0-20 s] 2130/4382  0.28 jobs/s  eta 135.2 min
+[Z7 casts 0-20 s] 2140/4382  0.28 jobs/s  eta 134.6 min
+[Z7 casts 0-20 s] 2150/4382  0.28 jobs/s  eta 134.1 min
+[Z7 casts 0-20 s] 2160/4382  0.28 jobs/s  eta 133.3 min
+[Z7 casts 0-20 s] 2170/4382  0.28 jobs/s  eta 132.8 min
+[Z7 casts 0-20 s] 2180/4382  0.28 jobs/s  eta 132.1 min
+[Z7 casts 0-20 s] 2190/4382  0.28 jobs/s  eta 131.6 min
+[Z7 casts 0-20 s] 2200/4382  0.28 jobs/s  eta 131.0 min
+[Z7 casts 0-20 s] 2210/4382  0.28 jobs/s  eta 130.3 min
+[Z7 casts 0-20 s] 2220/4382  0.28 jobs/s  eta 130.0 min
+[Z7 casts 0-20 s] 2230/4382  0.28 jobs/s  eta 129.3 min
+[Z7 casts 0-20 s] 2240/4382  0.28 jobs/s  eta 128.6 min
+[Z7 casts 0-20 s] 2250/4382  0.28 jobs/s  eta 128.2 min
+[Z7 casts 0-20 s] 2260/4382  0.28 jobs/s  eta 127.3 min
+[Z7 casts 0-20 s] 2270/4382  0.28 jobs/s  eta 127.0 min
+[Z7 casts 0-20 s] 2280/4382  0.28 jobs/s  eta 126.2 min
+[Z7 casts 0-20 s] 2290/4382  0.28 jobs/s  eta 125.7 min
+[Z7 casts 0-20 s] 2300/4382  0.28 jobs/s  eta 125.0 min
+[Z7 casts 0-20 s] 2310/4382  0.28 jobs/s  eta 124.4 min
+[Z7 casts 0-20 s] 2320/4382  0.28 jobs/s  eta 124.1 min
+[Z7 casts 0-20 s] 2330/4382  0.28 jobs/s  eta 123.4 min
+[Z7 casts 0-20 s] 2340/4382  0.28 jobs/s  eta 122.8 min
+[Z7 casts 0-20 s] 2350/4382  0.28 jobs/s  eta 122.2 min
+[Z7 casts 0-20 s] 2360/4382  0.28 jobs/s  eta 121.5 min
+[Z7 casts 0-20 s] 2370/4382  0.28 jobs/s  eta 121.1 min
+[Z7 casts 0-20 s] 2380/4382  0.28 jobs/s  eta 120.4 min
+[Z7 casts 0-20 s] 2390/4382  0.28 jobs/s  eta 119.8 min
+[Z7 casts 0-20 s] 2400/4382  0.28 jobs/s  eta 119.3 min
+[Z7 casts 0-20 s] 2410/4382  0.28 jobs/s  eta 118.6 min
+[Z7 casts 0-20 s] 2420/4382  0.28 jobs/s  eta 118.2 min
+[Z7 casts 0-20 s] 2430/4382  0.28 jobs/s  eta 117.5 min
+[Z7 casts 0-20 s] 2440/4382  0.28 jobs/s  eta 116.9 min
+[Z7 casts 0-20 s] 2450/4382  0.28 jobs/s  eta 116.4 min
+[Z7 casts 0-20 s] 2460/4382  0.28 jobs/s  eta 115.8 min
+[Z7 casts 0-20 s] 2470/4382  0.28 jobs/s  eta 115.4 min
+[Z7 casts 0-20 s] 2480/4382  0.28 jobs/s  eta 114.6 min
+[Z7 casts 0-20 s] 2490/4382  0.28 jobs/s  eta 114.1 min
+[Z7 casts 0-20 s] 2500/4382  0.28 jobs/s  eta 113.5 min
+[Z7 casts 0-20 s] 2510/4382  0.28 jobs/s  eta 112.8 min
+[Z7 casts 0-20 s] 2520/4382  0.28 jobs/s  eta 112.3 min
+[Z7 casts 0-20 s] 2530/4382  0.28 jobs/s  eta 111.6 min
+[Z7 casts 0-20 s] 2540/4382  0.28 jobs/s  eta 111.0 min
+[Z7 casts 0-20 s] 2550/4382  0.28 jobs/s  eta 110.4 min
+[Z7 casts 0-20 s] 2560/4382  0.28 jobs/s  eta 109.8 min
+[Z7 casts 0-20 s] 2570/4382  0.28 jobs/s  eta 109.4 min
+[Z7 casts 0-20 s] 2580/4382  0.28 jobs/s  eta 108.7 min
+[Z7 casts 0-20 s] 2590/4382  0.28 jobs/s  eta 108.1 min
+[Z7 casts 0-20 s] 2600/4382  0.28 jobs/s  eta 107.5 min
+[Z7 casts 0-20 s] 2610/4382  0.28 jobs/s  eta 107.0 min
+[Z7 casts 0-20 s] 2620/4382  0.28 jobs/s  eta 106.4 min
+[Z7 casts 0-20 s] 2630/4382  0.28 jobs/s  eta 105.7 min
+[Z7 casts 0-20 s] 2640/4382  0.28 jobs/s  eta 105.1 min
+[Z7 casts 0-20 s] 2650/4382  0.28 jobs/s  eta 104.6 min
+[Z7 casts 0-20 s] 2660/4382  0.28 jobs/s  eta 104.0 min
+[Z7 casts 0-20 s] 2670/4382  0.28 jobs/s  eta 103.4 min
+[Z7 casts 0-20 s] 2680/4382  0.28 jobs/s  eta 102.7 min
+[Z7 casts 0-20 s] 2690/4382  0.28 jobs/s  eta 102.2 min
+[Z7 casts 0-20 s] 2700/4382  0.28 jobs/s  eta 101.5 min
+[Z7 casts 0-20 s] 2710/4382  0.28 jobs/s  eta 100.9 min
+[Z7 casts 0-20 s] 2720/4382  0.28 jobs/s  eta 100.3 min
+[Z7 casts 0-20 s] 2730/4382  0.28 jobs/s  eta 99.7 min
+[Z7 casts 0-20 s] 2740/4382  0.28 jobs/s  eta 99.1 min
+[Z7 casts 0-20 s] 2750/4382  0.28 jobs/s  eta 98.4 min
+[Z7 casts 0-20 s] 2760/4382  0.28 jobs/s  eta 97.7 min
+[Z7 casts 0-20 s] 2770/4382  0.28 jobs/s  eta 97.2 min
+[Z7 casts 0-20 s] 2780/4382  0.28 jobs/s  eta 96.5 min
+[Z7 casts 0-20 s] 2790/4382  0.28 jobs/s  eta 96.1 min
+[Z7 casts 0-20 s] 2800/4382  0.28 jobs/s  eta 95.2 min
+[Z7 casts 0-20 s] 2810/4382  0.28 jobs/s  eta 94.7 min
+[Z7 casts 0-20 s] 2820/4382  0.28 jobs/s  eta 94.1 min
+[Z7 casts 0-20 s] 2830/4382  0.28 jobs/s  eta 93.4 min
+[Z7 casts 0-20 s] 2840/4382  0.28 jobs/s  eta 93.0 min
+[Z7 casts 0-20 s] 2850/4382  0.28 jobs/s  eta 92.2 min
+[Z7 casts 0-20 s] 2860/4382  0.28 jobs/s  eta 91.6 min
+[Z7 casts 0-20 s] 2870/4382  0.28 jobs/s  eta 91.0 min
+[Z7 casts 0-20 s] 2880/4382  0.28 jobs/s  eta 90.4 min
+[Z7 casts 0-20 s] 2890/4382  0.28 jobs/s  eta 89.8 min
+[Z7 casts 0-20 s] 2900/4382  0.28 jobs/s  eta 89.2 min
+[Z7 casts 0-20 s] 2910/4382  0.28 jobs/s  eta 88.5 min
+[Z7 casts 0-20 s] 2920/4382  0.28 jobs/s  eta 88.0 min
+[Z7 casts 0-20 s] 2930/4382  0.28 jobs/s  eta 87.2 min
+[Z7 casts 0-20 s] 2940/4382  0.28 jobs/s  eta 86.8 min
+[Z7 casts 0-20 s] 2950/4382  0.28 jobs/s  eta 86.2 min
+[Z7 casts 0-20 s] 2960/4382  0.28 jobs/s  eta 85.6 min
+[Z7 casts 0-20 s] 2970/4382  0.28 jobs/s  eta 85.0 min
+[Z7 casts 0-20 s] 2980/4382  0.28 jobs/s  eta 84.4 min
+[Z7 casts 0-20 s] 2990/4382  0.28 jobs/s  eta 83.8 min
+[Z7 casts 0-20 s] 3000/4382  0.28 jobs/s  eta 83.1 min
+[Z7 casts 0-20 s] 3010/4382  0.28 jobs/s  eta 82.6 min
+[Z7 casts 0-20 s] 3020/4382  0.28 jobs/s  eta 81.9 min
+[Z7 casts 0-20 s] 3030/4382  0.28 jobs/s  eta 81.4 min
+[Z7 casts 0-20 s] 3040/4382  0.28 jobs/s  eta 80.8 min
+[Z7 casts 0-20 s] 3050/4382  0.28 jobs/s  eta 80.2 min
+[Z7 casts 0-20 s] 3060/4382  0.28 jobs/s  eta 79.6 min
+[Z7 casts 0-20 s] 3070/4382  0.28 jobs/s  eta 78.9 min
+[Z7 casts 0-20 s] 3080/4382  0.28 jobs/s  eta 78.3 min
+[Z7 casts 0-20 s] 3090/4382  0.28 jobs/s  eta 77.7 min
+[Z7 casts 0-20 s] 3100/4382  0.28 jobs/s  eta 77.1 min
+[Z7 casts 0-20 s] 3110/4382  0.28 jobs/s  eta 76.5 min
+[Z7 casts 0-20 s] 3120/4382  0.28 jobs/s  eta 75.9 min
+[Z7 casts 0-20 s] 3130/4382  0.28 jobs/s  eta 75.3 min
+[Z7 casts 0-20 s] 3140/4382  0.28 jobs/s  eta 74.7 min
+[Z7 casts 0-20 s] 3150/4382  0.28 jobs/s  eta 74.0 min
+[Z7 casts 0-20 s] 3160/4382  0.28 jobs/s  eta 73.5 min
+[Z7 casts 0-20 s] 3170/4382  0.28 jobs/s  eta 72.9 min
+[Z7 casts 0-20 s] 3180/4382  0.28 jobs/s  eta 72.3 min
+[Z7 casts 0-20 s] 3190/4382  0.28 jobs/s  eta 71.7 min
+[Z7 casts 0-20 s] 3200/4382  0.28 jobs/s  eta 71.0 min
+[Z7 casts 0-20 s] 3210/4382  0.28 jobs/s  eta 70.5 min
+[Z7 casts 0-20 s] 3220/4382  0.28 jobs/s  eta 69.8 min
+[Z7 casts 0-20 s] 3230/4382  0.28 jobs/s  eta 69.3 min
+[Z7 casts 0-20 s] 3240/4382  0.28 jobs/s  eta 68.7 min
+[Z7 casts 0-20 s] 3250/4382  0.28 jobs/s  eta 68.1 min
+[Z7 casts 0-20 s] 3260/4382  0.28 jobs/s  eta 67.5 min
+[Z7 casts 0-20 s] 3270/4382  0.28 jobs/s  eta 66.9 min
+[Z7 casts 0-20 s] 3280/4382  0.28 jobs/s  eta 66.4 min
+[Z7 casts 0-20 s] 3290/4382  0.28 jobs/s  eta 65.7 min
+[Z7 casts 0-20 s] 3300/4382  0.28 jobs/s  eta 65.1 min
+[Z7 casts 0-20 s] 3310/4382  0.28 jobs/s  eta 64.6 min
+[Z7 casts 0-20 s] 3320/4382  0.28 jobs/s  eta 64.0 min
+[Z7 casts 0-20 s] 3330/4382  0.28 jobs/s  eta 63.5 min
+[Z7 casts 0-20 s] 3340/4382  0.28 jobs/s  eta 62.8 min
+[Z7 casts 0-20 s] 3350/4382  0.28 jobs/s  eta 62.3 min
+[Z7 casts 0-20 s] 3360/4382  0.28 jobs/s  eta 61.7 min
+[Z7 casts 0-20 s] 3370/4382  0.28 jobs/s  eta 61.1 min
+[Z7 casts 0-20 s] 3380/4382  0.28 jobs/s  eta 60.5 min
+[Z7 casts 0-20 s] 3390/4382  0.28 jobs/s  eta 59.9 min
+[Z7 casts 0-20 s] 3400/4382  0.28 jobs/s  eta 59.4 min
+[Z7 casts 0-20 s] 3410/4382  0.28 jobs/s  eta 58.8 min
+[Z7 casts 0-20 s] 3420/4382  0.28 jobs/s  eta 58.2 min
+[Z7 casts 0-20 s] 3430/4382  0.28 jobs/s  eta 57.6 min
+[Z7 casts 0-20 s] 3440/4382  0.28 jobs/s  eta 57.0 min
+[Z7 casts 0-20 s] 3450/4382  0.28 jobs/s  eta 56.4 min
+[Z7 casts 0-20 s] 3460/4382  0.28 jobs/s  eta 55.8 min
+[Z7 casts 0-20 s] 3470/4382  0.28 jobs/s  eta 55.2 min
+[Z7 casts 0-20 s] 3480/4382  0.28 jobs/s  eta 54.6 min
+[Z7 casts 0-20 s] 3490/4382  0.28 jobs/s  eta 54.0 min
+[Z7 casts 0-20 s] 3500/4382  0.28 jobs/s  eta 53.4 min
+[Z7 casts 0-20 s] 3510/4382  0.28 jobs/s  eta 52.8 min
+[Z7 casts 0-20 s] 3520/4382  0.28 jobs/s  eta 52.2 min
+[Z7 casts 0-20 s] 3530/4382  0.28 jobs/s  eta 51.6 min
+[Z7 casts 0-20 s] 3540/4382  0.28 jobs/s  eta 50.9 min
+[Z7 casts 0-20 s] 3550/4382  0.28 jobs/s  eta 50.4 min
+[Z7 casts 0-20 s] 3560/4382  0.28 jobs/s  eta 49.7 min
+[Z7 casts 0-20 s] 3570/4382  0.28 jobs/s  eta 49.1 min
+[Z7 casts 0-20 s] 3580/4382  0.28 jobs/s  eta 48.5 min
+[Z7 casts 0-20 s] 3590/4382  0.28 jobs/s  eta 47.9 min
+[Z7 casts 0-20 s] 3600/4382  0.28 jobs/s  eta 47.3 min
+[Z7 casts 0-20 s] 3610/4382  0.28 jobs/s  eta 46.7 min
+[Z7 casts 0-20 s] 3620/4382  0.28 jobs/s  eta 46.1 min
+[Z7 casts 0-20 s] 3630/4382  0.28 jobs/s  eta 45.4 min
+[Z7 casts 0-20 s] 3640/4382  0.28 jobs/s  eta 44.8 min
+[Z7 casts 0-20 s] 3650/4382  0.28 jobs/s  eta 44.2 min
+[Z7 casts 0-20 s] 3660/4382  0.28 jobs/s  eta 43.6 min
+[Z7 casts 0-20 s] 3670/4382  0.28 jobs/s  eta 43.0 min
+[Z7 casts 0-20 s] 3680/4382  0.28 jobs/s  eta 42.4 min
+[Z7 casts 0-20 s] 3690/4382  0.28 jobs/s  eta 41.8 min
+[Z7 casts 0-20 s] 3700/4382  0.28 jobs/s  eta 41.2 min
+[Z7 casts 0-20 s] 3710/4382  0.28 jobs/s  eta 40.6 min
+[Z7 casts 0-20 s] 3720/4382  0.28 jobs/s  eta 40.0 min
+[Z7 casts 0-20 s] 3730/4382  0.28 jobs/s  eta 39.3 min
+[Z7 casts 0-20 s] 3740/4382  0.28 jobs/s  eta 38.7 min
+[Z7 casts 0-20 s] 3750/4382  0.28 jobs/s  eta 38.1 min
+[Z7 casts 0-20 s] 3760/4382  0.28 jobs/s  eta 37.5 min
+[Z7 casts 0-20 s] 3770/4382  0.28 jobs/s  eta 36.9 min
+[Z7 casts 0-20 s] 3780/4382  0.28 jobs/s  eta 36.3 min
+[Z7 casts 0-20 s] 3790/4382  0.28 jobs/s  eta 35.7 min
+[Z7 casts 0-20 s] 3800/4382  0.28 jobs/s  eta 35.1 min
+[Z7 casts 0-20 s] 3810/4382  0.28 jobs/s  eta 34.5 min
+[Z7 casts 0-20 s] 3820/4382  0.28 jobs/s  eta 33.9 min
+[Z7 casts 0-20 s] 3830/4382  0.28 jobs/s  eta 33.3 min
+[Z7 casts 0-20 s] 3840/4382  0.28 jobs/s  eta 32.7 min
+[Z7 casts 0-20 s] 3850/4382  0.28 jobs/s  eta 32.1 min
+[Z7 casts 0-20 s] 3860/4382  0.28 jobs/s  eta 31.5 min
+[Z7 casts 0-20 s] 3870/4382  0.28 jobs/s  eta 30.9 min
+[Z7 casts 0-20 s] 3880/4382  0.28 jobs/s  eta 30.3 min
+[Z7 casts 0-20 s] 3890/4382  0.28 jobs/s  eta 29.7 min
+[Z7 casts 0-20 s] 3900/4382  0.28 jobs/s  eta 29.0 min
+[Z7 casts 0-20 s] 3910/4382  0.28 jobs/s  eta 28.4 min
+[Z7 casts 0-20 s] 3920/4382  0.28 jobs/s  eta 27.8 min
+[Z7 casts 0-20 s] 3930/4382  0.28 jobs/s  eta 27.2 min
+[Z7 casts 0-20 s] 3940/4382  0.28 jobs/s  eta 26.6 min
+[Z7 casts 0-20 s] 3950/4382  0.28 jobs/s  eta 26.0 min
+[Z7 casts 0-20 s] 3960/4382  0.28 jobs/s  eta 25.4 min
+[Z7 casts 0-20 s] 3970/4382  0.28 jobs/s  eta 24.8 min
+[Z7 casts 0-20 s] 3980/4382  0.28 jobs/s  eta 24.2 min
+[Z7 casts 0-20 s] 3990/4382  0.28 jobs/s  eta 23.6 min
+[Z7 casts 0-20 s] 4000/4382  0.28 jobs/s  eta 23.0 min
+[Z7 casts 0-20 s] 4010/4382  0.28 jobs/s  eta 22.4 min
+[Z7 casts 0-20 s] 4020/4382  0.28 jobs/s  eta 21.8 min
+[Z7 casts 0-20 s] 4030/4382  0.28 jobs/s  eta 21.2 min
+[Z7 casts 0-20 s] 4040/4382  0.28 jobs/s  eta 20.6 min
+[Z7 casts 0-20 s] 4050/4382  0.28 jobs/s  eta 20.0 min
+[Z7 casts 0-20 s] 4060/4382  0.28 jobs/s  eta 19.4 min
+[Z7 casts 0-20 s] 4070/4382  0.28 jobs/s  eta 18.8 min
+[Z7 casts 0-20 s] 4080/4382  0.28 jobs/s  eta 18.1 min
+[Z7 casts 0-20 s] 4090/4382  0.28 jobs/s  eta 17.6 min
+[Z7 casts 0-20 s] 4100/4382  0.28 jobs/s  eta 16.9 min
+[Z7 casts 0-20 s] 4110/4382  0.28 jobs/s  eta 16.4 min
+[Z7 casts 0-20 s] 4120/4382  0.28 jobs/s  eta 15.7 min
+[Z7 casts 0-20 s] 4130/4382  0.28 jobs/s  eta 15.1 min
+[Z7 casts 0-20 s] 4140/4382  0.28 jobs/s  eta 14.5 min
+[Z7 casts 0-20 s] 4150/4382  0.28 jobs/s  eta 13.9 min
+[Z7 casts 0-20 s] 4160/4382  0.28 jobs/s  eta 13.3 min
+[Z7 casts 0-20 s] 4170/4382  0.28 jobs/s  eta 12.7 min
+[Z7 casts 0-20 s] 4180/4382  0.28 jobs/s  eta 12.1 min
+[Z7 casts 0-20 s] 4190/4382  0.28 jobs/s  eta 11.5 min
+[Z7 casts 0-20 s] 4200/4382  0.28 jobs/s  eta 10.9 min
+[Z7 casts 0-20 s] 4210/4382  0.28 jobs/s  eta 10.3 min
+[Z7 casts 0-20 s] 4220/4382  0.28 jobs/s  eta 9.7 min
+[Z7 casts 0-20 s] 4230/4382  0.28 jobs/s  eta 9.1 min
+[Z7 casts 0-20 s] 4240/4382  0.28 jobs/s  eta 8.5 min
+[Z7 casts 0-20 s] 4250/4382  0.28 jobs/s  eta 7.9 min
+[Z7 casts 0-20 s] 4260/4382  0.28 jobs/s  eta 7.3 min
+[Z7 casts 0-20 s] 4270/4382  0.28 jobs/s  eta 6.7 min
+[Z7 casts 0-20 s] 4280/4382  0.28 jobs/s  eta 6.1 min
+[Z7 casts 0-20 s] 4290/4382  0.28 jobs/s  eta 5.5 min
+[Z7 casts 0-20 s] 4300/4382  0.28 jobs/s  eta 4.9 min
+[Z7 casts 0-20 s] 4310/4382  0.28 jobs/s  eta 4.3 min
+[Z7 casts 0-20 s] 4320/4382  0.28 jobs/s  eta 3.7 min
+[Z7 casts 0-20 s] 4330/4382  0.28 jobs/s  eta 3.1 min
+[Z7 casts 0-20 s] 4340/4382  0.28 jobs/s  eta 2.5 min
+[Z7 casts 0-20 s] 4350/4382  0.28 jobs/s  eta 1.9 min
+[Z7 casts 0-20 s] 4360/4382  0.28 jobs/s  eta 1.3 min
+[Z7 casts 0-20 s] 4370/4382  0.28 jobs/s  eta 0.7 min
+[Z7 casts 0-20 s] 4380/4382  0.28 jobs/s  eta 0.1 min
+[Z7 casts 0-20 s] 4382/4382  0.28 jobs/s  eta 0.0 min
+[Z8 member checks 0] 300 jobs, 0 already done, 300 to run
+[Z8 member checks 0] 10/300  2.34 jobs/s  eta 2.1 min
+[Z8 member checks 0] 20/300  2.66 jobs/s  eta 1.8 min
+[Z8 member checks 0] 30/300  3.60 jobs/s  eta 1.3 min
+[Z8 member checks 0] 40/300  3.64 jobs/s  eta 1.2 min
+[Z8 member checks 0] 50/300  3.77 jobs/s  eta 1.1 min
+[Z8 member checks 0] 60/300  3.79 jobs/s  eta 1.1 min
+[Z8 member checks 0] 70/300  4.03 jobs/s  eta 1.0 min
+[Z8 member checks 0] 80/300  3.97 jobs/s  eta 0.9 min
+[Z8 member checks 0] 90/300  4.02 jobs/s  eta 0.9 min
+[Z8 member checks 0] 100/300  4.10 jobs/s  eta 0.8 min
+[Z8 member checks 0] 110/300  4.11 jobs/s  eta 0.8 min
+[Z8 member checks 0] 120/300  4.05 jobs/s  eta 0.7 min
+[Z8 member checks 0] 130/300  4.16 jobs/s  eta 0.7 min
+[Z8 member checks 0] 140/300  4.08 jobs/s  eta 0.7 min
+[Z8 member checks 0] 150/300  4.16 jobs/s  eta 0.6 min
+[Z8 member checks 0] 160/300  4.10 jobs/s  eta 0.6 min
+[Z8 member checks 0] 170/300  4.14 jobs/s  eta 0.5 min
+[Z8 member checks 0] 180/300  4.15 jobs/s  eta 0.5 min
+[Z8 member checks 0] 190/300  4.18 jobs/s  eta 0.4 min
+[Z8 member checks 0] 200/300  4.18 jobs/s  eta 0.4 min
+[Z8 member checks 0] 210/300  4.17 jobs/s  eta 0.4 min
+[Z8 member checks 0] 220/300  4.15 jobs/s  eta 0.3 min
+[Z8 member checks 0] 230/300  4.18 jobs/s  eta 0.3 min
+[Z8 member checks 0] 240/300  4.18 jobs/s  eta 0.2 min
+[Z8 member checks 0] 250/300  4.22 jobs/s  eta 0.2 min
+[Z8 member checks 0] 260/300  4.23 jobs/s  eta 0.2 min
+[Z8 member checks 0] 270/300  4.24 jobs/s  eta 0.1 min
+[Z8 member checks 0] 280/300  4.22 jobs/s  eta 0.1 min
+[Z8 member checks 0] 290/300  4.26 jobs/s  eta 0.0 min
+[Z8 member checks 0] 300/300  4.29 jobs/s  eta 0.0 min
+[Z7 casts 20-40 s] 4410 jobs, 4382 already done, 4410 to run
+[Z7 casts 20-40 s] 10/4410  0.21 jobs/s  eta 355.0 min
+[Z7 casts 20-40 s] 20/4410  0.23 jobs/s  eta 324.2 min
+[Z7 casts 20-40 s] 30/4410  0.29 jobs/s  eta 248.8 min
+[Z7 casts 20-40 s] 40/4410  0.29 jobs/s  eta 248.2 min
+[Z7 casts 20-40 s] 50/4410  0.33 jobs/s  eta 217.8 min
+[Z7 casts 20-40 s] 60/4410  0.32 jobs/s  eta 228.8 min
+[Z7 casts 20-40 s] 70/4410  0.34 jobs/s  eta 210.7 min
+[Z7 casts 20-40 s] 80/4410  0.33 jobs/s  eta 216.6 min
+[Z7 casts 20-40 s] 90/4410  0.35 jobs/s  eta 203.1 min
+[Z7 casts 20-40 s] 100/4410  0.35 jobs/s  eta 207.8 min
+[Z7 casts 20-40 s] 110/4410  0.34 jobs/s  eta 208.4 min
+[Z7 casts 20-40 s] 120/4410  0.35 jobs/s  eta 204.9 min
+[Z7 casts 20-40 s] 130/4410  0.34 jobs/s  eta 211.2 min
+[Z7 casts 20-40 s] 140/4410  0.35 jobs/s  eta 201.6 min
+[Z7 casts 20-40 s] 150/4410  0.35 jobs/s  eta 205.8 min
+[Z7 casts 20-40 s] 160/4410  0.35 jobs/s  eta 201.3 min
+[Z7 casts 20-40 s] 170/4410  0.34 jobs/s  eta 206.3 min
+[Z7 casts 20-40 s] 180/4410  0.35 jobs/s  eta 203.0 min
+[Z7 casts 20-40 s] 190/4410  0.35 jobs/s  eta 203.5 min
+[Z7 casts 20-40 s] 200/4410  0.35 jobs/s  eta 198.2 min
+[Z7 casts 20-40 s] 210/4410  0.35 jobs/s  eta 201.1 min
+[Z7 casts 20-40 s] 220/4410  0.35 jobs/s  eta 202.0 min
+[Z7 casts 20-40 s] 230/4410  0.35 jobs/s  eta 199.0 min
+[Z7 casts 20-40 s] 240/4410  0.35 jobs/s  eta 198.9 min
+[Z7 casts 20-40 s] 250/4410  0.36 jobs/s  eta 194.6 min
+[Z7 casts 20-40 s] 260/4410  0.35 jobs/s  eta 198.0 min
+[Z7 casts 20-40 s] 270/4410  0.35 jobs/s  eta 195.1 min
+[Z7 casts 20-40 s] 280/4410  0.35 jobs/s  eta 195.8 min
+[Z7 casts 20-40 s] 290/4410  0.35 jobs/s  eta 195.0 min
+[Z7 casts 20-40 s] 300/4410  0.36 jobs/s  eta 192.8 min
+[Z7 casts 20-40 s] 310/4410  0.35 jobs/s  eta 194.6 min
+[Z7 casts 20-40 s] 320/4410  0.35 jobs/s  eta 192.0 min
+[Z7 casts 20-40 s] 330/4410  0.35 jobs/s  eta 193.5 min
+[Z7 casts 20-40 s] 340/4410  0.35 jobs/s  eta 191.1 min
+[Z7 casts 20-40 s] 350/4410  0.35 jobs/s  eta 191.0 min
+[Z7 casts 20-40 s] 360/4410  0.35 jobs/s  eta 190.4 min
+[Z7 casts 20-40 s] 370/4410  0.36 jobs/s  eta 189.1 min
+[Z7 casts 20-40 s] 380/4410  0.35 jobs/s  eta 191.0 min
+[Z7 casts 20-40 s] 390/4410  0.35 jobs/s  eta 189.2 min
+[Z7 casts 20-40 s] 400/4410  0.35 jobs/s  eta 189.1 min
+[Z7 casts 20-40 s] 410/4410  0.35 jobs/s  eta 188.6 min
+[Z7 casts 20-40 s] 420/4410  0.35 jobs/s  eta 188.4 min
+[Z7 casts 20-40 s] 430/4410  0.35 jobs/s  eta 188.3 min
+[Z7 casts 20-40 s] 440/4410  0.35 jobs/s  eta 186.8 min
+[Z7 casts 20-40 s] 450/4410  0.35 jobs/s  eta 186.3 min
+[Z7 casts 20-40 s] 460/4410  0.35 jobs/s  eta 185.8 min
+[Z7 casts 20-40 s] 470/4410  0.35 jobs/s  eta 186.5 min
+[Z7 casts 20-40 s] 480/4410  0.35 jobs/s  eta 185.0 min
+[Z7 casts 20-40 s] 490/4410  0.35 jobs/s  eta 185.5 min
+[Z7 casts 20-40 s] 500/4410  0.35 jobs/s  eta 185.0 min
+[Z7 casts 20-40 s] 510/4410  0.35 jobs/s  eta 184.4 min
+[Z7 casts 20-40 s] 520/4410  0.35 jobs/s  eta 184.1 min
+[Z7 casts 20-40 s] 530/4410  0.35 jobs/s  eta 184.0 min
+[Z7 casts 20-40 s] 540/4410  0.35 jobs/s  eta 182.9 min
+[Z7 casts 20-40 s] 550/4410  0.35 jobs/s  eta 182.3 min
+[Z7 casts 20-40 s] 560/4410  0.35 jobs/s  eta 182.1 min
+[Z7 casts 20-40 s] 570/4410  0.35 jobs/s  eta 182.1 min
+[Z7 casts 20-40 s] 580/4410  0.35 jobs/s  eta 181.6 min
+[Z7 casts 20-40 s] 590/4410  0.35 jobs/s  eta 181.0 min
+[Z7 casts 20-40 s] 600/4410  0.35 jobs/s  eta 179.7 min
+[Z7 casts 20-40 s] 610/4410  0.35 jobs/s  eta 180.0 min
+[Z7 casts 20-40 s] 620/4410  0.35 jobs/s  eta 180.2 min
+[Z7 casts 20-40 s] 630/4410  0.35 jobs/s  eta 179.1 min
+[Z7 casts 20-40 s] 640/4410  0.35 jobs/s  eta 178.7 min
+[Z7 casts 20-40 s] 650/4410  0.35 jobs/s  eta 177.9 min
+[Z7 casts 20-40 s] 660/4410  0.35 jobs/s  eta 177.8 min
+[Z7 casts 20-40 s] 670/4410  0.35 jobs/s  eta 176.8 min
+[Z7 casts 20-40 s] 680/4410  0.35 jobs/s  eta 177.0 min
+[Z7 casts 20-40 s] 690/4410  0.35 jobs/s  eta 176.0 min
+[Z7 casts 20-40 s] 700/4410  0.35 jobs/s  eta 175.9 min
+[Z7 casts 20-40 s] 710/4410  0.35 jobs/s  eta 175.5 min
+[Z7 casts 20-40 s] 720/4410  0.35 jobs/s  eta 174.7 min
+[Z7 casts 20-40 s] 730/4410  0.35 jobs/s  eta 174.9 min
+[Z7 casts 20-40 s] 740/4410  0.35 jobs/s  eta 173.6 min
+[Z7 casts 20-40 s] 750/4410  0.35 jobs/s  eta 173.5 min
+[Z7 casts 20-40 s] 760/4410  0.35 jobs/s  eta 173.1 min
+[Z7 casts 20-40 s] 770/4410  0.35 jobs/s  eta 173.0 min
+[Z7 casts 20-40 s] 780/4410  0.35 jobs/s  eta 172.3 min
+[Z7 casts 20-40 s] 790/4410  0.35 jobs/s  eta 171.7 min
+[Z7 casts 20-40 s] 800/4410  0.35 jobs/s  eta 171.1 min
+[Z7 casts 20-40 s] 810/4410  0.35 jobs/s  eta 171.0 min
+[Z7 casts 20-40 s] 820/4410  0.35 jobs/s  eta 170.8 min
+[Z7 casts 20-40 s] 830/4410  0.35 jobs/s  eta 170.2 min
+[Z7 casts 20-40 s] 840/4410  0.35 jobs/s  eta 169.9 min
+[Z7 casts 20-40 s] 850/4410  0.35 jobs/s  eta 168.6 min
+[Z7 casts 20-40 s] 860/4410  0.35 jobs/s  eta 168.7 min
+[Z7 casts 20-40 s] 870/4410  0.35 jobs/s  eta 167.6 min
+[Z7 casts 20-40 s] 880/4410  0.35 jobs/s  eta 167.7 min
+[Z7 casts 20-40 s] 890/4410  0.35 jobs/s  eta 166.4 min
+[Z7 casts 20-40 s] 900/4410  0.35 jobs/s  eta 166.4 min
+[Z7 casts 20-40 s] 910/4410  0.35 jobs/s  eta 165.2 min
+[Z7 casts 20-40 s] 920/4410  0.35 jobs/s  eta 165.2 min
+[Z7 casts 20-40 s] 930/4410  0.35 jobs/s  eta 164.4 min
+[Z7 casts 20-40 s] 940/4410  0.35 jobs/s  eta 164.0 min
+[Z7 casts 20-40 s] 950/4410  0.35 jobs/s  eta 163.5 min
+[Z7 casts 20-40 s] 960/4410  0.35 jobs/s  eta 163.1 min
+[Z7 casts 20-40 s] 970/4410  0.35 jobs/s  eta 162.7 min
+[Z7 casts 20-40 s] 980/4410  0.35 jobs/s  eta 161.9 min
+[Z7 casts 20-40 s] 990/4410  0.35 jobs/s  eta 161.2 min
+[Z7 casts 20-40 s] 1000/4410  0.35 jobs/s  eta 160.2 min
+[Z7 casts 20-40 s] 1010/4410  0.35 jobs/s  eta 159.9 min
+[Z7 casts 20-40 s] 1020/4410  0.35 jobs/s  eta 159.5 min
+[Z7 casts 20-40 s] 1030/4410  0.35 jobs/s  eta 159.2 min
+[Z7 casts 20-40 s] 1040/4410  0.35 jobs/s  eta 158.4 min
+[Z7 casts 20-40 s] 1050/4410  0.35 jobs/s  eta 157.8 min
+[Z7 casts 20-40 s] 1060/4410  0.35 jobs/s  eta 157.4 min
+[Z7 casts 20-40 s] 1070/4410  0.36 jobs/s  eta 156.3 min
+[Z7 casts 20-40 s] 1080/4410  0.35 jobs/s  eta 156.5 min
+[Z7 casts 20-40 s] 1090/4410  0.36 jobs/s  eta 155.3 min
+[Z7 casts 20-40 s] 1100/4410  0.36 jobs/s  eta 155.1 min
+[Z7 casts 20-40 s] 1110/4410  0.36 jobs/s  eta 154.5 min
+[Z7 casts 20-40 s] 1120/4410  0.36 jobs/s  eta 153.9 min
+[Z7 casts 20-40 s] 1130/4410  0.36 jobs/s  eta 153.7 min
+[Z7 casts 20-40 s] 1140/4410  0.36 jobs/s  eta 153.1 min
+[Z7 casts 20-40 s] 1150/4410  0.36 jobs/s  eta 152.9 min
+[Z7 casts 20-40 s] 1160/4410  0.36 jobs/s  eta 152.3 min
+[Z7 casts 20-40 s] 1170/4410  0.36 jobs/s  eta 152.0 min
+[Z7 casts 20-40 s] 1180/4410  0.36 jobs/s  eta 151.5 min
+[Z7 casts 20-40 s] 1190/4410  0.36 jobs/s  eta 151.2 min
+[Z7 casts 20-40 s] 1200/4410  0.36 jobs/s  eta 150.1 min
+[Z7 casts 20-40 s] 1210/4410  0.36 jobs/s  eta 150.1 min
+[Z7 casts 20-40 s] 1220/4410  0.36 jobs/s  eta 149.4 min
+[Z7 casts 20-40 s] 1230/4410  0.36 jobs/s  eta 149.1 min
+[Z7 casts 20-40 s] 1240/4410  0.36 jobs/s  eta 148.3 min
+[Z7 casts 20-40 s] 1250/4410  0.36 jobs/s  eta 147.7 min
+[Z7 casts 20-40 s] 1260/4410  0.36 jobs/s  eta 147.4 min
+[Z7 casts 20-40 s] 1270/4410  0.36 jobs/s  eta 147.0 min
+[Z7 casts 20-40 s] 1280/4410  0.36 jobs/s  eta 146.5 min
+[Z7 casts 20-40 s] 1290/4410  0.36 jobs/s  eta 146.0 min
+[Z7 casts 20-40 s] 1300/4410  0.36 jobs/s  eta 145.2 min
+[Z7 casts 20-40 s] 1310/4410  0.36 jobs/s  eta 145.0 min
+[Z7 casts 20-40 s] 1320/4410  0.36 jobs/s  eta 144.2 min
+[Z7 casts 20-40 s] 1330/4410  0.36 jobs/s  eta 144.2 min
+[Z7 casts 20-40 s] 1340/4410  0.36 jobs/s  eta 143.3 min
+[Z7 casts 20-40 s] 1350/4410  0.36 jobs/s  eta 142.8 min
+[Z7 casts 20-40 s] 1360/4410  0.36 jobs/s  eta 142.4 min
+[Z7 casts 20-40 s] 1370/4410  0.36 jobs/s  eta 141.9 min
+[Z7 casts 20-40 s] 1380/4410  0.36 jobs/s  eta 141.5 min
+[Z7 casts 20-40 s] 1390/4410  0.36 jobs/s  eta 141.0 min
+[Z7 casts 20-40 s] 1400/4410  0.36 jobs/s  eta 140.3 min
+[Z7 casts 20-40 s] 1410/4410  0.36 jobs/s  eta 140.0 min
+[Z7 casts 20-40 s] 1420/4410  0.36 jobs/s  eta 139.5 min
+[Z7 casts 20-40 s] 1430/4410  0.36 jobs/s  eta 139.2 min
+[Z7 casts 20-40 s] 1440/4410  0.36 jobs/s  eta 138.5 min
+[Z7 casts 20-40 s] 1450/4410  0.36 jobs/s  eta 138.0 min
+[Z7 casts 20-40 s] 1460/4410  0.36 jobs/s  eta 137.7 min
+[Z7 casts 20-40 s] 1470/4410  0.36 jobs/s  eta 137.4 min
+[Z7 casts 20-40 s] 1480/4410  0.36 jobs/s  eta 137.0 min
+[Z7 casts 20-40 s] 1490/4410  0.36 jobs/s  eta 136.4 min
+[Z7 casts 20-40 s] 1500/4410  0.36 jobs/s  eta 135.9 min
+[Z7 casts 20-40 s] 1510/4410  0.36 jobs/s  eta 135.4 min
+[Z7 casts 20-40 s] 1520/4410  0.36 jobs/s  eta 134.9 min
+[Z7 casts 20-40 s] 1530/4410  0.36 jobs/s  eta 134.5 min
+[Z7 casts 20-40 s] 1540/4410  0.36 jobs/s  eta 134.0 min
+[Z7 casts 20-40 s] 1550/4410  0.36 jobs/s  eta 133.3 min
+[Z7 casts 20-40 s] 1560/4410  0.36 jobs/s  eta 132.9 min
+[Z7 casts 20-40 s] 1570/4410  0.36 jobs/s  eta 132.6 min
+[Z7 casts 20-40 s] 1580/4410  0.36 jobs/s  eta 131.9 min
+[Z7 casts 20-40 s] 1590/4410  0.36 jobs/s  eta 131.4 min
+[Z7 casts 20-40 s] 1600/4410  0.36 jobs/s  eta 130.8 min
+[Z7 casts 20-40 s] 1610/4410  0.36 jobs/s  eta 130.5 min
+[Z7 casts 20-40 s] 1620/4410  0.36 jobs/s  eta 129.9 min
+[Z7 casts 20-40 s] 1630/4410  0.36 jobs/s  eta 129.6 min
+[Z7 casts 20-40 s] 1640/4410  0.36 jobs/s  eta 129.1 min
+[Z7 casts 20-40 s] 1650/4410  0.36 jobs/s  eta 128.5 min
+[Z7 casts 20-40 s] 1660/4410  0.36 jobs/s  eta 128.1 min
+[Z7 casts 20-40 s] 1670/4410  0.36 jobs/s  eta 127.5 min
+[Z7 casts 20-40 s] 1680/4410  0.36 jobs/s  eta 127.4 min
+[Z7 casts 20-40 s] 1690/4410  0.36 jobs/s  eta 126.5 min
+[Z7 casts 20-40 s] 1700/4410  0.36 jobs/s  eta 126.3 min
+[Z7 casts 20-40 s] 1710/4410  0.36 jobs/s  eta 125.8 min
+[Z7 casts 20-40 s] 1720/4410  0.36 jobs/s  eta 125.3 min
+[Z7 casts 20-40 s] 1730/4410  0.36 jobs/s  eta 125.1 min
+[Z7 casts 20-40 s] 1740/4410  0.36 jobs/s  eta 124.4 min
+[Z7 casts 20-40 s] 1750/4410  0.36 jobs/s  eta 124.1 min
+[Z7 casts 20-40 s] 1760/4410  0.36 jobs/s  eta 123.4 min
+[Z7 casts 20-40 s] 1770/4410  0.36 jobs/s  eta 123.1 min
+[Z7 casts 20-40 s] 1780/4410  0.36 jobs/s  eta 122.5 min
+[Z7 casts 20-40 s] 1790/4410  0.36 jobs/s  eta 122.1 min
+[Z7 casts 20-40 s] 1800/4410  0.36 jobs/s  eta 121.5 min
+[Z7 casts 20-40 s] 1810/4410  0.36 jobs/s  eta 121.2 min
+[Z7 casts 20-40 s] 1820/4410  0.36 jobs/s  eta 120.6 min
+[Z7 casts 20-40 s] 1830/4410  0.36 jobs/s  eta 120.3 min
+[Z7 casts 20-40 s] 1840/4410  0.36 jobs/s  eta 119.7 min
+[Z7 casts 20-40 s] 1850/4410  0.36 jobs/s  eta 119.2 min
+[Z7 casts 20-40 s] 1860/4410  0.36 jobs/s  eta 118.8 min
+[Z7 casts 20-40 s] 1870/4410  0.36 jobs/s  eta 118.2 min
+[Z7 casts 20-40 s] 1880/4410  0.36 jobs/s  eta 118.0 min
+[Z7 casts 20-40 s] 1890/4410  0.36 jobs/s  eta 117.2 min
+[Z7 casts 20-40 s] 1900/4410  0.36 jobs/s  eta 116.8 min
+[Z7 casts 20-40 s] 1910/4410  0.36 jobs/s  eta 116.3 min
+[Z7 casts 20-40 s] 1920/4410  0.36 jobs/s  eta 115.9 min
+[Z7 casts 20-40 s] 1930/4410  0.36 jobs/s  eta 115.5 min
+[Z7 casts 20-40 s] 1940/4410  0.36 jobs/s  eta 114.9 min
+[Z7 casts 20-40 s] 1950/4410  0.36 jobs/s  eta 114.4 min
+[Z7 casts 20-40 s] 1960/4410  0.36 jobs/s  eta 114.0 min
+[Z7 casts 20-40 s] 1970/4410  0.36 jobs/s  eta 113.4 min
+[Z7 casts 20-40 s] 1980/4410  0.36 jobs/s  eta 113.1 min
+[Z7 casts 20-40 s] 1990/4410  0.36 jobs/s  eta 112.6 min
+[Z7 casts 20-40 s] 2000/4410  0.36 jobs/s  eta 112.2 min
+[Z7 casts 20-40 s] 2010/4410  0.36 jobs/s  eta 111.7 min
+[Z7 casts 20-40 s] 2020/4410  0.36 jobs/s  eta 111.4 min
+[Z7 casts 20-40 s] 2030/4410  0.36 jobs/s  eta 110.9 min
+[Z7 casts 20-40 s] 2040/4410  0.36 jobs/s  eta 110.4 min
+[Z7 casts 20-40 s] 2050/4410  0.36 jobs/s  eta 109.8 min
+[Z7 casts 20-40 s] 2060/4410  0.36 jobs/s  eta 109.5 min
+[Z7 casts 20-40 s] 2070/4410  0.36 jobs/s  eta 108.8 min
+[Z7 casts 20-40 s] 2080/4410  0.36 jobs/s  eta 108.7 min
+[Z7 casts 20-40 s] 2090/4410  0.36 jobs/s  eta 107.9 min
+[Z7 casts 20-40 s] 2100/4410  0.36 jobs/s  eta 107.6 min
+[Z7 casts 20-40 s] 2110/4410  0.36 jobs/s  eta 107.2 min
+[Z7 casts 20-40 s] 2120/4410  0.36 jobs/s  eta 106.6 min
+[Z7 casts 20-40 s] 2130/4410  0.36 jobs/s  eta 106.4 min
+[Z7 casts 20-40 s] 2140/4410  0.36 jobs/s  eta 105.7 min
+[Z7 casts 20-40 s] 2150/4410  0.36 jobs/s  eta 105.3 min
+[Z7 casts 20-40 s] 2160/4410  0.36 jobs/s  eta 104.8 min
+[Z7 casts 20-40 s] 2170/4410  0.36 jobs/s  eta 104.4 min
+[Z7 casts 20-40 s] 2180/4410  0.36 jobs/s  eta 103.9 min
+[Z7 casts 20-40 s] 2190/4410  0.36 jobs/s  eta 103.5 min
+[Z7 casts 20-40 s] 2200/4410  0.36 jobs/s  eta 103.0 min
+[Z7 casts 20-40 s] 2210/4410  0.36 jobs/s  eta 102.6 min
+[Z7 casts 20-40 s] 2220/4410  0.36 jobs/s  eta 102.2 min
+[Z7 casts 20-40 s] 2230/4410  0.36 jobs/s  eta 101.7 min
+[Z7 casts 20-40 s] 2240/4410  0.36 jobs/s  eta 101.3 min
+[Z7 casts 20-40 s] 2250/4410  0.36 jobs/s  eta 100.7 min
+[Z7 casts 20-40 s] 2260/4410  0.36 jobs/s  eta 100.4 min
+[Z7 casts 20-40 s] 2270/4410  0.36 jobs/s  eta 99.7 min
+[Z7 casts 20-40 s] 2280/4410  0.36 jobs/s  eta 99.5 min
+[Z7 casts 20-40 s] 2290/4410  0.36 jobs/s  eta 98.8 min
+[Z7 casts 20-40 s] 2300/4410  0.36 jobs/s  eta 98.5 min
+[Z7 casts 20-40 s] 2310/4410  0.36 jobs/s  eta 98.1 min
+[Z7 casts 20-40 s] 2320/4410  0.36 jobs/s  eta 97.6 min
+[Z7 casts 20-40 s] 2330/4410  0.36 jobs/s  eta 97.2 min
+[Z7 casts 20-40 s] 2340/4410  0.36 jobs/s  eta 96.6 min
+[Z7 casts 20-40 s] 2350/4410  0.36 jobs/s  eta 96.2 min
+[Z7 casts 20-40 s] 2360/4410  0.36 jobs/s  eta 95.7 min
+[Z7 casts 20-40 s] 2370/4410  0.36 jobs/s  eta 95.3 min
+[Z7 casts 20-40 s] 2380/4410  0.36 jobs/s  eta 94.9 min
+[Z7 casts 20-40 s] 2390/4410  0.36 jobs/s  eta 94.3 min
+[Z7 casts 20-40 s] 2400/4410  0.36 jobs/s  eta 93.9 min
+[Z7 casts 20-40 s] 2410/4410  0.36 jobs/s  eta 93.4 min
+[Z7 casts 20-40 s] 2420/4410  0.36 jobs/s  eta 92.9 min
+[Z7 casts 20-40 s] 2430/4410  0.36 jobs/s  eta 92.6 min
+[Z7 casts 20-40 s] 2440/4410  0.36 jobs/s  eta 92.1 min
+[Z7 casts 20-40 s] 2450/4410  0.36 jobs/s  eta 91.5 min
+[Z7 casts 20-40 s] 2460/4410  0.36 jobs/s  eta 91.2 min
+[Z7 casts 20-40 s] 2470/4410  0.36 jobs/s  eta 90.6 min
+[Z7 casts 20-40 s] 2480/4410  0.36 jobs/s  eta 90.3 min
+[Z7 casts 20-40 s] 2490/4410  0.36 jobs/s  eta 89.7 min
+[Z7 casts 20-40 s] 2500/4410  0.36 jobs/s  eta 89.2 min
+[Z7 casts 20-40 s] 2510/4410  0.36 jobs/s  eta 88.8 min
+[Z7 casts 20-40 s] 2520/4410  0.36 jobs/s  eta 88.4 min
+[Z7 casts 20-40 s] 2530/4410  0.36 jobs/s  eta 87.9 min
+[Z7 casts 20-40 s] 2540/4410  0.36 jobs/s  eta 87.4 min
+[Z7 casts 20-40 s] 2550/4410  0.36 jobs/s  eta 86.9 min
+[Z7 casts 20-40 s] 2560/4410  0.36 jobs/s  eta 86.5 min
+[Z7 casts 20-40 s] 2570/4410  0.36 jobs/s  eta 85.9 min
+[Z7 casts 20-40 s] 2580/4410  0.36 jobs/s  eta 85.6 min
+[Z7 casts 20-40 s] 2590/4410  0.36 jobs/s  eta 85.0 min
+[Z7 casts 20-40 s] 2600/4410  0.36 jobs/s  eta 84.5 min
+[Z7 casts 20-40 s] 2610/4410  0.36 jobs/s  eta 84.1 min
+[Z7 casts 20-40 s] 2620/4410  0.36 jobs/s  eta 83.6 min
+[Z7 casts 20-40 s] 2630/4410  0.36 jobs/s  eta 83.2 min
+[Z7 casts 20-40 s] 2640/4410  0.36 jobs/s  eta 82.7 min
+[Z7 casts 20-40 s] 2650/4410  0.36 jobs/s  eta 82.1 min
+[Z7 casts 20-40 s] 2660/4410  0.36 jobs/s  eta 81.8 min
+[Z7 casts 20-40 s] 2670/4410  0.36 jobs/s  eta 81.2 min
+[Z7 casts 20-40 s] 2680/4410  0.36 jobs/s  eta 80.9 min
+[Z7 casts 20-40 s] 2690/4410  0.36 jobs/s  eta 80.3 min
+[Z7 casts 20-40 s] 2700/4410  0.36 jobs/s  eta 79.8 min
+[Z7 casts 20-40 s] 2710/4410  0.36 jobs/s  eta 79.3 min
+[Z7 casts 20-40 s] 2720/4410  0.36 jobs/s  eta 78.9 min
+[Z7 casts 20-40 s] 2730/4410  0.36 jobs/s  eta 78.4 min
+[Z7 casts 20-40 s] 2740/4410  0.36 jobs/s  eta 77.9 min
+[Z7 casts 20-40 s] 2750/4410  0.36 jobs/s  eta 77.4 min
+[Z7 casts 20-40 s] 2760/4410  0.36 jobs/s  eta 76.9 min
+[Z7 casts 20-40 s] 2770/4410  0.36 jobs/s  eta 76.4 min
+[Z7 casts 20-40 s] 2780/4410  0.36 jobs/s  eta 76.0 min
+[Z7 casts 20-40 s] 2790/4410  0.36 jobs/s  eta 75.5 min
+[Z7 casts 20-40 s] 2800/4410  0.36 jobs/s  eta 75.0 min
+[Z7 casts 20-40 s] 2810/4410  0.36 jobs/s  eta 74.5 min
+[Z7 casts 20-40 s] 2820/4410  0.36 jobs/s  eta 74.1 min
+[Z7 casts 20-40 s] 2830/4410  0.36 jobs/s  eta 73.6 min
+[Z7 casts 20-40 s] 2840/4410  0.36 jobs/s  eta 73.1 min
+[Z7 casts 20-40 s] 2850/4410  0.36 jobs/s  eta 72.5 min
+[Z7 casts 20-40 s] 2860/4410  0.36 jobs/s  eta 72.1 min
+[Z7 casts 20-40 s] 2870/4410  0.36 jobs/s  eta 71.6 min
+[Z7 casts 20-40 s] 2880/4410  0.36 jobs/s  eta 71.2 min
+[Z7 casts 20-40 s] 2890/4410  0.36 jobs/s  eta 70.7 min
+[Z7 casts 20-40 s] 2900/4410  0.36 jobs/s  eta 70.2 min
+[Z7 casts 20-40 s] 2910/4410  0.36 jobs/s  eta 69.8 min
+[Z7 casts 20-40 s] 2920/4410  0.36 jobs/s  eta 69.2 min
+[Z7 casts 20-40 s] 2930/4410  0.36 jobs/s  eta 68.9 min
+[Z7 casts 20-40 s] 2940/4410  0.36 jobs/s  eta 68.3 min
+[Z7 casts 20-40 s] 2950/4410  0.36 jobs/s  eta 67.9 min
+[Z7 casts 20-40 s] 2960/4410  0.36 jobs/s  eta 67.4 min
+[Z7 casts 20-40 s] 2970/4410  0.36 jobs/s  eta 66.9 min
+[Z7 casts 20-40 s] 2980/4410  0.36 jobs/s  eta 66.5 min
+[Z7 casts 20-40 s] 2990/4410  0.36 jobs/s  eta 66.0 min
+[Z7 casts 20-40 s] 3000/4410  0.36 jobs/s  eta 65.5 min
+[Z7 casts 20-40 s] 3010/4410  0.36 jobs/s  eta 65.1 min
+[Z7 casts 20-40 s] 3020/4410  0.36 jobs/s  eta 64.6 min
+[Z7 casts 20-40 s] 3030/4410  0.36 jobs/s  eta 64.2 min
+[Z7 casts 20-40 s] 3040/4410  0.36 jobs/s  eta 63.7 min
+[Z7 casts 20-40 s] 3050/4410  0.36 jobs/s  eta 63.2 min
+[Z7 casts 20-40 s] 3060/4410  0.36 jobs/s  eta 62.8 min
+[Z7 casts 20-40 s] 3070/4410  0.36 jobs/s  eta 62.3 min
+[Z7 casts 20-40 s] 3080/4410  0.36 jobs/s  eta 61.9 min
+[Z7 casts 20-40 s] 3090/4410  0.36 jobs/s  eta 61.4 min
+[Z7 casts 20-40 s] 3100/4410  0.36 jobs/s  eta 60.9 min
+[Z7 casts 20-40 s] 3110/4410  0.36 jobs/s  eta 60.5 min
+[Z7 casts 20-40 s] 3120/4410  0.36 jobs/s  eta 60.0 min
+[Z7 casts 20-40 s] 3130/4410  0.36 jobs/s  eta 59.6 min
+[Z7 casts 20-40 s] 3140/4410  0.36 jobs/s  eta 59.0 min
+[Z7 casts 20-40 s] 3150/4410  0.36 jobs/s  eta 58.7 min
+[Z7 casts 20-40 s] 3160/4410  0.36 jobs/s  eta 58.1 min
+[Z7 casts 20-40 s] 3170/4410  0.36 jobs/s  eta 57.7 min
+[Z7 casts 20-40 s] 3180/4410  0.36 jobs/s  eta 57.2 min
+[Z7 casts 20-40 s] 3190/4410  0.36 jobs/s  eta 56.7 min
+[Z7 casts 20-40 s] 3200/4410  0.36 jobs/s  eta 56.3 min
+[Z7 casts 20-40 s] 3210/4410  0.36 jobs/s  eta 55.8 min
+[Z7 casts 20-40 s] 3220/4410  0.36 jobs/s  eta 55.3 min
+[Z7 casts 20-40 s] 3230/4410  0.36 jobs/s  eta 54.9 min
+[Z7 casts 20-40 s] 3240/4410  0.36 jobs/s  eta 54.3 min
+[Z7 casts 20-40 s] 3250/4410  0.36 jobs/s  eta 53.9 min
+[Z7 casts 20-40 s] 3260/4410  0.36 jobs/s  eta 53.4 min
+[Z7 casts 20-40 s] 3270/4410  0.36 jobs/s  eta 53.0 min
+[Z7 casts 20-40 s] 3280/4410  0.36 jobs/s  eta 52.5 min
+[Z7 casts 20-40 s] 3290/4410  0.36 jobs/s  eta 52.0 min
+[Z7 casts 20-40 s] 3300/4410  0.36 jobs/s  eta 51.6 min
+[Z7 casts 20-40 s] 3310/4410  0.36 jobs/s  eta 51.1 min
+[Z7 casts 20-40 s] 3320/4410  0.36 jobs/s  eta 50.6 min
+[Z7 casts 20-40 s] 3330/4410  0.36 jobs/s  eta 50.2 min
+[Z7 casts 20-40 s] 3340/4410  0.36 jobs/s  eta 49.7 min
+[Z7 casts 20-40 s] 3350/4410  0.36 jobs/s  eta 49.2 min
+[Z7 casts 20-40 s] 3360/4410  0.36 jobs/s  eta 48.8 min
+[Z7 casts 20-40 s] 3370/4410  0.36 jobs/s  eta 48.3 min
+[Z7 casts 20-40 s] 3380/4410  0.36 jobs/s  eta 47.9 min
+[Z7 casts 20-40 s] 3390/4410  0.36 jobs/s  eta 47.4 min
+[Z7 casts 20-40 s] 3400/4410  0.36 jobs/s  eta 47.0 min
+[Z7 casts 20-40 s] 3410/4410  0.36 jobs/s  eta 46.5 min
+[Z7 casts 20-40 s] 3420/4410  0.36 jobs/s  eta 46.0 min
+[Z7 casts 20-40 s] 3430/4410  0.36 jobs/s  eta 45.5 min
+[Z7 casts 20-40 s] 3440/4410  0.36 jobs/s  eta 45.0 min
+[Z7 casts 20-40 s] 3450/4410  0.36 jobs/s  eta 44.6 min
+[Z7 casts 20-40 s] 3460/4410  0.36 jobs/s  eta 44.1 min
+[Z7 casts 20-40 s] 3470/4410  0.36 jobs/s  eta 43.7 min
+[Z7 casts 20-40 s] 3480/4410  0.36 jobs/s  eta 43.2 min
+[Z7 casts 20-40 s] 3490/4410  0.36 jobs/s  eta 42.7 min
+[Z7 casts 20-40 s] 3500/4410  0.36 jobs/s  eta 42.3 min
+[Z7 casts 20-40 s] 3510/4410  0.36 jobs/s  eta 41.8 min
+[Z7 casts 20-40 s] 3520/4410  0.36 jobs/s  eta 41.4 min
+[Z7 casts 20-40 s] 3530/4410  0.36 jobs/s  eta 40.9 min
+[Z7 casts 20-40 s] 3540/4410  0.36 jobs/s  eta 40.4 min
+[Z7 casts 20-40 s] 3550/4410  0.36 jobs/s  eta 40.0 min
+[Z7 casts 20-40 s] 3560/4410  0.36 jobs/s  eta 39.5 min
+[Z7 casts 20-40 s] 3570/4410  0.36 jobs/s  eta 39.0 min
+[Z7 casts 20-40 s] 3580/4410  0.36 jobs/s  eta 38.6 min
+[Z7 casts 20-40 s] 3590/4410  0.36 jobs/s  eta 38.1 min
+[Z7 casts 20-40 s] 3600/4410  0.36 jobs/s  eta 37.7 min
+[Z7 casts 20-40 s] 3610/4410  0.36 jobs/s  eta 37.2 min
+[Z7 casts 20-40 s] 3620/4410  0.36 jobs/s  eta 36.7 min
+[Z7 casts 20-40 s] 3630/4410  0.36 jobs/s  eta 36.3 min
+[Z7 casts 20-40 s] 3640/4410  0.36 jobs/s  eta 35.8 min
+[Z7 casts 20-40 s] 3650/4410  0.36 jobs/s  eta 35.3 min
+[Z7 casts 20-40 s] 3660/4410  0.36 jobs/s  eta 34.8 min
+[Z7 casts 20-40 s] 3670/4410  0.36 jobs/s  eta 34.4 min
+[Z7 casts 20-40 s] 3680/4410  0.36 jobs/s  eta 33.9 min
+[Z7 casts 20-40 s] 3690/4410  0.36 jobs/s  eta 33.5 min
+[Z7 casts 20-40 s] 3700/4410  0.36 jobs/s  eta 33.0 min
+[Z7 casts 20-40 s] 3710/4410  0.36 jobs/s  eta 32.5 min
+[Z7 casts 20-40 s] 3720/4410  0.36 jobs/s  eta 32.1 min
+[Z7 casts 20-40 s] 3730/4410  0.36 jobs/s  eta 31.6 min
+[Z7 casts 20-40 s] 3740/4410  0.36 jobs/s  eta 31.1 min
+[Z7 casts 20-40 s] 3750/4410  0.36 jobs/s  eta 30.7 min
+[Z7 casts 20-40 s] 3760/4410  0.36 jobs/s  eta 30.2 min
+[Z7 casts 20-40 s] 3770/4410  0.36 jobs/s  eta 29.7 min
+[Z7 casts 20-40 s] 3780/4410  0.36 jobs/s  eta 29.3 min
+[Z7 casts 20-40 s] 3790/4410  0.36 jobs/s  eta 28.8 min
+[Z7 casts 20-40 s] 3800/4410  0.36 jobs/s  eta 28.3 min
+[Z7 casts 20-40 s] 3810/4410  0.36 jobs/s  eta 27.9 min
+[Z7 casts 20-40 s] 3820/4410  0.36 jobs/s  eta 27.4 min
+[Z7 casts 20-40 s] 3830/4410  0.36 jobs/s  eta 27.0 min
+[Z7 casts 20-40 s] 3840/4410  0.36 jobs/s  eta 26.5 min
+[Z7 casts 20-40 s] 3850/4410  0.36 jobs/s  eta 26.0 min
+[Z7 casts 20-40 s] 3860/4410  0.36 jobs/s  eta 25.6 min
+[Z7 casts 20-40 s] 3870/4410  0.36 jobs/s  eta 25.1 min
+[Z7 casts 20-40 s] 3880/4410  0.36 jobs/s  eta 24.6 min
+[Z7 casts 20-40 s] 3890/4410  0.36 jobs/s  eta 24.2 min
+[Z7 casts 20-40 s] 3900/4410  0.36 jobs/s  eta 23.7 min
+[Z7 casts 20-40 s] 3910/4410  0.36 jobs/s  eta 23.2 min
+[Z7 casts 20-40 s] 3920/4410  0.36 jobs/s  eta 22.8 min
+[Z7 casts 20-40 s] 3930/4410  0.36 jobs/s  eta 22.3 min
+[Z7 casts 20-40 s] 3940/4410  0.36 jobs/s  eta 21.8 min
+[Z7 casts 20-40 s] 3950/4410  0.36 jobs/s  eta 21.4 min
+[Z7 casts 20-40 s] 3960/4410  0.36 jobs/s  eta 20.9 min
+[Z7 casts 20-40 s] 3970/4410  0.36 jobs/s  eta 20.4 min
+[Z7 casts 20-40 s] 3980/4410  0.36 jobs/s  eta 20.0 min
+[Z7 casts 20-40 s] 3990/4410  0.36 jobs/s  eta 19.5 min
+[Z7 casts 20-40 s] 4000/4410  0.36 jobs/s  eta 19.0 min
+[Z7 casts 20-40 s] 4010/4410  0.36 jobs/s  eta 18.6 min
+[Z7 casts 20-40 s] 4020/4410  0.36 jobs/s  eta 18.1 min
+[Z7 casts 20-40 s] 4030/4410  0.36 jobs/s  eta 17.6 min
+[Z7 casts 20-40 s] 4040/4410  0.36 jobs/s  eta 17.2 min
+[Z7 casts 20-40 s] 4050/4410  0.36 jobs/s  eta 16.7 min
+[Z7 casts 20-40 s] 4060/4410  0.36 jobs/s  eta 16.2 min
+[Z7 casts 20-40 s] 4070/4410  0.36 jobs/s  eta 15.8 min
+[Z7 casts 20-40 s] 4080/4410  0.36 jobs/s  eta 15.3 min
+[Z7 casts 20-40 s] 4090/4410  0.36 jobs/s  eta 14.8 min
+[Z7 casts 20-40 s] 4100/4410  0.36 jobs/s  eta 14.4 min
+[Z7 casts 20-40 s] 4110/4410  0.36 jobs/s  eta 13.9 min
+[Z7 casts 20-40 s] 4120/4410  0.36 jobs/s  eta 13.5 min
+[Z7 casts 20-40 s] 4130/4410  0.36 jobs/s  eta 13.0 min
+[Z7 casts 20-40 s] 4140/4410  0.36 jobs/s  eta 12.5 min
+[Z7 casts 20-40 s] 4150/4410  0.36 jobs/s  eta 12.1 min
+[Z7 casts 20-40 s] 4160/4410  0.36 jobs/s  eta 11.6 min
+[Z7 casts 20-40 s] 4170/4410  0.36 jobs/s  eta 11.1 min
+[Z7 casts 20-40 s] 4180/4410  0.36 jobs/s  eta 10.7 min
+[Z7 casts 20-40 s] 4190/4410  0.36 jobs/s  eta 10.2 min
+[Z7 casts 20-40 s] 4200/4410  0.36 jobs/s  eta 9.7 min
+[Z7 casts 20-40 s] 4210/4410  0.36 jobs/s  eta 9.3 min
+[Z7 casts 20-40 s] 4220/4410  0.36 jobs/s  eta 8.8 min
+[Z7 casts 20-40 s] 4230/4410  0.36 jobs/s  eta 8.3 min
+[Z7 casts 20-40 s] 4240/4410  0.36 jobs/s  eta 7.9 min
+[Z7 casts 20-40 s] 4250/4410  0.36 jobs/s  eta 7.4 min
+[Z7 casts 20-40 s] 4260/4410  0.36 jobs/s  eta 7.0 min
+[Z7 casts 20-40 s] 4270/4410  0.36 jobs/s  eta 6.5 min
+[Z7 casts 20-40 s] 4280/4410  0.36 jobs/s  eta 6.0 min
+[Z7 casts 20-40 s] 4290/4410  0.36 jobs/s  eta 5.6 min
+[Z7 casts 20-40 s] 4300/4410  0.36 jobs/s  eta 5.1 min
+[Z7 casts 20-40 s] 4310/4410  0.36 jobs/s  eta 4.6 min
+[Z7 casts 20-40 s] 4320/4410  0.36 jobs/s  eta 4.2 min
+[Z7 casts 20-40 s] 4330/4410  0.36 jobs/s  eta 3.7 min
+[Z7 casts 20-40 s] 4340/4410  0.36 jobs/s  eta 3.2 min
+[Z7 casts 20-40 s] 4350/4410  0.36 jobs/s  eta 2.8 min
+[Z7 casts 20-40 s] 4360/4410  0.36 jobs/s  eta 2.3 min
+[Z7 casts 20-40 s] 4370/4410  0.36 jobs/s  eta 1.9 min
+[Z7 casts 20-40 s] 4380/4410  0.36 jobs/s  eta 1.4 min
+[Z7 casts 20-40 s] 4390/4410  0.36 jobs/s  eta 0.9 min
+[Z7 casts 20-40 s] 4400/4410  0.36 jobs/s  eta 0.5 min
+[Z7 casts 20-40 s] 4410/4410  0.36 jobs/s  eta 0.0 min
+[Z8 member checks 1] 300 jobs, 300 already done, 300 to run
+[Z8 member checks 1] 10/300  1.88 jobs/s  eta 2.6 min
+[Z8 member checks 1] 20/300  2.20 jobs/s  eta 2.1 min
+[Z8 member checks 1] 30/300  2.92 jobs/s  eta 1.5 min
+[Z8 member checks 1] 40/300  2.78 jobs/s  eta 1.6 min
+[Z8 member checks 1] 50/300  3.09 jobs/s  eta 1.3 min
+[Z8 member checks 1] 60/300  3.04 jobs/s  eta 1.3 min
+[Z8 member checks 1] 70/300  3.29 jobs/s  eta 1.2 min
+[Z8 member checks 1] 80/300  3.16 jobs/s  eta 1.2 min
+[Z8 member checks 1] 90/300  3.38 jobs/s  eta 1.0 min
+[Z8 member checks 1] 100/300  3.23 jobs/s  eta 1.0 min
+[Z8 member checks 1] 110/300  3.35 jobs/s  eta 0.9 min
+[Z8 member checks 1] 120/300  3.30 jobs/s  eta 0.9 min
+[Z8 member checks 1] 130/300  3.30 jobs/s  eta 0.9 min
+[Z8 member checks 1] 140/300  3.33 jobs/s  eta 0.8 min
+[Z8 member checks 1] 150/300  3.32 jobs/s  eta 0.8 min
+[Z8 member checks 1] 160/300  3.36 jobs/s  eta 0.7 min
+[Z8 member checks 1] 170/300  3.37 jobs/s  eta 0.6 min
+[Z8 member checks 1] 180/300  3.40 jobs/s  eta 0.6 min
+[Z8 member checks 1] 190/300  3.37 jobs/s  eta 0.5 min
+[Z8 member checks 1] 200/300  3.41 jobs/s  eta 0.5 min
+[Z8 member checks 1] 210/300  3.41 jobs/s  eta 0.4 min
+[Z8 member checks 1] 220/300  3.42 jobs/s  eta 0.4 min
+[Z8 member checks 1] 230/300  3.41 jobs/s  eta 0.3 min
+[Z8 member checks 1] 240/300  3.36 jobs/s  eta 0.3 min
+[Z8 member checks 1] 250/300  3.42 jobs/s  eta 0.2 min
+[Z8 member checks 1] 260/300  3.39 jobs/s  eta 0.2 min
+[Z8 member checks 1] 270/300  3.43 jobs/s  eta 0.1 min
+[Z8 member checks 1] 280/300  3.40 jobs/s  eta 0.1 min
+[Z8 member checks 1] 290/300  3.45 jobs/s  eta 0.0 min
+[Z8 member checks 1] 300/300  3.47 jobs/s  eta 0.0 min
+zigzag campaign done in 469.1 min -> results/dogwatch/winter-nohorse-lineup2-snowy-42950ae0/ZIGZAG.md
+[dogwatch] gear           3 s: right line on top 28%, posterior on it 24%, >= 90% sure 15%, lines left 98.8, Nut 2.4% -> 7.0% (known line 20.8%)
+[dogwatch] gear           5 s: right line on top 39%, posterior on it 36%, >= 90% sure 28%, lines left 87.6, Nut 2.7% -> 8.1% (known line 20.3%)
+[dogwatch] gear          10 s: right line on top 57%, posterior on it 53%, >= 90% sure 46%, lines left 66.4, Nut 2.1% -> 10.3% (known line 18.1%)
+[dogwatch] gear          15 s: right line on top 72%, posterior on it 70%, >= 90% sure 64%, lines left 41.6, Nut 2.4% -> 12.2% (known line 17.4%)
+[dogwatch] gear          20 s: right line on top 80%, posterior on it 77%, >= 90% sure 74%, lines left 33.3, Nut 1.9% -> 11.8% (known line 15.1%)
+[dogwatch] gear-arrows    3 s: right line on top 20%, posterior on it 16%, >= 90% sure 8%, lines left 99.4, Nut 2.4% -> 5.7% (known line 21.3%)
+[dogwatch] gear-arrows    5 s: right line on top 24%, posterior on it 21%, >= 90% sure 12%, lines left 94.2, Nut 2.3% -> 6.2% (known line 20.1%)
+[dogwatch] gear-arrows   10 s: right line on top 41%, posterior on it 35%, >= 90% sure 26%, lines left 77.9, Nut 2.4% -> 7.8% (known line 17.5%)
+[dogwatch] gear-arrows   15 s: right line on top 53%, posterior on it 49%, >= 90% sure 38%, lines left 63.0, Nut 1.8% -> 8.9% (known line 16.1%)
+[dogwatch] gear-arrows   20 s: right line on top 67%, posterior on it 62%, >= 90% sure 52%, lines left 40.5, Nut 1.6% -> 9.3% (known line 15.7%)
+[dogwatch] thomas         3 s: right line on top 25%, posterior on it 19%, >= 90% sure 11%, lines left 235.1, Nut 2.7% -> 6.1% (known line 21.0%)
+[dogwatch] thomas         5 s: right line on top 37%, posterior on it 34%, >= 90% sure 26%, lines left 199.1, Nut 2.5% -> 7.5% (known line 19.9%)
+[dogwatch] thomas        10 s: right line on top 54%, posterior on it 51%, >= 90% sure 46%, lines left 146.2, Nut 1.9% -> 9.6% (known line 18.7%)
+[dogwatch] thomas        15 s: right line on top 62%, posterior on it 59%, >= 90% sure 54%, lines left 117.5, Nut 2.8% -> 11.4% (known line 17.8%)
+[dogwatch] thomas        20 s: right line on top 71%, posterior on it 70%, >= 90% sure 66%, lines left 86.2, Nut 1.9% -> 11.2% (known line 15.7%)
+[dogwatch] facing         3 s: right line on top 8%, posterior on it 6%, >= 90% sure 1%, lines left 306.0, Nut 2.7% -> 3.8% (known line 20.7%)
+[dogwatch] facing         5 s: right line on top 15%, posterior on it 12%, >= 90% sure 5%, lines left 276.0, Nut 2.3% -> 4.5% (known line 20.7%)
+[dogwatch] facing        10 s: right line on top 25%, posterior on it 22%, >= 90% sure 12%, lines left 233.7, Nut 2.3% -> 5.7% (known line 18.3%)
+[dogwatch] facing        15 s: right line on top 40%, posterior on it 35%, >= 90% sure 23%, lines left 179.4, Nut 1.6% -> 7.0% (known line 16.4%)
+[dogwatch] facing        20 s: right line on top 42%, posterior on it 40%, >= 90% sure 26%, lines left 155.2, Nut 1.6% -> 7.3% (known line 15.9%)
+[dogwatch] anim+facing    3 s: right line on top 61%, posterior on it 54%, >= 90% sure 35%, lines left 50.4, Nut 2.6% -> 13.8% (known line 22.3%)
+[dogwatch] anim+facing    5 s: right line on top 91%, posterior on it 88%, >= 90% sure 77%, lines left 4.7, Nut 2.6% -> 18.5% (known line 20.9%)
+[dogwatch] anim+facing   10 s: right line on top 98%, posterior on it 98%, >= 90% sure 95%, lines left 2.0, Nut 2.3% -> 15.8% (known line 16.8%)
+[dogwatch] anim+facing   15 s: right line on top 100%, posterior on it 99%, >= 90% sure 98%, lines left 1.0, Nut 1.7% -> 15.1% (known line 16.1%)
+[dogwatch] anim+facing   20 s: right line on top 100%, posterior on it 99%, >= 90% sure 97%, lines left 1.0, Nut 1.8% -> 15.5% (known line 16.1%)
+[dogwatch] anim           3 s: right line on top 58%, posterior on it 53%, >= 90% sure 35%, lines left 57.3, Nut 2.7% -> 12.9% (known line 20.6%)
+[dogwatch] anim           5 s: right line on top 86%, posterior on it 84%, >= 90% sure 71%, lines left 10.9, Nut 2.5% -> 17.6% (known line 20.6%)
+[dogwatch] anim          10 s: right line on top 99%, posterior on it 99%, >= 90% sure 97%, lines left 1.1, Nut 2.1% -> 17.0% (known line 18.0%)
+[dogwatch] anim          15 s: right line on top 99%, posterior on it 98%, >= 90% sure 97%, lines left 2.8, Nut 2.1% -> 16.5% (known line 17.4%)
+[dogwatch] anim          20 s: right line on top 100%, posterior on it 99%, >= 90% sure 97%, lines left 1.9, Nut 1.7% -> 14.5% (known line 15.2%)
+[dogwatch] tap            3 s: right line on top 4%, posterior on it 3%, >= 90% sure 0%, lines left 173.9, Nut 2.7% -> 3.0% (known line 20.8%)
+[dogwatch] tap            5 s: right line on top 13%, posterior on it 10%, >= 90% sure 0%, lines left 77.4, Nut 2.4% -> 5.4% (known line 21.1%)
+[dogwatch] tap           10 s: right line on top 74%, posterior on it 62%, >= 90% sure 35%, lines left 6.9, Nut 2.2% -> 14.5% (known line 18.7%)
+[dogwatch] tap           15 s: right line on top 90%, posterior on it 86%, >= 90% sure 72%, lines left 3.3, Nut 2.4% -> 14.6% (known line 16.5%)
+[dogwatch] tap           20 s: right line on top 100%, posterior on it 97%, >= 90% sure 94%, lines left 2.0, Nut 2.3% -> 15.3% (known line 16.0%)
+[dogwatch] wrote results/dogwatch/winter-nohorse-lineup2-snowy-42950ae0/DOGWATCH.md
+# Dog-watch report: winter-nohorse-lineup2-snowy-42950ae0
+
+347 dog lines with traces (40 s after READY), 3121 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+
+## What the dog does while you wait (after READY, route-weighted)
+
+- dog's tile on the visibility grid (it animates only then): 98% of the time
+- visible changes per minute: 62; changes lasting >= 12 VI: 87%
+- facing on screen (share of the wait): SW 28%, NE 16%, SE 16%, NW 15%, W 11%, E 8%, N 7%; animations readable (dog faces S / N / NE / E / SE): 46%
+- the dog moves (units, max over the trace): median 0.0
+- decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+
+## Telling the lines apart (simulated runners)
+
+| logging | window | right line on top | posterior on it | >= 90% sure | lines left | logs | Nut (no logs -> logs) | known line |
+|---|---|---|---|---|---|---|---|---|
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 3 s | 28% | 24% | 15% | 98.8 | 0.4 | 2.4% -> 7.0% | 20.8% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 5 s | 39% | 36% | 28% | 87.6 | 0.7 | 2.7% -> 8.1% | 20.3% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 10 s | 57% | 53% | 46% | 66.4 | 1.8 | 2.1% -> 10.3% | 18.1% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 15 s | 72% | 70% | 64% | 41.6 | 3.1 | 2.4% -> 12.2% | 17.4% |
+| gear: arrows at every facing change (no arrow = same facing) + numpad 0-9 for long animations facing S/N/E | 20 s | 80% | 77% | 74% | 33.3 | 4.4 | 1.9% -> 11.8% | 15.1% |
+| gear, arrows only (no arrow = same facing) | 3 s | 20% | 16% | 8% | 99.4 | 0.2 | 2.4% -> 5.7% | 21.3% |
+| gear, arrows only (no arrow = same facing) | 5 s | 24% | 21% | 12% | 94.2 | 0.3 | 2.3% -> 6.2% | 20.1% |
+| gear, arrows only (no arrow = same facing) | 10 s | 41% | 35% | 26% | 77.9 | 0.5 | 2.4% -> 7.8% | 17.5% |
+| gear, arrows only (no arrow = same facing) | 15 s | 53% | 49% | 38% | 63.0 | 0.8 | 1.8% -> 8.9% | 16.1% |
+| gear, arrows only (no arrow = same facing) | 20 s | 67% | 62% | 52% | 40.5 | 1.1 | 1.6% -> 9.3% | 15.7% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 3 s | 25% | 19% | 11% | 235.1 | 0.4 | 2.7% -> 6.1% | 21.0% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 5 s | 37% | 34% | 26% | 199.1 | 0.8 | 2.5% -> 7.5% | 19.9% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 10 s | 54% | 51% | 46% | 146.2 | 1.9 | 1.9% -> 9.6% | 18.7% |
+| your logging (arrows always, letters for long animations facing S/N/E) | 15 s | 62% | 59% | 54% | 117.5 | 2.9 | 2.8% -> 11.4% | 17.8% |
+  phase 3: 474 min
+  [2: winter-nohorse-lineup2-snowy-42950ae0] dog-watch done (Sat 02:38, 34 beach savestates): the helpers can take its cast blocks now; this Mac casts in its normal pass
+
+==> DOG-WATCH-ONLY PASS DONE: GAME FILE winter-nohorse [sunny snowy]  (500 min) - no casts, no zips, no upload, no plan here (they come in this Mac's normal pass)

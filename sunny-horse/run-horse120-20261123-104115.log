@@ -2648,3 +2648,27 @@ fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by
 
 
 ==> 6/6 the zips to send
+
+------------------------------------------------------------------------------------------------
+ HORSE TABLES DONE   beach-lineup2-horse-b0f2a284   (291 min in all)
+------------------------------------------------------------------------------------------------
+# Dog-watch report: beach-lineup2-horse-b0f2a284
+
+156 dog lines with traces (40 s after READY), 1952 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+
+## What the dog does while you wait (after READY, route-weighted)
+
+- dog's tile on the visibility grid (it animates only then): 100% of the time
+- visible changes per minute: 60; changes lasting >= 12 VI: 90%
+- facing on screen (share of the wait): SW 37%, NE 15%, SE 15%, E 14%, N 10%, NW 7%, W 2%; animations readable (dog faces S / N / NE / E / SE): 54%
+- the dog moves (units, max over the trace): median 0.0
+- decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+
+
+  send these (no ROM / saves / savestates inside):
+    hm64-dogwatch-beach-lineup2-horse-b0f2a284.zip                 61.8 MB
+    hm64-fullday-horse-d140c90.zip                                 10.0 MB
+    hm64-fullday-horse-d170c120.zip                                10.3 MB
+    hm64-fullday-horse-d90.zip                                     10.4 MB
+    run-horse120-20261123-104115.log                                0.1 MB
+  folder: /Users/thomwollin/Documents/hm64/runs/hm64-horse120-beach-lineup2-horse-b0f2a284-20261123-104115
