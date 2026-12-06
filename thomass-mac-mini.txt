@@ -1,5 +1,5 @@
-=== thomass-mac-mini    reported 2026-12-06 09:11 EST    (pool script 2026-12-01a)
-lab run going:   YES
+=== thomass-mac-mini    reported 2026-12-06 09:21 EST    (pool script 2026-12-01a)
+lab run going:   no
 work loop:       running (work topdown; pool script 2026-12-01a)
 role:            main Mac (or a machine with no main set)
 queue, as this machine sees it:
@@ -48,8 +48,8 @@ queue, as this machine sees it:
     casts-winter-baby-walk-nohorse (2026-12-05a)    finished here 2026-12-06 03:09
     casts-winter-baby-crawl-nohorse (2026-12-05a)    finished here 2026-12-06 05:31
     casts-winter-baby-lie-nohorse (2026-12-05a)    finished here 2026-12-06 07:26
-    casts-winter-baby-liehigh-nohorse (2026-12-05a)    to do
-next from the queue for this machine: casts-winter-baby-liehigh-nohorse
+    casts-winter-baby-liehigh-nohorse (2026-12-05a)    finished here 2026-12-06 09:15
+next from the queue for this machine: nothing
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse-rain: 2026-12-02 10:02 zones-baby-crawl-nohorse-rain is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse: 2026-11-30 20:56 zones-baby-crawl-nohorse is on GitHub and in the queue
@@ -69,6 +69,7 @@ pier-zone plan winter-baby-crawl-nohorse: 2026-12-06 05:45 no Nut check: sunny s
 pier-zone plan winter-baby-lie-horse: 2026-12-06 01:49 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-baby-lie-nohorse: 2026-12-06 07:42 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-baby-liehigh-horse: 2026-12-06 02:02 no Nut check: sunny saves only (99% = 100%)
+pier-zone plan winter-baby-liehigh-nohorse: 2026-12-06 09:21 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-baby-walk-horse: 2026-12-06 01:45 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-baby-walk-nohorse: 2026-12-06 03:23 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99% = 100%)
@@ -78,16 +79,17 @@ after-run casts-winter-baby-crawl-nohorse-20261206-030906: done 12-06 05:45: upl
 after-run casts-winter-baby-lie-horse-20261206-013128: done 12-06 01:49: upload ok, plan ok
 after-run casts-winter-baby-lie-nohorse-20261206-053109: done 12-06 07:42: upload ok, plan ok
 after-run casts-winter-baby-liehigh-horse-20261206-013445: done 12-06 02:02: upload ok, plan ok
+after-run casts-winter-baby-liehigh-nohorse-20261206-072654: done 12-06 09:21: upload ok, plan ok
 after-run casts-winter-baby-walk-horse-20261206-012605: done 12-06 01:45: upload ok, plan ok
 after-run casts-winter-baby-walk-nohorse-20261206-014900: done 12-06 03:23: upload ok, plan ok
 after-run casts-winter-horse-20261206-012408: done 12-06 01:34: upload ok, plan ok
 after-run casts-winter-nohorse-20261206-012207: done 12-06 01:30: upload ok, plan ok
-newest log: pool-work.log   (last written 09:10)
-    | [FD block 1] pool: 3 Mac(s), 172.3 jobs/min (desktop-4uutk80 55.1, scotts-m4 43.8, thomass-mac-mini 73.4) - 490 jobs left in this list: 3 min for the pool
-    | [FD block 1] campaign so far: 4 of 4 lists opened, 490 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 1] block 11 done; 770 jobs here in 10 min (74.9 jobs/min)
-    | [FD block 1] pool: 3 Mac(s), 173.6 jobs/min (desktop-4uutk80 56.3, scotts-m4 42.4, thomass-mac-mini 74.9) - 350 jobs left in this list: 2 min for the pool
-    | [FD block 1] campaign so far: 4 of 4 lists opened, 350 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 1] 5 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 1] 4 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
+newest log: pool-work.log   (last written 09:15)
+    | [FD1 lines] 185/185  501.5 jobs/min  eta 0 min
+    | ==> winter-baby-liehigh-nohorse-sunny-d140c90 block 2 of 5  (Sun 09:14)
+    | ==> winter-baby-liehigh-nohorse-sunny-d140c90 block 3 of 5  (Sun 09:14)
+    | ==> 7/7 [1: winter-baby-liehigh-nohorse-lineup2-sunny-97c25650] the zips to send
+    |  GAME FILE winter-baby-liehigh-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny]   (107 min in all)
+    |   campaign casts-winter-baby-liehigh-nohorse: finished on this machine
+    | ==> nothing to do in the queue for this machine: looking again every 5 min  (Sun 09:15; stop: touch /Users/thomwollin/Documents/hm64/pool/work.stop)
 
