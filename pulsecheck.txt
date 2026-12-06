@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 01:47 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 01:48 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-06 01:45 EST    (pool script 2026-12-01a)
 lab run going:   YES
@@ -65,7 +65,7 @@ newest log: pool-work2.log   (last written 01:38)
     | [FD block 0] pool: 3 Mac(s), 42.9 jobs/min (desktop-4uutk80 18.7, scotts-m4 24.3, thomass-mac-mini 0.0) - 280 jobs left in this list: 7 min for the pool
     | [FD block 0] campaign so far: 4 of 4 lists opened, 280 jobs left in them = 7 min at the pool's present speed (rough: jobs differ in length between lists)
 
-=== scotts-m4    reported 2026-12-06 01:38 EST    (pool script 2026-12-01a)
+=== scotts-m4    reported 2026-12-06 01:48 EST    (pool script 2026-12-01a)
 lab run going:   YES
 work loop:       running (work bottomup; pool script 2026-12-01a)
 role:            helper (fetches from hm64-main)
@@ -111,23 +111,24 @@ queue, as this machine sees it:
     casts-winter-baby-walk-horse (2026-12-05a)    finished here 2026-12-05 14:41
     casts-winter-baby-crawl-horse (2026-12-05a)    finished here 2026-12-05 18:34
     casts-winter-baby-lie-horse (2026-12-05a)    finished here 2026-12-05 22:23
-    casts-winter-baby-liehigh-horse (2026-12-05a)    to do
+    casts-winter-baby-liehigh-horse (2026-12-05a)    finished here 2026-12-06 01:47
     casts-winter-baby-walk-nohorse (2026-12-05a)    to do
     casts-winter-baby-crawl-nohorse (2026-12-05a)    to do
     casts-winter-baby-lie-nohorse (2026-12-05a)    to do
     casts-winter-baby-liehigh-nohorse (2026-12-05a)    to do
-next from the queue for this machine: casts-winter-baby-liehigh-horse
+next from the queue for this machine: casts-winter-baby-walk-nohorse
 after-run casts-winter-baby-crawl-horse-20261205-144154: done 12-05 18:52: upload ok, plan none
 after-run casts-winter-baby-lie-horse-20261205-183437: done 12-05 22:43: upload ok, plan none
+after-run casts-winter-baby-liehigh-horse-20261205-222416: running 12-06 01:47 pid 78753
 after-run casts-winter-baby-walk-horse-20261205-121320: done 12-05 15:10: upload ok, plan none
-newest log: pool-work2.log   (last written 01:37)
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 560 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 0] block 10 done; 1331 jobs here in 57 min (23.6 jobs/min)
-    | [FD block 0] pool: 2 Mac(s), 42.9 jobs/min (desktop-4uutk80 16.8, scotts-m4 26.1) - 504 jobs left in this list: 12 min for the pool
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 504 jobs left in them = 12 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 0] block 6 done; 1387 jobs here in 61 min (22.8 jobs/min)
-    | [FD block 0] pool: 2 Mac(s), 41.1 jobs/min (desktop-4uutk80 16.8, scotts-m4 24.3) - 392 jobs left in this list: 10 min for the pool
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 392 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 01:48)
+    | ==> GAME FILE winter-baby-walk-nohorse, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice)
+    | ==> [1: winter-baby-walk-nohorse-lineup2-sunny-5e102ce7] dog-watch: the main Mac's phase-1 files (results/dogwatch-p1/winter-baby-walk-nohorse-lineup2-sunny-5e102ce7, mad
+    | ==> 6/7 [1: winter-baby-walk-nohorse-lineup2-sunny-5e102ce7] dog after the cast: 2 windows (Sun 01:48)
+    | ==> winter-baby-walk-nohorse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Sun 01:48)
 
 === thomass-mac-mini    reported 2026-12-06 01:47 EST    (pool script 2026-12-01a)
 lab run going:   YES
