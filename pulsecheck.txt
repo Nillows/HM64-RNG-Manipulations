@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 16:05 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 16:06 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-06 16:05 EST    (pool script 2026-12-06a)
 lab run going:   YES
@@ -79,10 +79,23 @@ newest log: pool-work2.log   (last written 15:57)
     | ==> [winter-baby-walk-horse-lineup2-snowy-6a93728f] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Sun 15:56)
     | [Z7 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the ne
 
-=== scotts-m4    reported 2026-12-06 15:56 EST    (pool script 2026-12-06a)
-lab run going:   no
+=== scotts-m4    reported 2026-12-06 16:06 EST    (pool script 2026-12-06a)
+lab run going:   YES
 work loop:       running (work bottomup; pool script 2026-12-06a)
 role:            job board; LAN hub: hm64-main
+working on:      dogwatch casts-winter-baby-walk-horse 12-06 15:56
+board, as this machine sees it:
+    casts-winter-nohorse (2026-12-06b): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
+    casts-winter-horse (2026-12-06b): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-walk-horse (2026-12-06b): dog-watch 0/1 saves (phase 3 1/50 parts (3 lists not opened)); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-crawl-horse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-lie-horse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-liehigh-horse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-walk-nohorse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-crawl-nohorse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-lie-nohorse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-liehigh-nohorse (2026-12-06b): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
+next for this machine: dogwatch casts-winter-baby-walk-horse
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -134,14 +147,14 @@ next campaign made before the job board: nothing
 after-run casts-winter-baby-crawl-nohorse-20261206-030845: done 12-06 06:03: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-20261206-052949: done 12-06 08:03: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-20261206-072539: done 12-06 09:41: upload ok, plan none
-newest log: pool-work2.log   (last written 15:56)
-    | ==> winter-baby-liehigh-nohorse-sunny-d90 block 0 of 1  (Sun 09:13)
-    | ==> 7/7 [1: winter-baby-liehigh-nohorse-lineup2-sunny-97c25650] the zips to send
-    |  GAME FILE winter-baby-liehigh-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny ]   (108 min in all)
-    |   campaign casts-winter-baby-liehigh-nohorse: finished on this machine
-    | ==> nothing to do in the queue for this machine: looking again every 5 min  (Sun 09:14; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
-    | ==> GitHub has a newer pool script (2026-12-06a): this work loop goes on with it  (Sun 15:56)
-    | ==> work (JOB BOARD) on scotts-m4: the queue on GitHub, every job type, no direction   LAN hub: hm64-main   pool script 2026-12-06a
+newest log: pool-work2.log   (last written 15:58)
+    | ==> JOB BOARD run: this machine = scotts-m4, job dogwatch, campaign casts-winter-baby-walk-horse (2026-12-06b), LAN hub hm64-main
+    | ==> GAME FILE winter-baby-walk-horse, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-l
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> [winter-baby-walk-horse-lineup2-snowy-6a93728f] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Sun 15:57)
+    | [Z7 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the ne
 
 === thomass-mac-mini    reported 2026-12-06 16:02 EST    (pool script 2026-12-06a)
 lab run going:   YES
