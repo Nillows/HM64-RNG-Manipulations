@@ -1,0 +1,203 @@
+
+==> SHARED run: this Mac = thomass-mac-mini, direction up (main Mac)
+
+==> GAME FILE winter-horse, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Sun 01:24
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 60822) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 166 GB
+
+==> 1/7 lab files
+  [coord 01:24:08] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  table sync with GitHub (branch lab-coord): running (pid 62995)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 62997)
+  [coord 01:24:12] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 01:24:12] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-horse-lineup2-sunny-9c32d14c   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-horse-sunny-winter16-y2-native.SaveRAM
+    winter-horse-lineup2-sunny-9c32d14c.SaveRAM  sha256 9c32d14c9443  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married False, baby False, wife 255; life events ['HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 44, 45, 60, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want yes      got yes
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice)
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-horse-lineup2-sunny-9c32d14c:
+  save 9c32d14c9443: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1071], "wake": [213, 1178], "ready": [339, -92.0, 194.0, 1255]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> 4/7 [1: winter-horse-lineup2-sunny-9c32d14c] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Sun 01:24)
+  done before
+
+==> 5/7 [1: winter-horse-lineup2-sunny-9c32d14c] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) (Sun 01:24)
+  done before
+  zip      /Users/thomwollin/Documents/hm64/runs/hm64-dogwatch-winter-horse-lineup2-sunny-9c32d14c.zip
+
+==> 6/7 [1: winter-horse-lineup2-sunny-9c32d14c] dog after the cast: 2 windows (Sun 01:24)
+
+==> winter-horse-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Sun 01:24)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch-p1/winter-horse-lineup2-sunny-9c32d14c  save /work/data/saves_dogspots/winter-horse-lineup2-sunny-9c32d14c.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 82 jobs, 0 already done, 82 to run
+[FD1 lines] 5/82  210.7 jobs/min  eta 0 min
+[FD1 lines] 10/82  395.0 jobs/min  eta 0 min
+[FD1 lines] 15/82  406.3 jobs/min  eta 0 min
+[FD1 lines] 20/82  483.2 jobs/min  eta 0 min
+[FD1 lines] 25/82  521.1 jobs/min  eta 0 min
+[FD1 lines] 30/82  536.1 jobs/min  eta 0 min
+[FD1 lines] 35/82  584.9 jobs/min  eta 0 min
+[FD1 lines] 40/82  564.4 jobs/min  eta 0 min
+[FD1 lines] 45/82  587.9 jobs/min  eta 0 min
+[FD1 lines] 50/82  599.1 jobs/min  eta 0 min
+[FD1 lines] 55/82  619.5 jobs/min  eta 0 min
+[FD1 lines] 60/82  632.8 jobs/min  eta 0 min
+[FD1 lines] 65/82  615.0 jobs/min  eta 0 min
+[FD1 lines] 70/82  634.6 jobs/min  eta 0 min
+[FD1 lines] 75/82  651.3 jobs/min  eta 0 min
+[FD1 lines] 80/82  679.3 jobs/min  eta 0 min
+[FD1 lines] 82/82  679.7 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 1 lines (kept): [('fcfb8bc7', [-221.7, 219.3])]
+[FD1] 82 of 82 lines ran as planned; hashes against the dog-watch run: 81590 equal, 0 different; ended: [('limit', 5398)]
+lines followed to 5398 VIs (90 s) after READY; 26 heavy lines (90.0% of the route weight), 56 others; 28668 casts in 2 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 26):  14745 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 56):  13923 casts
+
+==> winter-horse-sunny-d90 block 0 of 1  (Sun 01:24)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 0: casts 6..2398 VIs after READY on the heavy lines (26), 14745 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 1082 jobs, 0 already done, 1082 to run
+[FD block 0] shared run: machine thomass-mac-mini, order up, 1082 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 0] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] every block is done (0 jobs run here this time)
+  block 0 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 14745 | 0 | 0 | | | | |
+
+
+==> winter-horse-sunny-d90 block 1 of 1  (Sun 01:24)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 1: casts 6..2398 VIs after READY on the other lines (56), 13923 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1751 jobs, 0 already done, 1751 to run
+[FD block 1] shared run: machine thomass-mac-mini, order up, 1751 jobs in 49 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 1] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] every block is done (0 jobs run here this time)
+  block 1 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | | | 14745 | 0 | 0 | | | | |
+| 1 | | | 13923 | 0 | 0 | | | | |
+
+
+==> winter-horse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Sun 01:24)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  lines of results/dogwatch-p1/winter-horse-lineup2-sunny-9c32d14c  save /work/data/saves_dogspots/winter-horse-lineup2-sunny-9c32d14c.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 8398 VIs after READY
+[FD1 lines] 82 jobs, 0 already done, 82 to run
+[FD1 lines] 5/82  147.8 jobs/min  eta 1 min
+[FD1 lines] 10/82  242.2 jobs/min  eta 0 min
+[FD1 lines] 15/82  284.4 jobs/min  eta 0 min
+[FD1 lines] 20/82  323.2 jobs/min  eta 0 min
+[FD1 lines] 25/82  326.8 jobs/min  eta 0 min
+[FD1 lines] 30/82  366.8 jobs/min  eta 0 min
+[FD1 lines] 35/82  383.7 jobs/min  eta 0 min
+[FD1 lines] 40/82  361.9 jobs/min  eta 0 min
+[FD1 lines] 45/82  380.3 jobs/min  eta 0 min
+[FD1 lines] 50/82  400.7 jobs/min  eta 0 min
+[FD1 lines] 55/82  405.2 jobs/min  eta 0 min
+[FD1 lines] 60/82  398.4 jobs/min  eta 0 min
+[FD1 lines] 65/82  406.4 jobs/min  eta 0 min
+[FD1 lines] 70/82  410.5 jobs/min  eta 0 min
+[FD1 lines] 75/82  425.5 jobs/min  eta 0 min
+[FD1 lines] 80/82  429.5 jobs/min  eta 0 min
+[FD1 lines] 82/82  436.3 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 1 lines (kept): [('fcfb8bc7', [-221.7, 219.3])]
+[FD1] 82 of 82 lines ran as planned; hashes against the dog-watch run: 81590 equal, 0 different; ended: [('limit', 8398)]
+lines followed to 8398 VIs (140 s) after READY; 26 heavy lines (90.0% of the route weight), 56 others; 46252 casts in 6 blocks
+  block  0: casts   0.1- 40.1 s after READY, heavy lines ( 26):  14745 casts
+  block  1: casts   0.1- 40.1 s after READY, other lines ( 56):  13923 casts
+  block  2: casts  40.1- 80.2 s after READY, heavy lines ( 26):   7937 casts
+  block  3: casts  40.1- 80.2 s after READY, other lines ( 56):   6947 casts
+  block  4: casts  80.2- 90.3 s after READY, heavy lines ( 10):   1420 casts
+  block  5: casts  80.2- 90.3 s after READY, other lines ( 10):   1280 casts
+
+==> winter-horse-sunny-d140c90 block 2 of 5  (Sun 01:25)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 2: casts 2400..4798 VIs after READY on the heavy lines (26), 7937 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 2] 457 jobs, 0 already done, 457 to run
+[FD block 2] shared run: machine thomass-mac-mini, order up, 457 jobs in 46 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 2] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 2] every block is done (0 jobs run here this time)
+  block 2 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 7937 | 0 | 0 | | | | |
+
+
+==> winter-horse-sunny-d140c90 block 3 of 5  (Sun 01:25)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default)  block 3: casts 2400..4798 VIs after READY on the other lines (56), 6947 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 476 jobs, 0 already done, 476 to run
+[FD block 3] shared run: machine thomass-mac-mini, order up, 476 jobs in 48 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 3] rolling worker (rolling-1 (2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 3] every block is done (0 jobs run here this time)
+  block 3 done in 0 min
+| block | cast frames (s after READY) | lines | casts planned | done | job errors | hash check ok / failed / none | ended: as planned / beach check / other | bites per cast | casts with a Nut on some bite |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | | | 7937 | 0 | 0 | | | | |
+| 3 | | | 6947 | 0 | 0 | | | | |
+
+
+==> 7/7 [1: winter-horse-lineup2-sunny-9c32d14c] the zips to send
+  winter-horse-lineup2-sunny-9c32d14c done: its zips are in /Users/thomwollin/Documents/hm64/runs/hm64-winter-horse120-20261206-012408
+
+------------------------------------------------------------------------------------------------
+ GAME FILE winter-horse: DOG LINES AND CASTS DONE ON THIS MACHINE   [sunny]   (1 min in all)
+------------------------------------------------------------------------------------------------
+  winter-horse-lineup2-sunny-9c32d14c:
+    # Dog-watch report: winter-horse-lineup2-sunny-9c32d14c
+    
+    82 dog lines with traces (40 s after READY), 828 (line, READY offset) variants; route-weighted. Clock = the dock-end tap ±3 VI; logs from 1.0 s after READY; runner: changes >= 12 VI, reaction 10-25 VI, 15% missed. Odds: cast >= 2 s after the window, ±150 ms.
+    
+    ## What the dog does while you wait (after READY, route-weighted)
+    
+    - dog's tile on the visibility grid (it animates only then): 100% of the time
+    - visible changes per minute: 59; changes lasting >= 12 VI: 90%
+    - facing on screen (share of the wait): SW 38%, SE 19%, E 14%, NE 13%, NW 9%, N 6%, W 1%; animations readable (dog faces S / N / NE / E / SE): 52%
+    - the dog moves (units, max over the trace): median 0.0
+    - decision (actionState change) -> next visible change: median 0 VI (p10 0, p90 30); animation set -> displayed: median 0 VI
+    
+
+  send these (no ROM / saves / savestates inside):
+    hm64-dogwatch-winter-horse-lineup2-sunny-9c32d14c.zip          44.8 MB
+    hm64-fullday-winter-horse-sunny-d140c90@thomass-mac-mini.zip    3.4 MB
+    hm64-fullday-winter-horse-sunny-d90@thomass-mac-mini.zip        2.2 MB
+    run-winter-horse120-20261206-012408.log                         0.0 MB
+  folder: /Users/thomwollin/Documents/hm64/runs/hm64-winter-horse120-20261206-012408
+  [parts 01:25:34] 6 result files on GitHub (branch lab-parts-thomass-mac-mini)
+  [parts 01:25:34] ended
+  [coord 01:26:04] ended
+  upload to lab-data + the Nut-check plan going on in the background (pid 74148, log /Users/thomwollin/Documents/hm64/pool/bg/casts-winter-horse-20261206-012408/after.log; the pulse shows it)

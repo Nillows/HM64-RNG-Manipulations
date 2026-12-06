@@ -27,7 +27,7 @@ Get only this branch:
 
 Then check: `cd hm64-lab-data && shasum -a 256 -c <(awk 'NR>1 {print $1"  "$3}' MANIFEST.txt)`
 
-Last update: 2026-12-05.
+Last update: 2026-12-06.
 Not on the Mac at the last update: nothing missing
-Left out as unfinished at the last update: none
+Left out as unfinished at the last update: winter-horse-sunny/hm64-dogwatch-winter-horse-lineup2-sunny-9c32d14c.zip winter-horse-sunny/hm64-fullday-winter-horse-sunny-d90@thomass-mac-mini.zip winter-horse-sunny/hm64-fullday-winter-horse-sunny-d140c90@thomass-mac-mini.zip
 A lab run was still going at the last update: its unfinished files are not here yet.
