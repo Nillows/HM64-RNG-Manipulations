@@ -1,4 +1,4 @@
-=== thomass-mac-mini    reported 2026-12-06 03:07 EST    (pool script 2026-12-01a)
+=== thomass-mac-mini    reported 2026-12-06 03:18 EST    (pool script 2026-12-01a)
 lab run going:   YES
 work loop:       running (work topdown; pool script 2026-12-01a)
 role:            main Mac (or a machine with no main set)
@@ -45,11 +45,11 @@ queue, as this machine sees it:
     casts-winter-baby-crawl-horse (2026-12-05a)    finished here 2026-12-06 01:31
     casts-winter-baby-lie-horse (2026-12-05a)    finished here 2026-12-06 01:34
     casts-winter-baby-liehigh-horse (2026-12-05a)    finished here 2026-12-06 01:48
-    casts-winter-baby-walk-nohorse (2026-12-05a)    to do
+    casts-winter-baby-walk-nohorse (2026-12-05a)    finished here 2026-12-06 03:09
     casts-winter-baby-crawl-nohorse (2026-12-05a)    to do
     casts-winter-baby-lie-nohorse (2026-12-05a)    to do
     casts-winter-baby-liehigh-nohorse (2026-12-05a)    to do
-next from the queue for this machine: casts-winter-baby-walk-nohorse
+next from the queue for this machine: casts-winter-baby-crawl-nohorse
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse-rain: 2026-12-02 10:02 zones-baby-crawl-nohorse-rain is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse: 2026-11-30 20:56 zones-baby-crawl-nohorse is on GitHub and in the queue
@@ -74,14 +74,15 @@ after-run casts-winter-baby-crawl-horse-20261206-012810: done 12-06 01:39: uploa
 after-run casts-winter-baby-lie-horse-20261206-013128: done 12-06 01:49: upload ok, plan ok
 after-run casts-winter-baby-liehigh-horse-20261206-013445: done 12-06 02:02: upload ok, plan ok
 after-run casts-winter-baby-walk-horse-20261206-012605: done 12-06 01:45: upload ok, plan ok
+after-run casts-winter-baby-walk-nohorse-20261206-014900: uploading 12-06 03:11 pid 33850
 after-run casts-winter-horse-20261206-012408: done 12-06 01:34: upload ok, plan ok
 after-run casts-winter-nohorse-20261206-012207: done 12-06 01:30: upload ok, plan ok
-newest log: pool-work.log   (last written 03:07)
-    | [FD block 1] pool: 3 Mac(s), 124.1 jobs/min (desktop-4uutk80 14.7, scotts-m4 62.1, thomass-mac-mini 47.4) - 120 jobs left in this list: 1 min for the pool
-    | [FD block 1] campaign so far: 4 of 4 lists opened, 120 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 1] 3 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 1] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 1] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | ==> winter-baby-walk-nohorse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Sun 03:07)
+newest log: pool-work.log   (last written 03:17)
+    | [FD1 lines] 230/239  705.9 jobs/min  eta 0 min
+    | [FD1 lines] 235/239  706.8 jobs/min  eta 0 min
+    | [FD1 lines] 239/239  705.3 jobs/min  eta 0 min
+    | ==> winter-baby-crawl-nohorse-sunny-d90 block 0 of 1  (Sun 03:10)
+    | [FD block 0] block 1 done; 100 jobs here in 7 min (15.0 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 14.9 jobs/min (thomass-mac-mini 14.9) - 4807 jobs left in this list: 5.4 h for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 5275 jobs left in them = 5.9 h; 2 lists not opened yet (about 6.1 h more if they are like the opened ones) at the pool'
 
