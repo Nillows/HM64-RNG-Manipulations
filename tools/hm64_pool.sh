@@ -5,7 +5,7 @@
 #   bash hm64_pool.sh base-push                       (main Mac) put the lab code (no ROM / saves / results) on lab-campaigns
 #   bash hm64_pool.sh campaign-push <folder>          (main Mac) put a campaign folder (campaign.json + its files) on lab-campaigns
 #   bash hm64_pool.sh list                            the campaigns on GitHub
-#   bash hm64_pool.sh run <campaign> topdown|bottomup|middleout [workers]
+#   bash hm64_pool.sh run <campaign> [workers]          (campaigns made before 2026-12-06: topdown|bottomup|middleout)
 #   bash hm64_pool.sh sync user@other-mac [campaign]  LAN: compare and copy sourcefiles/ and what a campaign needs from the main Mac
 #   bash hm64_pool.sh pull user@main-mac [campaign]   LAN, started on the HELPER (for a machine the main Mac cannot ssh into,
 #                                                     e.g. Ubuntu under Windows): fetch missing sourcefiles and the campaign's needs
@@ -74,8 +74,29 @@
 #   - the pulse finds the work loop with ps (pgrep left out the work loop on the main Mac: a false "NOT running") and
 #     shows the background jobs and the work loop's own script version
 #
+# 2026-12-06a: THE JOB BOARD (Thomas: "remove the 'special-ness' of my m4 ... each job type is split and shared";
+#   "they just grab whatever bag of concrete, or wood is available on the skid"; "their job priorities will be pinned
+#   such that they can work together, but individually on the total workload").
+#   bash hm64_pool.sh work                      the same on every machine: no direction, no main Mac (an old direction
+#                                               word is ignored; loops that hand over to this script keep running)
+#   Campaigns with "jobs" + "board" in campaign.json (casts kit 2026-12-06a, the zones campaigns their Nut plan makes)
+#   are worked as bags on one board, in this priority: dogwatch (phase 1 of each save = one bag, phase 3 = shared
+#   lists, the assembly = one bag), casts (the cast lists), nutplan (one bag per file, once its casts are done), zones
+#   (the Nut-check lists); within a job type in queue order. A machine always takes the first runnable bag: not done,
+#   its foundation done, a free part (or a list nobody opened yet). When every part left of a list is held by another
+#   machine the runner goes on (skid empty) instead of waiting; between lists it hands back to the board when work of a
+#   higher priority is free. Nothing runnable anywhere: the loop looks again every 2 min.
+#   Claims stay on lab-coord (each machine writes only its own file; the earlier claim keeps a part, tie: smaller name).
+#   The LAN hub = the machine the others reach over ssh (pool/main.txt on the others, "set-main"; it has none itself):
+#   phase-1 files, beach savestates and assembled dog-watch folders go there (hub-push) and come from there (hub-pull);
+#   never to GitHub. Each machine uploads its own rows to lab-data as before (no waiting for any other machine).
+#   bash hm64_pool.sh board                     the board as this machine sees it (also in the pulse)
+#   hub-has / hub-pull / hub-push / board-higher: used by the runners.
+#   Campaigns without "jobs" (made before 2026-12-06) run as before (the LAN hub = topdown, the others bottomup).
+#   queue-add / queue-remove work on every machine (the Nut plan can be made on any of them).
+#
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-12-01a"
+POOL_REV="2026-12-06a"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -276,9 +297,25 @@ find_rom() {     # find_rom SHA: path of a file with that sha256 in sourcefiles/
   while IFS= read -r f; do if [ "$(sha "$f")" = "$want" ]; then printf '%s\n' "$f"; return 0; fi; done < <(find -L "$HM64_DIR/sourcefiles" -maxdepth 3 -type f \( -iname '*.z64' -o -iname '*.n64' \) 2>/dev/null)
   return 1
 }
+lock_stale() {   # 0 = runs/dogspots/.running was left by a lab run that is gone (2026-12-06b; the job board picks work up
+  # again after a cut, so a lock left behind must not stop the machine). The runners from kit 2026-12-06b write their pid
+  # into it; an older lock without one counts as left behind when no lab runner is running and it is 10+ min old.
+  local L="$HM64_DIR/runs/dogspots/.running" p
+  [ -d "$L" ] || return 1
+  p=$(cut -d' ' -f1 "$L/pid" 2>/dev/null || true)
+  if [ -n "$p" ]; then
+    if ps -p "$p" -o command= 2>/dev/null | grep -q 'run_hm64'; then return 1; fi
+    return 0
+  fi
+  if ps ax -o command= 2>/dev/null | grep -v grep | grep -q 'run_hm64_'; then return 1; fi
+  [ -n "$(find "$L" -maxdepth 0 -mmin +10 2>/dev/null)" ]
+}
 run_campaign() {
   local name=${1:-} order=${2:-} workers=${3:-} c j f s p want rom n i
-  case "$order" in topdown|bottomup|middleout) ;; *) die "usage: bash hm64_pool.sh run <campaign> topdown|bottomup|middleout [workers]" ;; esac
+  case "$order" in [0-9]*) workers=$order; order="" ;; esac
+  if [ -f "$POOL/campaigns/$name/campaign.json" ] && is_jb "$name"; then order=any     # 2026-12-06a: the job board, no direction
+  else case "$order" in topdown|bottomup|middleout) ;; *) die "usage: bash hm64_pool.sh run <campaign> [topdown|bottomup|middleout (campaigns made before 2026-12-06)] [workers]" ;; esac; fi
+  if lock_stale; then rm -rf "$HM64_DIR/runs/dogspots/.running"; echo "  (runs/dogspots/.running was left by a lab run that was cut - closed terminal, reboot, kill: removed)"; fi
   [ ! -d "$HM64_DIR/runs/dogspots/.running" ] || die "a lab run is going on this Mac ($HM64_DIR/runs/dogspots/.running): one at a time. If none is running, delete that folder."
   say "campaign $name ($order) on $(scutil --get LocalHostName 2>/dev/null || hostname -s)   pool script $POOL_REV"
   camp_clone; c="$POOL/campaigns/$name"; j="$c/campaign.json"
@@ -288,7 +325,7 @@ run_campaign() {
     if [ -n "$s" ] && [[ "$s" > "$POOL_REV" ]]; then
       echo "  GitHub has a newer pool script ($s): handing over to it"
       HM64_POOL_HANDED=1; export HM64_POOL_HANDED
-      exec bash "$f" run "$name" "$order" $workers </dev/null
+      exec bash "$f" run "$name" ${order:+"$order"} $workers </dev/null
     fi
   fi
   [ -f "$j" ] || die "no campaign '$name' on GitHub. There are: $(cd "$POOL/campaigns" && ls -d */ 2>/dev/null | tr -d / | grep -v -E '^(base|tools)$' | tr '\n' ' ')"
@@ -333,6 +370,7 @@ run_campaign() {
   [ -f "$c/$f" ] || die "the campaign has no runner $f"
   w="$POOL/run/$name"; rm -rf "$w"; mkdir -p "$w"; ( cd "$c" && tar cf - . ) | ( cd "$w" && tar xf - )
   cd "$w" || die "no $w"
+  HM64_POOL_SCRIPT="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"; HM64_HUB=$(hub_host); export HM64_POOL_SCRIPT HM64_HUB
   exec bash "$f" "$order" $workers </dev/null
 }
 dw_first_pass() {   # dw_first_pass PASS ORDER CAMPAIGN...: the main Mac's dog-watch-only runs before its normal pass (2026-11-28a)
@@ -399,10 +437,372 @@ self_update() {  # self_update ORDER CAMPAIGN...: between passes, a newer pool s
   cp "$f" "$POOL/.hm64_pool_work.sh.new" && mv "$POOL/.hm64_pool_work.sh.new" "$POOL/.hm64_pool_work.sh" || return 0
   HM64_POOL_CAF_PID=${CAF:-}; HM64_POOL_WIN_PID=${WIN:-}; HM64_POOL_WORKCOPY=1; export HM64_POOL_CAF_PID HM64_POOL_WIN_PID HM64_POOL_WORKCOPY
   gunlock; trap - EXIT
-  exec bash "$POOL/.hm64_pool_work.sh" work "$@" </dev/null
+  exec bash "$POOL/.hm64_pool_work.sh" work </dev/null
 }
 need_when() { python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("needs_when",{}).get(sys.argv[2],""))' "$1" "$2" 2>/dev/null || true; }
-work_loop() {
+# ---- 2026-12-06a the job board ------------------------------------------------------------------------------------------
+machine_name() { local m; m=${HM64_MACHINE:-$(scutil --get LocalHostName 2>/dev/null || hostname -s 2>/dev/null || echo mac)}; printf '%s' "$m" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//'; }
+hub_host() { [ -f "$POOL/main.txt" ] && head -n 1 "$POOL/main.txt" | tr -d '\r' || true; }
+RLAB='Documents/hm64/runs/dogspots/hm64-lab'
+hub_rs() { ssh -o BatchMode=yes -o ConnectTimeout=15 -o ControlMaster=auto -o ControlPath="$HOME/.ssh/hm64-cm-%C" -o ControlPersist=600 "$(hub_host)" "$@"; }
+mf_hash() { ( cd "$1" 2>/dev/null && find . -type f ! -name '.DS_Store' | LC_ALL=C sort | while IFS= read -r f; do printf '%s  %s\n' "$(shasum -a 256 "$f" | cut -d' ' -f1)" "$f"; done ) | shasum -a 256 | cut -d' ' -f1; }
+MF_REMOTE='find . -type f ! -name .DS_Store | LC_ALL=C sort | while IFS= read -r f; do printf "%s  %s\n" "$(shasum -a 256 "$f" | cut -d" " -f1)" "$f"; done | shasum -a 256 | cut -d" " -f1'
+EMPTY_MF=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+hub_has_cmd() {  # hub_has_cmd PATH: 0 = PATH (in the lab folder) is on the LAN hub (on the hub itself: here)
+  [ -n "$(hub_host)" ] || { [ -e "$LAB/$1" ]; return $?; }
+  hub_rs "test -e '$RLAB/$1'" </dev/null
+}
+hub_pull_cmd() { # hub_pull_cmd PATH WHENFILE [DEST]: PATH from the LAN hub once WHENFILE is there, checked by sha256 lists
+  local p=$1 w=$2 dest=${3:-$1} a b t
+  if [ -z "$(hub_host)" ]; then [ -e "$LAB/$w" ] && [ -e "$LAB/$dest" ]; return $?; fi
+  hub_rs "test -e '$RLAB/$w'" </dev/null || { echo "  $p: not ready on the LAN hub yet ($w)"; return 1; }
+  b=$(hub_rs "cd '$RLAB/$p' 2>/dev/null && { $MF_REMOTE; }" </dev/null || true)
+  if [ -z "$b" ] || [ "$b" = "$EMPTY_MF" ]; then echo "  $p: not on the LAN hub"; return 1; fi
+  a=""; [ ! -e "$LAB/$dest" ] || a=$(mf_hash "$LAB/$dest")
+  if [ "$a" = "$b" ]; then return 0; fi
+  t="$LAB/$dest.pull-$$"; rm -rf "$t"; mkdir -p "$t"
+  hub_rs "cd '$RLAB/$p' && tar cf - ." </dev/null | ( cd "$t" && tar xf - ) || { rm -rf "$t"; echo "  $p: the copy from the LAN hub failed"; return 1; }
+  a=$(mf_hash "$t")
+  [ "$a" = "$b" ] || { rm -rf "$t"; echo "  $p: arrived damaged from the LAN hub (the sha256 lists differ)"; return 1; }
+  rm -rf "${LAB:?}/$dest"; mkdir -p "$(dirname "$LAB/$dest")"; mv "$t" "$LAB/$dest"
+  echo "  $p: from the LAN hub ($(du -sh "$LAB/$dest" | cut -f1))"
+}
+hub_push_cmd() { # hub_push_cmd PATH...: this machine's PATHs onto the LAN hub (checked by sha256 lists; the hub: nothing to do)
+  local p a b T
+  [ -n "$(hub_host)" ] || return 0
+  for p in "$@"; do
+    [ -d "$LAB/$p" ] || { echo "  $p: not here: not pushed"; return 1; }
+    a=$(mf_hash "$LAB/$p")
+    b=$(hub_rs "cd '$RLAB/$p' 2>/dev/null && { $MF_REMOTE; }" </dev/null || true)
+    if [ "$a" = "$b" ]; then echo "  $p: the LAN hub has it already"; continue; fi
+    T="$RLAB/$p.push-$(machine_name)"
+    ( cd "$LAB/$p" && tar cf - . ) | hub_rs "rm -rf '$T' && mkdir -p '$T' && cd '$T' && tar xf -" || { echo "  $p: the copy to the LAN hub failed"; return 1; }
+    b=$(hub_rs "cd '$T' && { $MF_REMOTE; }" </dev/null || true)
+    [ "$a" = "$b" ] || { hub_rs "rm -rf '$T'" </dev/null; echo "  $p: arrived damaged on the LAN hub (the sha256 lists differ): not put in place"; return 1; }
+    hub_rs "mkdir -p \"\$(dirname '$RLAB/$p')\" && rm -rf '$RLAB/$p' && mv '$T' '$RLAB/$p' && chmod -R a+rwX '$RLAB/$p' 2>/dev/null; true" </dev/null || { echo "  $p: could not be put in place on the LAN hub"; return 1; }
+    echo "  $p: on the LAN hub ($(du -sh "$LAB/$p" | cut -f1))"
+  done
+  return 0
+}
+board_py() {     # board_py MODE [JOB CAMPAIGN]: the job board (pool/.board.py, written from this script)
+  mkdir -p "$POOL/jb"
+  if [ ! -f "$POOL/.board.py" ] || [ "$(head -n 1 "$POOL/.board.py")" != "# $POOL_REV" ]; then
+    { echo "# $POOL_REV"; cat <<'PYB'
+"""The job board of the HM64 lab pool (2026-12-06; embedded in hm64_pool.sh, written out to pool/.board.py).
+
+Thomas: "if every campaign was like building a house in a whole neighbourhood, the 3 scripts would work together to pour
+the concrete foundation at each build site first ... when the skid is empty they go to the next house ... at the next
+job junction ... he can go himself to the very first house they did, that has dry concrete now, and begin building the
+house next with the skids of wood". The job types, in this priority, each in queue order:
+  dogwatch  per save: phase 1 (<L>.dw1, one bag) -> phase 3 (<L>.dw.Z7p0/Z8p0/Z7p1/Z8p1, shared) -> assembly (<L>.dwasm)
+  casts     the cast lists <L>.<tag>.FD_casts_bNN (a save's lists need its phase 1)
+  nutplan   casts-<name>.nutplan (one bag, once every cast list of the file is done)
+  zones     the Nut-check lists gaps-<L>.A of the zones-<name> campaigns
+A bag / list is runnable when it is not done, its dependencies are done, and it has a free part (or nobody opened it
+yet). Everything comes from the claim files (coord.py list_status) and campaign.json "jobs" / "board".
+
+  python3 .board.py pick    COORD CAMPAIGNS QUEUE SKIPFILE           -> "job campaign" of the first runnable, or nothing
+  python3 .board.py higher  COORD CAMPAIGNS QUEUE SKIPFILE JOB CAMP  -> exit 0 if something before (JOB, CAMP) is runnable
+  python3 .board.py summary COORD CAMPAIGNS QUEUE SKIPFILE           -> one line per job-board campaign (the pulse)
+SKIPFILE: lines "campaign job epoch" = tried a moment ago and found nothing to do there (left out for HM64_JB_RECHECK_MIN).
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+JOBS = ["dogwatch", "casts", "nutplan", "zones"]
+P3 = ("Z7p0", "Z8p0", "Z7p1", "Z8p1")
+
+
+def _parse(path):
+    """coord.py Coord._parse: one machine's claim file."""
+    st = {"list": None, "b": {}, "seen": 0.0}
+    try:
+        lines = Path(path).read_text().splitlines()
+    except OSError:
+        return st
+    for ln in lines:
+        p = ln.split()
+        try:
+            if p[0] == "list":
+                st["list"] = (p[1], int(p[2]), int(p[3]))
+            elif p[0] in ("claim", "done", "drop"):
+                st["b"][int(p[1])] = (p[0], float(p[2]))
+                st["seen"] = max(st["seen"], float(p[2]))
+            elif p[0] == "hb":
+                st["seen"] = max(st["seen"], float(p[1]))
+        except (IndexError, ValueError):
+            continue
+    return st
+
+
+def list_status(root, name):
+    """coord.py list_status: done / held / free blocks of one shared list from its claim files alone."""
+    d = Path(root) / name
+    now = time.time()
+    stale = 60 * float(os.environ.get("HM64_COORD_STALE_MIN", "30") or 30)
+    sig, done, held = None, set(), set()
+    for p in sorted(d.glob("*.claims")) if d.is_dir() else []:
+        st = _parse(p)
+        sig = sig or st["list"]
+        alive = now - st["seen"] <= stale
+        for b, (what, tc) in st["b"].items():
+            if what == "done":
+                done.add(b)
+            elif what == "claim" and alive:
+                held.add(b)
+    if not sig:
+        return {"opened": False, "jobs": 0, "blocks": 0, "done": 0, "held": 0, "free": 0}
+    nb = sig[2]
+    done = {b for b in done if b < nb}
+    held = {b for b in held if b < nb and b not in done}
+    return {"opened": True, "jobs": sig[1], "blocks": nb, "done": len(done), "held": len(held), "free": nb - len(done) - len(held)}
+
+
+def main(argv):
+    mode, coord, camps, queue, skipf = argv[:5]
+    cache = {}
+
+    def st(n):
+        if n not in cache:
+            cache[n] = list_status(coord, n)
+        return cache[n]
+
+    def done(s):
+        return s["opened"] and s["done"] >= s["blocks"]
+
+    def free(s):
+        return (not s["opened"]) or s["free"] > 0
+
+    recheck = 60 * float(os.environ.get("HM64_JB_RECHECK_MIN", "5") or 5)
+    now = time.time()
+    skip = set()
+    try:
+        for ln in open(skipf):
+            p = ln.split()
+            if len(p) == 3 and now - float(p[2]) < recheck:
+                skip.add((p[0], p[1]))
+    except OSError:
+        pass
+    q = [ln.strip() for ln in open(queue) if ln.strip() and not ln.strip().startswith("#")] if os.path.exists(queue) else []
+    cj = {}
+    for c in q:
+        p = Path(camps) / c / "campaign.json"
+        try:
+            j = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        if j.get("jobs") and j.get("board"):
+            cj[c] = j
+
+    def state(job, j):
+        """-> (runnable, complete, text)"""
+        b = j["board"]
+        if job == "dogwatch":
+            labs = b.get("dogwatch", [])
+            run, ndone, parts = False, 0, []
+            for L in labs:
+                p1, asm = st(f"{L}.dw1"), st(f"{L}.dwasm")
+                p3 = [st(f"{L}.dw.{k}") for k in P3]
+                if done(asm):
+                    ndone += 1
+                    continue
+                if not done(p1):
+                    run |= free(p1)
+                    parts.append("phase 1")
+                elif not all(done(x) for x in p3):
+                    run |= any(free(x) and not done(x) for x in p3)
+                    d = sum(x["done"] for x in p3 if x["opened"]); t = sum(x["blocks"] for x in p3 if x["opened"])
+                    parts.append(f"phase 3 {d}/{t} parts" + (f" ({sum(1 for x in p3 if not x['opened'])} lists not opened)" if any(not x["opened"] for x in p3) else ""))
+                else:
+                    run |= free(asm)
+                    parts.append("assembly")
+            return run, ndone == len(labs), f"dog-watch {ndone}/{len(labs)} saves" + (f" ({', '.join(parts)})" if parts else "")
+        if job == "casts":
+            lists = b.get("casts", [])
+            run, nd, p1ok = False, 0, {}
+            for n in lists:
+                s = st(n)
+                if done(s):
+                    nd += 1
+                    continue
+                L = n.split(".")[0]
+                if L not in p1ok:
+                    p1ok[L] = done(st(f"{L}.dw1"))
+                run |= p1ok[L] and free(s)
+            return run, nd == len(lists), f"casts {nd}/{len(lists)} lists"
+        if job == "nutplan":
+            bag = b.get("nutplan", [])
+            if not bag:
+                return False, True, ""
+            s = st(bag[0])
+            if done(s):
+                return False, True, "Nut plan done"
+            cd = all(done(st(n)) for n in b.get("casts", []))
+            return cd and free(s), False, "Nut plan " + ("to do" if cd else "after the casts")
+        if job == "zones":
+            lists = b.get("zones", [])
+            nd = sum(1 for n in lists if done(st(n)))
+            return any(free(st(n)) and not done(st(n)) for n in lists), nd == len(lists), f"zones {nd}/{len(lists)} lists"
+        return False, True, ""
+
+    order = [(job, c) for job in JOBS for c in q if c in cj and job in cj[c]["jobs"]]
+    if mode == "summary":
+        for c in q:
+            if c not in cj:
+                continue
+            bits = [state(job, cj[c])[2] for job in JOBS if job in cj[c]["jobs"]]
+            print(f"{c} ({cj[c].get('version', '?')}): " + "; ".join(x for x in bits if x))
+        return 0
+    if mode == "pick":
+        for job, c in order:
+            if (c, job) in skip:
+                continue
+            if state(job, cj[c])[0]:
+                print(f"{job} {c}")
+                return 0
+        return 0
+    if mode == "higher":
+        mj, mc = argv[5], argv[6]
+        for job, c in order:
+            if (job, c) == (mj, mc):
+                return 1
+            if (c, job) in skip:
+                continue
+            if state(job, cj[c])[0]:
+                print(f"{job} {c}")
+                return 0
+        return 1
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+PYB
+    } > "$POOL/.board.py.tmp" && mv "$POOL/.board.py.tmp" "$POOL/.board.py"
+  fi
+  touch "$POOL/jb/skip.txt"
+  python3 -I "$POOL/.board.py" "$1" "$LAB/results/fullday/coord" "$POOL/campaigns" "$POOL/campaigns/tools/queue.txt" "$POOL/jb/skip.txt" "${2:-}" "${3:-}"
+}
+coord_once() {   # one round of the claim sync with lab-coord (the sync script of a job-board campaign in the queue)
+  local c s=""
+  for c in $(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" 2>/dev/null); do
+    [ -f "$POOL/campaigns/$c/tools/hm64_coord_sync.sh" ] && grep -q '"board"' "$POOL/campaigns/$c/campaign.json" 2>/dev/null || continue
+    s="$POOL/campaigns/$c/tools/hm64_coord_sync.sh"; break
+  done
+  [ -n "$s" ] || return 0
+  mkdir -p "$LAB/results/fullday/coord"
+  HM64_COORD_ONCE=1 bash "$s" "$LAB/results/fullday/coord" "$(machine_name)" </dev/null >/dev/null 2>&1
+}
+unsent_pick() {  # "JOB CAMPAIGN" this machine was cut in (closed terminal, reboot, error before the end): that job runs again
+  # first, so the rows of its parts marked done get zipped and uploaded - another machine never runs a part marked done
+  # again, so without this they would be missing from the tables (2026-12-06b). Empty = none.
+  local f job c v n
+  for f in "$POOL"/jb/unsent/*; do
+    [ -f "$f" ] || continue
+    read -r job c < "$f" || true
+    if [ -z "${c:-}" ] || [ ! -f "$POOL/campaigns/$c/campaign.json" ] || ! is_jb "$c"; then rm -f "$f"; continue; fi
+    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+    n=$(grep -c "^$c@$v $job\$" "$POOL/.work_tries" || true)
+    [ "$n" -lt 3 ] || continue
+    echo "$job $c"; return 0
+  done
+  return 1
+}
+jb_skip() { echo "$1 $2 $(date +%s)" >> "$POOL/jb/skip.txt"; tail -n 200 "$POOL/jb/skip.txt" > "$POOL/jb/skip.txt.tmp" && mv "$POOL/jb/skip.txt.tmp" "$POOL/jb/skip.txt"; }
+is_jb() { grep -q '"board"' "$POOL/campaigns/$1/campaign.json" 2>/dev/null; }
+work_loop() {    # 2026-12-06a: the job board + (campaigns without a board) the old way
+  local hours every t0 idle=0 pick job c v log rc t1 n hub last_sf=0 WPS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+  hours=${HM64_POOL_WORK_HOURS:-240}; every=${HM64_JB_IDLE_MIN:-2}
+  hub=$(hub_host)
+  if [ -n "${HM64_POOL_CAF_PID:-}" ] && kill -0 "$HM64_POOL_CAF_PID" 2>/dev/null; then CAF=$HM64_POOL_CAF_PID       # handed over by self_update
+  elif [ -n "${HM64_POOL_WIN_PID:-}" ] && kill -0 "$HM64_POOL_WIN_PID" 2>/dev/null; then WIN=$HM64_POOL_WIN_PID
+  elif command -v caffeinate >/dev/null 2>&1; then caffeinate -ims -w $$ & CAF=$!
+  elif grep -qi microsoft /proc/version 2>/dev/null && [ -x "$WPS" ]; then "$WPS" -NoProfile -NonInteractive -EncodedCommand QQBkAGQALQBUAHkAcABlACAALQBOAGEAbQBlAHMAcABhAGMAZQAgAEgATQAgAC0ATgBhAG0AZQAgAEEAdwBhAGsAZQAgAC0ATQBlAG0AYgBlAHIARABlAGYAaQBuAGkAdABpAG8AbgAgACcAWwBEAGwAbABJAG0AcABvAHIAdAAoACIAawBlAHIAbgBlAGwAMwAyAC4AZABsAGwAIgApAF0AIABwAHUAYgBsAGkAYwAgAHMAdABhAHQAaQBjACAAZQB4AHQAZQByAG4AIAB1AGkAbgB0ACAAUwBlAHQAVABoAHIAZQBhAGQARQB4AGUAYwB1AHQAaQBvAG4AUwB0AGEAdABlACgAdQBpAG4AdAAgAGYAKQA7ACcAOwAgAFsAdgBvAGkAZABdAFsASABNAC4AQQB3AGEAawBlAF0AOgA6AFMAZQB0AFQAaAByAGUAYQBkAEUAeABlAGMAdQB0AGkAbwBuAFMAdABhAHQAZQAoAFsAdQBpAG4AdAAzADIAXQAyADEANAA3ADQAOAAzADYANAA5ACkAOwAgAHcAaABpAGwAZQAgACgAJAB0AHIAdQBlACkAIAB7ACAAUwB0AGEAcgB0AC0AUwBsAGUAZQBwACAALQBTAGUAYwBvAG4AZABzACAANgAwACAAfQA= </dev/null >/dev/null 2>&1 & WIN=$!; fi
+  mkdir -p "$POOL/work-done" "$POOL/jb"; rm -f "$POOL/work.stop" "$POOL/jb/current"; [ -n "${HM64_POOL_CAF_PID:-}${HM64_POOL_WIN_PID:-}" ] || : > "$POOL/.work_tries"
+  pulse_start || true
+  say "work (JOB BOARD) on $(machine_name): the queue on GitHub, every job type, no direction   LAN hub: ${hub:-this machine}   pool script $POOL_REV"
+  t0=$(date +%s)
+  while :; do
+    if [ -f "$POOL/work.stop" ]; then say "work.stop found: stopping"; break; fi
+    if [ $(( ($(date +%s) - t0) / 3600 )) -ge "$hours" ]; then say "$hours h are over: stopping"; break; fi
+    camp_clone
+    self_update
+    bg_check
+    if [ -n "$hub" ] && [ $(( $(date +%s) - last_sf )) -ge 1200 ]; then
+      ( HM64_POOL_BATCH=1; export HM64_POOL_BATCH; pull_lan "$hub" ) </dev/null > "$POOL/jb/sourcefiles.log" 2>&1 || echo "  (sourcefiles from the LAN hub $hub: could not fetch - see $POOL/jb/sourcefiles.log)"
+      last_sf=$(date +%s)
+    fi
+    if legacy_pass; then idle=0; continue; fi
+    coord_once || echo "  (lab-coord could not be reached this time: the board is what this machine saw last)"
+    pick=$(unsent_pick || true)
+    [ -n "$pick" ] || pick=$(board_py pick 2>"$POOL/jb/board.err" || true)
+    if [ -z "$pick" ]; then
+      if [ "$idle" = 0 ]; then say "nothing runnable on the board for this machine: looking again every $every min  ($(date '+%a %H:%M'); stop: touch $POOL/work.stop)"; board_py summary 2>/dev/null | sed 's/^/    /'; idle=1; fi
+      sleep "${HM64_JB_IDLE_S:-$((every * 60))}"; continue
+    fi
+    idle=0
+    job=${pick%% *}; c=${pick#* }
+    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+    n=$(grep -c "^$c@$v $job\$" "$POOL/.work_tries" || true)
+    if [ "$n" -ge 3 ]; then jb_skip "$c" "$job"; echo "  $job of $c: left out here after 3 errors (pool/work-$c.$job.failed-*.log)"; continue; fi
+    if [ "$job" = zones ] && [ -n "$hub" ]; then
+      ( HM64_POOL_BATCH=1; export HM64_POOL_BATCH; pull_lan "$hub" "$c" ) </dev/null || echo "  (could not fetch from the LAN hub $hub: going on with what is here)"
+    fi
+    if [ -f "$POOL/jb/unsent/$c.$job" ]; then say "board: $job of $c ($v) AGAIN - it did not reach its end here last time (cut or error): rows made here are zipped and uploaded, then it goes on  ($(date '+%a %H:%M'))"
+    else say "board: $job of $c ($v)  ($(date '+%a %H:%M'))"; fi
+    echo "$job $c $(date '+%m-%d %H:%M')" > "$POOL/jb/current"
+    mkdir -p "$POOL/jb/unsent"; echo "$job $c" > "$POOL/jb/unsent/$c.$job"
+    log="$POOL/work-$c.$job.log"; t1=$(date +%s)
+    HM64_FILE_JOB=$job ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" </dev/null 2>&1 | tee "$log"      # HM64_POOL_RUN_CMD: test hook
+    rc=${PIPESTATUS[0]}
+    rm -f "$POOL/jb/current"
+    case "$rc" in 0|5|6|7) rm -f "$POOL/jb/unsent/$c.$job" ;; esac      # the runner reached its end: its rows are zipped (2026-12-06b)
+    case "$rc" in
+      0) echo "  $job of $c: done here"; [ $(( $(date +%s) - t1 )) -ge 60 ] || jb_skip "$c" "$job" ;;
+      5) echo "  $job of $c: skid empty (the rest is held by other machines)"; jb_skip "$c" "$job" ;;
+      6) echo "  $job of $c: waiting on another machine (a foundation)"; jb_skip "$c" "$job" ;;
+      7) echo "  $job of $c: left for work of a higher priority" ;;
+      *) echo "  $job of $c stopped with an error (exit $rc; log $log)"; echo "$c@$v $job" >> "$POOL/.work_tries"; cp "$log" "$POOL/work-$c.$job.failed-$(date +%H%M%S).log" 2>/dev/null || true; jb_skip "$c" "$job" ;;
+    esac
+  done
+  say "WORK ENDED on this machine  $(date '+%a %H:%M')"
+}
+legacy_pass() {  # campaigns without a board (made before 2026-12-06) that are not finished here: the old way, once each
+  local c v n todo="" order rc log main
+  for c in $(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" 2>/dev/null); do
+    [ -f "$POOL/campaigns/$c/campaign.json" ] || continue
+    is_jb "$c" && continue
+    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+    [ ! -f "$POOL/work-done/$c@$v" ] || continue
+    n=$(grep -c "^$c@$v\$" "$POOL/.work_tries" || true)
+    [ "$n" -lt 3 ] || continue
+    [ ! -f "$POOL/jb/legacy-wait-$c@$v" ] || [ -n "$(find "$POOL/jb/legacy-wait-$c@$v" -mmin +5 2>/dev/null)" ] || continue
+    todo="$todo $c"
+  done
+  [ -n "$todo" ] || return 1
+  main=$(hub_host); order=bottomup; [ -n "$main" ] || order=topdown
+  if [ -z "$main" ] && [ "${HM64_POOL_DW_FIRST:-1}" = 1 ]; then dw_first_pass 1 "$order" $todo; fi
+  for c in $todo; do
+    [ ! -f "$POOL/work.stop" ] || break
+    v=$(jget "$POOL/campaigns/$c/campaign.json" version)
+    say "campaign $c ($v), made before the job board: the old way ($order)"
+    if [ -n "$main" ]; then
+      ( HM64_POOL_BATCH=1; export HM64_POOL_BATCH; pull_lan "$main" "$c" ) </dev/null || echo "  (could not fetch from $main: going on with what is here)"
+      if ! need_ready "$c"; then echo "  campaign $c: what it needs is not finished on the LAN hub yet: waiting"; touch "$POOL/jb/legacy-wait-$c@$v"; continue; fi
+    fi
+    log="$POOL/work-$c.log"
+    ${HM64_POOL_RUN_CMD:-bash "$0" run} "$c" "$order" </dev/null 2>&1 | tee "$log"
+    rc=${PIPESTATUS[0]}
+    if [ "$rc" != 0 ]; then echo "  campaign $c stopped with an error (exit $rc; log $log)"; echo "$c@$v" >> "$POOL/.work_tries"; cp "$log" "$POOL/work-$c.failed-$(date +%H%M%S).log" 2>/dev/null || true
+    elif grep -q "SKIPPED on this helper" "$log"; then echo "  campaign $c: part of it is waiting for the LAN hub"; touch "$POOL/jb/legacy-wait-$c@$v"
+    else date '+%Y-%m-%d %H:%M' > "$POOL/work-done/$c@$v"; echo "  campaign $c: finished on this machine"; fi
+  done
+  return 0
+}
+old_work_loop() {
   local order=${1:-} explicit camps main hours every t0 pass waiting c log rc n v todo idle=0 WPS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
   case "$order" in topdown|bottomup|middleout) ;; *) die "usage: bash hm64_pool.sh work topdown|bottomup|middleout [campaign ...]" ;; esac
   shift
@@ -484,12 +884,15 @@ pulse_text() {   # this machine's section
   # 2026-12-01a: ps, not pgrep (macOS pgrep leaves out the caller's ancestors: on the main Mac the pulse is a child of the work loop)
   f=$(ps ax -o command= 2>/dev/null | grep '[h]m64_pool_work.sh work' | head -n 1)
   if [ -n "$f" ]; then echo "work loop:       running (${f#*hm64_pool_work.sh }; pool script $(grep -m1 '^POOL_REV=' "$POOL/.hm64_pool_work.sh" 2>/dev/null | cut -d'"' -f2))"; else echo "work loop:       NOT running (this machine takes nothing new from the queue)"; fi
-  if [ -f "$POOL/main.txt" ]; then echo "role:            helper (fetches from $(head -n 1 "$POOL/main.txt"))"; else echo "role:            main Mac (or a machine with no main set)"; fi
+  if [ -f "$POOL/main.txt" ]; then echo "role:            job board; LAN hub: $(head -n 1 "$POOL/main.txt")"; else echo "role:            job board; this machine is the LAN hub"; fi
+  if [ -f "$POOL/jb/current" ]; then echo "working on:      $(cat "$POOL/jb/current")"; fi
+  if [ -f "$POOL/.board.py" ]; then echo "board, as this machine sees it:"; board_py summary 2>/dev/null | sed 's/^/    /'; echo "next for this machine: $(board_py pick 2>/dev/null || true)"; fi
   q=""; [ ! -f "$POOL/campaigns/tools/queue.txt" ] || q=$(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" | tr '\n' ' ')
   echo "queue, as this machine sees it:"
   if [ -z "$q" ]; then echo "    (empty)"; fi
   for c in $q; do
     if [ ! -f "$POOL/campaigns/$c/campaign.json" ]; then echo "    $c    NOT ON GITHUB"; continue; fi
+    if is_jb "$c"; then echo "    $c ($(jget "$POOL/campaigns/$c/campaign.json" version))    on the job board"; continue; fi
     v=$(jget "$POOL/campaigns/$c/campaign.json" version); st="to do"
     n=0; [ ! -f "$POOL/.work_tries" ] || n=$(grep -c "^$c@$v\$" "$POOL/.work_tries" || true)
     if [ -f "$POOL/work-done/$c@$v" ]; then st="finished here $(cat "$POOL/work-done/$c@$v")"
@@ -498,7 +901,7 @@ pulse_text() {   # this machine's section
     else [ -n "$next" ] || next=$c; fi
     echo "    $c ($v)    $st"
   done
-  echo "next from the queue for this machine: ${next:-nothing}"
+  echo "next campaign made before the job board: ${next:-nothing}"
   for f in "$POOL"/autoplan/*.status; do [ -f "$f" ] || continue; echo "pier-zone plan $(basename "$f" .status): $(cat "$f")"; done
   for f in "$POOL"/bg/*/status; do
     [ -f "$f" ] || continue; st=$(head -n 1 "$f")
@@ -508,7 +911,7 @@ pulse_text() {   # this machine's section
   f=$(ls -t "$L"/run-*.log "$POOL"/work-*.log "$HM64_DIR"/pool-work*.log "$HM64_DIR"/pool-run.log 2>/dev/null | head -n 1)
   if [ -n "$f" ]; then
     echo "newest log: ${f#$HM64_DIR/}   (last written $(if [ "$(uname -s)" = Darwin ]; then stat -f '%Sm' -t '%H:%M' "$f" 2>/dev/null; else date -r "$f" '+%H:%M' 2>/dev/null; fi))"
-    tail -n 400 "$f" | tr -d '\r' | grep -E '==>|eta |jobs left|campaign so far|waiting|SKIPPED|STOP|NOTE|DONE|done;|finished|\[plan ' | tail -n 7 | cut -c1-170 | sed 's/^/    | /'
+    tail -n 400 "$f" | tr -d '\r' | grep -E '==>|eta |jobs left|campaign so far|waiting|skid empty|SKIPPED|STOP|NOTE|DONE|done;|finished|\[plan |\[dw\]|\[assemble\]' | tail -n 7 | cut -c1-170 | sed 's/^/    | /'
   else echo "newest log: none"; fi
   echo
 }
@@ -670,12 +1073,17 @@ case "$CMD" in
   pulse) pulse_once && cat "$POOL/pulse/pulsecheck.txt" ;;
   pulse-loop) pulse_loop ;;
   pulse-start) pulse_start ;;
-  queue-add) [ "$X86" = no ] || die "queue-add is for the main Mac"; queue_edit add "$@" ;;
-  queue-remove) [ "$X86" = no ] || die "queue-remove is for the main Mac"; queue_edit remove "$@" ;;
+  queue-add) queue_edit add "$@" ;;
+  queue-remove) queue_edit remove "$@" ;;
+  hub-has) hub_has_cmd "${1:?usage: hub-has PATH}" ;;
+  hub-pull) hub_pull_cmd "${1:?usage: hub-pull PATH WHENFILE [DEST]}" "${2:?usage: hub-pull PATH WHENFILE [DEST]}" "${3:-}" ;;
+  hub-push) [ $# -gt 0 ] || die "usage: hub-push PATH..."; hub_push_cmd "$@" ;;
+  board-higher) board_py higher "${1:?usage: board-higher JOB CAMPAIGN}" "${2:?usage: board-higher JOB CAMPAIGN}" ;;
+  board) camp_clone; coord_once || true; board_py summary; echo "next for this machine: $(board_py pick || true)" ;;
   queue) camp_clone; if [ -f "$POOL/campaigns/tools/queue.txt" ]; then echo "  queue: $(tr '\n' ' ' < "$POOL/campaigns/tools/queue.txt")"; else echo "  queue: (none yet)"; fi; ls "$POOL/work-done" 2>/dev/null | sed 's/^/  finished on this machine: /' ;;
   newfile) [ "$X86" = no ] || die "newfile is for the main Mac"; k="$(dirname "$0")/kit"; [ -f "$k/newfile.py" ] || die "no kit next to this script ($k)"; camp_clone; python3 -I "$k/newfile.py" --pool "$0" --hm64 "$HM64_DIR" "$@" </dev/null ;;
   set-main) [ -n "${1:-}" ] || die "usage: bash hm64_pool.sh set-main user@main-mac"; mkdir -p "$POOL"; printf '%s\n' "$1" > "$POOL/main.txt"; echo "  main Mac for this machine: $1" ;;
-  work) if [ -z "${HM64_POOL_WORKCOPY:-}" ]; then mkdir -p "$POOL"; cp "$0" "$POOL/.hm64_pool_work.sh"; HM64_POOL_WORKCOPY=1; export HM64_POOL_WORKCOPY; exec bash "$POOL/.hm64_pool_work.sh" work "$@"; fi; work_loop "$@" ;;
+  work) if [ -z "${HM64_POOL_WORKCOPY:-}" ]; then mkdir -p "$POOL"; cp "$0" "$POOL/.hm64_pool_work.sh"; HM64_POOL_WORKCOPY=1; export HM64_POOL_WORKCOPY; exec bash "$POOL/.hm64_pool_work.sh" work; fi; work_loop ;;
   pull) pull_lan "$@" ;;
   image-push) [ "$X86" = no ] || die "image-push is for the main Mac (the ARM container); this machine builds its own x86 container"; image_push ;;
   base-push) base_push ;;

@@ -161,7 +161,7 @@ def stage_part(args, part):
     ncast = len(jobs) if part == "C" else sum(len(j["casts"]) for j in jobs)
     print(f"{GJ.GAP_CODE if part == 'C' else SJ.SP_CODE}  part {part}: {ncast} casts in {len(jobs)} jobs", flush=True)
     bad = SC.run_stage(f"G{part}", fn, jobs, out / FILES[part], args.workers, rom, sram, lambda j: j["tag"])
-    return 4 if bad else 0
+    return 5 if bad == 5 else (4 if bad else 0)     # 5 = skid empty (2026-12-06 job board: the rest is held by others)
 
 
 def main():

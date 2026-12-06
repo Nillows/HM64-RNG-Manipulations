@@ -116,13 +116,17 @@ json.dump(fj, open(os.path.join(out, "file.json"), "w"), indent=1)
 # 2026-12-01: a helper needs only the phase-1 files (results/dogwatch-p1/<label>, made by the main Mac right after phase 1)
 # and the beach savestates; both as soon as phase 1 is done
 needs = [x for l in labels.values() for x in (f"results/dogwatch-p1/{l}", f"states/dogwatch/{l}/b")]
+sys.path.insert(0, KIT)
+import jbspec                                       # 2026-12-06: the job board's bags and lists of this file
+slots = ["sunny", "rainy"] if set(saves) == {"sunny", "rainy"} else list(saves)
 cj = {"name": camp, "version": time.strftime("%Y-%m-%d") + "a",
-      "title": f"Game file {name} ({' + '.join(saves)}): dog-watch on the main Mac, casts to 120 s shared; then zones-{name} is made by itself",
+      "title": f"Game file {name} ({' + '.join(saves)}): job board - dog-watch, casts to 120 s (sunny 80 s) and the Nut-check plan, shared by every machine; then zones-{name} is made by itself",
       "image": json.load(open(os.path.join(KIT, "image.json"))), "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
       "base_sha256": "", "saves": [], "needs": needs,
       "needs_when": {x: f"results/dogwatch-p1/{l}/.done_phase1" for l in labels.values() for x in (f"results/dogwatch-p1/{l}", f"states/dogwatch/{l}/b")},
       "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord", "runner": "run_hm64_file.sh",
       "presets": {"preset": "dogwatch", "windows": WINDOWS, "kit": "fullday-2", "blocks_per_list": 50, "windows_sunny": WINDOWS_SUNNY}}
+cj.update(jbspec.board(name, tag, labels, slots, WINDOWS, WINDOWS_SUNNY))
 json.dump(cj, open(os.path.join(out, "campaign.json"), "w"), indent=1)
 m = []
 for slot, l in labels.items():
@@ -130,6 +134,7 @@ for slot, l in labels.items():
     m.append(f"{f}|hm64-dogwatch-{l}.zip|0|each")
     for w in WINDOWS.split(): m.append(f"{f}|hm64-fullday-{tag}-{slot}-{w.split(':')[0]}@*.zip|0|each")
     m.append(f"{f}|hm64-gaps-{l}@*.zip|0|each")
+m += jbspec.labdata_lines(name, labels, slots)
 m.append(f"{name}-{next(iter(saves))}|run-{tag}120-*.log|0|each")
 open(os.path.join(out, "labdata_map.txt"), "w").write("\n".join(m) + "\n")
 sf = os.path.join(HM, "sourcefiles", name); os.makedirs(sf, exist_ok=True)
@@ -144,4 +149,4 @@ for cmd in (["campaign-push", out], ["queue-add", camp]):
     r = subprocess.run(["bash", a.pool] + cmd, stdin=subprocess.DEVNULL)
     if r.returncode != 0: die(f"hm64_pool.sh {cmd[0]} failed (see above). The campaign folder is {out}.")
 print(f"\nNEW GAME FILE {name}: campaign {camp} is on GitHub and in the queue. Machines running 'hm64_pool.sh work' pick it up"
-      f" within 20 minutes; the main Mac (work topdown) makes its dog-watch.")
+      f" within minutes (job board: whichever machine is free makes its dog-watch, the others cast from it).")

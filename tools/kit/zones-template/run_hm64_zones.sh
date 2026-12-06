@@ -6,7 +6,11 @@
 #
 # SHARED: the machines fill ONE table per save (list gaps-<label>.A on branch lab-coord):
 #
-#   bash run_hm64_zones.sh topdown|bottomup|middleout [workers]
+#   bash run_hm64_zones.sh [workers]          (2026-12-06 job board: no direction; an old direction word is ignored)
+#
+# 2026-12-06 JOB BOARD: the pool script runs this as the job "zones" (HM64_FILE_JOB=zones): the list of each save is
+# shared with no direction (next free parts) and when every part left is held by another machine the run does not
+# wait for them: it ends with exit 5 (skid empty) and the machine goes on to other work; 0 = every part is done.
 #
 # Each machine uploads its own part: runs/hm64-gaps-<label>@<machine>.zip (and, every 30 min while running, its result
 # files to branch lab-parts-<machine>). Ctrl-C any time; the same command continues where it stopped.
@@ -17,8 +21,10 @@ say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ORDER=${1:-}
+ORDER=${1:-}                         # 2026-12-06: ignored (no direction); a number here = the worker count
 WORKERS=${2:-}
+case "$ORDER" in ''|*[!0-9]*) ;; *) WORKERS=$ORDER ;; esac
+NOWAIT=0; [ "${HM64_FILE_JOB:-}" != zones ] || NOWAIT=1
 PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin:/usr/local/bin:/opt/homebrew/bin"
 export PATH
 ROM_SHA=15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6
@@ -33,8 +39,7 @@ HM64_DIR="$HOME/Documents/hm64"
 RUN_ROOT=${HM64_RUN_ROOT:-$HM64_DIR/runs}
 WORK="$RUN_ROOT/dogspots"
 LAB="$WORK/hm64-lab"
-case "$ORDER" in topdown|up) ORDER=up ;; bottomup|down) ORDER=down ;; middleout|middle) ORDER=middle ;; esac
-case "$ORDER" in up|down|middle) ;; *) die "say which way this machine works through the table: bash run_hm64_zones.sh topdown|bottomup|middleout [workers]" ;; esac
+ORDER=any
 MACHINE=${HM64_MACHINE:-$(scutil --get LocalHostName 2>/dev/null || hostname -s 2>/dev/null || echo mac)}
 MACHINE=$(printf '%s' "$MACHINE" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
 [ -n "$MACHINE" ] || die "no machine name (set HM64_MACHINE)"
@@ -82,7 +87,7 @@ while :; do
     if [ -d "$RUN_ROOT/$d/.running" ]; then busy="another lab ($RUN_ROOT/$d/.running)"; fi
   done
   if [ -z "$busy" ]; then
-    if mkdir "$LOCK" 2>/dev/null; then break; fi
+    if mkdir "$LOCK" 2>/dev/null; then echo "$$" > "$LOCK/pid"; break; fi      # pid: see the pool script's lock_stale (2026-12-06b)
     busy="the lab run now going ($LOCK)"
   fi
   [ "${HM64_SPOTS_WAIT:-1}" = 1 ] || die "$busy - start this one after it finishes (if none is running, delete that folder)"
@@ -90,12 +95,12 @@ while :; do
   WAITED=$((WAITED + 1)); sleep 60
 done
 SYNC=""
-trap 'rmdir "$LOCK" 2>/dev/null || true; [ -z "$SYNC" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true; [ -z "$WINAWAKE" ] || kill "$WINAWAKE" 2>/dev/null || true' EXIT
+trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "$SYNC" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true; [ -z "$WINAWAKE" ] || kill "$WINAWAKE" 2>/dev/null || true' EXIT
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="$WORK/run-marzones-$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
 T_ALL=$(date +%s)
-say "pier zones of game file @NAME@ (the gate, then the casts that can differ), SHARED: this machine = $MACHINE, direction $ORDER; saves [$NAMES], work folder $LAB (container $IMAGE)  $(date '+%a %H:%M')"
+say "pier zones of game file @NAME@ (the gate, then the casts that can differ), SHARED (job board, next free parts): this machine = $MACHINE; saves [$NAMES], work folder $LAB (container $IMAGE)  $(date '+%a %H:%M')"
 if [ -n "$CAF" ]; then echo "  keeping the Mac awake: caffeinate -dims (pid $CAF) until this script ends"; elif [ -n "$WINAWAKE" ] && kill -0 "$WINAWAKE" 2>/dev/null; then echo "  keeping Windows awake: a PowerShell process (pid $WINAWAKE) holds a stay-awake request until this script ends"; else echo "  (no caffeinate on this machine: nothing keeps it awake - set the machine not to sleep)"; fi
 FREE_GB=$(df -Pk "$WORK" | awk 'NR==2 {print int($4 / 1048576)}')
 echo "  free disk: ${FREE_GB} GB"
@@ -138,7 +143,7 @@ lab_run() {
   shift
   docker run --rm --platform "$PLATFORM" --shm-size 4g ${AS_USER[@]+"${AS_USER[@]}"} -v "$LAB:/work" -v "$LAB/data:/work/data:ro" -w /work \
     -e HM64_SRAM="/work/data/saves_dogspots/$CUR.SaveRAM" -e M64H_CPU=dynarec -e M64H_RECYCLE="${M64H_RECYCLE:-6}" \
-    -e HM64_COORD_DIR=/work/results/gaps/coord -e HM64_COORD_MACHINE="$MACHINE" -e HM64_COORD_ORDER="$ORDER" \
+    -e HM64_COORD_DIR=/work/results/gaps/coord -e HM64_COORD_MACHINE="$MACHINE" -e HM64_COORD_ORDER=any -e HM64_COORD_NOWAIT="$NOWAIT" \
     -e HM64_COORD_CAMPAIGN="gaps-$CUR" -e HM64_COORD_BLOCKS="${HM64_COORD_BLOCKS:-50}" -e HM64_COORD_LISTS="${HM64_COORD_LISTS:-1}" \
     ${envs[@]+"${envs[@]}"} "$IMAGE" "$@" </dev/null
 }
@@ -218,6 +223,7 @@ for n in $NAMES; do
   if [ "$rc" = 3 ]; then GATE_BAD="$GATE_BAD $n"; echo "  GATE FAILED for $CUR: its casts are skipped on this machine. Tell Claude (results/gaps/$CUR/GA_gate.json)."
   elif [ "$rc" != 0 ]; then die "$CUR: the gate stopped (exit $rc) - see $LOG"; fi
 done
+SKID=0
 say "4/5 the casts that can differ (part $PARTLIST), sunny first"
 for part in $PARTLIST; do
   for n in $NAMES; do
@@ -233,7 +239,9 @@ for part in $PARTLIST; do
     if [ "$part" = C ]; then
       camp "$CUR" "$part" || { echo "  WARNING: part C (the traces) of $CUR stopped with job errors - the run goes on with the next part; tell Claude ($LOG)"; continue; }
     else
-      camp "$CUR" "$part" || die "$CUR: part $part stopped with job errors - see $LOG (the same command runs the failed jobs again)"
+      rc=0; camp "$CUR" "$part" || rc=$?
+      if [ "$rc" = 5 ]; then SKID=1; echo "  part $part, $CUR: skid empty (the rest is held by other machines)"; continue; fi
+      [ "$rc" = 0 ] || die "$CUR: part $part stopped with job errors - see $LOG (the same command runs the failed jobs again)"
     fi
     touch "$LAB/results/gaps/$CUR/.done_$part"
     echo "  part $part, $CUR: $(( ($(date +%s) - T0) / 60 )) min"
@@ -259,7 +267,7 @@ echo "--------------------------------------------------------------------------
 ls -l "$SEND" | awk 'NR > 1 {printf "    %-60s %6.1f MB\n", $9, $5 / 1048576}'
 echo "  folder: $SEND   (no ROM / saves / savestates inside)"
 
-rmdir "$LOCK" 2>/dev/null || true
+rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
 if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ] && [ "${HM64_FILE_BG:-1}" = 1 ] && [ -f "$HERE/tools/hm64_after.sh" ]; then
@@ -268,6 +276,7 @@ if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ] && [ "${HM64_FILE_BG:-1}" = 1 ] && [ -f
   ( cd "$HERE" && tar cf - . ) | ( cd "$BG/camp" && tar xf - ) || die "could not copy $HERE to $BG/camp"
   nohup bash "$BG/camp/tools/hm64_after.sh" "$BG" "$LAB" "$HM64_DIR" zones "$NAMES" > "$BG/after.log" 2>&1 < /dev/null &
   echo "  upload to lab-data going on in the background (pid $!, log $BG/after.log; the pulse shows it)"
+  [ "$SKID" = 0 ] || exit 5
   exit 0
 fi
 if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ]; then
@@ -283,3 +292,5 @@ if [ "${HM64_SPOTS_NO_UPLOAD:-0}" != 1 ]; then
     bash "$T/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above); they are in $SEND. Try: bash $T/hm64_labdata.sh </dev/null"
   fi
 fi
+[ "$SKID" = 0 ] || exit 5
+exit 0
