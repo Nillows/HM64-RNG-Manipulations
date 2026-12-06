@@ -87,7 +87,7 @@ def run_stage(name, fn, jobs, out_path, workers, rom, sram, key):
     return bad
 
 
-ROLL_CODE = "rolling-1 (2026-11-29: claims ahead, one worker pool per list)"
+ROLL_CODE = "rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)"
 
 
 def _parts_knob(n):
@@ -159,6 +159,10 @@ def _shared_classic(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks
         if what == "end":
             print(f"[{name}] every block is done ({ran} jobs run here this time)", flush=True)
             return 4 if bad else 0
+        if what == "wait" and C.nowait:
+            print(f"[{name}] {b} blocks left, all held by other machines: skid empty - on to other work ({ran} jobs "
+                  f"run here this time)", flush=True)
+            return 4 if bad else 5
         if what == "wait":
             print(f"[{name}] {b} blocks left, all held by other machines: waiting (taken over if a machine goes silent "
                   f"for {C.stale / 60:.0f} min)", flush=True)
@@ -166,7 +170,7 @@ def _shared_classic(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks
             time.sleep(float(os.environ.get("HM64_COORD_POLL_S", "60") or 60))
             continue
         todo = [jobs[i] for i in blocks[b] if key(jobs[i]) not in have]
-        print(f"[{name}] block {b + 1}/{len(blocks)} ({ {'up': 'top down', 'down': 'bottom up', 'middle': 'middle out'}[C.order] }): {len(todo)} jobs", flush=True)
+        print(f"[{name}] block {b + 1}/{len(blocks)} ({ {'up': 'top down', 'down': 'bottom up', 'middle': 'middle out', 'any': 'next free'}[C.order] }): {len(todo)} jobs", flush=True)
         berr = 0
         with Path(out_path).open("a") as f:
             for res in run_jobs(fn, todo, rom=rom, sram=sram, workers=workers):
@@ -324,7 +328,7 @@ def _shared_rolling(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks
     - two machines that claimed the same part: the earlier claim keeps it (same second: the smaller name), so the part
       is not cast twice when only one of them has seen the other's claim (with the classic rule both kept it then).
     A part is marked done when all its rows are written, in any order. Rows are written as they come back (as before)."""
-    order_word = {'up': 'top down', 'down': 'bottom up', 'middle': 'middle out'}[C.order]
+    order_word = {'up': 'top down', 'down': 'bottom up', 'middle': 'middle out', 'any': 'next free'}[C.order]
     poll = float(os.environ.get("HM64_COORD_POLL_S", "60") or 60)
     W = max(1, int(workers or 1))
     fixed_ahead = int(os.environ.get("HM64_FD_AHEAD_JOBS", "0") or 0)
@@ -366,14 +370,7 @@ def _shared_rolling(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks
         done, held = C._state()
         taken = local_done | set(skip) | set(pend) | set(claimed)
         left = [b for b in range(len(blocks)) if b not in done and b not in taken]
-        free = [b for b in left if b not in held]
-        if C.order == "middle":
-            mid = (len(blocks) - 1) / 2
-            free.sort(key=lambda x: (abs(x - mid), x))
-        elif C.order == "down":
-            free.sort(reverse=True)
-        else:
-            free.sort()
+        free = C.order_free([b for b in left if b not in held])
         out, n = [], 0
         for b in free:
             if out and (n >= want_jobs or len(out) >= ahead_parts):
@@ -490,6 +487,10 @@ def _shared_rolling(name, fn, jobs, out_path, workers, rom, sram, key, C, blocks
                     print(f"[{name}] STOP (internal): parts {sorted(b + 1 for b in pend)} wait for rows no worker is running; "
                           "the same command runs them again", flush=True)
                     return 4
+                if not pend and not feed.busy() and C.nowait:
+                    print(f"[{name}] {len(left)} blocks left, all held by other machines: skid empty - on to other work "
+                          f"({ran} jobs run here this time)", flush=True)
+                    return 4 if bad else 5
                 if not pend and not feed.busy():
                     if time.time() - last_wait >= poll:
                         print(f"[{name}] {len(left)} blocks left, all held by other machines: waiting (taken over if a machine "
@@ -668,7 +669,7 @@ def stage_casts(args):
     print(f"{SJ.SP_CODE}  casts: {ncast} casts in {len(jobs)} jobs on {len(keys)} lines, spots rep (control, every "
           f"{args.control_every}th cast) + z {zs}", flush=True)
     bad = run_stage("SP2 casts", SJ.sp_cast_job, jobs, out / "SP2_casts.jsonl", args.workers, rom, sram, lambda j: j["tag"])
-    return 4 if bad else 0
+    return 5 if bad == 5 else (4 if bad else 0)
 
 
 def zone_member(zz_line, rep, want):
@@ -716,7 +717,7 @@ def stage_zones(args):
                     i = j
     print(f"{SJ.SP_CODE}  zone casts: {ncast} casts in {len(jobs)} jobs on {len(keys)} lines, zones {plan['zones']}", flush=True)
     bad = run_stage("SP3 zone casts", SJ.sp_cast_job, jobs, out / "SP3_zones.jsonl", args.workers, rom, sram, lambda j: j["tag"])
-    return 4 if bad else 0
+    return 5 if bad == 5 else (4 if bad else 0)
 
 
 def zone_report(plan, keys, out, L):
