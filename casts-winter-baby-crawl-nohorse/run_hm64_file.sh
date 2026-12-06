@@ -2,11 +2,11 @@
 # HM64 Power Nut lab - GAME FILE winter-baby-crawl-nohorse: dog lines and every cast to 120 s (generic cast runner, kit 2026-11-27).
 # Made by hm64_pool.sh newfile from the saves named in file.json (sunny and / or rainy), found by sha256 in
 # ~/Documents/hm64/sourcefiles (any subfolder) or ~/Downloads.
-#   A. dog-watch phases 1 + 3 (the main Mac only)      B. casts: winter-baby-crawl-nohorse-<save>-d90 / -d140c90 / -d170c120, shared
+#   (Before 2026-12-06:) A. dog-watch phases 1 + 3 (the main Mac only)      B. casts: winter-baby-crawl-nohorse-<save>-d90 / -d140c90 / -d170c120, shared
 #   C. (main Mac, after its casts) next/plan/auto_plan.py: merges every machine's casts from lab-data, builds the
 #      pier-zone plan and puts the campaign zones-winter-baby-crawl-nohorse on GitHub and in the queue.
 # Labels winter-baby-crawl-nohorse-lineup2-<save>-<sha8>. This is run_hm64_married_horse.sh (2026-11-27b) with the saves as parameters.
-#   bash run_hm64_file.sh topdown|bottomup|middleout [workers]     (topdown = the main Mac)
+#   bash run_hm64_file.sh [any] [workers]     (2026-12-06: the first word is ignored - no direction, no main Mac)
 # Env: HM64_RUN_ROOT, HM64_MARRIED_ONLY=sunny|rainy|snowy (or several), HM64_MARRIED_WAIT=0, HM64_MARRIED_SKIP_SMOKE=1, HM64_NO_AUTOPLAN=1.
 # 2026-11-28 dog-watch first: HM64_FILE_DOGWATCH_ONLY=1 (the main Mac's work loop, pool script 2026-11-28a) = steps 1-3,
 #   then each save's dog-watch phases 1 + 3 only (done phases are skipped), no casts, no zips, no upload, no plan: the
@@ -21,19 +21,39 @@
 #   this folder in ~/Documents/hm64/pool/bg/), so the machine's next campaign starts at once. HM64_FILE_BG=0 = as before.
 # 2026-12-04 (winter): a third save slot, snowy (weather 3: winter only), cast like rainy (every window to 120 s, the
 #   Nut check after). ONLY is "both" (= sunny rainy) or the slots, space-separated (e.g. "sunny snowy").
+# 2026-12-06 JOB BOARD (kit 2026-12-06a; Thomas: "remove the special-ness of my m4 ... each job type is split and
+#   shared"; "they just grab whatever bag of concrete, or wood is available on the skid"): no main Mac, no direction.
+#   The pool script runs this with HM64_FILE_JOB = dogwatch | casts | nutplan (all = the three in a row, by hand):
+#     dogwatch  per save: phase 1 = ONE bag (<label>.dw1; whoever claims it makes it and puts the phase-1 files and
+#               beach savestates on the LAN hub), phase 3 = four shared lists (<label>.dw.Z7p0 ... tools/dw_shared.py,
+#               the same lists a one-machine run makes), the assembly = one bag (<label>.dwasm: every machine's phase-3
+#               rows from lab-data into one dog-watch folder, uploaded and put on the LAN hub)
+#     casts     per save and window: the cast lists as before (<label>.<tag>.FD_casts_bNN), from the phase-1 files
+#     nutplan   one bag (casts-<name>.nutplan) once every cast list is done: next/plan/auto_plan.py
+#   Every shared list: claims on lab-coord, next free parts (no direction), the rolling worker (one emulator pool per
+#   list, the next parts claimed while these run); when every part left is held by another machine this run does not
+#   wait: it goes on, and ends with exit 5 (skid empty). 6 = a foundation is not ready here (another machine makes it),
+#   7 = left for work of a higher priority (between lists), 0 = this job of this file is done (or running here).
+#   The LAN hub (the machine the others reach over ssh, pool/main.txt) holds savestates; never GitHub.
+#   The pre-flight checks run once per save and campaign version on each machine (results/.preflight/).
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ORDER=${1:-}
+ORDER=${1:-}                         # 2026-12-06: ignored (no direction); a number here = the worker count
 WORKERS=${2:-}
+case "$ORDER" in ''|*[!0-9]*) ;; *) WORKERS=$ORDER ;; esac
+ORDER=any
 PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin:/usr/local/bin:/opt/homebrew/bin"
 export PATH
-case "$ORDER" in topdown|up) ORDER=up ;; bottomup|down) ORDER=down ;; middleout|middle) ORDER=middle ;; esac
-DWONLY=${HM64_FILE_DOGWATCH_ONLY:-0}
-case "$DWONLY" in 0|1|p1) ;; *) printf '\nSTOP: HM64_FILE_DOGWATCH_ONLY must be 0, 1 or p1 (got %s)\n' "$DWONLY" >&2; exit 1 ;; esac
-case "$ORDER" in up|down|middle) ;; *) printf '\nSTOP: say which way this Mac works through the table: bash run_hm64_file.sh topdown|bottomup|middleout [workers]\n  up = the main Mac (does the dog-watch phases and works the cast blocks from the top), down / middle = a helper Mac\n' >&2; exit 1 ;; esac
+JOB=${HM64_FILE_JOB:-all}
+case "$JOB" in all|dogwatch|casts|nutplan) ;; *) printf '\nSTOP: HM64_FILE_JOB must be dogwatch, casts, nutplan or all (got %s)\n' "$JOB" >&2; exit 1 ;; esac
+POOL_SH=${HM64_POOL_SCRIPT:-}
+HUB=${HM64_HUB:-}
+[ -z "$HUB" ] || [ -n "$POOL_SH" ] || { printf '\nSTOP: HM64_HUB is set but HM64_POOL_SCRIPT is not (start this through hm64_pool.sh)\n' >&2; exit 1; }
+CNAME=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"])' "$HERE/campaign.json" 2>/dev/null || echo "casts-winter-baby-crawl-nohorse")
+CVER=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$HERE/campaign.json" 2>/dev/null || echo "?")
 MACHINE=${HM64_MACHINE:-$(scutil --get LocalHostName 2>/dev/null || hostname -s 2>/dev/null || echo mac)}
 MACHINE=$(printf '%s' "$MACHINE" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//')
 rev_words() { local o="" w; for w in "$@"; do o="$w $o"; done; printf '%s' "$o"; }
@@ -46,7 +66,7 @@ SNOWY_SHA=7d8044bbbb3d9ebfabba5b9cba8a931f2999f1832f74b848d37120bf337c3937
 EXP_SUNNY="weather=sunny,horse=no,married=yes,wife=karen,baby=yes,dog=beach,tile=18:23,rod=yes,season=winter,day=16"
 EXP_RAINY=""
 EXP_SNOWY="weather=snow,horse=no,married=yes,wife=karen,baby=yes,dog=beach,tile=18:23,rod=yes,season=winter,day=16"
-ONLY=${HM64_MARRIED_ONLY:-sunny}
+ONLY=${HM64_MARRIED_ONLY:-snowy}
 PRESET=${HM64_DOGSPOTS_PRESET:-dogwatch}
 KIT="$HERE/hm64-fullday2-kit.tar.gz"
 HM64_DIR="$HOME/Documents/hm64"
@@ -55,7 +75,7 @@ WORK="$RUN_ROOT/dogspots"
 LAB="$WORK/hm64-lab"
 SRC="$HM64_DIR/sourcefiles/married"
 # window  hold-to (s after READY)  last cast (s)  blocks of 40 s of cast frames  (the tag is married-<save>-<window>)
-WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5"}
+WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 # 2026-11-29 wave 1 (Thomas): a SUNNY save casts to 80 s only (d90 + d140c90 blocks 2-3). Casts after 80 s on a sunny
 # morning gave 2-6 Nut casts per file in the four sunny files collected (0.06-0.19%) for 36-40% of a sunny cast run.
 # Rainy saves keep every window (a third of the rainy Nuts come from casts after 80 s). Snowy saves (2026-12-04) too.
@@ -82,7 +102,6 @@ PLATFORM=${HM64_LAB_PLATFORM:-linux/arm64}
 AS_USER=()
 if [ "$(uname -s)" = Linux ]; then
   AS_USER=(--user "$(id -u):$(id -g)" -e HOME=/tmp)      # a native Linux engine: the files must stay the user's
-  [ "$ORDER" != up ] || { printf '\nSTOP: on a Linux PC this run is a helper only (bottomup or middleout): the dog-watch is made on the main Mac.\n' >&2; exit 2; }
 fi
 POWER_NOTE=""
 if command -v pmset >/dev/null 2>&1; then
@@ -105,8 +124,7 @@ if ! docker info >/dev/null 2>&1; then
     sleep 5
   done
 fi
-for f in "$HERE/lab/tools/coord.py" "$HERE/lab/tools/pool_bench.py" "$HERE/tools/hm64_coord_sync.sh" "$HERE/tools/hm64_parts_sync.sh"; do [ -f "$f" ] || die "$(basename "$f") is not in this package ($HERE)"; done
-if [ "$DWONLY" != 0 ] && [ "$ORDER" != up ]; then echo "  HM64_FILE_DOGWATCH_ONLY=$DWONLY is for the main Mac (topdown): nothing to do on a helper"; exit 0; fi
+for f in "$HERE/lab/tools/coord.py" "$HERE/lab/tools/jb_bag.py" "$HERE/lab/tools/dw_shared.py" "$HERE/lab/tools/pool_bench.py" "$HERE/tools/hm64_coord_sync.sh" "$HERE/tools/hm64_parts_sync.sh"; do [ -f "$f" ] || die "$(basename "$f") is not in this package ($HERE)"; done
 [ -d "$LAB" ] || die "no lab folder $LAB - this run uses the work folder of the lineup2 runs (dog-watch / cast runs)"
 [ -f "$LAB/tools/zigzag_campaign.py" ] && [ -f "$LAB/experiments/zigzag_jobs.py" ] || die "$LAB has no dog-watch lab code"
 grep -q '^ZZ_CODE = "zigzag-4f' "$LAB/tools/zigzag_campaign.py" || die "the lab code in $LAB is not zigzag-4f (the code of the lineup2 dog-watch run): $(grep -m1 '^ZZ_CODE' "$LAB/tools/zigzag_campaign.py" | cut -c1-60)"
@@ -124,23 +142,21 @@ while :; do
   elif [ -d "$RUN_ROOT/uilearn/.running" ]; then busy="a learning test ($RUN_ROOT/uilearn/.running)"
   elif [ -d "$RUN_ROOT/uiwhole/.running" ]; then busy="a whole-tool test ($RUN_ROOT/uiwhole/.running)"
   elif [ -d "$RUN_ROOT/uidog/.running" ]; then busy="a dog-line UI test ($RUN_ROOT/uidog/.running)"
-  elif mkdir "$LOCK" 2>/dev/null; then break
+  elif mkdir "$LOCK" 2>/dev/null; then echo "$$" > "$LOCK/pid"; break      # pid: the pool script can tell a lock left by a cut run (2026-12-06b)
   else busy="the lab run now going ($LOCK)"
   fi
   [ "${HM64_MARRIED_WAIT:-1}" = 1 ] || die "$busy - start this one after it finishes (if none is running, delete that folder)"
   [ $((WAITED % 15)) -ne 0 ] || echo "  $(date +%H:%M) waiting for $busy to finish; this run starts by itself right after it (Ctrl-C cancels; if nothing is running, delete that folder)"
   WAITED=$((WAITED + 1)); sleep 60
 done
-SYNC=""
-trap 'rmdir "$LOCK" 2>/dev/null || true; [ -z "${SYNC:-}" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true' EXIT
+SYNC=""; HB=""
+trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "${HB:-}" ] || kill "$HB" 2>/dev/null || true; [ -z "${SYNC:-}" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true' EXIT
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="$WORK/run-winter-baby-crawl-nohorse120-$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
 T_ALL=$(date +%s)
-say "SHARED run: this Mac = $MACHINE, direction $ORDER ($( [ "$ORDER" = up ] && echo 'main Mac' || echo 'helper: cast blocks only, of the saves whose dog-watch is already here'))"
+say "JOB BOARD run: this machine = $MACHINE, job $JOB, campaign $CNAME ($CVER), LAN hub ${HUB:-this machine}"
 say "GAME FILE winter-baby-crawl-nohorse, tables to 120 s: saves [$NAMES], preset $PRESET, work folder $LAB (image $IMAGE)  $(date '+%a %H:%M')"
-[ "$DWONLY" != 1 ] || say "DOG-WATCH-ONLY PASS (dog-watch first): phases 1 + 3 of each save here, the casts in this Mac's normal pass"
-[ "$DWONLY" != p1 ] || say "DOG-WATCH PHASE-1 PASS (dog-watch first): phase 1 of each save here (the helpers cast from it), phase 3 and the casts later"
 echo "  lab code: $(grep -m1 '^ZZ_CODE' "$LAB/tools/zigzag_campaign.py" | cut -c1-80)..."
 if [ -n "$CAF" ]; then echo "  keeping the Mac awake: caffeinate -dims (pid $CAF) until this script ends - display, idle, disk and system sleep held off"
 else echo "  (no caffeinate on this machine: nothing keeps it awake)"; fi
@@ -160,21 +176,17 @@ for f in experiments/fullday_jobs.py tools/fullday_campaign.py tools/fullday_rep
 done
 rm -rf "${KX:?}"
 for f in save_check.py married_z0_check.py save_redate.py; do cp "$HERE/$f" "$LAB/tools/$f"; done
-cp "$HERE/lab/tools/coord.py" "$LAB/tools/coord.py"
+for f in coord.py jb_bag.py dw_shared.py; do cp "$HERE/lab/tools/$f" "$LAB/tools/$f"; done
 mkdir -p "$LAB/results/fullday"
 COORD="$LAB/results/fullday/coord"
 mkdir -p "$COORD"; rm -f "$COORD/.stop" "$COORD/.sync_ok"
-if [ "$DWONLY" = 0 ]; then
-  HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the Macs cannot share the table. Nothing was run."
-  bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
-  SYNC=$!
-  echo "  table sync with GitHub (branch lab-coord): running (pid $SYNC)"
-else
-  echo "  table sync with GitHub (branch lab-coord): not needed in the dog-watch-only pass"
-fi
+HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the machines cannot share the work. Nothing was run."
+bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
+SYNC=$!
+echo "  claims sync with GitHub (branch lab-coord): running (pid $SYNC)"
 cp "$HERE/lab/tools/pool_bench.py" "$LAB/tools/pool_bench.py"
 PARTS=""
-if [ "${HM64_PARTS_EVERY_MIN:-30}" != 0 ] && [ "$DWONLY" = 0 ]; then
+if [ "${HM64_PARTS_EVERY_MIN:-30}" != 0 ] && [ "$JOB" != nutplan ]; then
   bash "$HERE/tools/hm64_parts_sync.sh" "$MACHINE" "$LAB" $$ "${HM64_PARTS_EVERY_MIN:-30}" "results/fullday/winter-baby-crawl-nohorse-*/FD_casts_b*.jsonl" "results/fullday/winter-baby-crawl-nohorse-*/FD1_lines.jsonl" </dev/null &
   PARTS=$!
   echo "  this Mac's result parts go to GitHub every ${HM64_PARTS_EVERY_MIN:-30} min (branch lab-parts-$MACHINE; pid $PARTS)"
@@ -194,7 +206,8 @@ lab_run() {     # lab_run [-e K=V ...] -- command: one command in the native ARM
   shift
   docker run --rm --platform "$PLATFORM" --shm-size 4g ${AS_USER[@]+"${AS_USER[@]}"} -v "$LAB:/work" -v "$LAB/data:/work/data:ro" -w /work \
     -e HM64_SRAM="/work/data/saves_dogspots/$CUR.SaveRAM" -e M64H_CPU=dynarec -e M64H_RECYCLE="${M64H_RECYCLE:-6}" \
-    -e HM64_COORD_DIR=/work/results/fullday/coord -e HM64_COORD_MACHINE="$MACHINE" -e HM64_COORD_ORDER="$ORDER" \
+    -e HM64_COORD_DIR=/work/results/fullday/coord -e HM64_COORD_MACHINE="$MACHINE" -e HM64_COORD_ORDER=any \
+    -e HM64_COORD_NOWAIT="$( [ "$JOB" = all ] && echo 0 || echo 1 )" \
     -e HM64_COORD_CAMPAIGN="$CUR" -e HM64_COORD_BLOCKS="${HM64_COORD_BLOCKS:-50}" -e HM64_COORD_LISTS="${HM64_COORD_LISTS:-8}" \
     ${envs[@]+"${envs[@]}"} "$IMAGE" "$@" </dev/null
 }
@@ -296,28 +309,39 @@ if [ "$AUTOW" = 1 ] && [ "${HM64_POOL_BENCH:-1}" = 1 ]; then
     case "$BW" in ''|*[!0-9]*) ;; *) WORKERS=$BW; echo "  workers  $WORKERS  (this Mac's benchmark: $BF; delete that file to measure again)" ;; esac
   fi
 fi
-say "3/7 lab health + each save's reference route from power-on (twice)"
-if [ "${HM64_MARRIED_SKIP_SMOKE:-0}" != 1 ] && [ "$S9" = 1 ]; then
+say "3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine"
+PF="$LAB/results/.preflight"; mkdir -p "$PF"
+if [ "${HM64_MARRIED_SKIP_SMOKE:-0}" != 1 ] && [ "$S9" = 1 ] && [ -f "$PF/smoke-$(date +%Y%m%d)" ]; then
+  echo "  lab health test: passed today already"
+elif [ "${HM64_MARRIED_SKIP_SMOKE:-0}" != 1 ] && [ "$S9" = 1 ]; then
   docker run --rm --platform "$PLATFORM" --shm-size 4g ${AS_USER[@]+"${AS_USER[@]}"} -v "$LAB:/work" -v "$LAB/data:/work/data:ro" -w /work \
     "$IMAGE" bash -lc 'python3 tools/smoke_test.py' </dev/null || die "lab health test failed - see $LOG (results would not be trustworthy)"
+  date '+%Y-%m-%d %H:%M' > "$PF/smoke-$(date +%Y%m%d)"
 else
   echo "  lab health test skipped$( [ "$S9" = 1 ] || echo " (no Spring 9 save in $LAB/data/saves)")"
 fi
 for n in $NAMES; do
   CUR=$(get LABEL $n)
+  if [ -f "$PF/$CUR@$CVER" ]; then echo "  $CUR: pre-flight passed on this machine $(cat "$PF/$CUR@$CVER")"; continue; fi
   echo "  $CUR:"
   lab_run -- python3 tools/married_z0_check.py --weather "$(get WEATHER $n)" || die "the pre-flight check of $CUR stopped the run (see above) - nothing was run"
+  date '+%Y-%m-%d %H:%M' > "$PF/$CUR@$CVER"
 done
 
-# ---- per save: dog-watch phases 1 and 3, then the dog after the cast -------------------------------------------------
+# ---- the job board (2026-12-06): dog-watch / casts / Nut-check plan, any machine, any part ----------------------------
 zz() {          # zz <stop-after or ''>: the dog-watch campaign on the current save
   lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_CORE_FILE=/work/results/core.json \
     -e HM64_ZZ_STOP_AFTER="$1" -e HM64_ZZ_MAX_LINES="${HM64_ZZ_MAX_LINES:-0}" -e HM64_ZZ_BITE_UNTIL= -- \
     python3 tools/zigzag_campaign.py --preset "$PRESET" --workers "$WORKERS" --out "$RES_L"
 }
-dwreport() { lab_run -- python3 tools/dogwatch_report.py "$RES_L" || echo "  (dog-watch report failed - see $LOG)"; }
-pack_dw() { ( cd "$LAB/results/$PRESET" && rm -f "$1" && zip -q -r "$1" "$CUR" -x "*.SaveRAM" "*.st" "*.state" ) && echo "  zip      $1"; }
-snap_p1() {     # results/dogwatch-p1/<label>: the phase-1 files the cast lists read, copied once right after phase 1 (2026-12-01)
+dwrun() {       # dwrun CMD [args]: tools/dw_shared.py on the current save (the shared phase 3)
+  local c=$1; shift
+  lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_ZZ_MAX_LINES="${HM64_ZZ_MAX_LINES:-0}" -e HM64_ZZ_BITE_UNTIL= -- \
+    python3 tools/dw_shared.py "$c" --preset "$PRESET" --p1 "$P1" --label "$CUR" --workers "$WORKERS" "$@"
+}
+dwreport() { lab_run -- python3 tools/dogwatch_report.py "$1" || echo "  (dog-watch report failed - see $LOG)"; }
+pack_dw() { ( cd "$LAB/results/$PRESET" && rm -f "$1" && zip -q -r "$1" "$CUR" -x "*.SaveRAM" "*.st" "*.state" "*.local" ) && echo "  zip      $1"; }
+snap_p1() {     # results/dogwatch-p1/<label>: the phase-1 files every machine reads, copied once right after phase 1 (2026-12-01)
   local t f
   [ -f "$LAB/$RES_L/.done_phase1" ] && [ ! -f "$LAB/$P1/.done_phase1" ] || return 0
   t="$LAB/$P1.tmp-$$"; rm -rf "$t"; mkdir -p "$t"
@@ -328,11 +352,193 @@ snap_p1() {     # results/dogwatch-p1/<label>: the phase-1 files the cast lists 
   ( cd "$t" && for f in Z0_record.json Z6_lines.jsonl zz_lines.json; do printf '%s  %s\n' "$(sha "$f")" "$f"; done ) > "$t/MANIFEST.sha256"
   date '+%Y-%m-%d %H:%M' > "$t/.done_phase1"
   rm -rf "${LAB:?}/$P1"; mv "$t" "$LAB/$P1"
-  echo "  phase-1 files for the cast lists: $LAB/$P1 (the helpers can cast $CUR from now on)"
+  echo "  phase-1 files: $LAB/$P1"
 }
-fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS
-  local TAG=$1 UNTIL=$2 CUNTIL=$3 BLOCKS=$4 RES="results/fullday/$1" NB LIST B BB T0
+bag() { python3 -I "$LAB/tools/jb_bag.py" "$1" "$COORD" "$2" "$MACHINE" </dev/null; }
+lstat() { python3 -I "$LAB/tools/jb_bag.py" status "$COORD" "$@" </dev/null; }
+alldone() {     # alldone LIST...: 0 = every list named is done by some machine (opened and every block done)
+  lstat "$@" | python3 -I -c 'import json,sys
+r = [json.loads(l) for l in sys.stdin if l.strip()]
+sys.exit(0 if r and all(x["opened"] and x["done"] >= x["blocks"] for x in r) else 1)'
+}
+hub_has() { if [ -z "$HUB" ]; then [ -e "$LAB/$1" ]; else bash "$POOL_SH" hub-has "$1" </dev/null >/dev/null 2>&1; fi; }
+hub_pull() {    # hub_pull PATH WHENFILE [DEST]: PATH from the LAN hub once WHENFILE is there (0 = PATH is here now)
+  if [ -z "$HUB" ]; then [ -e "$LAB/$2" ] && [ -e "$LAB/${3:-$1}" ]; return $?; fi
+  bash "$POOL_SH" hub-pull "$1" "$2" "${3:-}" </dev/null
+}
+hub_push() {    # hub_push PATH...: this machine's PATHs onto the LAN hub (the hub itself: nothing to do)
+  [ -n "$HUB" ] || return 0
+  bash "$POOL_SH" hub-push "$@" </dev/null
+}
+higher() {      # 0 = work of a higher priority than this job of this campaign is free on the board (2026-12-06)
+  [ -n "$POOL_SH" ] && bash "$POOL_SH" board-higher "$JOB" "$CNAME" </dev/null >/dev/null 2>&1
+}
+p1_here() {
+  [ -f "$LAB/$P1/.done_phase1" ] && ( cd "$LAB/$P1" && shasum -a 256 -c MANIFEST.sha256 >/dev/null 2>&1 ) \
+    && [ -n "$(ls "$LAB/$STORE/b" 2>/dev/null | grep '\.st$' | head -n 1)" ]
+}
+get_p1() {      # the phase-1 files + beach savestates of $CUR here (from the LAN hub if need be): 0 = here
+  p1_here && return 0
+  hub_pull "$P1" "$P1/.done_phase1" >/dev/null 2>&1 || return 1
+  hub_pull "$STORE/b" "$P1/.done_phase1" >/dev/null 2>&1 || return 1
+  p1_here
+}
+HB=""
+hb_start() { ( while :; do bag hb "$1" >/dev/null 2>&1 || true; sleep "${HM64_JB_HB_S:-180}"; done ) & HB=$!; }
+hb_stop() { [ -z "$HB" ] || kill "$HB" 2>/dev/null || true; HB=""; }
+lists_cast() {  # lists_cast SAVE: the board's cast lists of that save (from campaign.json)
+  python3 -I -c 'import json,sys; b=json.load(open(sys.argv[1])).get("board",{}); print(" ".join(x for x in b.get("casts",[]) if x.startswith(sys.argv[2] + ".")))' "$HERE/campaign.json" "$1"
+}
+dw_lists() { printf '%s ' "$1.dw.Z7p0" "$1.dw.Z8p0" "$1.dw.Z7p1" "$1.dw.Z8p1"; }
+push_p1() {     # this machine's phase 1 of $CUR onto the LAN hub: savestates, then the run folder, then the phase-1 files last
+  # (their .done_phase1 is what the other machines wait for). The hub's run folder is never replaced once it holds a
+  # phase 1: the hub may be writing its phase-3 rows there (2026-12-06, seen in the job-board test)
+  [ -n "$HUB" ] || return 0
+  hub_push "$STORE/b" || return 1
+  if ! hub_has "$RES_L/.done_phase1"; then hub_push "$RES_L" || return 1; fi
+  hub_push "$P1"
+}
+adopt_p1() {    # the LAN hub already has a phase 1 of $CUR: that copy is the one every machine uses (0 = it is here now)
+  hub_pull "$P1" "$P1/.done_phase1" >/dev/null 2>&1 && hub_pull "$STORE/b" "$P1/.done_phase1" >/dev/null 2>&1 && p1_here
+}
+
+SKID=0; BLOCKED=0; YIELD=0; WORKED=0
+note_rc() {     # note_rc RC WHAT: 0 done, 5 skid empty, 6 blocked, 7 yield; anything else stops the run
+  case "$1" in
+    0) ;;
+    5) SKID=1; echo "  $2: skid empty (every part left is held by another machine)" ;;
+    6) BLOCKED=1; echo "  $2: waiting on another machine (its foundation is not ready here yet)" ;;
+    7) YIELD=1 ;;
+    *) die "$2 stopped (exit $1) - see $LOG (the same job runs it again)" ;;
+  esac
+}
+
+dw_p1() {       # the dog-watch's phase 1 of $CUR (one bag): 0 done, 6 blocked
+  local st T0
+  if p1_here; then
+    if ! alldone "$CUR.dw1"; then
+      if [ -n "$HUB" ]; then
+        if hub_has "$P1/.done_phase1"; then adopt_p1 || return 6; else push_p1 || return 6; fi
+      fi
+      bag done "$CUR.dw1"
+    fi
+    return 0
+  fi
+  if get_p1; then bag done "$CUR.dw1"; echo "  [$CUR] phase 1: from the LAN hub"; return 0; fi
+  st=$(bag claim "$CUR.dw1")
+  case "$st" in
+    done) echo "  [$CUR] phase 1: done by another machine, not on the LAN hub yet"; return 6 ;;
+    held) echo "  [$CUR] phase 1: another machine is making it"; return 6 ;;
+  esac
+  say "[$CUR] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY ($(date '+%a %H:%M'))"
+  WORKED=1; T0=$(date +%s)
+  hb_start "$CUR.dw1"
+  if [ ! -f "$LAB/$RES_L/.done_phase1" ]; then
+    if ! zz Z6; then hb_stop; bag drop "$CUR.dw1"; die "phase 1 of $CUR stopped - see $LAB/$RES_L/ZIGZAG.md and $LOG (the job board runs it again)"; fi
+    touch "$LAB/$RES_L/.done_phase1"
+    dwreport "$RES_L"
+  fi
+  snap_p1
+  NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
+  [ "${NST:-0}" -gt 0 ] || { hb_stop; bag drop "$CUR.dw1"; die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"; }
+  if [ -n "$HUB" ] && hub_has "$P1/.done_phase1"; then
+    hb_stop
+    if adopt_p1; then bag done "$CUR.dw1"; echo "  [$CUR] phase 1 done here, but another machine's reached the LAN hub first: that one is used"; return 0; fi
+    bag drop "$CUR.dw1"; echo "  [$CUR] phase 1: the LAN hub's copy could not be fetched (see above): the bag is given back"; return 6
+  fi
+  if ! push_p1; then hb_stop; bag drop "$CUR.dw1"; echo "  [$CUR] phase 1 done here but NOT on the LAN hub (see above): the bag is given back"; return 6; fi
+  hb_stop
+  bag done "$CUR.dw1"
+  echo "  [$CUR] phase 1 done ($(( ($(date +%s) - T0) / 60 )) min, $NST beach savestates)$( [ -z "$HUB" ] || echo ', on the LAN hub')"
+  return 0
+}
+pack_dwc() {     # this machine's phase-3 rows of $CUR -> $SEND (uploaded to lab-data by the after-run job)
+  [ -s "$LAB/$RES_L/Z7_casts.jsonl" ] || [ -s "$LAB/$RES_L/Z8_members.jsonl" ] || return 0
+  mkdir -p "$SEND"
+  ( cd "$LAB/results/$PRESET" && rm -f "$SEND/hm64-dwcasts-$CUR@$MACHINE.zip" && \
+    zip -q -9 "$SEND/hm64-dwcasts-$CUR@$MACHINE.zip" $( [ -s "$CUR/Z7_casts.jsonl" ] && echo "$CUR/Z7_casts.jsonl" ) $( [ -s "$CUR/Z8_members.jsonl" ] && echo "$CUR/Z8_members.jsonl" ) ) \
+    && echo "  this machine's phase-3 rows: $SEND/hm64-dwcasts-$CUR@$MACHINE.zip" || echo "  (zip of the phase-3 rows failed)"
+}
+hub_rows() {     # a save whose phase 3 the LAN hub began as a one-machine run (before the job board): its rows so far
+  # come here once, so this machine's start announces the parts they finish and skips the jobs they hold, instead of
+  # casting them again (2026-12-06b; the assembly leaves duplicate rows out)
+  local T="results/$PRESET/.hubrows-$CUR" f
+  [ -n "$HUB" ] && [ ! -s "$LAB/$RES_L/Z7_casts.jsonl" ] && [ ! -s "$LAB/$RES_L/Z8_members.jsonl" ] || return 0
+  hub_has "$RES_L/Z7_casts.jsonl" || return 0
+  rm -rf "${LAB:?}/$T"
+  if hub_pull "$RES_L" "$RES_L/.done_phase1" "$T" >/dev/null 2>&1; then
+    mkdir -p "$LAB/$RES_L"
+    for f in Z7_casts.jsonl Z8_members.jsonl; do [ ! -s "$LAB/$T/$f" ] || cp "$LAB/$T/$f" "$LAB/$RES_L/$f"; done
+    echo "  [$CUR] the LAN hub's phase-3 rows so far: $(cat "$LAB/$RES_L"/Z*_*.jsonl 2>/dev/null | wc -l | tr -d ' ') (their parts are not cast again here)"
+  fi
+  rm -rf "${LAB:?}/$T"
+}
+dw_p3() {       # the dog-watch's phase 3 of $CUR (shared lists): 0 done, 5 skid empty, 6 blocked
+  local rc
+  if alldone $(dw_lists "$CUR"); then
+    # the lists are done: rows made here before a cut (closed terminal, reboot) still go up, or the assembly would miss
+    # them - another machine never runs a part marked done again (2026-12-06b)
+    [ -f "$LAB/$RES_L/.done_phase3" ] || alldone "$CUR.dwasm" || pack_dwc
+    return 0
+  fi
+  if [ -f "$LAB/$RES_L/.done_phase3" ] || hub_has "$RES_L/.done_phase3"; then
+    echo "  [$CUR] phase 3 is already complete (a whole dog-watch run): its lists are marked done"
+    dwrun markdone >/dev/null || die "marking phase 3 of $CUR done failed"
+    bag done "$CUR.dwasm"
+    return 0
+  fi
+  get_p1 || return 6
+  hub_rows
+  say "[$CUR] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s ($(date '+%a %H:%M'))"
+  WORKED=1
+  if dwrun casts --out "$RES_L"; then rc=0; else rc=$?; fi
+  pack_dwc
+  case "$rc" in 0|5) return "$rc" ;; *) die "phase 3 of $CUR stopped with job errors (exit $rc) - see $LOG (the job board runs the failed jobs again)" ;; esac
+}
+dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder (one bag): 0 done, 5 not yet
+  local st A rc z d n=0 parts=""
+  alldone "$CUR.dwasm" && return 0
+  alldone $(dw_lists "$CUR") || return 5
+  st=$(bag claim "$CUR.dwasm")
+  case "$st" in done) return 0 ;; held) return 5 ;; esac
+  say "[$CUR] dog-watch assembly: every machine's phase-3 rows into one folder ($(date '+%a %H:%M'))"
+  WORKED=1
+  hb_start "$CUR.dwasm"
+  A="results/$PRESET/.asm-$CUR"; rm -rf "${LAB:?}/$A" "$LAB/results/$PRESET/.parts-$CUR"
+  if [ -f "$LAB/$RES_L/.done_phase1" ] && [ -s "$LAB/$RES_L/Z6_lines.jsonl" ]; then cp -a "$LAB/$RES_L" "$LAB/$A"
+  elif ! hub_pull "$RES_L" "$RES_L/.done_phase1" "$A" >/dev/null; then hb_stop; bag drop "$CUR.dwasm"; echo "  [$CUR] the phase-1 folder is not on the LAN hub: the bag is given back"; return 5; fi
+  rm -f "$LAB/$A/.done_phase3"
+  if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
+    bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1 || echo "  (lab-data fetch failed: the parts here are used)"
+  fi
+  for z in "$HM64_DIR"/lab-data/*/hm64-dwcasts-"$CUR"@*.zip "$RUN_ROOT"/*/hm64-dwcasts-"$CUR"@*.zip; do
+    [ -f "$z" ] || continue
+    n=$((n + 1)); d="$LAB/results/$PRESET/.parts-$CUR/$n"; mkdir -p "$d"
+    unzip -q -o "$z" -d "$d" && [ -d "$d/$CUR" ] && parts="$parts results/$PRESET/.parts-$CUR/$n/$CUR"
+  done
+  [ ! -s "$LAB/$RES_L/Z7_casts.jsonl" ] || parts="$parts $RES_L"
+  if dwrun assemble --out "$A" $parts; then rc=0; else rc=$?; fi
+  rm -rf "$LAB/results/$PRESET/.parts-$CUR"
+  if [ "$rc" = 2 ]; then hb_stop; bag drop "$CUR.dwasm"; rm -rf "${LAB:?}/$A"; echo "  [$CUR] not every machine's rows are on lab-data yet: the assembly is tried again later"; return 5; fi
+  [ "$rc" = 0 ] || { hb_stop; bag drop "$CUR.dwasm"; die "the assembly of $CUR stopped (exit $rc: rows that differ between machines?) - see $LOG. Tell Claude."; }
+  touch "$LAB/$A/.done_phase1" "$LAB/$A/.done_phase3"
+  dwreport "$A"
+  for f in zz_lines.json Z6_lines.jsonl Z0_record.json; do
+    cmp -s "$LAB/$P1/$f" "$LAB/$A/$f" || { hb_stop; bag drop "$CUR.dwasm"; die "$f of $CUR in the assembled folder is not the phase-1 file every machine cast from. Tell Claude."; }
+  done
+  if [ -d "$LAB/$RES_L" ]; then rm -rf "$LAB/$RES_L.part-$STAMP"; mv "$LAB/$RES_L" "$LAB/$RES_L.part-$STAMP"; fi
+  mv "$LAB/$A" "$LAB/$RES_L"
+  mkdir -p "$SEND"; pack_dw "$SEND/hm64-dogwatch-$CUR.zip" || echo "  (zip of the dog-watch failed)"
+  hub_push "$RES_L" || echo "  (the assembled dog-watch is not on the LAN hub yet: the Nut check needs it there - pushed again on the next pass)"
+  hb_stop
+  bag done "$CUR.dwasm"
+  echo "  [$CUR] dog-watch assembled: $LAB/$RES_L (this machine's own part kept in $RES_L.part-$STAMP)"
+  return 0
+}
+fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS: one window's cast lists (shared): sets FDW_RC (0 / 5 / 7)
+  local TAG=$1 UNTIL=$2 CUNTIL=$3 BLOCKS=$4 RES="results/fullday/$1" NB LIST B BB T0 rc
   local CAMP="python3 tools/fullday_campaign.py --src $P1 --out $RES --workers $WORKERS" RSRC=$P1
+  FDW_RC=0
   [ ! -f "$LAB/$RES_L/Z7_casts.jsonl" ] || RSRC=$RES_L      # the report compares with the dog-watch's own casts where they are here
   fdrun() {
     lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_FD_COVER=0.90 -e HM64_FD_TAIL=240 \
@@ -342,184 +548,143 @@ fd_window() {   # fd_window TAG UNTIL CUNTIL BLOCKS
   fdreport() {
     fdrun python3 tools/fullday_report.py --src "$RSRC" --out "$RES" > "$LAB/$RES/report.log" 2>&1 || echo "  (report failed - see $LAB/$RES/report.log)"
     cp "$LOG" "$LAB/$RES/run-winter-baby-crawl-nohorse120-$STAMP.log" 2>/dev/null || true
-    ( cd "$LAB/results/fullday" && rm -f "$RUN_ROOT/hm64-fullday-$TAG-summary.zip" && \
-      zip -q -r "$RUN_ROOT/hm64-fullday-$TAG-summary.zip" "$TAG" -x "*/FD_casts_b*.jsonl" "*.SaveRAM" "*.st" "*.state" ) || echo "  (summary zip failed)"
   }
-  say "$TAG: casts to $CUNTIL s, everything to $UNTIL s after READY, blocks $BLOCKS  ($(date '+%a %H:%M'))"
   mkdir -p "$LAB/$RES"
   if [ -f "$LAB/$RES/.limits" ] && [ "$(cat "$LAB/$RES/.limits")" != "$UNTIL $CUNTIL" ]; then die "results/fullday/$TAG was made with other limits ($(cat "$LAB/$RES/.limits"))"; fi
   if [ -f "$LAB/$RES/.save" ] && [ "$(cat "$LAB/$RES/.save")" != "$CUR" ]; then die "results/fullday/$TAG was made on another save ($(cat "$LAB/$RES/.save"))"; fi
+  case "$BLOCKS" in *-*) LIST=$(seq "${BLOCKS%-*}" "${BLOCKS#*-}");; *) LIST=$BLOCKS;; esac
+  local names="" all=yes
+  for B in $LIST; do names="$names $CUR.$TAG.FD_casts_b$(printf '%02d' "$B")"; done
+  if alldone $names; then return 0; fi
   echo "$UNTIL $CUNTIL" > "$LAB/$RES/.limits"
   echo "$CUR" > "$LAB/$RES/.save"
   chmod -R a+rwX "$LAB/results/fullday" 2>/dev/null || true
+  say "$TAG: casts to $CUNTIL s, everything to $UNTIL s after READY, blocks $BLOCKS  ($(date '+%a %H:%M'))"
   if [ -f "$LAB/$RES/.done_lines" ]; then echo "  lines: done before"
   else
     fdrun $CAMP lines || die "$TAG: the lines stage stopped - see above and $LOG. Nothing was cast."
     touch "$LAB/$RES/.done_lines"
   fi
-  fdrun $CAMP plan || die "$TAG: no plan - see $LOG"
+  fdrun $CAMP plan >/dev/null || die "$TAG: no plan - see $LOG"
   NB=$(fdrun $CAMP nblocks | tail -1)
   case "$NB" in ''|*[!0-9]*) die "$TAG: could not read the number of blocks ($NB)";; esac
-  case "$BLOCKS" in *-*) LIST=$(seq "${BLOCKS%-*}" "${BLOCKS#*-}");; *) LIST=$BLOCKS;; esac
-  [ "$ORDER" = up ] || LIST=$(rev_words $LIST)
   for B in $LIST; do
-    [ "$B" -lt "$NB" ] || { echo "  block $B: there are only $NB blocks"; continue; }
     BB=$(printf '%02d' "$B")
-    say "$TAG block $B of $((NB - 1))$( [ -f "$LAB/$RES/.done_b$BB" ] && echo '  (done before: only telling the other Macs)' )  ($(date '+%a %H:%M'))"
-    T0=$(date +%s)
-    fdrun $CAMP block "$B" || die "$TAG block $B stopped with job errors - see $LOG (the same command runs the failed jobs again)"
-    touch "$LAB/$RES/.done_b$BB"
-    echo "  block $B done in $(( ($(date +%s) - T0) / 60 )) min"
-    fdreport
-    sed -n '/^| block | cast frames/,/^$/p' "$LAB/$RES/FULLDAY.md" 2>/dev/null || true
-    if [ -s "$LAB/$RES/FD_casts_b$BB.jsonl" ]; then
-      ( cd "$LAB/results/fullday" && rm -f "$RUN_ROOT/hm64-fullday-$TAG-b$BB@$MACHINE.zip" && \
-        zip -q -9 "$RUN_ROOT/hm64-fullday-$TAG-b$BB@$MACHINE.zip" "$TAG/FD_casts_b$BB.jsonl" ) || echo "  (zip of block $B failed)"
-      echo "  this Mac's part of block $B: $RUN_ROOT/hm64-fullday-$TAG-b$BB@$MACHINE.zip"
-    fi
+    if [ "$B" -ge "$NB" ]; then bag empty "$CUR.$TAG.FD_casts_b$BB"; echo "  block $B: the plan has only $NB blocks (marked empty)"; continue; fi
+    alldone "$CUR.$TAG.FD_casts_b$BB" && continue
+    say "$TAG block $B of $((NB - 1))  ($(date '+%a %H:%M'))"
+    WORKED=1; T0=$(date +%s)
+    if fdrun $CAMP block "$B"; then rc=0; else rc=$?; fi
+    case "$rc" in
+      0) touch "$LAB/$RES/.done_b$BB"; echo "  block $B done in $(( ($(date +%s) - T0) / 60 )) min" ;;
+      5) FDW_RC=5; echo "  block $B: skid empty after $(( ($(date +%s) - T0) / 60 )) min (the rest is held by other machines)" ;;
+      *) die "$TAG block $B stopped with job errors - see $LOG (the job board runs the failed jobs again)" ;;
+    esac
+    if higher; then FDW_RC=7; echo "  work of a higher priority is free on the board: going there"; break; fi
   done
   fdreport
 }
+pack_fd() {     # this machine's rows of every window of $CUR -> $SEND (uploaded to lab-data by the after-run job)
+  local spec tg
+  mkdir -p "$SEND"
+  for spec in $(wins_of "$1"); do
+    tg="winter-baby-crawl-nohorse-$1-${spec%%:*}"
+    [ -n "$(ls "$LAB/results/fullday/$tg"/FD_casts_b*.jsonl 2>/dev/null | head -n 1)" ] || continue
+    ( cd "$LAB/results/fullday" && rm -f "$SEND/hm64-fullday-$tg@$MACHINE.zip" && zip -q -9 -r "$SEND/hm64-fullday-$tg@$MACHINE.zip" "$tg" -x "*.SaveRAM" "*.st" "*.state" ) || echo "  (zip of $tg failed)"
+  done
+}
 
 SEND="$RUN_ROOT/hm64-winter-baby-crawl-nohorse120-$STAMP"
-i=0
-WORKED=0
-[ "$ORDER" = up ] || { NAMES=$(rev_words $NAMES); WINDOWS=$(rev_words $WINDOWS); WINDOWS_SUNNY=$(rev_words $WINDOWS_SUNNY); }
 for n in $NAMES; do
-  i=$((i + 1))
   CUR=$(get LABEL $n)
   RES_L="results/$PRESET/$CUR"
   P1="results/$PRESET-p1/$CUR"
   STORE="states/$PRESET/$CUR"
-  mkdir -p "$LAB/$RES_L" "$LAB/results/$PRESET-p1"
-  if [ "$ORDER" != up ] && [ ! -f "$LAB/$P1/.done_phase1" ]; then
-    say "[$i: $CUR] SKIPPED on this helper Mac: the dog-watch's phase 1 is not here (it is made on the main Mac). When the main Mac has finished it: bash hm64_pool.sh pull user@main-mac casts-winter-baby-crawl-nohorse  here (or sync from the main Mac), then start this again; hm64_pool.sh work does both by itself."
-    continue
+  mkdir -p "$LAB/results/$PRESET" "$LAB/results/$PRESET-p1" "$LAB/states/$PRESET"
+  [ "$YIELD" = 0 ] || break
+  if [ "$JOB" = dogwatch ] || [ "$JOB" = all ]; then
+    if dw_p1; then rc=0; else rc=$?; fi
+    note_rc "$rc" "[$CUR] dog-watch phase 1"
+    [ "$rc" = 0 ] || continue
+    if dw_p3; then rc=0; else rc=$?; fi
+    note_rc "$rc" "[$CUR] dog-watch phase 3"
+    if [ "$rc" = 0 ]; then
+      if dw_asm; then rc=0; else rc=$?; fi
+      note_rc "$rc" "[$CUR] dog-watch assembly"
+    fi
   fi
-  WORKED=1
-  if [ "$ORDER" != up ]; then
-    say "[$i: $CUR] dog-watch: the main Mac's phase-1 files ($P1, made $(cat "$LAB/$P1/.done_phase1"))"
-    ( cd "$LAB/$P1" && shasum -a 256 -c MANIFEST.sha256 >/dev/null 2>&1 ) || die "$LAB/$P1 does not match its MANIFEST.sha256 (damaged copy from the main Mac?)"
-  else
-  say "4/7 [$i: $CUR] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY ($(date '+%a %H:%M'))"
-  T0=$(date +%s)
-  if [ -f "$LAB/$RES_L/.done_phase1" ]; then echo "  done before"
-  else
-    zz Z6 || die "phase 1 of $CUR stopped - see $LAB/$RES_L/ZIGZAG.md and $LOG (run the same command again to continue)"
-    touch "$LAB/$RES_L/.done_phase1"
-    dwreport
-    sed -n '1,30p' "$LAB/$RES_L/DOGWATCH.md" 2>/dev/null || true
-    pack_dw "$RUN_ROOT/hm64-dogwatch-early-$CUR-$STAMP.zip" || true
-    echo "  phase 1: $(( ($(date +%s) - T0) / 60 )) min"
+  if [ "$JOB" = casts ] || [ "$JOB" = all ]; then
+    if ! get_p1; then note_rc 6 "[$CUR] casts"; continue; fi
+    HM64_COORD_LISTS=$(lists_of "$n")
+    for spec in $(wins_of "$n"); do
+      IFS=: read -r wn un cu bl <<< "$spec"
+      fd_window "winter-baby-crawl-nohorse-$n-$wn" "$un" "$cu" "$bl"
+      note_rc "$FDW_RC" "[$CUR] casts $wn"
+      [ "$YIELD" = 0 ] || break
+    done
+    pack_fd "$n"
   fi
-  snap_p1
-  if [ "$DWONLY" = p1 ]; then
-    NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
-    [ "${NST:-0}" -gt 0 ] || die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"
-    echo "  [$i: $CUR] phase 1 done ($(date '+%a %H:%M'), $NST beach savestates): the helpers can take its cast blocks now; phase 3 comes in this Mac's next pass"
-    continue
-  fi
-
-  say "5/7 [$i: $CUR] dog-watch phase 3: Lucky Timer cast tables (every game frame 0.1-40 s, every bite to 90 s) ($(date '+%a %H:%M'))"
-  T0=$(date +%s)
-  if [ -f "$LAB/$RES_L/.done_phase3" ]; then echo "  done before"
-  else
-    zz "" || die "phase 3 of $CUR stopped - see $LAB/$RES_L/ZIGZAG.md and $LOG (run the same command again to continue)"
-    touch "$LAB/$RES_L/.done_phase3"
-    dwreport
-    cp "$LOG" "$LAB/$RES_L/run-winter-baby-crawl-nohorse120-$STAMP.log" 2>/dev/null || true
-    sed -n '1,30p' "$LAB/$RES_L/DOGWATCH.md" 2>/dev/null || true
-    echo "  phase 3: $(( ($(date +%s) - T0) / 60 )) min"
-  fi
-  for f in zz_lines.json Z6_lines.jsonl Z0_record.json; do      # the cast lists read the phase-1 copy: it must be the same
-    cmp -s "$LAB/$P1/$f" "$LAB/$RES_L/$f" || die "$f of $CUR changed after phase 1 ($LAB/$P1 vs $LAB/$RES_L): the cast lists would not be on the dog-watch's lines. Nothing more is cast here; tell Claude."
-  done
-  fi
-  if [ "$DWONLY" = 1 ]; then
-    NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
-    [ "${NST:-0}" -gt 0 ] || die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"
-    echo "  [$i: $CUR] dog-watch done ($(date '+%a %H:%M'), $NST beach savestates): the helpers can take its cast blocks now; this Mac casts in its normal pass"
-    continue
-  fi
-  DWZIP="$RUN_ROOT/hm64-dogwatch-$CUR.zip"
-  [ "$ORDER" != up ] || pack_dw "$DWZIP" || die "zip of the dog-watch results of $CUR failed"      # only the main Mac has the whole dog-watch
-
-  say "6/7 [$i: $CUR] dog after the cast: $(echo "$(wins_of "$n")" | wc -w | tr -d ' ') windows ($(date '+%a %H:%M'))"
-  NST=$(ls "$LAB/$STORE/b" 2>/dev/null | grep -c '\.st$' || true)
-  [ "${NST:-0}" -gt 0 ] || die "the dog-watch run of $CUR left no beach savestates in $LAB/$STORE/b - the lines cannot be replayed"
-  HM64_COORD_LISTS=$(lists_of "$n")
-  for spec in $(wins_of "$n"); do
-    IFS=: read -r wn un cu bl <<< "$spec"
-    fd_window "winter-baby-crawl-nohorse-$n-$wn" "$un" "$cu" "$bl"
-  done
-
-  say "7/7 [$i: $CUR] the zips to send"
-  mkdir -p "$SEND"
-  [ "$ORDER" != up ] || cp "$DWZIP" "$SEND/"
-  for spec in $(wins_of "$n"); do
-    tg="winter-baby-crawl-nohorse-$n-${spec%%:*}"
-    ( cd "$LAB/results/fullday" && rm -f "$SEND/hm64-fullday-$tg@$MACHINE.zip" && zip -q -9 -r "$SEND/hm64-fullday-$tg@$MACHINE.zip" "$tg" -x "*.SaveRAM" "*.st" "*.state" ) || echo "  (zip of $tg failed)"
-  done
-  cp "$LOG" "$SEND/" 2>/dev/null || true
-  echo "  $CUR done: its zips are in $SEND"
 done
 
-if [ "$WORKED" = 0 ]; then
-  if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
-  if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
-  rmdir "$LOCK" 2>/dev/null || true
-  say "NOTHING TO CAST HERE YET: GAME FILE winter-baby-crawl-nohorse [$NAMES] - every save's dog-watch is still being made on the main Mac; this helper's work loop looks again on its next pass"
-  exit 0
+if [ "$JOB" = nutplan ]; then
+  ALL=""
+  for n in $NAMES; do ALL="$ALL $(lists_cast "$(get LABEL $n)")"; done
+  if ! alldone $ALL; then note_rc 6 "the Nut-check plan (the casts of this file are not all done yet)"
+  else
+    st=$(bag claim "casts-winter-baby-crawl-nohorse.nutplan")
+    case "$st" in
+      done) ;;
+      held) note_rc 5 "the Nut-check plan" ;;
+      run)
+        WORKED=1
+        hb_start "casts-winter-baby-crawl-nohorse.nutplan"
+        for n in $NAMES; do
+          CUR=$(get LABEL $n); P1="results/$PRESET-p1/$CUR"; STORE="states/$PRESET/$CUR"; RES_L="results/$PRESET/$CUR"
+          get_p1 || { hb_stop; bag drop "casts-winter-baby-crawl-nohorse.nutplan"; die "the phase-1 files of $CUR are not here and not on the LAN hub"; }
+          for spec in $(wins_of "$n"); do       # the plan reads every window's FD1 lines here: make them where missing
+            IFS=: read -r wn un cu bl <<< "$spec"
+            R="results/fullday/winter-baby-crawl-nohorse-$n-$wn"
+            if [ ! -f "$LAB/$R/.done_lines" ]; then
+              mkdir -p "$LAB/$R"; echo "$un $cu" > "$LAB/$R/.limits"; echo "$CUR" > "$LAB/$R/.save"
+              lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_FD_COVER=0.90 -e HM64_FD_TAIL=240 -e HM64_FD_UNTIL="$un" -e HM64_FD_CAST_UNTIL="$cu" -e HM64_FD_ANY_DOG=0 -e HM64_ZZ_TEST_DOG= -- \
+                python3 tools/fullday_campaign.py --src "$P1" --out "$R" --workers "$WORKERS" lines || { hb_stop; bag drop "casts-winter-baby-crawl-nohorse.nutplan"; die "the FD1 lines of $R stopped"; }
+              touch "$LAB/$R/.done_lines"
+            fi
+          done
+        done
+        if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1 || true; fi
+        say "C. the pier-zone Nut check: the plan (every machine's casts from lab-data), then the campaign zones-winter-baby-crawl-nohorse on GitHub and in the queue"
+        if python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" --pool "$POOL_SH" --wait-hours "${HM64_JB_PLAN_WAIT_H:-0.5}" </dev/null; then
+          hb_stop; bag done "casts-winter-baby-crawl-nohorse.nutplan"
+        else
+          hb_stop; bag drop "casts-winter-baby-crawl-nohorse.nutplan"; note_rc 5 "the Nut-check plan (not every machine's casts are on lab-data yet; tried again later)"
+        fi ;;
+    esac
+  fi
 fi
-if [ "$DWONLY" = p1 ]; then
-  rmdir "$LOCK" 2>/dev/null || true
-  say "DOG-WATCH PHASE-1 PASS DONE: GAME FILE winter-baby-crawl-nohorse [$NAMES]  ($(( ($(date +%s) - T_ALL) / 60 )) min) - the helpers can cast; phase 3 and this Mac's casts come later"
-  exit 0
-fi
-if [ "$DWONLY" = 1 ]; then
-  rmdir "$LOCK" 2>/dev/null || true
-  say "DOG-WATCH-ONLY PASS DONE: GAME FILE winter-baby-crawl-nohorse [$NAMES]  ($(( ($(date +%s) - T_ALL) / 60 )) min) - no casts, no zips, no upload, no plan here (they come in this Mac's normal pass)"
-  exit 0
-fi
-echo
-echo "------------------------------------------------------------------------------------------------"
-echo " GAME FILE winter-baby-crawl-nohorse: DOG LINES AND CASTS DONE ON THIS MACHINE   [$NAMES]   ($(( ($(date +%s) - T_ALL) / 60 )) min in all)"
-echo "------------------------------------------------------------------------------------------------"
-for n in $NAMES; do
-  CUR=$(get LABEL $n)
-  echo "  $CUR:"
-  sed -n '1,12p' "$LAB/results/$PRESET/$CUR/DOGWATCH.md" 2>/dev/null | sed 's/^/    /' || true
-done
-echo
-echo "  send these (no ROM / saves / savestates inside):"
-cp "$LOG" "$SEND/" 2>/dev/null || true
-[ ! -d "$SEND" ] || ls -l "$SEND" | awk 'NR > 1 {printf "    %-60s %6.1f MB\n", $9, $5 / 1048576}'
-echo "  folder: $SEND"
 
 if [ -n "${PARTS:-}" ]; then touch "$LAB/.parts_stop"; wait "$PARTS" 2>/dev/null || true; PARTS=""; fi
 if [ -n "${SYNC:-}" ]; then touch "$COORD/.stop"; wait "$SYNC" 2>/dev/null || true; SYNC=""; fi
-rmdir "$LOCK" 2>/dev/null || true
-[ "$ORDER" != up ] || [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] || echo "  (HM64_NO_AUTOPLAN=1: no automatic pier-zone run)"
-if [ "${HM64_FILE_BG:-1}" = 1 ]; then
-  # 2026-12-01: upload + plan in the background (tools/hm64_after.sh), from a copy of this folder; the next campaign starts now
-  BG="$HM64_DIR/pool/bg/casts-winter-baby-crawl-nohorse-$STAMP"; mkdir -p "$BG/camp"
-  ( cd "$HERE" && tar cf - . ) | ( cd "$BG/camp" && tar xf - ) || die "could not copy $HERE to $BG/camp"
-  nohup bash "$BG/camp/tools/hm64_after.sh" "$BG" "$LAB" "$HM64_DIR" "$ORDER" "$NAMES" > "$BG/after.log" 2>&1 < /dev/null &
-  echo "  upload to lab-data$( [ "$ORDER" != up ] || echo ' + the Nut-check plan') going on in the background (pid $!, log $BG/after.log; the pulse shows it)"
-  exit 0
-fi
-if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ]; then
-  T="$HM64_DIR/tools"; mkdir -p "$T"
-  NEW=$(grep -m1 '^LABDATA_REV=' "$HERE/tools/hm64_labdata.sh" 2>/dev/null | cut -d'"' -f2 || true)
-  OLD=""; [ ! -f "$T/hm64_labdata.sh" ] || OLD=$(grep -m1 '^LABDATA_REV=' "$T/hm64_labdata.sh" | cut -d'"' -f2 || true)
-  if [ -n "$NEW" ] && [[ "$NEW" > "$OLD" ]]; then
-    if [ -f "$T/hm64_labdata.sh" ]; then B="$HM64_DIR/backups/$(date +%Y%m%d-%H%M%S)_tools"; mkdir -p "$B"; cp "$T/hm64_labdata.sh" "$B/"; fi
-    cp "$HERE/tools/hm64_labdata.sh" "$T/hm64_labdata.sh"
-    echo "  lab-data script $NEW installed in $T"
+rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
+if [ -d "$SEND" ] && [ -n "$(ls "$SEND" 2>/dev/null)" ]; then
+  cp "$LOG" "$SEND/" 2>/dev/null || true
+  echo "  this machine's zips (no ROM / saves / savestates inside): $SEND"
+  ls -l "$SEND" | awk 'NR > 1 {printf "    %-64s %6.1f MB\n", $9, $5 / 1048576}'
+  if [ "${HM64_FILE_BG:-1}" = 1 ]; then
+    BG="$HM64_DIR/pool/bg/casts-winter-baby-crawl-nohorse-$STAMP"; mkdir -p "$BG/camp"
+    ( cd "$HERE" && tar cf - . ) | ( cd "$BG/camp" && tar xf - ) || die "could not copy $HERE to $BG/camp"
+    nohup bash "$BG/camp/tools/hm64_after.sh" "$BG" "$LAB" "$HM64_DIR" any "$NAMES" > "$BG/after.log" 2>&1 < /dev/null &
+    echo "  upload to lab-data going on in the background (pid $!, log $BG/after.log; the pulse shows it)"
+  elif [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
+    bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above)"
   fi
-  bash "$T/hm64_labdata.sh" </dev/null || echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"
 fi
-if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] && [ -f "$HERE/next/plan/auto_plan.py" ]; then
-  say "C. the pier-zone Nut check (waits for every machine's casts on lab-data, then puts zones-winter-baby-crawl-nohorse in the queue)"
-  python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" </dev/null || echo "  NOTE: the pier-zone plan was NOT made (see above). Run it again later:  python3 -I $HERE/next/plan/auto_plan.py --campaign $HERE --lab $LAB --hm64 $HM64_DIR --names \"$NAMES\""
-fi
+RC=0
+if [ "$YIELD" = 1 ]; then RC=7; elif [ "$BLOCKED" = 1 ]; then RC=6; elif [ "$SKID" = 1 ]; then RC=5; fi
+echo
+echo "------------------------------------------------------------------------------------------------"
+case "$RC" in 0) RW='done (every bag of it is done or running here)' ;; 5) RW='skid empty (the rest is held by other machines)' ;; 6) RW='waiting on another machine (a foundation is not ready here yet)' ;; *) RW='left for work of a higher priority' ;; esac
+NR=""; [ "$WORKED" = 1 ] || NR=', nothing run here'
+echo " GAME FILE winter-baby-crawl-nohorse, job $JOB on $MACHINE: $RW   ($(( ($(date +%s) - T_ALL) / 60 )) min$NR)"
+echo "------------------------------------------------------------------------------------------------"
+exit "$RC"
