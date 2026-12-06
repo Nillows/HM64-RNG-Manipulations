@@ -94,8 +94,8 @@ while :; do
   [ $((WAITED % 15)) -ne 0 ] || echo "  $(date +%H:%M) waiting for $busy to finish; this run starts by itself right after it (Ctrl-C cancels; if nothing is running, delete that folder)"
   WAITED=$((WAITED + 1)); sleep 60
 done
-SYNC=""
-trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "$SYNC" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true; [ -z "$WINAWAKE" ] || kill "$WINAWAKE" 2>/dev/null || true' EXIT
+SYNC=""; ALIVE=""
+trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "${ALIVE:-}" ] || kill "$ALIVE" 2>/dev/null || true; [ -z "$SYNC" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true; [ -z "$WINAWAKE" ] || kill "$WINAWAKE" 2>/dev/null || true' EXIT
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="$WORK/run-marzones-$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
@@ -114,6 +114,9 @@ mkdir -p "$COORD"; rm -f "$COORD/.stop" "$COORD/.sync_ok"
 HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the Macs cannot share the table. Nothing was run."
 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
 SYNC=$!
+ALIVE_LOOP() { while :; do mkdir -p "$COORD/_pool" && printf 'hb %s\n' "$(date +%s)" > "$COORD/_pool/$MACHINE.claims.tmp" && mv "$COORD/_pool/$MACHINE.claims.tmp" "$COORD/_pool/$MACHINE.claims"; sleep "${HM64_JB_ALIVE_S:-300}"; done; }
+ALIVE_LOOP </dev/null >/dev/null 2>&1 &
+ALIVE=$!      # 2026-12-06c: this machine's sign of life on lab-coord while it runs (an idle or busy machine is not "lost")
 echo "  table sync with GitHub (branch lab-coord): running (pid $SYNC)"
 cp "$HERE/lab/tools/pool_bench.py" "$LAB/tools/pool_bench.py"
 PARTS=""
