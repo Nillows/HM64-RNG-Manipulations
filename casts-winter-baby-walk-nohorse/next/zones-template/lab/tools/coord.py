@@ -20,6 +20,14 @@ one of the first few free blocks so two machines do not claim the same block in 
 still work for runners made before. HM64_COORD_NOWAIT=1 (the job board): a machine that finds every block left held
 by others does not wait for them; the shared runners return 5 ("skid empty") and the machine goes on to other work.
 list_status(root, name): done / held / free blocks of a list from the claim files alone (no job list needed).
+
+2026-12-06c a machine that left the pool (Thomas: "add some logic to detect when this happens so the other two, or 1,
+contextually knows that work has to get done ... a check on the other house for missing chunks on the github"): a part
+marked done whose rows never reached GitHub can be REOPENED by any machine with a line "redo <b> <t>" in its own file.
+A "done" older than the newest "redo" of its block no longer counts; the part is free again and is cast by whoever takes
+it (Coord.reopen decides, at the end of a stage: rows missing + every machine that marked the part done silent on the
+whole of lab-coord for HM64_JB_LOST_MIN minutes, default 60). last_seen(root): each machine's newest line anywhere
+(lists and _pool/<machine>.claims, the pool's sign of life, written every few minutes even while idle).
 """
 import hashlib
 import os
@@ -75,7 +83,7 @@ class Coord:
 
     @staticmethod
     def _parse(path):
-        st = {"list": None, "b": {}, "seen": 0.0, "old": set(), "first": None}
+        st = {"list": None, "b": {}, "seen": 0.0, "old": set(), "first": None, "redo": {}}
         try:
             lines = path.read_text().splitlines()
         except OSError:
@@ -94,9 +102,17 @@ class Coord:
                         st["first"] = float(p[2])
                 elif p[0] == "hb":
                     st["seen"] = max(st["seen"], float(p[1]))
+                elif p[0] == "redo":                     # 2026-12-06c: this part is reopened (see the module notes)
+                    b, tr = int(p[1]), float(p[2])
+                    st["redo"][b] = max(st["redo"].get(b, 0.0), tr)
+                    st["seen"] = max(st["seen"], tr)
             except (IndexError, ValueError):
                 continue
         return st
+
+    def redo_times(self):
+        """{block: newest redo time} over every machine's file of this list, this machine's own included."""
+        return _redo_of([self._parse(p) for p in sorted(self.dir.glob("*.claims"))])
 
     def others(self):
         out = {}
@@ -115,6 +131,7 @@ class Coord:
     def set_jobs(self, keys):
         """keys: the tags of the FULL job list, in order. Returns the blocks (lists of indexes)."""
         n = len(keys)
+        self.keys = list(keys)
         nb = min(self.nb_want, max(1, n))
         size = -(-n // nb) if n else 1
         self.blocks = [list(range(i, min(n, i + size))) for i in range(0, n, size)] or [[]]
@@ -141,11 +158,12 @@ class Coord:
         t = self.now()
         allm = dict(self.others())
         allm[self.me] = self._parse(self.mine)
+        redo = _redo_of(allm.values())
         done, per = set(), {}
         for m, st in allm.items():
             jobs = 0
             for b, (what, tc) in st["b"].items():
-                if what != "done" or b >= len(self.blocks):
+                if what != "done" or b >= len(self.blocks) or tc <= redo.get(b, -1.0):
                     continue
                 done.add(b)
                 if b not in st["old"] and t - tc <= window:
@@ -164,10 +182,11 @@ class Coord:
         opened = left = total = 0
         for d in sorted(p for p in self.root.iterdir() if p.is_dir() and p.name.startswith(prefix)):
             sig, done = None, set()
-            for f in d.glob("*.claims"):
-                st = self._parse(f)
+            sts = [self._parse(f) for f in d.glob("*.claims")]
+            redo = _redo_of(sts)
+            for st in sts:
                 sig = sig or st["list"]
-                done |= {b for b, (what, _) in st["b"].items() if what == "done"}
+                done |= {b for b, (what, tc) in st["b"].items() if what == "done" and tc > redo.get(b, -1.0)}
             if not sig:
                 continue
             _, jobs, nb = sig
@@ -181,13 +200,15 @@ class Coord:
     def _state(self):
         t = self.now()
         done, held = set(), {}
+        redo = self.redo_times()
         for m, st in self.others().items():
             if st["list"] and st["list"] != self.sig:
                 raise SystemExit(f"STOP: {m} now works on another job list. Stopping here.")
             alive = t - st["seen"] <= self.stale
             for b, (what, tc) in st["b"].items():
                 if what == "done":
-                    done.add(b)
+                    if tc > redo.get(b, -1.0):            # a done older than a reopening of its part does not count
+                        done.add(b)
                 elif what == "claim" and alive:
                     # 2026-12-06: the EARLIEST claim of the others (same second: the smaller name). Before, the last
                     # machine read overwrote the others, so with three machines claiming one block at the same moment
@@ -235,13 +256,15 @@ def list_status(root, name, stale_min=None, now=None):
     now = now if now is not None else time.time()
     stale = 60 * float(stale_min if stale_min is not None else (os.environ.get("HM64_COORD_STALE_MIN", "30") or 30))
     sig, done, held = None, set(), {}
-    for p in sorted(d.glob("*.claims")) if d.is_dir() else []:
-        st = Coord._parse(p)
+    sts = [(p, Coord._parse(p)) for p in sorted(d.glob("*.claims"))] if d.is_dir() else []
+    redo = _redo_of(st for _, st in sts)
+    for p, st in sts:
         sig = sig or st["list"]
         alive = now - st["seen"] <= stale
         for b, (what, tc) in st["b"].items():
             if what == "done":
-                done.add(b)
+                if tc > redo.get(b, -1.0):
+                    done.add(b)
             elif what == "claim" and alive:
                 held[b] = p.name[:-7]
     if not sig:
@@ -251,3 +274,88 @@ def list_status(root, name, stale_min=None, now=None):
     hb = {b for b in held if b < nb and b not in done}
     return {"opened": True, "jobs": sig[1], "blocks": nb, "done": len(done), "held": len(hb),
             "free": nb - len(done) - len(hb)}
+
+
+def _redo_of(sts):
+    """{block: newest redo time} over parsed claim files."""
+    out = {}
+    for st in sts:
+        for b, tr in st.get("redo", {}).items():
+            out[b] = max(out.get(b, 0.0), tr)
+    return out
+
+
+def _last_time(path, tail=4096):
+    """The newest time in a claim file (its last lines; every line but "list" carries one)."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            n = f.tell()
+            f.seek(max(0, n - tail))
+            lines = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return 0.0
+    best = 0.0
+    for ln in lines[-40:]:
+        p = ln.split()
+        try:
+            if p[0] == "hb":
+                best = max(best, float(p[1]))
+            elif p[0] in ("claim", "done", "drop", "redo"):
+                best = max(best, float(p[2]))
+        except (IndexError, ValueError):
+            continue
+    return best
+
+
+def last_seen(root):
+    """{machine: its newest line anywhere in the coord folder} - every list and _pool/<machine>.claims (2026-12-06c)."""
+    out = {}
+    for p in Path(root).glob("*/*.claims"):
+        m = p.name[:-7]
+        out[m] = max(out.get(m, 0.0), _last_time(p))
+    return out
+
+
+def reopen(C, have, lost_min=None, stuck_h=None, dry=False):
+    """The end-of-stage check of one list (2026-12-06c). C: a Coord with set_jobs done (the list's full job keys);
+    have: the keys whose rows are on GitHub / here. For each part with rows missing:
+      not done (after any reopening) -> "open": being cast or free, the normal work does it;
+      done by machines that are all LOST (no line anywhere on lab-coord for lost_min) -> reopened ("redo" line);
+      done by a machine that is alive -> "waiting" for its upload, unless the whole list was complete stuck_h hours ago
+        (an upload that never comes), then reopened too.
+    This machine's own "done" with its rows missing here counts as lost (its rows are gone).
+    -> {"missing": [parts], "reopened": [parts], "waiting": {part: [machines]}, "open": [parts], "lost": [machines]}"""
+    lost_s = 60 * float(lost_min if lost_min is not None else (os.environ.get("HM64_JB_LOST_MIN", "60") or 60))
+    stuck_s = 3600 * float(stuck_h if stuck_h is not None else (os.environ.get("HM64_JB_STUCK_H", "6") or 6))
+    t = C.now()
+    seen = last_seen(C.root)
+    files = dict(C.others())
+    files[C.me] = C._parse(C.mine)
+    redo = _redo_of(files.values())
+    owners, last_done = {}, {}
+    for m, st in files.items():
+        for b, (what, tc) in st["b"].items():
+            if what == "done" and tc > redo.get(b, -1.0) and b < len(C.blocks):
+                owners.setdefault(b, []).append(m)
+                last_done[b] = max(last_done.get(b, 0.0), tc)
+    complete = len(last_done) == len(C.blocks) and C.blocks
+    stuck = bool(complete) and t - max(last_done.values()) > stuck_s
+    lost = sorted(m for m in files if m != C.me and t - seen.get(m, 0.0) > lost_s)
+    rep = {"missing": [], "reopened": [], "waiting": {}, "open": [], "lost": lost}
+    for b, ix in enumerate(C.blocks):
+        if all(C.keys[i] in have for i in ix):
+            continue
+        rep["missing"].append(b)
+        ow = owners.get(b, [])
+        if not ow:
+            rep["open"].append(b)
+            continue
+        alive = [m for m in ow if m != C.me and m not in lost]
+        if alive and not stuck:
+            rep["waiting"][b] = alive
+            continue
+        if not dry:
+            C._write(f"redo {b} {t:.0f}")
+        rep["reopened"].append(b)
+    return rep
