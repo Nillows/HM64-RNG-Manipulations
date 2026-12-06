@@ -180,7 +180,10 @@ class Coord:
         """All lists of this campaign any machine has opened (folders named <prefix>...): jobs left in them, and how
         many lists are not opened yet. {"opened", "expected", "left", "avg_jobs", "unopened"}"""
         opened = left = total = 0
-        for d in sorted(p for p in self.root.iterdir() if p.is_dir() and p.name.startswith(prefix)):
+        # 2026-12-06d: only lists of the same kind as this one (cast lists, or dog-watch phase-3 lists); the bags
+        # (dw1, dwasm, nutplan) and the other kind were counted too ("10 of 4 lists opened")
+        kind = next((k for k in (".FD_casts_b", ".dw.") if k in self.dir.name), "")
+        for d in sorted(p for p in self.root.iterdir() if p.is_dir() and p.name.startswith(prefix) and kind in p.name):
             sig, done = None, set()
             sts = [self._parse(f) for f in d.glob("*.claims")]
             redo = _redo_of(sts)
