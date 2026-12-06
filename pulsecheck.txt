@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 01:56 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-06 01:57 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-06 01:55 EST    (pool script 2026-12-01a)
 lab run going:   YES
@@ -131,7 +131,7 @@ newest log: pool-work2.log   (last written 01:48)
     | ==> 6/7 [1: winter-baby-walk-nohorse-lineup2-sunny-5e102ce7] dog after the cast: 2 windows (Sun 01:48)
     | ==> winter-baby-walk-nohorse-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Sun 01:48)
 
-=== thomass-mac-mini    reported 2026-12-06 01:47 EST    (pool script 2026-12-01a)
+=== thomass-mac-mini    reported 2026-12-06 01:57 EST    (pool script 2026-12-01a)
 lab run going:   YES
 work loop:       running (work topdown; pool script 2026-12-01a)
 role:            main Mac (or a machine with no main set)
@@ -177,12 +177,12 @@ queue, as this machine sees it:
     casts-winter-baby-walk-horse (2026-12-05a)    finished here 2026-12-06 01:28
     casts-winter-baby-crawl-horse (2026-12-05a)    finished here 2026-12-06 01:31
     casts-winter-baby-lie-horse (2026-12-05a)    finished here 2026-12-06 01:34
-    casts-winter-baby-liehigh-horse (2026-12-05a)    to do
+    casts-winter-baby-liehigh-horse (2026-12-05a)    finished here 2026-12-06 01:48
     casts-winter-baby-walk-nohorse (2026-12-05a)    to do
     casts-winter-baby-crawl-nohorse (2026-12-05a)    to do
     casts-winter-baby-lie-nohorse (2026-12-05a)    to do
     casts-winter-baby-liehigh-nohorse (2026-12-05a)    to do
-next from the queue for this machine: casts-winter-baby-liehigh-horse
+next from the queue for this machine: casts-winter-baby-walk-nohorse
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse-rain: 2026-12-02 10:02 zones-baby-crawl-nohorse-rain is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse: 2026-11-30 20:56 zones-baby-crawl-nohorse is on GitHub and in the queue
@@ -198,20 +198,22 @@ pier-zone plan fix-nohorse: 2026-12-01 04:28 zones-fix-nohorse is on GitHub and 
 pier-zone plan married-horse: 2026-11-27 18:06 zones-married-horse is on GitHub and in the queue
 pier-zone plan ranch-open: 2026-12-01 03:08 already on GitHub
 pier-zone plan winter-baby-crawl-horse: 2026-12-06 01:39 no Nut check: sunny saves only (99% = 100%)
+pier-zone plan winter-baby-lie-horse: 2026-12-06 01:49 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-baby-walk-horse: 2026-12-06 01:45 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
 after-run casts-winter-baby-crawl-horse-20261206-012810: done 12-06 01:39: upload ok, plan ok
-after-run casts-winter-baby-lie-horse-20261206-013128: uploading 12-06 01:36 pid 91378
+after-run casts-winter-baby-lie-horse-20261206-013128: done 12-06 01:49: upload ok, plan ok
+after-run casts-winter-baby-liehigh-horse-20261206-013445: uploading 12-06 01:51 pid 13761
 after-run casts-winter-baby-walk-horse-20261206-012605: done 12-06 01:45: upload ok, plan ok
 after-run casts-winter-horse-20261206-012408: done 12-06 01:34: upload ok, plan ok
 after-run casts-winter-nohorse-20261206-012207: done 12-06 01:30: upload ok, plan ok
-newest log: pool-work.log   (last written 01:46)
-    | [FD block 0] pool: 3 Mac(s), 51.6 jobs/min (desktop-4uutk80 14.9, scotts-m4 20.5, thomass-mac-mini 16.2) - 112 jobs left in this list: 2 min for the pool
-    | [FD block 0] campaign so far: 4 of 4 lists opened, 112 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 0] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 0] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 0] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 0] 2 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
-    | [FD block 0] 1 blocks left, all held by other machines: waiting (taken over if a machine goes silent for 30 min)
+newest log: pool-work.log   (last written 01:55)
+    | ==> winter-baby-walk-nohorse-sunny-d90 block 0 of 1  (Sun 01:49)
+    | [FD block 0] block 1 done; 50 jobs here in 4 min (12.9 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 11.4 jobs/min (thomass-mac-mini 11.4) - 2140 jobs left in this list: 3.1 h for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 2510 jobs left in them = 3.7 h; 2 lists not opened yet (about 3.9 h more if they are like the opened ones) at the pool'
+    | [FD block 0] block 2 done; 89 jobs here in 6 min (15.3 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 15.1 jobs/min (thomass-mac-mini 15.1) - 2096 jobs left in this list: 2.3 h for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 2416 jobs left in them = 2.7 h; 2 lists not opened yet (about 2.9 h more if they are like the opened ones) at the pool'
 
