@@ -17,6 +17,10 @@ same row) and writes the dog-watch report, so the result is the folder a one-mac
   python3 tools/dw_shared.py markdone --preset dogwatch --p1 P1DIR --label L
       (a dog-watch whose phase 3 is already complete - e.g. made by one machine before the job board: its four lists
        are written as done, so no machine casts them again)
+  python3 tools/dw_shared.py reopen   --preset dogwatch --p1 P1DIR --out RESDIR --label L PARTDIR ...
+      (2026-12-06c, the end of the dog-watch: the assembly found rows missing. Parts marked done by a machine that left
+       the pool - silent on lab-coord for HM64_JB_LOST_MIN min - are reopened, coord.reopen; exit 0 nothing missing,
+       4 parts reopened, 5 waiting for a live machine's upload or a part still being cast)
 
 The four lists are named <label>.dw.Z7p0, <label>.dw.Z8p0, <label>.dw.Z7p1, <label>.dw.Z8p1 (HM64_COORD_DIR).
 Exit codes: casts 0 = every list done (by some machine), 5 = skid empty (every part left is held by another machine),
@@ -36,7 +40,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "experiments"))
 
-DW_CODE = "dw-shared-1 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly)"
+DW_CODE = "dw-shared-2 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done)"
 SKIP = {"_job", "_t", "_wall", "_worker", "_tries", "wall"}         # timing fields (as pool_merge.py, but "t" is kept)
 
 
@@ -158,7 +162,14 @@ def cmd_casts(a):
     print(f"{DW_CODE}  {a.label}: phase 3 as {len(lists)} shared lists ({', '.join(f'{k}p{p} {len(j)}' for k, p, j in lists)} jobs)", flush=True)
     rc = 0
     for kind, ph, jobs in lists:
-        if not jobs:
+        if not jobs:                                  # 2026-12-06c: an empty list is written as done (else it never is)
+            from coord import Coord, list_status
+            name = f"{a.label}.dw.{kind}p{ph}"
+            C = Coord(os.environ["HM64_COORD_DIR"], name, os.environ.get("HM64_COORD_MACHINE", ""), "any", 1)
+            C.set_jobs([])
+            st = list_status(os.environ["HM64_COORD_DIR"], name)
+            if st["done"] < st["blocks"]:
+                C.mark_done(0, old=True)
             continue
         fn = ZJ.zz_cast_job if kind == "Z7" else ZJ.zz_member_cast_job
         r = run_stage_shared(f"{kind} {'0-20 s' if ph == 0 else '20-40 s'}", fn, jobs, out / FILE[kind], a.workers, rom, sram,
@@ -251,9 +262,44 @@ def cmd_assemble(a):
     return 0
 
 
+def cmd_reopen(a):
+    """2026-12-06c: the assembly found rows missing - reopen the parts of machines that left the pool (coord.reopen)."""
+    cfg = preset(a.preset)
+    from coord import Coord, reopen
+    root, me = os.environ.get("HM64_COORD_DIR"), os.environ.get("HM64_COORD_MACHINE", "")
+    if not root or not me:
+        sys.exit("STOP: HM64_COORD_DIR and HM64_COORD_MACHINE are needed")
+    have = {"Z7": set(), "Z8": set()}
+    for d in [Path(a.out)] + [Path(p) for p in a.parts]:       # the rows the assembly reads, by its own rule
+        for kind in have:
+            for r in ok_rows(d / FILE[kind]):
+                tag = (r.get("_job") or {}).get("tag") or r.get("tag")
+                if tag is not None and r.get("ok", True) is not False:
+                    have[kind].add(tag)
+    rc = 0
+    for kind, ph, jobs in build_lists(a.p1, cfg, a.cast_max_lines):
+        if not jobs:
+            continue
+        name = f"{a.label}.dw.{kind}p{ph}"
+        C = Coord(root, name, me, "any", int(os.environ.get("HM64_COORD_BLOCKS", "50") or 50))
+        C.set_jobs([j["tag"] for j in jobs])
+        r = reopen(C, have[kind])
+        miss = sum(1 for j in jobs if j["tag"] not in have[kind])
+        if miss or r["missing"]:
+            print(f"[reopen] {name}: {len(jobs)} jobs, {miss} without a row; parts missing {len(r['missing'])}, reopened "
+                  f"{r['reopened'] or 'none'}" + (f" (done by {', '.join(r['lost'])}: silent)" if r["reopened"] else "")
+                  + (f", waiting for {sorted({m for v in r['waiting'].values() for m in v})} ({len(r['waiting'])} parts)" if r["waiting"] else "")
+                  + (f", still being cast {len(r['open'])}" if r["open"] else ""), flush=True)
+        if r["reopened"]:
+            rc = 4
+        elif (r["waiting"] or r["open"]) and rc == 0:
+            rc = 5
+    return rc
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["lists", "casts", "assemble", "markdone"])
+    ap.add_argument("cmd", choices=["lists", "casts", "assemble", "markdone", "reopen"])
     ap.add_argument("--preset", default="dogwatch")
     ap.add_argument("--p1", required=True)
     ap.add_argument("--out")
@@ -264,7 +310,8 @@ def main():
     a = ap.parse_args()
     if a.cmd not in ("lists", "markdone") and not a.out:
         ap.error("--out is needed")
-    return {"lists": cmd_lists, "casts": cmd_casts, "assemble": cmd_assemble, "markdone": cmd_markdone}[a.cmd](a)
+    return {"lists": cmd_lists, "casts": cmd_casts, "assemble": cmd_assemble, "markdone": cmd_markdone,
+            "reopen": cmd_reopen}[a.cmd](a)
 
 
 if __name__ == "__main__":
