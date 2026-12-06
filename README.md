@@ -29,5 +29,5 @@ Then check: `cd hm64-lab-data && shasum -a 256 -c <(awk 'NR>1 {print $1"  "$3}' 
 
 Last update: 2026-12-06.
 Not on the Mac at the last update: nothing missing
-Left out as unfinished at the last update: winter-baby-lie-horse-sunny/hm64-dogwatch-winter-baby-lie-horse-lineup2-sunny-5ed5d251.zip winter-baby-lie-horse-sunny/hm64-fullday-winter-baby-lie-horse-sunny-d90@thomass-mac-mini.zip winter-baby-lie-horse-sunny/hm64-fullday-winter-baby-lie-horse-sunny-d140c90@thomass-mac-mini.zip
+Left out as unfinished at the last update: none
 A lab run was still going at the last update: its unfinished files are not here yet.
