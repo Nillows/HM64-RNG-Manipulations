@@ -23,6 +23,10 @@ same row) and writes the dog-watch report, so the result is the folder a one-mac
        4 parts reopened, 5 waiting for a live machine's upload or a part still being cast)
 
 The four lists are named <label>.dw.Z7p0, <label>.dw.Z8p0, <label>.dw.Z7p1, <label>.dw.Z8p1 (HM64_COORD_DIR).
+2026-12-06d SNOW WAVE 1 (Thomas 17:50: "skip phase 3 for now so we can get the pages published. lets call that wave 1"):
+HM64_DW_SKIP_Z7=1 leaves the Z7 casts out (they are the pool's d90 block 0 cast for cast: the same lines and frames,
+checked on three sunny winter files); only the Z8 member checks run. The lists are built as always (the same random
+draws), the Z7 ones are just not run; the assembly keeps any Z7 rows it finds and needs none.
 Exit codes: casts 0 = every list done (by some machine), 5 = skid empty (every part left is held by another machine),
 4 = job errors. assemble 0 = merged + report written, 2 = rows still missing, 3 = two machines' rows differ.
 """
@@ -40,7 +44,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "experiments"))
 
-DW_CODE = "dw-shared-2 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done)"
+DW_CODE = "dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7)"
 SKIP = {"_job", "_t", "_wall", "_worker", "_tries", "wall"}         # timing fields (as pool_merge.py, but "t" is kept)
 
 
@@ -148,6 +152,10 @@ def cmd_lists(a):
     return 0
 
 
+def skip_z7():
+    return os.environ.get("HM64_DW_SKIP_Z7", "0") == "1"
+
+
 def cmd_casts(a):
     cfg = preset(a.preset)
     lists = build_lists(a.p1, cfg, a.cast_max_lines)
@@ -162,6 +170,8 @@ def cmd_casts(a):
     print(f"{DW_CODE}  {a.label}: phase 3 as {len(lists)} shared lists ({', '.join(f'{k}p{p} {len(j)}' for k, p, j in lists)} jobs)", flush=True)
     rc = 0
     for kind, ph, jobs in lists:
+        if kind == "Z7" and skip_z7():                # 2026-12-06d snow wave 1: no Z7 casts (not opened, not marked)
+            continue
         if not jobs:                                  # 2026-12-06c: an empty list is written as done (else it never is)
             from coord import Coord, list_status
             name = f"{a.label}.dw.{kind}p{ph}"
@@ -192,6 +202,8 @@ def cmd_markdone(a):
     if not root or not me:
         sys.exit("STOP: HM64_COORD_DIR and HM64_COORD_MACHINE are needed")
     for kind, ph, jobs in build_lists(a.p1, cfg, a.cast_max_lines):
+        if kind == "Z7" and skip_z7():
+            continue
         name = f"{a.label}.dw.{kind}p{ph}"
         C = Coord(root, name, me, "any", int(os.environ.get("HM64_COORD_BLOCKS", "50") or 50))
         blocks = C.set_jobs([j["tag"] for j in jobs])
@@ -216,6 +228,8 @@ def cmd_assemble(a):
     out = Path(a.out)
     want = {"Z7": [], "Z8": []}
     for kind, ph, jobs in lists:
+        if kind == "Z7" and skip_z7():
+            continue
         want[kind] += [j["tag"] for j in jobs]
     srcs = [out] + [Path(p) for p in a.parts]
     merged, clash, missing = {}, [], {}
@@ -235,6 +249,8 @@ def cmd_assemble(a):
         missing[kind] = [t for t in want[kind] if t not in seen]
         extra = len([t for t in seen if t not in tags])
         merged[kind] = [seen[t] for t in want[kind] if t in seen]
+        if kind == "Z7" and skip_z7():                # wave 1: keep whatever Z7 rows there are (none needed)
+            merged[kind], extra = [seen[t] for t in sorted(seen)], 0
         print(f"[assemble] {kind}: {len(want[kind])} jobs in the lists, {len(merged[kind])} have a row, "
               f"{len(missing[kind])} missing" + (f", {extra} rows of other jobs left out" if extra else ""), flush=True)
     if clash:
@@ -278,7 +294,7 @@ def cmd_reopen(a):
                     have[kind].add(tag)
     rc = 0
     for kind, ph, jobs in build_lists(a.p1, cfg, a.cast_max_lines):
-        if not jobs:
+        if not jobs or (kind == "Z7" and skip_z7()):
             continue
         name = f"{a.label}.dw.{kind}p{ph}"
         C = Coord(root, name, me, "any", int(os.environ.get("HM64_COORD_BLOCKS", "50") or 50))
