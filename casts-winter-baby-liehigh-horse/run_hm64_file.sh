@@ -36,6 +36,11 @@
 #   7 = left for work of a higher priority (between lists), 0 = this job of this file is done (or running here).
 #   The LAN hub (the machine the others reach over ssh, pool/main.txt) holds savestates; never GitHub.
 #   The pre-flight checks run once per save and campaign version on each machine (results/.preflight/).
+# 2026-12-06c (kit 2026-12-06c; Thomas: "add some logic to detect when [a computer falls out of the pool] ... at the end
+#   of the concrete stage and the wood stage there is a check ... for missing chunks on the github"): at the assembly and
+#   at the Nut-plan bag the rows on lab-data are checked part by part (dw_shared.py reopen, fullday_campaign.py reopen);
+#   a part marked done whose rows are not there, by a machine silent on lab-coord for HM64_JB_LOST_MIN (60) min, is
+#   reopened and cast first by whoever is left. A sign of life goes to lab-coord every 5 min while this runs.
 set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf '\nSTOP: %s\n' "$*" >&2; exit 1; }
@@ -149,8 +154,8 @@ while :; do
   [ $((WAITED % 15)) -ne 0 ] || echo "  $(date +%H:%M) waiting for $busy to finish; this run starts by itself right after it (Ctrl-C cancels; if nothing is running, delete that folder)"
   WAITED=$((WAITED + 1)); sleep 60
 done
-SYNC=""; HB=""
-trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "${HB:-}" ] || kill "$HB" 2>/dev/null || true; [ -z "${SYNC:-}" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true' EXIT
+SYNC=""; HB=""; ALIVE=""
+trap 'rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; [ -z "${ALIVE:-}" ] || kill "$ALIVE" 2>/dev/null || true; [ -z "${HB:-}" ] || kill "$HB" 2>/dev/null || true; [ -z "${SYNC:-}" ] || kill "$SYNC" 2>/dev/null || true; [ -z "$CAF" ] || kill "$CAF" 2>/dev/null || true' EXIT
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="$WORK/run-winter-baby-liehigh-horse120-$STAMP.log"
 exec > >(tee -a "$LOG") 2>&1
@@ -183,6 +188,9 @@ mkdir -p "$COORD"; rm -f "$COORD/.stop" "$COORD/.sync_ok"
 HM64_COORD_ONCE=1 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" </dev/null || die "cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the machines cannot share the work. Nothing was run."
 bash "$HERE/tools/hm64_coord_sync.sh" "$COORD" "$MACHINE" $$ </dev/null &
 SYNC=$!
+ALIVE_LOOP() { while :; do mkdir -p "$COORD/_pool" && printf 'hb %s\n' "$(date +%s)" > "$COORD/_pool/$MACHINE.claims.tmp" && mv "$COORD/_pool/$MACHINE.claims.tmp" "$COORD/_pool/$MACHINE.claims"; sleep "${HM64_JB_ALIVE_S:-300}"; done; }
+ALIVE_LOOP </dev/null >/dev/null 2>&1 &
+ALIVE=$!      # 2026-12-06c: this machine's sign of life on lab-coord while it runs (an idle or busy machine is not "lost")
 echo "  claims sync with GitHub (branch lab-coord): running (pid $SYNC)"
 cp "$HERE/lab/tools/pool_bench.py" "$LAB/tools/pool_bench.py"
 PARTS=""
@@ -209,6 +217,7 @@ lab_run() {     # lab_run [-e K=V ...] -- command: one command in the native ARM
     -e HM64_COORD_DIR=/work/results/fullday/coord -e HM64_COORD_MACHINE="$MACHINE" -e HM64_COORD_ORDER=any \
     -e HM64_COORD_NOWAIT="$( [ "$JOB" = all ] && echo 0 || echo 1 )" \
     -e HM64_COORD_CAMPAIGN="$CUR" -e HM64_COORD_BLOCKS="${HM64_COORD_BLOCKS:-50}" -e HM64_COORD_LISTS="${HM64_COORD_LISTS:-8}" \
+    -e HM64_COORD_STALE_MIN="${HM64_COORD_STALE_MIN:-30}" -e HM64_JB_LOST_MIN="${HM64_JB_LOST_MIN:-60}" -e HM64_JB_STUCK_H="${HM64_JB_STUCK_H:-6}" \
     ${envs[@]+"${envs[@]}"} "$IMAGE" "$@" </dev/null
 }
 AUTOW=0
@@ -402,6 +411,35 @@ adopt_p1() {    # the LAN hub already has a phase 1 of $CUR: that copy is the on
   hub_pull "$P1" "$P1/.done_phase1" >/dev/null 2>&1 && hub_pull "$STORE/b" "$P1/.done_phase1" >/dev/null 2>&1 && p1_here
 }
 
+fd_check() {    # 2026-12-06c, the end of the casts: every window's rows on lab-data + here; parts of a machine that left the
+  # pool are reopened (fullday_campaign.py reopen). Sets FDC_RC: 0 every row is there, 4 parts reopened, 5 waiting
+  local n spec wn un cu bl tg R RW z k dirs rc
+  FDC_RC=0
+  for n in $NAMES; do
+    CUR=$(get LABEL $n); P1="results/$PRESET-p1/$CUR"; STORE="states/$PRESET/$CUR"
+    for spec in $(wins_of "$n"); do
+      IFS=: read -r wn un cu bl <<< "$spec"
+      tg="winter-baby-liehigh-horse-$n-$wn"; R="results/fullday/$tg"; RW="results/fullday/.rows-$tg"
+      rm -rf "${LAB:?}/$RW"; mkdir -p "$LAB/$RW"; dirs=""; k=0
+      for z in "$HM64_DIR/lab-data/winter-baby-liehigh-horse-$n"/hm64-fullday-"$tg"@*.zip; do
+        [ -f "$z" ] || continue
+        k=$((k + 1)); mkdir -p "$LAB/$RW/$k"
+        if unzip -q -o "$z" "$tg/FD_casts_b*.jsonl" -d "$LAB/$RW/$k" 2>/dev/null && [ -d "$LAB/$RW/$k/$tg" ]; then dirs="$dirs $RW/$k/$tg"; fi
+      done
+      if lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_FD_COVER=0.90 -e HM64_FD_TAIL=240 \
+           -e HM64_FD_MAX_LINES="${HM64_FD_MAX_LINES:-0}" -e HM64_FD_MAX_CASTS="${HM64_FD_MAX_CASTS:-0}" \
+           -e HM64_FD_UNTIL="$un" -e HM64_FD_CAST_UNTIL="$cu" -e HM64_FD_ANY_DOG=0 -e HM64_ZZ_TEST_DOG= -- \
+           python3 tools/fullday_campaign.py --src "$P1" --out "$R" --workers "$WORKERS" reopen --blocks "$bl" --rows $dirs; then rc=0; else rc=$?; fi
+      rm -rf "${LAB:?}/$RW"
+      case "$rc" in
+        0) ;;
+        4) FDC_RC=4 ;;
+        5) [ "$FDC_RC" = 4 ] || FDC_RC=5 ;;
+        *) [ "$FDC_RC" = 4 ] || FDC_RC=5; echo "  (the check of $tg stopped with exit $rc - see $LOG)" ;;
+      esac
+    done
+  done
+}
 SKID=0; BLOCKED=0; YIELD=0; WORKED=0
 note_rc() {     # note_rc RC WHAT: 0 done, 5 skid empty, 6 blocked, 7 yield; anything else stops the run
   case "$1" in
@@ -508,8 +546,9 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
   if [ -f "$LAB/$RES_L/.done_phase1" ] && [ -s "$LAB/$RES_L/Z6_lines.jsonl" ]; then cp -a "$LAB/$RES_L" "$LAB/$A"
   elif ! hub_pull "$RES_L" "$RES_L/.done_phase1" "$A" >/dev/null; then hb_stop; bag drop "$CUR.dwasm"; echo "  [$CUR] the phase-1 folder is not on the LAN hub: the bag is given back"; return 5; fi
   rm -f "$LAB/$A/.done_phase3"
+  LDOK=0
   if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
-    bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1 || echo "  (lab-data fetch failed: the parts here are used)"
+    if bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then LDOK=1; else echo "  (lab-data fetch failed: the parts here are used)"; fi
   fi
   for z in "$HM64_DIR"/lab-data/*/hm64-dwcasts-"$CUR"@*.zip "$RUN_ROOT"/*/hm64-dwcasts-"$CUR"@*.zip; do
     [ -f "$z" ] || continue
@@ -518,8 +557,17 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
   done
   [ ! -s "$LAB/$RES_L/Z7_casts.jsonl" ] || parts="$parts $RES_L"
   if dwrun assemble --out "$A" $parts; then rc=0; else rc=$?; fi
+  rrc=0
+  if [ "$rc" = 2 ] && [ "$LDOK" = 1 ]; then       # 2026-12-06c: rows missing - parts of a machine that left the pool?
+    if dwrun reopen --out "$A" $parts; then rrc=0; else rrc=$?; fi
+  fi
   rm -rf "$LAB/results/$PRESET/.parts-$CUR"
-  if [ "$rc" = 2 ]; then hb_stop; bag drop "$CUR.dwasm"; rm -rf "${LAB:?}/$A"; echo "  [$CUR] not every machine's rows are on lab-data yet: the assembly is tried again later"; return 5; fi
+  if [ "$rc" = 2 ]; then
+    hb_stop; bag drop "$CUR.dwasm"; rm -rf "${LAB:?}/$A"
+    if [ "$rrc" = 4 ]; then echo "  [$CUR] parts marked done by a machine that left the pool were REOPENED: every machine casts them first, then the assembly runs again"
+    else echo "  [$CUR] not every machine's rows are on lab-data yet: the assembly is tried again later"; fi
+    return 5
+  fi
   [ "$rc" = 0 ] || { hb_stop; bag drop "$CUR.dwasm"; die "the assembly of $CUR stopped (exit $rc: rows that differ between machines?) - see $LOG. Tell Claude."; }
   touch "$LAB/$A/.done_phase1" "$LAB/$A/.done_phase3"
   dwreport "$A"
@@ -652,12 +700,23 @@ if [ "$JOB" = nutplan ]; then
             fi
           done
         done
-        if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1 || true; fi
+        FDC_RC=0
+        if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
+          if bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then fd_check
+          else FDC_RC=5; echo "  (lab-data could not be fetched: the casts are checked on the next try)"; fi
+        fi
+        if [ "$FDC_RC" != 0 ]; then
+          hb_stop; bag drop "casts-winter-baby-liehigh-horse.nutplan"
+          if [ "$FDC_RC" = 4 ]; then echo "  cast parts marked done by a machine that left the pool were REOPENED: every machine casts them first, then the Nut plan"
+          else echo "  not every machine's cast rows are on lab-data yet: the Nut plan is tried again later"; fi
+          note_rc 5 "the Nut-check plan"
+        else
         say "C. the pier-zone Nut check: the plan (every machine's casts from lab-data), then the campaign zones-winter-baby-liehigh-horse on GitHub and in the queue"
         if python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" --pool "$POOL_SH" --wait-hours "${HM64_JB_PLAN_WAIT_H:-0.5}" </dev/null; then
           hb_stop; bag done "casts-winter-baby-liehigh-horse.nutplan"
         else
           hb_stop; bag drop "casts-winter-baby-liehigh-horse.nutplan"; note_rc 5 "the Nut-check plan (not every machine's casts are on lab-data yet; tried again later)"
+        fi
         fi ;;
     esac
   fi
