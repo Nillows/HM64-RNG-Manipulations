@@ -20,14 +20,17 @@ def blocks_of(spec):
     return out
 
 
-def board(name, tag, labels, slots, windows, windows_sunny):
-    """labels: {slot: label}; slots: the saves this campaign casts, in the runner's order (ONLY)."""
+def board(name, tag, labels, slots, windows, windows_sunny, skip_z7=False):
+    """labels: {slot: label}; slots: the saves this campaign casts, in the runner's order (ONLY).
+    skip_z7 (2026-12-06d, snow wave 1): the dog-watch's phase 3 = its Z8 lists only (board.dw_lists)."""
     casts = []
     for s in slots:
         for wn, bl in blocks_of(windows_of(s, windows, windows_sunny)):
             casts += [f"{labels[s]}.{tag}-{s}-{wn}.FD_casts_b{b:02d}" for b in bl]
-    return {"jobs": ["dogwatch", "casts", "nutplan"],
-            "board": {"dogwatch": [labels[s] for s in slots], "casts": casts, "nutplan": [f"casts-{name}.nutplan"]}}
+    b = {"dogwatch": [labels[s] for s in slots], "casts": casts, "nutplan": [f"casts-{name}.nutplan"]}
+    if skip_z7:
+        b["dw_lists"] = ["Z8p0", "Z8p1"]
+    return {"jobs": ["dogwatch", "casts", "nutplan"], "board": b}
 
 
 def labdata_lines(name, labels, slots):

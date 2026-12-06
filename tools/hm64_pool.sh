@@ -102,9 +102,11 @@
 #   for HM64_JB_LOST_MIN (60) minutes, is reopened (coord.py "redo") and the board puts it first again for everyone
 #   left. Parts that machine had only claimed were already free after 30 min. A job that ended with an error or a cut
 #   runs again first on the machine itself (pool/jb/unsent), so a machine that comes back uploads its rows.
+# 2026-12-06c the board reads a campaign's dog-watch lists from campaign.json board.dw_lists when it has them (snow wave 1:
+#   Z8p0 Z8p1 only - the Z7 casts are left out, Thomas 17:50).
 #
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-12-06b"
+POOL_REV="2026-12-06c"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -621,7 +623,7 @@ def main(argv):
             run, ndone, parts = False, 0, []
             for L in labs:
                 p1, asm = st(f"{L}.dw1"), st(f"{L}.dwasm")
-                p3 = [st(f"{L}.dw.{k}") for k in P3]
+                p3 = [st(f"{L}.dw.{k}") for k in (b.get("dw_lists") or P3)]      # 2026-12-06d: snow wave 1 = Z8 only
                 if done(asm):
                     ndone += 1
                     continue
