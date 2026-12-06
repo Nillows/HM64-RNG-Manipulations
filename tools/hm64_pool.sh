@@ -94,9 +94,17 @@
 #   hub-has / hub-pull / hub-push / board-higher: used by the runners.
 #   Campaigns without "jobs" (made before 2026-12-06) run as before (the LAN hub = topdown, the others bottomup).
 #   queue-add / queue-remove work on every machine (the Nut plan can be made on any of them).
+# 2026-12-06b A MACHINE THAT LEAVES THE POOL (Thomas: "add some logic to detect when this happens so the other two, or 1,
+#   contextually knows that work has to get done"): every machine writes a sign of life to lab-coord every few minutes
+#   (coord/_pool/<machine>.claims; the loop on each pass, the runner every 5 min while it runs), so an idle machine is
+#   not taken for a lost one. At the end of the dog-watch (its assembly) and of the casts (the Nut-plan bag) the machine
+#   doing it checks the rows on GitHub: a part marked done whose rows are not there, by a machine silent on lab-coord
+#   for HM64_JB_LOST_MIN (60) minutes, is reopened (coord.py "redo") and the board puts it first again for everyone
+#   left. Parts that machine had only claimed were already free after 30 min. A job that ended with an error or a cut
+#   runs again first on the machine itself (pool/jb/unsent), so a machine that comes back uploads its rows.
 #
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-12-06a"
+POOL_REV="2026-12-06b"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -518,7 +526,7 @@ P3 = ("Z7p0", "Z8p0", "Z7p1", "Z8p1")
 
 def _parse(path):
     """coord.py Coord._parse: one machine's claim file."""
-    st = {"list": None, "b": {}, "seen": 0.0}
+    st = {"list": None, "b": {}, "seen": 0.0, "redo": {}}
     try:
         lines = Path(path).read_text().splitlines()
     except OSError:
@@ -533,6 +541,9 @@ def _parse(path):
                 st["seen"] = max(st["seen"], float(p[2]))
             elif p[0] == "hb":
                 st["seen"] = max(st["seen"], float(p[1]))
+            elif p[0] == "redo":                         # 2026-12-06c: a part reopened (coord.py)
+                st["redo"][int(p[1])] = max(st["redo"].get(int(p[1]), 0.0), float(p[2]))
+                st["seen"] = max(st["seen"], float(p[2]))
         except (IndexError, ValueError):
             continue
     return st
@@ -544,13 +555,18 @@ def list_status(root, name):
     now = time.time()
     stale = 60 * float(os.environ.get("HM64_COORD_STALE_MIN", "30") or 30)
     sig, done, held = None, set(), set()
-    for p in sorted(d.glob("*.claims")) if d.is_dir() else []:
-        st = _parse(p)
+    sts = [_parse(p) for p in sorted(d.glob("*.claims"))] if d.is_dir() else []
+    redo = {}
+    for st in sts:
+        for b, tr in st["redo"].items():
+            redo[b] = max(redo.get(b, 0.0), tr)
+    for st in sts:
         sig = sig or st["list"]
         alive = now - st["seen"] <= stale
         for b, (what, tc) in st["b"].items():
             if what == "done":
-                done.add(b)
+                if tc > redo.get(b, -1.0):               # a done older than a reopening of its part does not count
+                    done.add(b)
             elif what == "claim" and alive:
                 held.add(b)
     if not sig:
@@ -686,6 +702,11 @@ PYB
   touch "$POOL/jb/skip.txt"
   python3 -I "$POOL/.board.py" "$1" "$LAB/results/fullday/coord" "$POOL/campaigns" "$POOL/campaigns/tools/queue.txt" "$POOL/jb/skip.txt" "${2:-}" "${3:-}"
 }
+pool_alive() {   # this machine's sign of life on lab-coord (2026-12-06b): coord/_pool/<machine>.claims, at most every 4 min
+  local f="$LAB/results/fullday/coord/_pool/$(machine_name).claims"
+  [ ! -f "$f" ] || [ -n "$(find "$f" -mmin +"${HM64_JB_ALIVE_MIN:-4}" 2>/dev/null)" ] || return 0
+  mkdir -p "$(dirname "$f")" && printf 'hb %s\n' "$(date +%s)" > "$f.tmp" && mv "$f.tmp" "$f"
+}
 coord_once() {   # one round of the claim sync with lab-coord (the sync script of a job-board campaign in the queue)
   local c s=""
   for c in $(grep -v -E '^[[:space:]]*(#|$)' "$POOL/campaigns/tools/queue.txt" 2>/dev/null); do
@@ -736,6 +757,7 @@ work_loop() {    # 2026-12-06a: the job board + (campaigns without a board) the 
       last_sf=$(date +%s)
     fi
     if legacy_pass; then idle=0; continue; fi
+    pool_alive
     coord_once || echo "  (lab-coord could not be reached this time: the board is what this machine saw last)"
     pick=$(unsent_pick || true)
     [ -n "$pick" ] || pick=$(board_py pick 2>"$POOL/jb/board.err" || true)
