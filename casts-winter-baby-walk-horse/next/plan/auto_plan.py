@@ -119,7 +119,11 @@ os.makedirs(os.path.join(WORK, "nospots"), exist_ok=True); open(os.path.join(WOR
 os.makedirs(os.path.join(WORK, "plans"), exist_ok=True)
 for save in names:
     label = fj["saves"][save]["label"]; dw = os.path.join(LAB, "results", "dogwatch", label)
-    if not os.path.isfile(os.path.join(dw, ".done_phase3")): stop(f"the dog-watch of {label} is not finished on this Mac")
+    # 2026-12-06 job board: any machine plans; the plan reads only the dog lines (zz_lines.json), the same in the
+    # phase-1 copy every machine casts from (results/dogwatch-p1/<label>) as in the assembled dog-watch folder
+    if not os.path.isfile(os.path.join(dw, ".done_phase3")):
+        dw = os.path.join(LAB, "results", "dogwatch-p1", label)
+        if not os.path.isfile(os.path.join(dw, ".done_phase1")): stop(f"neither the dog-watch nor the phase-1 files of {label} are on this machine")
     while True:
         fetch()
         md, problems = gather(save)
@@ -161,6 +165,7 @@ zj = {"name": ZC, "version": time.strftime("%Y-%m-%d") + "a",
       "needs_when": {x: f"results/dogwatch/{l}/.done_phase3" for l in labels for x in (f"results/dogwatch/{l}", f"states/dogwatch/{l}/b")},
       "shared": "one list per save (gaps-<label>.A), claims on branch lab-coord; the gate (control casts only) is run by every machine for itself", "plan_code": "nut-plan-1",
       "runner": "run_hm64_zones.sh", "plan_counts": counts,
+      "jobs": ["zones"], "board": {"zones": [f"gaps-{l}.A" for l in labels]},
       "presets": {"preset": "dogwatch", "zones": {"middle": 176.4, "south": 194.4}, "plans": "plans/gap_plan_<label>.json.gz", "parts": ["A"], "blocks_per_list": 50}}
 json.dump(zj, open(os.path.join(out, "campaign.json"), "w"), indent=1)
 shutil.copy(os.path.join(C, "file.json"), out); shutil.copy(os.path.join(C, "labdata_map.txt"), out)

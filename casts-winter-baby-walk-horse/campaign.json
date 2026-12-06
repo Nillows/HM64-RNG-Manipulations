@@ -1,7 +1,7 @@
 {
  "name": "casts-winter-baby-walk-horse",
- "version": "2026-12-05a",
- "title": "Game file winter-baby-walk-horse (sunny only for now - Thomas 2026-12-05: sunny first; snow comes back as a later version): dog-watch on the main Mac, casts to 120 s shared; then zones-winter-baby-walk-horse is made by itself",
+ "version": "2026-12-06b",
+ "title": "Game file winter-baby-walk-horse (snowy, casts to 80 s first - Thomas 2026-12-06: to save time; the rest of the snowy data later): job board - dog-watch, casts and the Nut-check plan shared by every machine; then zones-winter-baby-walk-horse is made by itself",
  "image": {
   "tag": "hm64-lab:arm64",
   "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
@@ -10,20 +10,39 @@
  "base_sha256": "",
  "saves": [],
  "needs": [
-  "results/dogwatch-p1/winter-baby-walk-horse-lineup2-sunny-b5b7b469",
-  "states/dogwatch/winter-baby-walk-horse-lineup2-sunny-b5b7b469/b"
+  "results/dogwatch-p1/winter-baby-walk-horse-lineup2-snowy-6a93728f",
+  "states/dogwatch/winter-baby-walk-horse-lineup2-snowy-6a93728f/b"
  ],
  "needs_when": {
-  "results/dogwatch-p1/winter-baby-walk-horse-lineup2-sunny-b5b7b469": "results/dogwatch-p1/winter-baby-walk-horse-lineup2-sunny-b5b7b469/.done_phase1",
-  "states/dogwatch/winter-baby-walk-horse-lineup2-sunny-b5b7b469/b": "results/dogwatch-p1/winter-baby-walk-horse-lineup2-sunny-b5b7b469/.done_phase1"
+  "results/dogwatch-p1/winter-baby-walk-horse-lineup2-snowy-6a93728f": "results/dogwatch-p1/winter-baby-walk-horse-lineup2-snowy-6a93728f/.done_phase1",
+  "states/dogwatch/winter-baby-walk-horse-lineup2-snowy-6a93728f/b": "results/dogwatch-p1/winter-baby-walk-horse-lineup2-snowy-6a93728f/.done_phase1"
  },
- "shared": "the cast blocks of each window, 50 parts per block, claims on branch lab-coord",
+ "shared": "job board (2026-12-06): every bag and list claimed on branch lab-coord by any machine, no direction",
  "runner": "run_hm64_file.sh",
  "presets": {
   "preset": "dogwatch",
-  "windows": "d90:90:40:0-1 d140c90:140:90:2-5 d170c120:170:120:4-5",
+  "windows": "d90:90:40:0-1 d140c90:140:90:2-3",
   "kit": "fullday-2",
   "blocks_per_list": 50,
   "windows_sunny": "d90:90:40:0-1 d140c90:140:90:2-3"
+ },
+ "jobs": [
+  "dogwatch",
+  "casts",
+  "nutplan"
+ ],
+ "board": {
+  "dogwatch": [
+   "winter-baby-walk-horse-lineup2-snowy-6a93728f"
+  ],
+  "casts": [
+   "winter-baby-walk-horse-lineup2-snowy-6a93728f.winter-baby-walk-horse-snowy-d90.FD_casts_b00",
+   "winter-baby-walk-horse-lineup2-snowy-6a93728f.winter-baby-walk-horse-snowy-d90.FD_casts_b01",
+   "winter-baby-walk-horse-lineup2-snowy-6a93728f.winter-baby-walk-horse-snowy-d140c90.FD_casts_b02",
+   "winter-baby-walk-horse-lineup2-snowy-6a93728f.winter-baby-walk-horse-snowy-d140c90.FD_casts_b03"
+  ],
+  "nutplan": [
+   "casts-winter-baby-walk-horse.nutplan"
+  ]
  }
 }
