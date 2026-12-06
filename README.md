@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.47
+# HM64 Power Nut Tool v32.48
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -41,7 +41,7 @@ since v32.45 a sunny Lucky Timer locks in your dog when it leaves the screen, as
 Since v32.46 the weather is a choice of <b>Sunny</b>, <b>Rainy</b> or <b>Snowy</b> (until v32.45 a <i>Rainy morning</i> tick box), with a
 <b>Winter</b> box that only a sunny morning uses (snow is always winter, and it never rains in winter), and a <b>sunny
 winter morning</b> has pages of its own, without and with the horse; every other winter file has its place on the hub,
-marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since v32.47 the sunny winter <b>horse + walking baby</b> too.
+marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since v32.47 the sunny winter <b>horse + walking baby</b> too, and since v32.48 the <b>horse + crawling baby</b>.
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -675,6 +675,7 @@ always winter), and the three buttons are greyed with <i>Being collected</i> unt
 | no horse (single, married, lying baby 50–199, wife left) | 62 | 148,614 | 7,998 | 0 | 36.91 s, 11.5% |
 | horse (the same) | 82 | 196,554 | 10,904 | 0 | 20.12 s, 11.2% |
 | horse + walking baby (v32.47) | 119 | 285,243 | 17,301 | 0 | 19.41 s, 11.6% |
+| horse + crawling baby (v32.48) | 213 (212 cards: one rare line is the same dog as another) | 510,561 | 28,082 | 0 | 18.37 s, 9.2% |
 
 All were recorded with the dog-watch fix (zigzag-4f2): the dog lines on Thomas's M4, the casts by Scott's M4 and the PC
 (2026-12-04/05). A baby file is married with the baby at home (married to Karen, as on the summer baby pages); the
@@ -682,7 +683,7 @@ lab's winter babies: walking 128 days, crawling 60, lying 10 days with affection
 moments come from the same runs, so the winter Lucky Timer says when your dog has left the viewing screen and locks it in.
 
 **Being collected** (each has its place on the hub, greyed until its tables are in): on a sunny winter morning
-the walking, crawling and lying babies (affection under 50, and 200 +) without the horse, and the crawling and lying babies (affection under 50, and 200 +) with it;
+the walking, crawling and lying babies (affection under 50, and 200 +) without the horse, and the lying babies (affection under 50, and 200 +) with it;
 and every snowy file (no horse, horse and the babies). The falling snow draws random numbers all the way to the pier, so the snowy tables are built
 like the rainy ones (casts to 120 s, every Power Nut checked from the middle and the south of the pier end).
 
@@ -706,7 +707,7 @@ in its needs list until its re-run is in:
 | ☂ married, no horse | **corrected** (v32.42: the single no-horse file's corrected tables; the same numbers on every frame until its dog leaves the grid) | – |
 | ☂ married + horse | **corrected** (v32.42: the single horse file's corrected tables; the same, until its dog leaves the grid) | – |
 | ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby (v32.41) | **corrected** (recorded 2026-11-28 to 12-02 with the fix) | – |
-| ☀ winter, no horse; ☀ winter, horse (v32.46); ☀ winter, horse + walking baby (v32.47) | **corrected** (recorded 2026-12-04/05 with the fix) | – |
+| ☀ winter, no horse; ☀ winter, horse (v32.46); ☀ winter, horse + walking baby (v32.47); ☀ winter, horse + crawling baby (v32.48) | **corrected** (recorded 2026-12-04/05 with the fix) | – |
 
 Every file collected from now on is recorded with the fix. (site.json keeps the same list per set, key `tables`.)
 
@@ -925,7 +926,7 @@ it means for the tables:
 | **Baby: lying, crawling, walking** (on the hub: its age) | under 30 days / 30–119 / 120 + | Draws from its first frame in the house: lying +190 or +194, crawling +316, walking +24 numbers there. Downstream every screen shifts by a few. | Its own tables per age: sunny all ready (v32.40), rainy being collected. In the rain, the same baby with and without the horse meet again before READY. |
 | **Baby's affection** (on the hub, with the age: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
 | **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12 without the horse, +10 with it (both land on 145). Where the ranch is open (the horse, or no horse after spring of year 1) it also adds 6 on the ranch. | Its own table (on every sunny page). With the door pair, a file without the horse after spring of year 1 meets the horse's line for good, 2.9 s after the farm loads (one route timing so far). |
-| **Winter** (on the hub, v32.46; for a sunny morning) | the season | No sparrows come to the farm and the ranch's animals stay in the barn: the farm and the ranch draw other numbers than on any other sunny morning. | Its own tables: one per file over menus 0–6 frames late (no sparrows), as rain. No horse and horse ready (v32.46), horse + walking baby (v32.47); the other babies being collected. |
+| **Winter** (on the hub, v32.46; for a sunny morning) | the season | No sparrows come to the farm and the ranch's animals stay in the barn: the farm and the ranch draw other numbers than on any other sunny morning. | Its own tables: one per file over menus 0–6 frames late (no sparrows), as rain. No horse and horse ready (v32.46), horse + walking baby (v32.47), horse + crawling baby (v32.48); the other babies being collected. |
 | **Weather: Snowy** (on the hub, v32.46) | snow, which falls only in winter | The falling snowflakes draw random numbers on every outdoor screen: about 96 a second at the pier (a sunny morning about 34, the rain about 559). | Its own tables: being collected. |
 | the season (no box but Winter) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter: the Winter box (above). |
 
