@@ -87,6 +87,13 @@ WINDOWS=${HM64_MARRIED_WINDOWS:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 # 2026-11-29 wave 2 (Thomas): the pier-zone run made after the casts is the NUT CHECK (next/plan/nut_plan.py: every
 # recorded Nut cast from the middle and the south of the pier end, held to the Nut), about 1/17 of the old zone run.
 WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
+# 2026-12-06d SNOW WAVE 1 (Thomas 17:50: "skip phase 3 for now so we can get the pages published. lets call that wave 1
+#   ... wave 3 can be that last 1%"): DW_SKIP_Z7=1 = the dog-watch's phase 3 runs its Z8 member checks only (its Z7 casts
+#   are the d90 block 0 casts, cast for cast); FD_OTHER_COVER=0.99 = the cast blocks of the other lines stop at the lines
+#   of 99% of mornings (the rarest 1% of lines = wave 3). Defaults: everything, as before.
+DW_SKIP_Z7=${HM64_DW_SKIP_Z7:-1}
+FD_OTHER_COVER=${HM64_FD_OTHER_COVER:-0.99}
+if [ "$DW_SKIP_Z7" = 1 ]; then DW_P3="Z8p0 Z8p1"; else DW_P3="Z7p0 Z8p0 Z7p1 Z8p1"; fi
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
@@ -218,6 +225,7 @@ lab_run() {     # lab_run [-e K=V ...] -- command: one command in the native ARM
     -e HM64_COORD_NOWAIT="$( [ "$JOB" = all ] && echo 0 || echo 1 )" \
     -e HM64_COORD_CAMPAIGN="$CUR" -e HM64_COORD_BLOCKS="${HM64_COORD_BLOCKS:-50}" -e HM64_COORD_LISTS="${HM64_COORD_LISTS:-8}" \
     -e HM64_COORD_STALE_MIN="${HM64_COORD_STALE_MIN:-30}" -e HM64_JB_LOST_MIN="${HM64_JB_LOST_MIN:-60}" -e HM64_JB_STUCK_H="${HM64_JB_STUCK_H:-6}" \
+    -e HM64_DW_SKIP_Z7="$DW_SKIP_Z7" -e HM64_FD_OTHER_COVER="$FD_OTHER_COVER" \
     ${envs[@]+"${envs[@]}"} "$IMAGE" "$@" </dev/null
 }
 AUTOW=0
@@ -345,7 +353,7 @@ zz() {          # zz <stop-after or ''>: the dog-watch campaign on the current s
 }
 dwrun() {       # dwrun CMD [args]: tools/dw_shared.py on the current save (the shared phase 3)
   local c=$1; shift
-  lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_ZZ_MAX_LINES="${HM64_ZZ_MAX_LINES:-0}" -e HM64_ZZ_BITE_UNTIL= -- \
+  HM64_COORD_LISTS=$(set -- $DW_P3; echo $#) lab_run -e HM64_ZZ_STORE="/work/$STORE" -e HM64_ZZ_MAX_LINES="${HM64_ZZ_MAX_LINES:-0}" -e HM64_ZZ_BITE_UNTIL= -- \
     python3 tools/dw_shared.py "$c" --preset "$PRESET" --p1 "$P1" --label "$CUR" --workers "$WORKERS" "$@"
 }
 dwreport() { lab_run -- python3 tools/dogwatch_report.py "$1" || echo "  (dog-watch report failed - see $LOG)"; }
@@ -398,7 +406,7 @@ hb_stop() { [ -z "$HB" ] || kill "$HB" 2>/dev/null || true; HB=""; }
 lists_cast() {  # lists_cast SAVE: the board's cast lists of that save (from campaign.json)
   python3 -I -c 'import json,sys; b=json.load(open(sys.argv[1])).get("board",{}); print(" ".join(x for x in b.get("casts",[]) if x.startswith(sys.argv[2] + ".")))' "$HERE/campaign.json" "$1"
 }
-dw_lists() { printf '%s ' "$1.dw.Z7p0" "$1.dw.Z8p0" "$1.dw.Z7p1" "$1.dw.Z8p1"; }
+dw_lists() { local k; for k in $DW_P3; do printf '%s ' "$1.dw.$k"; done; }      # 2026-12-06d: Z8 only in snow wave 1
 push_p1() {     # this machine's phase 1 of $CUR onto the LAN hub: savestates, then the run folder, then the phase-1 files last
   # (their .done_phase1 is what the other machines wait for). The hub's run folder is never replaced once it holds a
   # phase 1: the hub may be writing its phase-3 rows there (2026-12-06, seen in the job-board test)
@@ -555,7 +563,7 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
     n=$((n + 1)); d="$LAB/results/$PRESET/.parts-$CUR/$n"; mkdir -p "$d"
     unzip -q -o "$z" -d "$d" && [ -d "$d/$CUR" ] && parts="$parts results/$PRESET/.parts-$CUR/$n/$CUR"
   done
-  [ ! -s "$LAB/$RES_L/Z7_casts.jsonl" ] || parts="$parts $RES_L"
+  if [ -s "$LAB/$RES_L/Z7_casts.jsonl" ] || [ -s "$LAB/$RES_L/Z8_members.jsonl" ]; then parts="$parts $RES_L"; fi   # 12-06d: Z8 only too
   if dwrun assemble --out "$A" $parts; then rc=0; else rc=$?; fi
   rrc=0
   if [ "$rc" = 2 ] && [ "$LDOK" = 1 ]; then       # 2026-12-06c: rows missing - parts of a machine that left the pool?
