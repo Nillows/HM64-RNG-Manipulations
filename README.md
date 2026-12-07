@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.50
+# HM64 Power Nut Tool v32.51
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -1342,7 +1342,8 @@ A fresh browser opens the Lucky Timer ready:
   and hides **Pier only**; both come back only if you choose the fade-in start in Setup & review → L2.
 - **Dog-watch on**, **5 dog cards**, the most likely dog **on the right**.
 - **Freestyle on**: you choose the cast from your dog's bars (section 7). Switch it off (**Ctrl** or the box) for the
-  app's own cast suggestion (section 5).
+  app's own cast suggestion (section 5). Since v32.51 **Ctrl** in an attempt switches that attempt only: the next one
+  starts in Freestyle again, unless you untick the box between attempts.
 - Dog-watch animation keys: numpad **0** idle · **1** sit · **2** stand · **4** walk · **5** run · **6** sleep · **7** sniff ·
   **8** bark · **9** shoulder, plus **R** rollover · **F** flapper · **G** good-boy · **O** mess · **B** wiggle-bum.
 - Front panels: picture of Jack · Lucky plan · dog-watch (drag the •••• grips to reorder).
@@ -1495,7 +1496,10 @@ Freestyle is a separate mode for when your dog is chosen and tuned: **you** choo
 Power Nut frames. No reflex correction is needed, because the dog on screen and the dog on your TV are in step.
 
 **Switch it on and off** with the **Freestyle** box or the **Ctrl** key (changeable). It works before or during an
-attempt. Beside the box, pick the target: **Power Nut** (default), or large / medium / small fish.
+attempt. **Since v32.51** the box is the setting and is on for everyone (v32.51 switched it back on once in every
+browser); **Ctrl** during an attempt switches that attempt only, and the next attempt starts from the box again. Until
+v32.50 a Ctrl in an attempt was kept for every later attempt: Freestyle then stayed off, and the app's own cast time
+(which never goes past 40 s after READY) took over. Beside the box, pick the target: **Power Nut** (default), or large / medium / small fish.
 
 **What you see** (with a dog chosen; without one the histogram asks you to click your dog):
 - **Bars** = your dog's cast frames that catch the target, coloured by bite: **green** = the 1st bite after the cast is
@@ -1514,6 +1518,16 @@ attempt. Beside the box, pick the target: **Power Nut** (default), or large / me
   each let-go. In the app's own odds (no dog chosen) the same box hides the lane of bites after the cast with its
   release band.
 - **WAKE JACK** lines keep coming every 33.4 s until you cast (section 3.6).
+- **Wide windows still ahead (v32.51).** Beside the large dog, once you have chosen it and before you cast: a small
+  table of your dog's wide windows that are still ahead of the white line, by size (**×4**, **×3**, **×2**, and **×5 +** on a
+  line that has one). Each row shows the next one as its bars, in the colour of its bite (like the next piece in Tetris),
+  when it comes, on which bite, and how many of that size are left. The counts drop as the white line passes them. If a
+  triple or a quadruple is still coming, you can let a double go by and wait for the wider window.
+
+<img src="media/app_widewindows.png" width="656" alt="The wide windows still ahead, beside the chosen dog">
+
+<sub><b>Rainy → No horse, L1 chosen (v32.51).</b> Still ahead: two runs of 5 or more frames (the next, 10 frames on bite 2,
+gold, in 5.2 s), two quadruples (the next on bite 4, red, in 65 s), seven triples and sixteen doubles.</sub>
 
 ![Freestyle with the Power Nut target, the large-fish target, and Freestyle off](media/app_targets.png)
 
@@ -1527,6 +1541,19 @@ attempt. Beside the box, pick the target: **Power Nut** (default), or large / me
   leaves only that one's thread on screen, shows a pink release line inside its window, and grades the cast in the
   report: **INSIDE**, or **n ms EARLY / LATE**. **Backspace** = "that wasn't my cast". You don't need this; it only helps
   you focus on the release that's left.
+  **Since v32.51** the histogram then simplifies: every other bar dims (the ones still ahead most), the bites of your
+  cast are numbered **1, 2, 3 …** in the release lane (outlined boxes in each bite's colour = hold through them; the
+  filled box = the bite to let go on), and where the bars were a countdown says **LET GO IN n s**, which bite is the Nut,
+  which bites to hold through and when the next one comes. The lamp says **HOLD THROUGH BITES 1–3 · LET GO IN n s**
+  and *next: bite 2 of 4 in 6.5 s*. Two bites close together can't be miscounted any more. With the release lane
+  hidden (⚙ Options) the numbered boxes sit along the foot of the bars.
+
+<img src="media/app_marked_bites.png" width="742" alt="A cast marked on a triple of bite 4: the bites numbered and the countdown">
+
+<img src="media/app_marked_release.png" width="742" alt="The same cast at the release: window 4 and LET GO NOW">
+
+<sub><b>Rainy → No horse, L1 (v32.51).</b> Space marked the cast on a red triple (bite 4). Top: bite 1 has passed, bite 2
+comes in 6.5 s, the Nut in 18.3 s. Bottom: bites 3 and 4 come 1.2 s apart; window 4 is open: LET GO NOW.</sub>
 - A freestyle attempt with no cast stops by itself at the end of the data (120 s after READY), without logging
   anything.
 
@@ -1592,7 +1619,7 @@ with no console) see [Dog practice](#dog-practice-try-it-without-a-console).
 | **Power Nut (H) · Fish / missed (M) · Empty line (E)** | Log the result (the same as the keys). |
 | **Sparrows at the door** (S) | Use the table for mornings with two sparrows at the house door (section 3.2). |
 | **Pier only** (X) | Only shown with the fade-in start: a one-attempt override that makes the next (or last) Space the end-of-pier tap. Hidden (and X does nothing) with the default one-tap start, which already is that tap. |
-| **Freestyle** box, **key** button, target menu | Freestyle mode on / off, change its key (default Ctrl), target Power Nut / large / medium / small fish. |
+| **Freestyle** box, **key** button, target menu | Freestyle mode on / off (on by default; the box is the setting for every attempt, Ctrl in an attempt switches that attempt only, v32.51), change its key (default Ctrl), target Power Nut / large / medium / small fish. |
 | **Dog-watch** panel: [ earlier · later ] · zero · Clear my pick · Undo × | Tune the dog cards by a frame, back to zero, drop your chosen dog, undo removed cards. |
 | **Dog-watch options** → Dogs on screen 3 / 5 / 7 | How many cards (default 5). |
 | → most likely dog on the left / in the middle / on the right | Where the top card (and the chosen, large dog) sits (default right). |
@@ -1718,7 +1745,7 @@ tables** gives a paper copy.
 | **Space** | after the cast, holding B | marks a bite (the tool forecasts the next one) |
 | **Space** | Freestyle, as you cast (optional) | marks your cast |
 | **B** (controller) | — | cast, hold, let go. The tool never sees it |
-| **Ctrl** | any time | Freestyle on / off (changeable) |
+| **Ctrl** | any time | Freestyle on / off (changeable): between attempts the setting; in an attempt that attempt only (v32.51) |
 | **S** / **X** | before the pier | sparrows at the door / pier-only override (X: fade-in start only) |
 | **Arrows** (or WASD), **Numpad 0–9**, **R F G O B** | dog-watch | dog facing / long animations (section 4) |
 | **[ ]**, **Shift + [ ]** | dog chosen | move the dog 1 / 10 game frames |
