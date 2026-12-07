@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 04:45 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 04:45 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-07 04:36 EST    (pool script 2026-12-06c)
 lab run going:   YES
@@ -167,11 +167,11 @@ newest log: pool-work2.log   (last written 04:45)
     | [FD block 0] pool: 2 Mac(s), 17.5 jobs/min (desktop-4uutk80 5.8, scotts-m4 11.7) - 7319 jobs left in this list: 7.0 h for the pool
     | [FD block 0] campaign so far: 2 of 4 lists opened, 7939 jobs left in them = 7.6 h; 2 lists not opened yet (about 16.0 h more if they are like the opened ones) at the pool
 
-=== thomass-mac-mini    reported 2026-12-07 04:35 EST    (pool script 2026-12-06c)
+=== thomass-mac-mini    reported 2026-12-07 04:45 EST    (pool script 2026-12-06c)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-06c)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-winter-baby-liehigh-nohorse 12-07 04:30
+working on:      dogwatch casts-winter-baby-lie-nohorse 12-07 04:37
 board, as this machine sees it:
     casts-winter-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
@@ -271,7 +271,7 @@ after-run casts-winter-baby-lie-nohorse-20261207-030303: done 12-07 03:26: uploa
 after-run casts-winter-baby-lie-nohorse-20261207-032307: done 12-07 03:48: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-20261207-034610: done 12-07 04:10: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-20261207-040615: done 12-07 04:21: upload ok, plan none
-after-run casts-winter-baby-lie-nohorse-20261207-042016: uploading 12-07 04:30 pid 67972
+after-run casts-winter-baby-lie-nohorse-20261207-042016: done 12-07 04:38: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-220928: done 12-06 22:41: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-224712: done 12-06 23:05: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-230403: done 12-06 23:32: upload ok, plan none
@@ -283,6 +283,7 @@ after-run casts-winter-baby-liehigh-nohorse-20261207-031305: done 12-07 03:37: u
 after-run casts-winter-baby-liehigh-nohorse-20261207-033310: done 12-07 03:59: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-20261207-035613: done 12-07 04:16: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-20261207-041316: done 12-07 04:33: upload ok, plan none
+after-run casts-winter-baby-liehigh-nohorse-20261207-043018: uploading 12-07 04:39 pid 89629
 after-run casts-winter-baby-walk-horse-20261206-155456: done 12-06 21:38: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-214601: done 12-06 22:03: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-223715: done 12-06 22:56: upload ok, plan none
@@ -290,12 +291,12 @@ after-run casts-winter-baby-walk-horse-20261206-225406: done 12-06 23:10: upload
 after-run casts-winter-baby-walk-horse-20261207-002532: done 12-07 00:47: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261207-005433: done 12-07 01:23: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261207-021250: done 12-07 02:48: upload ok, plan none
-newest log: pool-work.log   (last written 04:31)
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = thomass-mac-mini, job dogwatch, campaign casts-winter-baby-liehigh-nohorse (2026-12-06e), LAN hub this machine
-    | ==> GAME FILE winter-baby-liehigh-nohorse, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm6
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
-    | ==> [winter-baby-liehigh-nohorse-lineup2-snowy-55994d6f] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 04:31)
+newest log: pool-work.log   (last written 04:44)
+    | ==> [winter-baby-lie-nohorse-lineup2-snowy-c2a07338] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 04:38)
+    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] Z8: 600 jobs in the lists, 498 have a row, 102 missing
+    | [assemble] not complete yet (first missing: ['m0:b9aca583a1713cc2:e1854ba3371b8051@w28:84:138', 'm0:f7dd6229bc01fffb:23f6fd94f02592f3@w24:86:137'])
+    | [reopen] winter-baby-lie-nohorse-lineup2-snowy-c2a07338.dw.Z8p0: 300 jobs, 90 without a row; parts missing 15, reopened none, waiting for ['scotts-m4'] (15 parts)
+    | [reopen] winter-baby-lie-nohorse-lineup2-snowy-c2a07338.dw.Z8p1: 300 jobs, 12 without a row; parts missing 2, reopened none, waiting for ['scotts-m4'] (2 parts)
+    |   [winter-baby-lie-nohorse-lineup2-snowy-c2a07338] dog-watch assembly: skid empty (every part left is held by another machine)
 
