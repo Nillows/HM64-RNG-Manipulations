@@ -1,5 +1,5 @@
 set -uo pipefail
-LABDATA_REV="2026-11-28a"
+LABDATA_REV="2026-12-07a"
 MODE="${1:-}"
 ARGS_KEEP="${1:-}"
 HM="$HOME/Documents/hm64"
@@ -173,7 +173,7 @@ lab_busy() {
   if command -v docker >/dev/null 2>&1; then CONT=$(docker ps --format '{{.Image}}' 2>/dev/null | grep -c 'hm64-' || true); fi
   [ -n "${LOCKS// /}" ] || [ "${CONT:-0}" -gt 0 ]
 }
-case "$MODE" in ""|wait) ;; *) die "usage: hm64_labdata.sh [wait]   (wait = hold on until the lab run has ended, then upload)" ;; esac
+case "$MODE" in ""|wait|fetch) ;; *) die "usage: hm64_labdata.sh [wait|fetch]   (wait = hold on until the lab run has ended, then upload; fetch = only bring lab-data here, upload nothing)" ;; esac
 
 MAP_DEFAULT='sunny-no-horse|hm64-dogwatch-beach-lineup2-52cfd712*.zip|0|one
 sunny-no-horse|hm64-fullday-d90-*.zip|0|each
@@ -324,10 +324,17 @@ else
   git init -q . && git symbolic-ref HEAD "refs/heads/$BRANCH" && git remote add origin "$URL" || die "git init failed in $DATA"
 fi
 if [ -n "${GIT_SSH_COMMAND:-}" ]; then git config core.sshCommand "$GIT_SSH_COMMAND"; fi
+if [ "$MODE" = fetch ]; then   # 2026-12-07a: the job board's bag steps only READ lab-data (seconds; nothing uploaded)
+  echo "  fetched: $DATA = GitHub's $BRANCH$( [ "$(git rev-parse HEAD 2>/dev/null)" = "$(git rev-parse FETCH_HEAD 2>/dev/null)" ] || echo " + this machine's commits not uploaded yet")"
+  exit 0
+fi
 
+[ "${HM64_LABDATA_TEST_SLEEP_S:-0}" = 0 ] || sleep "$HM64_LABDATA_TEST_SLEEP_S"   # sandbox only: a slow machine's pass
 say "lab data 3/5  looking for results in $HM/runs and $DL (table: $MAPSRC; newest copy of each file)"
 NOW=$(date +%s)
-CAND=$( { find "$HM/runs" -maxdepth 4 -type f \( -name 'hm64-*.zip' -o -name 'run-*.log' \) 2>/dev/null; find "$DL" -maxdepth 1 -type f -name 'hm64-*.zip' 2>/dev/null; } | while IFS= read -r f; do printf '%s\t%s\n' "$(mt "$f")" "$f"; done | sort -rn )
+# 2026-12-07a: each candidate's canonical name is worked out once here (it was worked out again for every table line x
+#   every file: hundreds of thousands of basename / sed processes per pass, 10-60 min on the helpers)
+CAND=$( { find "$HM/runs" -maxdepth 4 -type f \( -name 'hm64-*.zip' -o -name 'run-*.log' \) 2>/dev/null; find "$DL" -maxdepth 1 -type f -name 'hm64-*.zip' 2>/dev/null; } | while IFS= read -r f; do printf '%s\t%s\t%s\n' "$(mt "$f")" "$(canon "$f")" "$f"; done | sort -rn )
 MISSING=""
 NOTYET=""
 REFUSED=""
@@ -341,6 +348,7 @@ REPL=""
 take() {
   folder="$1"; b="$2"; src="$3"; m="$4"
   dst="$DATA/$folder/$b"
+  if [ -f "$dst" ] && [ "$(size_of "$src")" = "$(size_of "$dst")" ] && cmp -s "$src" "$dst"; then SAME=$((SAME + 1)); return 0; fi   # 2026-12-07a
   case "$b" in
     *.zip)
       age=$((NOW - m))
@@ -378,9 +386,8 @@ take() {
 while IFS='|' read -r folder pat need how; do
   [ -n "$folder" ] || continue
   seen="|"; n=0
-  while IFS=$'\t' read -r m f; do
+  while IFS=$'\t' read -r m b f; do
     [ -n "$f" ] || continue
-    b=$(canon "$f")
     case "$b" in $pat) ;; *) continue ;; esac
     MATCHED="$MATCHED$b|"
     case "$seen" in *"|$b|"*) continue ;; esac
@@ -399,9 +406,8 @@ $MAP
 MAPEND
 echo "  $NEW new or changed, $SAME already up to date$( [ "$SAMEIN" -gt 0 ] && echo " ($SAMEIN of them: same files inside as the copy on GitHub, only zipped again - not uploaded again)" )$( [ "$LONGER" -gt 0 ] && echo " ($LONGER log(s): GitHub has a longer copy of the same log - kept)" )"
 list_unmapped() {
-  while IFS=$'\t' read -r m f; do
+  while IFS=$'\t' read -r m b f; do
     [ -n "$f" ] || continue
-    b=$(canon "$f")
     if [ "${f#$HM/runs/}" = "$f" ]; then continue; fi
     if [ "${b#hm64-dogwatch-}" = "$b" ] && [ "${b#hm64-fullday-}" = "$b" ]; then continue; fi
     if [ "${b%.zip}" = "$b" ]; then continue; fi
@@ -482,12 +488,52 @@ else
   echo "  committed $(git rev-parse --short HEAD) ($ADDMB MB of files)"
 fi
 if ! git rev-parse -q --verify HEAD >/dev/null 2>&1; then echo "  nothing to upload yet"; exit 0; fi
+rejoin() {   # 2026-12-07a: GitHub moved on during this pass. If the other machines' new commits touch none of this
+  # machine's files (they never do: each machine uploads its own zips and logs; README.md and MANIFEST.txt aside), put
+  # this machine's files on top of GitHub's in seconds: GitHub's tree + this machine's added / changed / removed files,
+  # MANIFEST.txt = GitHub's lines for the other files + this machine's lines for its own, README.md this machine's.
+  # Otherwise (an overlap, or anything unusual) return 1: the full pass joins them as before. This machine's commit
+  # stays in git's reflog; on any failure HEAD goes back to it.
+  local ours theirs base n
+  mkdir -p "$TMPW"
+  git fetch -q origin "$BRANCH" 2>/dev/null || return 1
+  ours=$(git rev-parse HEAD) && theirs=$(git rev-parse FETCH_HEAD) || return 1
+  [ "$(git rev-list --count "$ours..$theirs" 2>/dev/null || echo 0)" -gt 0 ] || return 1
+  base=$(git merge-base "$ours" "$theirs" 2>/dev/null) || return 1
+  git diff --no-renames --name-status "$base" "$ours" > "$TMPW/rj.mine" || return 1
+  git diff --no-renames --name-only "$base" "$theirs" > "$TMPW/rj.theirs" || return 1
+  [ -z "$(awk -F'\t' '$1 !~ /^[AMD]$/' "$TMPW/rj.mine")" ] || return 1
+  [ -n "$(git show "$ours:MANIFEST.txt" 2>/dev/null | head -n 1)" ] && [ -n "$(git show "$theirs:MANIFEST.txt" 2>/dev/null | head -n 1)" ] || return 1
+  awk -F'\t' '{ print $2 }' "$TMPW/rj.mine" | grep -v -e '^README.md$' -e '^MANIFEST.txt$' | sed -E 's/\.part-[a-z][a-z]$//' | LC_ALL=C sort -u > "$TMPW/rj.mu" || true
+  grep -v -e '^README.md$' -e '^MANIFEST.txt$' "$TMPW/rj.theirs" | sed -E 's/\.part-[a-z][a-z]$//' | LC_ALL=C sort -u > "$TMPW/rj.tu" || true
+  n=$(LC_ALL=C comm -12 "$TMPW/rj.mu" "$TMPW/rj.tu" | wc -l | tr -d ' ')
+  [ "$n" = 0 ] || { echo "  GitHub's new commits touch $n of this machine's files: the full join instead"; return 1; }
+  [ -s "$TMPW/rj.mu" ] || return 1
+  MSG=$(git log -1 --format=%s "$ours")
+  if ! git reset -q --hard "$theirs"; then git reset -q --hard "$ours"; return 1; fi
+  awk -F'\t' '$1 != "D" && $2 != "README.md" && $2 != "MANIFEST.txt" { print $2 }' "$TMPW/rj.mine" > "$TMPW/rj.put"
+  awk -F'\t' '$1 == "D" && $2 != "README.md" && $2 != "MANIFEST.txt" { print $2 }' "$TMPW/rj.mine" > "$TMPW/rj.del"
+  ( while IFS= read -r f; do git checkout -q "$ours" -- "$f" || exit 1; done < "$TMPW/rj.put"
+    while IFS= read -r f; do git rm -q -- "$f" || exit 1; done < "$TMPW/rj.del"
+    git checkout -q "$ours" -- README.md 2>/dev/null || true
+    # MANIFEST lines: 64 hex, 2 spaces, the size in 11 columns, 2 spaces, the path (from column 80)
+    { git show "$ours:MANIFEST.txt" | head -n 1
+      { git show "$theirs:MANIFEST.txt" | tail -n +2 | awk -v L="$TMPW/rj.put" -v D="$TMPW/rj.del" 'BEGIN { while ((getline p < L) > 0) x[p] = 1; while ((getline p < D) > 0) x[p] = 1 } !(substr($0, 80) in x)'
+        git show "$ours:MANIFEST.txt" | tail -n +2 | awk -v L="$TMPW/rj.put" 'BEGIN { while ((getline p < L) > 0) x[p] = 1 } (substr($0, 80) in x)'
+      } | awk '{ print substr($0, 80) "\t" $0 }' | LC_ALL=C sort -t "$(printf '\t')" -k1,1 | cut -f2-
+    } > MANIFEST.txt
+    [ "$(awk -v L="$TMPW/rj.put" 'BEGIN { while ((getline p < L) > 0) n++; print n + 0 }')" -le "$(git show "$ours:MANIFEST.txt" | tail -n +2 | awk -v L="$TMPW/rj.put" 'BEGIN { while ((getline p < L) > 0) x[p] = 1 } (substr($0, 80) in x)' | wc -l | tr -d ' ')" ] || exit 1
+    git add -A . && git commit -q -m "$MSG" ) || { echo "  the quick re-join did not work: this machine's commit is back as it was (the full join instead)"; git reset -q --hard "$ours"; return 1; }
+  echo "  GitHub moved on during this upload ($(git rev-list --count "$base..$theirs") commit(s) from other machines, other files): this machine's $(wc -l < "$TMPW/rj.put" | tr -d ' ') file(s) put on top of them ($(git rev-parse --short HEAD))"
+  return 0
+}
 R=$(git ls-remote --heads origin "$BRANCH" 2>/dev/null | awk '{print $1}')
 if [ "$R" = "$(git rev-parse HEAD)" ]; then
   echo "  GitHub's $BRANCH already has everything ($(git rev-parse --short HEAD))"
 else
-  t=0
+  t=0; rj=0
   until git push -u origin "$BRANCH"; do
+    if [ "$rj" -lt "${HM64_LABDATA_REJOINS:-12}" ] && rejoin; then rj=$((rj + 1)); sleep $(( RANDOM % 4 + 1 )); continue; fi   # 2026-12-07a
     t=$((t + 1))
     if [ "$t" = 1 ] && [ "${HM64_LABDATA_RETRY:-0}" -lt 3 ] && git fetch -q origin "$BRANCH" 2>/dev/null && [ "$(git rev-list --count "HEAD..FETCH_HEAD" 2>/dev/null || echo 0)" -gt 0 ]; then
       echo "  another Mac pushed first: joining its upload and trying again"
