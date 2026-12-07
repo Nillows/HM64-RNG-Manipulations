@@ -44,7 +44,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "experiments"))
 
-DW_CODE = "dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7)"
+DW_CODE = "dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06e: the command line on Python 3.11 / 3.12)"
 SKIP = {"_job", "_t", "_wall", "_worker", "_tries", "wall"}         # timing fields (as pool_merge.py, but "t" is kept)
 
 
@@ -313,8 +313,16 @@ def cmd_reopen(a):
     return rc
 
 
+class _Parser(argparse.ArgumentParser):
+    """2026-12-06e: a bad command line stops loudly with exit 1. argparse's own exit 2 is the runner's "rows still
+    missing" (assemble), so a command line Python 3.11 / 3.12 did not accept read as missing rows for hours."""
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        sys.exit(f"STOP: dw_shared.py: {message}")
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = _Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["lists", "casts", "assemble", "markdone", "reopen"])
     ap.add_argument("--preset", default="dogwatch")
     ap.add_argument("--p1", required=True)
@@ -323,7 +331,9 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--cast-max-lines", type=int, default=int(os.environ.get("HM64_ZZ_MAX_LINES", "0") or 0))
     ap.add_argument("parts", nargs="*")
-    a = ap.parse_args()
+    # 2026-12-06e: intermixed - the runner calls "assemble --out A part1 part2 ..." (the command, an option, then the
+    # parts); before Python 3.13 parse_args() takes the parts as unrecognized arguments (exit 2)
+    a = ap.parse_intermixed_args()
     if a.cmd not in ("lists", "markdone") and not a.out:
         ap.error("--out is needed")
     return {"lists": cmd_lists, "casts": cmd_casts, "assemble": cmd_assemble, "markdone": cmd_markdone,
