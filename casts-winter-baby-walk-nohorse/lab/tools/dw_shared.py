@@ -303,7 +303,7 @@ def cmd_reopen(a):
         miss = sum(1 for j in jobs if j["tag"] not in have[kind])
         if miss or r["missing"]:
             print(f"[reopen] {name}: {len(jobs)} jobs, {miss} without a row; parts missing {len(r['missing'])}, reopened "
-                  f"{r['reopened'] or 'none'}" + (f" (done by {', '.join(r['lost'])}: silent)" if r["reopened"] else "")
+                  f"{r['reopened'] or 'none'}" + (f" ({'done by ' + ', '.join(r['lost']) + ': silent' if r['lost'] else 'their owners are alive, but the rows never came'})" if r["reopened"] else "")
                   + (f", waiting for {sorted({m for v in r['waiting'].values() for m in v})} ({len(r['waiting'])} parts)" if r["waiting"] else "")
                   + (f", still being cast {len(r['open'])}" if r["open"] else ""), flush=True)
         if r["reopened"]:
