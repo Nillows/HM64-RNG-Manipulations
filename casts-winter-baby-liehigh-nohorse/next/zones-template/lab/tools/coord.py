@@ -83,7 +83,7 @@ class Coord:
 
     @staticmethod
     def _parse(path):
-        st = {"list": None, "b": {}, "seen": 0.0, "old": set(), "first": None, "redo": {}}
+        st = {"list": None, "b": {}, "seen": 0.0, "old": set(), "first": None, "redo": {}, "stuck": {}}
         try:
             lines = path.read_text().splitlines()
         except OSError:
@@ -106,6 +106,8 @@ class Coord:
                     b, tr = int(p[1]), float(p[2])
                     st["redo"][b] = max(st["redo"].get(b, 0.0), tr)
                     st["seen"] = max(st["seen"], tr)
+                    if len(p) > 3 and p[3] == "stuck":       # 2026-12-07a: reopened because the rows never came (owner alive)
+                        st["stuck"][b] = max(st["stuck"].get(b, 0.0), tr)
             except (IndexError, ValueError):
                 continue
         return st
@@ -113,6 +115,24 @@ class Coord:
     def redo_times(self):
         """{block: newest redo time} over every machine's file of this list, this machine's own included."""
         return _redo_of([self._parse(p) for p in sorted(self.dir.glob("*.claims"))])
+
+    def stuck_times(self):
+        """2026-12-07a: {block: newest "stuck" redo time} - parts reopened because their owner's rows never reached
+        lab-data although it is alive. The owner does not announce such a part done again from its own rows (they may
+        never go up: overnight 2026-12-06/07 the helpers' uploads failed for hours); the other machines cast it."""
+        out = {}
+        for p in sorted(self.dir.glob("*.claims")):
+            for b, tr in self._parse(p)["stuck"].items():
+                out[b] = max(out.get(b, 0.0), tr)
+        return out
+
+    def announce_ok(self, b, mine, redo, stuck):
+        """Announce part b done from this machine's own rows? Not when its own done is older than a "stuck" reopening."""
+        if mine.get(b, ("", 0))[0] == "done" and mine[b][1] > redo.get(b, -1.0):
+            return False                                  # already done here, after any reopening
+        if b in stuck and (mine.get(b, ("", 0))[0] == "done") and mine[b][1] < stuck[b]:
+            return False                                  # its rows never came: the others cast it again
+        return True
 
     def others(self):
         out = {}
@@ -359,6 +379,6 @@ def reopen(C, have, lost_min=None, stuck_h=None, dry=False):
             rep["waiting"][b] = alive
             continue
         if not dry:
-            C._write(f"redo {b} {t:.0f}")
+            C._write(f"redo {b} {t:.0f}" + (" stuck" if alive else ""))   # 2026-12-07a: stuck = its owner is alive
         rep["reopened"].append(b)
     return rep

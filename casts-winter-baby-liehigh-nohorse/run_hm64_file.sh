@@ -98,6 +98,10 @@ if [ "$DW_SKIP_Z7" = 1 ]; then DW_P3="Z8p0 Z8p1"; else DW_P3="Z7p0 Z8p0 Z7p1 Z8p
 #   lab image's Python 3.11 / 3.12 with exit 2, read here as "rows missing"; the sandbox ran 3.13). Fixed in
 #   dw_shared.py; a refused command line now stops loudly. The lab-data fetch of the two bag steps (assembly, Nut plan)
 #   waits at most HM64_JB_LD_WAIT_MIN (5) min for this machine's own uploads, not 60 (the PC held a bag an hour).
+# 2026-12-07a: an assembly attempt that only finds rows still missing zips nothing again (no upload, no lab-data commit:
+#   your M4 committed ~10 times an hour from 03:00 and both helpers' uploads lost the push race until they FAILED) and
+#   ends with 6 (waiting on another machine), which the board leaves alone for HM64_JB_WAIT_MIN (20) min, not 5; the
+#   Nut-plan bag the same when cast rows are still missing on lab-data.
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
@@ -503,10 +507,17 @@ dw_p1() {       # the dog-watch's phase 1 of $CUR (one bag): 0 done, 6 blocked
   return 0
 }
 pack_dwc() {     # this machine's phase-3 rows of $CUR -> $SEND (uploaded to lab-data by the after-run job)
+  # pack_dwc again = only if the rows changed since this machine last packed them (2026-12-07a: every assembly attempt
+  # zipped the same rows again, so each attempt uploaded to lab-data - ~10 commits an hour from your M4, and the helpers'
+  # slower uploads lost the push race every time; the earlier zip stays in its run folder and goes up with any upload)
   [ -s "$LAB/$RES_L/Z7_casts.jsonl" ] || [ -s "$LAB/$RES_L/Z8_members.jsonl" ] || return 0
+  local sig
+  sig=$(cat "$LAB/$RES_L/Z7_casts.jsonl" "$LAB/$RES_L/Z8_members.jsonl" 2>/dev/null | cksum | tr -s ' ' '-')
+  if [ "${1:-}" = again ] && [ "$(cat "$LAB/$RES_L/.dwc_packed" 2>/dev/null)" = "$sig" ]; then return 0; fi
   mkdir -p "$SEND"
   ( cd "$LAB/results/$PRESET" && rm -f "$SEND/hm64-dwcasts-$CUR@$MACHINE.zip" && \
     zip -q -9 "$SEND/hm64-dwcasts-$CUR@$MACHINE.zip" $( [ -s "$CUR/Z7_casts.jsonl" ] && echo "$CUR/Z7_casts.jsonl" ) $( [ -s "$CUR/Z8_members.jsonl" ] && echo "$CUR/Z8_members.jsonl" ) ) \
+    && echo "$sig" > "$LAB/$RES_L/.dwc_packed" \
     && echo "  this machine's phase-3 rows: $SEND/hm64-dwcasts-$CUR@$MACHINE.zip" || echo "  (zip of the phase-3 rows failed)"
 }
 hub_rows() {     # a save whose phase 3 the LAN hub began as a one-machine run (before the job board): its rows so far
@@ -528,7 +539,7 @@ dw_p3() {       # the dog-watch's phase 3 of $CUR (shared lists): 0 done, 5 skid
   if alldone $(dw_lists "$CUR"); then
     # the lists are done: rows made here before a cut (closed terminal, reboot) still go up, or the assembly would miss
     # them - another machine never runs a part marked done again (2026-12-06b)
-    [ -f "$LAB/$RES_L/.done_phase3" ] || alldone "$CUR.dwasm" || pack_dwc
+    [ -f "$LAB/$RES_L/.done_phase3" ] || alldone "$CUR.dwasm" || pack_dwc again
     return 0
   fi
   if [ -f "$LAB/$RES_L/.done_phase3" ] || hub_has "$RES_L/.done_phase3"; then
@@ -545,7 +556,7 @@ dw_p3() {       # the dog-watch's phase 3 of $CUR (shared lists): 0 done, 5 skid
   pack_dwc
   case "$rc" in 0|5) return "$rc" ;; *) die "phase 3 of $CUR stopped with job errors (exit $rc) - see $LOG (the job board runs the failed jobs again)" ;; esac
 }
-dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder (one bag): 0 done, 5 not yet
+dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder (one bag): 0 done, 5 not yet, 6 rows awaited
   local st A rc z d n=0 parts=""
   alldone "$CUR.dwasm" && return 0
   alldone $(dw_lists "$CUR") || return 5
@@ -577,9 +588,9 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
   rm -rf "$LAB/results/$PRESET/.parts-$CUR"
   if [ "$rc" = 2 ]; then
     hb_stop; bag drop "$CUR.dwasm"; rm -rf "${LAB:?}/$A"
-    if [ "$rrc" = 4 ]; then echo "  [$CUR] parts marked done by a machine that left the pool were REOPENED: every machine casts them first, then the assembly runs again"
-    else echo "  [$CUR] not every machine's rows are on lab-data yet: the assembly is tried again later"; fi
-    return 5
+    if [ "$rrc" = 4 ]; then echo "  [$CUR] parts whose rows never reached lab-data (a machine that left the pool, or an upload missing for ${HM64_JB_STUCK_H:-6} h) were REOPENED: every machine casts them first, then the assembly runs again"; return 5; fi
+    echo "  [$CUR] not every machine's rows are on lab-data yet: the assembly is tried again later"
+    return 6        # 2026-12-07a: waiting on another machine's upload - the board waits longer before trying again
   fi
   [ "$rc" = 0 ] || { hb_stop; bag drop "$CUR.dwasm"; die "the assembly of $CUR stopped (exit $rc: rows that differ between machines?) - see $LOG. Tell Claude."; }
   touch "$LAB/$A/.done_phase1" "$LAB/$A/.done_phase3"
@@ -720,15 +731,14 @@ if [ "$JOB" = nutplan ]; then
         fi
         if [ "$FDC_RC" != 0 ]; then
           hb_stop; bag drop "casts-winter-baby-liehigh-nohorse.nutplan"
-          if [ "$FDC_RC" = 4 ]; then echo "  cast parts marked done by a machine that left the pool were REOPENED: every machine casts them first, then the Nut plan"
-          else echo "  not every machine's cast rows are on lab-data yet: the Nut plan is tried again later"; fi
-          note_rc 5 "the Nut-check plan"
+          if [ "$FDC_RC" = 4 ]; then echo "  cast parts whose rows never reached lab-data (a machine that left the pool, or an upload missing for ${HM64_JB_STUCK_H:-6} h) were REOPENED: every machine casts them first, then the Nut plan"; note_rc 5 "the Nut-check plan"
+          else echo "  not every machine's cast rows are on lab-data yet: the Nut plan is tried again later"; note_rc 6 "the Nut-check plan"; fi   # 2026-12-07a: 6 = 20 min
         else
         say "C. the pier-zone Nut check: the plan (every machine's casts from lab-data), then the campaign zones-winter-baby-liehigh-nohorse on GitHub and in the queue"
         if python3 -I "$HERE/next/plan/auto_plan.py" --campaign "$HERE" --lab "$LAB" --hm64 "$HM64_DIR" --names "$NAMES" --pool "$POOL_SH" --wait-hours "${HM64_JB_PLAN_WAIT_H:-0.5}" </dev/null; then
           hb_stop; bag done "casts-winter-baby-liehigh-nohorse.nutplan"
         else
-          hb_stop; bag drop "casts-winter-baby-liehigh-nohorse.nutplan"; note_rc 5 "the Nut-check plan (not every machine's casts are on lab-data yet; tried again later)"
+          hb_stop; bag drop "casts-winter-baby-liehigh-nohorse.nutplan"; note_rc 6 "the Nut-check plan (not every machine's casts are on lab-data yet; tried again later)"
         fi
         fi ;;
     esac
