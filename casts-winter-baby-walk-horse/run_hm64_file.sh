@@ -94,6 +94,10 @@ WINDOWS_SUNNY=${HM64_WINDOWS_SUNNY:-"d90:90:40:0-1 d140c90:140:90:2-3"}
 DW_SKIP_Z7=${HM64_DW_SKIP_Z7:-0}
 FD_OTHER_COVER=${HM64_FD_OTHER_COVER:-0.99}
 if [ "$DW_SKIP_Z7" = 1 ]; then DW_P3="Z8p0 Z8p1"; else DW_P3="Z7p0 Z8p0 Z7p1 Z8p1"; fi
+# 2026-12-06e: the dog-watch assembly never ran on the machines (tools/dw_shared.py's command line was refused by the
+#   lab image's Python 3.11 / 3.12 with exit 2, read here as "rows missing"; the sandbox ran 3.13). Fixed in
+#   dw_shared.py; a refused command line now stops loudly. The lab-data fetch of the two bag steps (assembly, Nut plan)
+#   waits at most HM64_JB_LD_WAIT_MIN (5) min for this machine's own uploads, not 60 (the PC held a bag an hour).
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
@@ -556,7 +560,8 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
   rm -f "$LAB/$A/.done_phase3"
   LDOK=0
   if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
-    if bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then LDOK=1; else echo "  (lab-data fetch failed: the parts here are used)"; fi
+    if HM64_LABDATA_LOCK_WAIT_MIN=${HM64_JB_LD_WAIT_MIN:-5} bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then LDOK=1
+    else echo "  (lab-data fetch failed or busy with this machine's uploads: the parts here are used)"; fi
   fi
   for z in "$HM64_DIR"/lab-data/*/hm64-dwcasts-"$CUR"@*.zip "$RUN_ROOT"/*/hm64-dwcasts-"$CUR"@*.zip; do
     [ -f "$z" ] || continue
@@ -710,7 +715,7 @@ if [ "$JOB" = nutplan ]; then
         done
         FDC_RC=0
         if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
-          if bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then fd_check
+          if HM64_LABDATA_LOCK_WAIT_MIN=${HM64_JB_LD_WAIT_MIN:-5} bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then fd_check
           else FDC_RC=5; echo "  (lab-data could not be fetched: the casts are checked on the next try)"; fi
         fi
         if [ "$FDC_RC" != 0 ]; then
