@@ -104,9 +104,12 @@
 #   runs again first on the machine itself (pool/jb/unsent), so a machine that comes back uploads its rows.
 # 2026-12-06c the board reads a campaign's dog-watch lists from campaign.json board.dw_lists when it has them (snow wave 1:
 #   Z8p0 Z8p1 only - the Z7 casts are left out, Thomas 17:50).
+# 2026-12-07a a job that ends with 6 (waiting on another machine: a foundation, or its upload) is left alone for
+#   HM64_JB_WAIT_MIN (20) min, not 5: from 03:00 your M4 tried the two waiting dog-watch assemblies in turn for 5 h and
+#   never cast. The pulse shows why an after-run upload FAILED (its STOP / push lines).
 #
 # ROM, saves in sourcefiles/ and savestates travel only over the LAN (sync) or by hand; never to GitHub.
-POOL_REV="2026-12-06c"
+POOL_REV="2026-12-07a"
 set -u
 CMD=${1:-}
 [ $# -gt 0 ] && shift
@@ -734,7 +737,11 @@ unsent_pick() {  # "JOB CAMPAIGN" this machine was cut in (closed terminal, rebo
   done
   return 1
 }
-jb_skip() { echo "$1 $2 $(date +%s)" >> "$POOL/jb/skip.txt"; tail -n 200 "$POOL/jb/skip.txt" > "$POOL/jb/skip.txt.tmp" && mv "$POOL/jb/skip.txt.tmp" "$POOL/jb/skip.txt"; }
+jb_skip() {      # jb_skip CAMPAIGN JOB [MIN]: the board leaves the job alone for HM64_JB_RECHECK_MIN (5) min, or MIN (2026-12-07a)
+  local t; t=$(date +%s)
+  [ -z "${3:-}" ] || t=$(awk -v t="$t" -v w="$3" -v r="${HM64_JB_RECHECK_MIN:-5}" 'BEGIN { printf "%d", t + (w - r) * 60 }')
+  echo "$1 $2 $t" >> "$POOL/jb/skip.txt"; tail -n 200 "$POOL/jb/skip.txt" > "$POOL/jb/skip.txt.tmp" && mv "$POOL/jb/skip.txt.tmp" "$POOL/jb/skip.txt"
+}
 is_jb() { grep -q '"board"' "$POOL/campaigns/$1/campaign.json" 2>/dev/null; }
 work_loop() {    # 2026-12-06a: the job board + (campaigns without a board) the old way
   local hours every t0 idle=0 pick job c v log rc t1 n hub last_sf=0 WPS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
@@ -787,7 +794,7 @@ work_loop() {    # 2026-12-06a: the job board + (campaigns without a board) the 
     case "$rc" in
       0) echo "  $job of $c: done here"; [ $(( $(date +%s) - t1 )) -ge 60 ] || jb_skip "$c" "$job" ;;
       5) echo "  $job of $c: skid empty (the rest is held by other machines)"; jb_skip "$c" "$job" ;;
-      6) echo "  $job of $c: waiting on another machine (a foundation)"; jb_skip "$c" "$job" ;;
+      6) echo "  $job of $c: waiting on another machine (a foundation or its upload; looked at again in ${HM64_JB_WAIT_MIN:-20} min)"; jb_skip "$c" "$job" "${HM64_JB_WAIT_MIN:-20}" ;;
       7) echo "  $job of $c: left for work of a higher priority" ;;
       *) echo "  $job of $c stopped with an error (exit $rc; log $log)"; echo "$c@$v $job" >> "$POOL/.work_tries"; cp "$log" "$POOL/work-$c.$job.failed-$(date +%H%M%S).log" 2>/dev/null || true; jb_skip "$c" "$job" ;;
     esac
@@ -931,6 +938,7 @@ pulse_text() {   # this machine's section
     [ -f "$f" ] || continue; st=$(head -n 1 "$f")
     case "$st" in done*) [ -n "$(find "$f" -mmin -720 2>/dev/null)" ] || continue ;; esac
     echo "after-run $(basename "$(dirname "$f")"): $st"
+    case "$st" in FAILED*) grep -h 'STOP\|another Mac pushed first\|push failed' "$(dirname "$f")/after.log" 2>/dev/null | tail -n 2 | cut -c1-200 | sed 's/^/    why: /' ;; esac
   done
   f=$(ls -t "$L"/run-*.log "$POOL"/work-*.log "$HM64_DIR"/pool-work*.log "$HM64_DIR"/pool-run.log 2>/dev/null | head -n 1)
   if [ -n "$f" ]; then
