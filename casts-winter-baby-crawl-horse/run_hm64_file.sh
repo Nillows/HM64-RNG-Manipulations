@@ -102,6 +102,8 @@ if [ "$DW_SKIP_Z7" = 1 ]; then DW_P3="Z8p0 Z8p1"; else DW_P3="Z7p0 Z8p0 Z7p1 Z8p
 #   your M4 committed ~10 times an hour from 03:00 and both helpers' uploads lost the push race until they FAILED) and
 #   ends with 6 (waiting on another machine), which the board leaves alone for HM64_JB_WAIT_MIN (20) min, not 5; the
 #   Nut-plan bag the same when cast rows are still missing on lab-data.
+# 2026-12-07b: the two bag steps only fetch lab-data (tools/hm64_labdata.sh fetch, seconds) instead of a full upload
+#   pass (10-60 min on the helpers, with the bag held); lab-data script 2026-12-07a (the push race, below the runner).
 wins_of() { if [ "$1" = sunny ]; then printf '%s' "$WINDOWS_SUNNY"; else printf '%s' "$WINDOWS"; fi; }
 lists_of() { local c=0 s lo hi; for s in $(wins_of "$1"); do s=${s##*:}; lo=${s%-*}; hi=${s#*-}; c=$((c + hi - lo + 1)); done; printf '%s' "$c"; }
 
@@ -506,6 +508,13 @@ dw_p1() {       # the dog-watch's phase 1 of $CUR (one bag): 0 done, 6 blocked
   echo "  [$CUR] phase 1 done ($(( ($(date +%s) - T0) / 60 )) min, $NST beach savestates)$( [ -z "$HUB" ] || echo ', on the LAN hub')"
   return 0
 }
+ld_fetch() {     # 2026-12-07b: a bag step only READS lab-data - fetch it (seconds), no upload pass while the bag is held
+  local s="$HERE/tools/hm64_labdata.sh" a=fetch r     # the campaign's copy; one older than 2026-12-07a has no "fetch":
+  [ -f "$s" ] || s="$HM64_DIR/tools/hm64_labdata.sh"  #   it does its full pass, as before
+  r=$(grep -m1 '^LABDATA_REV=' "$s" 2>/dev/null | cut -d'"' -f2)
+  [[ "$r" > "2026-12-07" ]] || a=""
+  HM64_LABDATA_LOCK_WAIT_MIN=${HM64_JB_LD_WAIT_MIN:-5} bash "$s" $a </dev/null >/dev/null 2>&1
+}
 pack_dwc() {     # this machine's phase-3 rows of $CUR -> $SEND (uploaded to lab-data by the after-run job)
   # pack_dwc again = only if the rows changed since this machine last packed them (2026-12-07a: every assembly attempt
   # zipped the same rows again, so each attempt uploaded to lab-data - ~10 commits an hour from your M4, and the helpers'
@@ -571,7 +580,7 @@ dw_asm() {      # every machine's phase-3 rows of $CUR into one dog-watch folder
   rm -f "$LAB/$A/.done_phase3"
   LDOK=0
   if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
-    if HM64_LABDATA_LOCK_WAIT_MIN=${HM64_JB_LD_WAIT_MIN:-5} bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then LDOK=1
+    if ld_fetch; then LDOK=1
     else echo "  (lab-data fetch failed or busy with this machine's uploads: the parts here are used)"; fi
   fi
   for z in "$HM64_DIR"/lab-data/*/hm64-dwcasts-"$CUR"@*.zip "$RUN_ROOT"/*/hm64-dwcasts-"$CUR"@*.zip; do
@@ -726,7 +735,7 @@ if [ "$JOB" = nutplan ]; then
         done
         FDC_RC=0
         if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$HM64_DIR/tools/hm64_labdata.sh" ]; then
-          if HM64_LABDATA_LOCK_WAIT_MIN=${HM64_JB_LD_WAIT_MIN:-5} bash "$HM64_DIR/tools/hm64_labdata.sh" </dev/null >/dev/null 2>&1; then fd_check
+          if ld_fetch; then fd_check
           else FDC_RC=5; echo "  (lab-data could not be fetched: the casts are checked on the next try)"; fi
         fi
         if [ "$FDC_RC" != 0 ]; then
