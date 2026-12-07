@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 02:45 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 02:53 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-07 02:45 EST    (pool script 2026-12-06c)
 lab run going:   YES
@@ -83,11 +83,11 @@ newest log: pool-work2.log   (last written 02:45)
     | [assemble] Z8: 600 jobs in the lists, 600 have a row, 0 missing
     | [assemble] winter-baby-crawl-nohorse-lineup2-snowy-7d8044bb: phase 3 assembled from 3 sources (0 Z7 + 600 Z8 rows)
 
-=== scotts-m4    reported 2026-12-07 02:43 EST    (pool script 2026-12-06c)
+=== scotts-m4    reported 2026-12-07 02:53 EST    (pool script 2026-12-06c)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-06c)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-lie-nohorse 12-07 02:34
+working on:      dogwatch casts-winter-baby-liehigh-nohorse 12-07 02:49
 board, as this machine sees it:
     casts-winter-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
@@ -96,10 +96,10 @@ board, as this machine sees it:
     casts-winter-baby-lie-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-liehigh-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-walk-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
-    casts-winter-baby-crawl-nohorse (2026-12-06e): dog-watch 0/1 saves (assembly); casts 0/4 lists; Nut plan after the casts
-    casts-winter-baby-lie-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 3 56/100 parts); casts 0/4 lists; Nut plan after the casts
-    casts-winter-baby-liehigh-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 1); casts 0/4 lists; Nut plan after the casts
-next for this machine: dogwatch casts-winter-baby-lie-nohorse
+    casts-winter-baby-crawl-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-lie-nohorse (2026-12-06e): dog-watch 0/1 saves (assembly); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-liehigh-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 3 30/50 parts (1 lists not opened)); casts 0/4 lists; Nut plan after the casts
+next for this machine: dogwatch casts-winter-baby-liehigh-nohorse
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -150,17 +150,18 @@ queue, as this machine sees it:
 next campaign made before the job board: nothing
 after-run casts-winter-baby-crawl-horse-20261206-213142: done 12-06 22:25: upload ok, plan none
 after-run casts-winter-baby-crawl-horse-20261206-231246: done 12-07 00:59: upload ok, plan none
+after-run casts-winter-baby-lie-nohorse-20261207-023410: uploading 12-07 02:51 pid 97381
 after-run casts-winter-baby-walk-horse-20261206-155615: done 12-06 21:51: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-214547: done 12-06 23:20: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-20261207-015717: uploading 12-07 02:36 pid 5864
-newest log: pool-work2.log   (last written 02:41)
-    | [Z8 0-20 s] pool: 2 Mac(s), 39.4 jobs/min (scotts-m4 14.8, thomass-mac-mini 24.6) - 84 jobs left in this list: 2 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 84 jobs left in them = 2 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's p
-    | [Z8 0-20 s] block 39 done; 90 jobs here in 6 min (15.9 jobs/min)
-    | [Z8 0-20 s] pool: 2 Mac(s), 40.5 jobs/min (scotts-m4 15.9, thomass-mac-mini 24.6) - 78 jobs left in this list: 2 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 78 jobs left in them = 2 min; 1 lists not opened yet (about 7 min more if they are like the opened ones) at the pool's p
-    | [Z8 0-20 s] 3 blocks left, all held by other machines: skid empty - on to other work (90 jobs run here this time)
-    | [Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the n
+newest log: pool-work2.log   (last written 02:52)
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 264 jobs left in them = 17 min; 1 lists not opened yet (about 19 min more if they are like the opened ones) at the pool'
+    | [Z8 0-20 s] block 14 done; 17 jobs here in 2 min (7.7 jobs/min)
+    | [Z8 0-20 s] pool: 2 Mac(s), 22.3 jobs/min (desktop-4uutk80 16.8, scotts-m4 5.4) - 228 jobs left in this list: 10 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 228 jobs left in them = 10 min; 1 lists not opened yet (about 13 min more if they are like the opened ones) at the pool'
+    | [Z8 0-20 s] block 15 done; 18 jobs here in 2 min (8.1 jobs/min)
+    | [Z8 0-20 s] pool: 2 Mac(s), 25.0 jobs/min (desktop-4uutk80 16.8, scotts-m4 8.1) - 222 jobs left in this list: 9 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 222 jobs left in them = 9 min; 1 lists not opened yet (about 12 min more if they are like the opened ones) at the pool's
 
 === thomass-mac-mini    reported 2026-12-07 02:44 EST    (pool script 2026-12-06c)
 lab run going:   YES
