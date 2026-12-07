@@ -1,8 +1,8 @@
-=== thomass-mac-mini    reported 2026-12-07 09:07 EST    (pool script 2026-12-06c)
-lab run going:   no
+=== thomass-mac-mini    reported 2026-12-07 09:17 EST    (pool script 2026-12-06c)
+lab run going:   YES
 work loop:       running (work; pool script 2026-12-06c)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-winter-baby-liehigh-nohorse 12-07 08:55
+working on:      dogwatch casts-winter-baby-lie-nohorse 12-07 09:08
 board, as this machine sees it:
     casts-winter-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
@@ -12,9 +12,9 @@ board, as this machine sees it:
     casts-winter-baby-liehigh-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-walk-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-crawl-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
-    casts-winter-baby-lie-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 3 83/100 parts); casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-lie-nohorse (2026-12-06e): dog-watch 0/1 saves (assembly); casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-liehigh-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 3 35/100 parts); casts 0/4 lists; Nut plan after the casts
-next for this machine: dogwatch casts-winter-baby-lie-nohorse
+next for this machine: dogwatch casts-winter-baby-liehigh-nohorse
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -117,7 +117,7 @@ after-run casts-winter-baby-lie-nohorse-20261207-073122: done 12-07 07:52: uploa
 after-run casts-winter-baby-lie-nohorse-20261207-074824: done 12-07 08:05: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-20261207-080225: done 12-07 08:25: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-20261207-082226: done 12-07 08:45: upload ok, plan none
-after-run casts-winter-baby-lie-nohorse-20261207-084226: uploading 12-07 08:54 pid 53011
+after-run casts-winter-baby-lie-nohorse-20261207-084226: done 12-07 09:13: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-220928: done 12-06 22:41: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-224712: done 12-06 23:05: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261206-230403: done 12-06 23:32: upload ok, plan none
@@ -144,7 +144,7 @@ after-run casts-winter-baby-liehigh-nohorse-20261207-074124: done 12-07 07:59: u
 after-run casts-winter-baby-liehigh-nohorse-20261207-075525: done 12-07 08:19: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-20261207-081525: done 12-07 08:38: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-20261207-083526: done 12-07 08:59: upload ok, plan none
-after-run casts-winter-baby-liehigh-nohorse-20261207-085527: running 12-07 09:06 pid 15199
+after-run casts-winter-baby-liehigh-nohorse-20261207-085527: uploading 12-07 09:08 pid 15199
 after-run casts-winter-baby-walk-horse-20261206-155456: done 12-06 21:38: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-214601: done 12-06 22:03: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-223715: done 12-06 22:56: upload ok, plan none
@@ -152,12 +152,12 @@ after-run casts-winter-baby-walk-horse-20261206-225406: done 12-06 23:10: upload
 after-run casts-winter-baby-walk-horse-20261207-002532: done 12-07 00:47: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261207-005433: done 12-07 01:23: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261207-021250: done 12-07 02:48: upload ok, plan none
-newest log: pool-work.log   (last written 09:06)
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
-    | ==> [winter-baby-liehigh-nohorse-lineup2-snowy-55994d6f] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 08:56)
-    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
-    | [assemble] Z8: 600 jobs in the lists, 210 have a row, 390 missing
-    | [assemble] not complete yet (first missing: ['m0:f3e14fe9e744d014:d2824cf7ad94b97b@w0:86:138', 'm0:ba0613e9096a8b29:5631da2a0bedb31f@w22:84:123'])
-    |   [winter-baby-liehigh-nohorse-lineup2-snowy-55994d6f] dog-watch assembly: skid empty (every part left is held by another machine)
-    |  GAME FILE winter-baby-liehigh-nohorse, job dogwatch on thomass-mac-mini: skid empty (the rest is held by other machines)   (10 min)
+newest log: pool-work.log   (last written 09:14)
+    | [Z8 20-40 s] pool: 1 Mac(s), 0.2 jobs/min (thomass-mac-mini 0.2) - 6 jobs left in this list: 30 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 6 jobs left in them = 30 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [Z8 20-40 s] block 14 done; 12 jobs here in 1 min (10.0 jobs/min)
+    | [Z8 20-40 s] pool: 1 Mac(s), 0.4 jobs/min (thomass-mac-mini 0.4) - 0 jobs left in this list: 0 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [dw] every part of phase 3 is done or running here
+    | ==> [winter-baby-lie-nohorse-lineup2-snowy-c2a07338] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 09:14)
 
