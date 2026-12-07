@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 03:04 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-07 03:05 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-07 02:55 EST    (pool script 2026-12-06c)
+=== desktop-4uutk80    reported 2026-12-07 03:05 EST    (pool script 2026-12-06c)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-06c)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-liehigh-nohorse 12-07 02:47
+working on:      casts casts-winter-nohorse 12-07 03:05
 board, as this machine sees it:
     casts-winter-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-horse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
@@ -16,8 +16,8 @@ board, as this machine sees it:
     casts-winter-baby-walk-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-crawl-nohorse (2026-12-06e): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-lie-nohorse (2026-12-06e): dog-watch 0/1 saves (assembly); casts 0/4 lists; Nut plan after the casts
-    casts-winter-baby-liehigh-nohorse (2026-12-06e): dog-watch 0/1 saves (phase 3 42/50 parts (1 lists not opened)); casts 0/4 lists; Nut plan after the casts
-next for this machine: dogwatch casts-winter-baby-lie-nohorse
+    casts-winter-baby-liehigh-nohorse (2026-12-06e): dog-watch 0/1 saves (assembly); casts 0/4 lists; Nut plan after the casts
+next for this machine: casts casts-winter-nohorse
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -71,18 +71,19 @@ after-run casts-winter-baby-crawl-horse-20261206-220309: done 12-07 00:30: uploa
 after-run casts-winter-baby-crawl-horse-20261207-001146: uploading 12-07 02:49 pid 2334310
 after-run casts-winter-baby-crawl-nohorse-20261207-021154: uploading 12-07 02:49 pid 2300292
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
+after-run casts-winter-baby-liehigh-nohorse-20261207-024738: uploading 12-07 03:05 pid 3209254
 after-run casts-winter-baby-walk-horse-20261206-155549: uploading 12-07 02:13 pid 107396
 after-run casts-winter-baby-walk-horse-20261206-214617: done 12-07 02:40: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-230711: uploading 12-07 02:49 pid 2334460
 after-run casts-winter-baby-walk-horse-20261207-011620: uploading 12-07 02:11 pid 4144185
-newest log: pool-work2.log   (last written 02:54)
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 60 jobs left in them = 2 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's p
-    | [Z8 0-20 s] block 42 done; 230 jobs here in 6 min (36.0 jobs/min)
-    | [Z8 0-20 s] pool: 2 Mac(s), 39.2 jobs/min (desktop-4uutk80 35.7, scotts-m4 3.6) - 54 jobs left in this list: 1 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 54 jobs left in them = 1 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's p
-    | [Z8 0-20 s] block 43 done; 234 jobs here in 6 min (36.4 jobs/min)
-    | [Z8 0-20 s] pool: 2 Mac(s), 40.0 jobs/min (desktop-4uutk80 36.4, scotts-m4 3.5) - 48 jobs left in this list: 1 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 48 jobs left in them = 1 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's p
+newest log: pool-work2.log   (last written 03:05)
+    | ==> 4/4 the run
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-winter-nohorse (2026-12-06e), LAN hub hm64-main
+    | ==> GAME FILE winter-nohorse, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:amd64-n
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> winter-nohorse-snowy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 03:05)
 
 === scotts-m4    reported 2026-12-07 03:03 EST    (pool script 2026-12-06c)
 lab run going:   YES
