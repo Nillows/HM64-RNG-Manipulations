@@ -38,7 +38,9 @@ if [ "${HM64_MARRIED_NO_UPLOAD:-0}" != 1 ] && [ -f "$C/tools/hm64_labdata.sh" ];
     echo "  lab-data script $NEW installed in $T"
   fi
   echo "uploading $(now) pid $$" > "$ST"
-  if bash "$T/hm64_labdata.sh" </dev/null; then UP=ok; else UP=FAILED; echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"; fi
+  # 2026-12-07b: an upload in the background waits up to 4 h for this machine's other uploads (was 60 min: on the PC
+  #   every queued upload gave up overnight 2026-12-06/07 while each pass took 30-66 min)
+  if HM64_LABDATA_LOCK_WAIT_MIN=${HM64_LABDATA_LOCK_WAIT_MIN:-240} bash "$T/hm64_labdata.sh" </dev/null; then UP=ok; else UP=FAILED; echo "  warning: the results were NOT uploaded to the lab-data branch (see above). Try: bash $T/hm64_labdata.sh </dev/null"; fi
 fi
 if [ "$ORDER" = up ] && [ "${HM64_NO_AUTOPLAN:-0}" != 1 ] && [ -f "$C/next/plan/auto_plan.py" ]; then
   echo "planning $(now) pid $$ (upload $UP)" > "$ST"
