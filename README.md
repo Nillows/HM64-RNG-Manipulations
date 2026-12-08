@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.51
+# HM64 Power Nut Tool v32.52
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -8,7 +8,8 @@ buttons open that file's pages:
 
 - **Lucky Timer**: watch your dog, line the app up with it, and get counted down to the frame to press B on.
 - **Casting tables**: the same data as a list, for when you only want a stopwatch.
-- **Dog practice**: try the whole thing in the browser, with no console.
+- **Practice** (part of the Lucky Timer since v32.52): the real tool on a TV that plays a real dog from the lab, with no
+  console.
 
 Each page is a single file with only that game file's tables. It runs in your browser, needs no install and sends
 nothing anywhere. Save a page (right-click its link in the hub → *Save link as…*) and it works offline.
@@ -27,7 +28,7 @@ timing, practice drills and attempt count live on the **Settings** page (`settin
 <code>problem.html</code>, which ends at the deck page, below). Since v32.38 the deck and the fingerprints are not in any
 page's header: they are found where they are explained (the problem page, and How it works). As it opens (Sunny, only <i>Spring of year 1</i> ticked) = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
 (tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (pick <i>Rainy</i> as the weather; v32.18), each with
-Casting tables, a Lucky Timer and Dog practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
+Casting tables, a Lucky Timer and Practice. Since v32.29 also <b>Married, no horse</b>, sunny and rainy (tick <i>Married</i>);
 since v32.37 <b>Married, horse</b>, sunny and rainy, and, sunny with the horse, a <b>walking</b> or a <b>crawling baby</b>;
 since v32.38, sunny, a <b>lying baby</b> with the horse (affection under 50, or 200 +) and a <b>walking baby without the horse</b>;
 since v32.39 a <b>crawling baby without the horse</b>; since v32.40 a <b>lying baby without the horse</b> (affection under 50,
@@ -111,7 +112,7 @@ game frame now, 90 a second (1 per frame, 30 a second, while Jack stands at the 
 
 ## Contents
 **What problem does it solve? [Top-decking one card](#the-problem-it-solves-top-decking-one-card).** **Only want a stopwatch? Start with [Optimal Blind Casting](#optimal-blind-casting).** **Want to try it first, with no
-console? [Dog practice](#dog-practice-try-it-without-a-console).** **How can a dog tell you when to cast? [How it works: a
+console? [Practice](#practice-try-it-without-a-console).** **How can a dog tell you when to cast? [How it works: a
 leaf in a forest](#how-it-works-a-leaf-in-a-forest).** **Why do the tick boxes matter, and which ones will come?
 [The tick boxes: each game file's fingerprint](#the-tick-boxes-each-game-files-fingerprint), and the
 [fingerprints page](https://nillows.github.io/HM64-RNG-Manipulations/fingerprints.html).** **Where do the numbers come from? [How the odds are worked
@@ -148,7 +149,7 @@ answer on the site's [Not working?](https://nillows.github.io/HM64-RNG-Manipulat
 
 <img src="media/app_notworking.png" width="700" alt="The Not working? checklist over the Lucky Timer, and the footer with Guide and Not working?">
 
-<sub><b>Not working?</b> on the Lucky Timer; the Casting tables and Dog practice have the same button. The fold at the top
+<sub><b>Not working?</b> on the Lucky Timer; the Casting tables have the same button. The fold at the top
 lists what this page's game file needs; each line opens its answer on the Not working? page in a new tab, so the attempt on
 the page is kept. <b>Guide</b> next to it opens the guide on this game file's setup.</sub>
 
@@ -163,29 +164,29 @@ and how to make it, then the route and the beach. Its top bar leads to the other
 tool page you came from) and links back to its setup; one answer per problem, most common first. <b>How it works</b>
 (<code>how-it-works.html</code>) is the pictures of the section below, with a line each.</sub>
 No tool at all? [Optimal Blind Casting](#optimal-blind-casting) below tells you, from what the dog does in the first 10 s, when to cast.
-No console to hand? [Dog practice](#dog-practice-try-it-without-a-console) lets you tune, read and fish real dog lines in the browser.
+No console to hand? [Practice](#practice-try-it-without-a-console) runs the real Lucky Timer on a TV that plays a real dog line, in the browser.
 
 ---
 
 ## Settings: your keys, timing and practice in one place
 The site's **Settings** page (`settings.html`; the hub's *Settings* button, *Settings* in every tool page's footer) holds
-everything about **you** that the pages use, so it is set once and shared: the Lucky Timer, the Casting tables and Dog
-practice all read it and all add what they measure to it (the same records the Lucky Timer has always kept, so nothing
+everything about **you** that the pages use, so it is set once and shared: the Lucky Timer (and its Practice) and the
+Casting tables all read it and all add what they measure to it (the same records the Lucky Timer has always kept, so nothing
 of yours is lost).
 
 - **Your attempts:** one count for every page. Each Lucky Timer attempt started at the end of the pier (logged or not) and
-  each whole attempt in Dog practice adds one; the count starts from the attempts already on record. The hub shows it on
+  each whole attempt in Practice adds one; the count starts from the attempts already on record. The hub shows it on
   its Settings button.
 - **Your timing:** the timing picture (each dot is something measured about you: left early, right late, top steady,
   bottom loose), the four numbers the tool uses (start taps, B press on CAST, bite taps, how much you vary) and **Set by
   hand**: start-tap delay (+ learn from your bite taps), cast-cue correction (your B-press habit), timing spread. What only
   a page with the dog tables can learn (the clock shift from your bite taps, how well your console's offset is known, where
-  your casts landed) is shown as the Lucky Timer last worked it out. Dog practice's whole attempt measures your tap when
+  your casts landed) is shown as the Lucky Timer last worked it out. Practice's whole attempt measures your tap when
   Jack stops; after 5 of them it can set your start-tap delay.
-- **Practice:** the Lucky Timer's two drills, same timings, same records. **Cast + bite practice**: press your start key on
-  CAST (pulses at −1.5 / −1 / −0.5 s, optionally a moving cast line), keep holding, let go the instant the rod dips.
-  **Bite practice**: hold, let go at the bite (or tap). Histograms, your median and spread, *Copy to my hand-set values*,
-  *Forget*.
+- **Practice:** since v32.52 the drills run in the Lucky Timer's [Practice](#practice-try-it-without-a-console) (a link
+  here opens the last Lucky Timer page you used). What they measure stays here: **Cast + bite** (your presses on CAST:
+  pulses at −1.5 / −1 / −0.5 s, optionally a moving cast line) and **Bite** (your reactions: hold and let go, or tap), with
+  their histograms, your median and spread, *Copy to my hand-set values*, *Forget* and the drills' options.
 - **Your keys:** the start key, the dog's facing keys (arrows / W A S D), every animation key with its share of the dog's
   wait, the card-timing keys; the Lucky Timer's refusals (keys the tool itself uses).
 - **Cues and the cast tap:** sound with the visual cues; the optional cast tap and its precision.
@@ -193,8 +194,8 @@ of yours is lost).
   stock bite-tap delay.
 - **Your data:** *Export to a file* / *Import from a file*.
 
-**On the website** every page shares one store, and a change on the Settings page reaches an open Lucky Timer or Dog
-practice tab at once. **A page opened from a folder on your computer** keeps its own store (the browser keeps each file
+**On the website** every page shares one store, and a change on the Settings page reaches an open Lucky Timer tab at
+once. **A page opened from a folder on your computer** keeps its own store (the browser keeps each file
 apart), so move your settings with a file: export on the Settings page, then on the local page click *⇅ Settings file* in
 its footer and import it (or the other way round).
 
@@ -203,10 +204,6 @@ its footer and import it (or the other way round).
 <sub><b>Settings</b>: one attempt count for every page, the timing picture and the four numbers the pages use, with what
 the Lucky Timer last learned from attempts.</sub>
 
-<img src="media/settings_drill.png" width="760" alt="Cast + bite practice on the Settings page">
-
-<sub><b>Cast + bite practice</b> on the Settings page: the countdown with the moving cast line, Jack on the READY screenshot, the
-histogram of your presses (blue) and real casts (yellow) against the CAST cue.</sub>
 
 ---
 
@@ -354,7 +351,7 @@ gold = 2nd, purple = 3rd, red = 4th, orange = 5th, blue = 6th; ×n = frames in a
 
 ### Married, no horse (v32.29)
 Tick **Married** on the hub (and pick **Rainy** if it rains). The married files have pages of their own, built the same
-way as the single files' and with the same three buttons: Casting tables, Lucky Timer and Dog practice, sunny and rainy.
+way as the single files' and with the same three buttons: Casting tables, Lucky Timer and Practice, sunny and rainy.
 The file is the single no-horse file with Jack married and no baby yet (section 2).
 
 **Why a married file needs its own tables.** Being married does not change the random numbers on the way to the pier: in
@@ -1109,48 +1106,65 @@ more: the bars are yes or no. What is left is your press: a double (two neighbou
 frame against the game, not measured on a console; the lab also played simulated runners through the real app against the
 emulator, and the odds shown were the odds they got.
 
-See it move: **Casting tables → click a picture → Try it**, or the **Dog practice** page below.
+See it move: **Casting tables → click a picture → Try it**, or **Practice** below.
 
 ---
 
-## Dog practice: try it without a console
-A README cannot run anything, so the test area is its own page on the site: **hub → your game file → Dog practice**
-(`dog-practice_<file>.html`, about 6 MB, works offline like the others). Every dog it plays is a real dog line of that game
-file, drawn by how often the route reaches it (its weight), at a real timing — or the one line you pick under **Dog**. The
-"TV" shows the end of the pier with Jack, and the dog in an inset (on your TV it sits at the lower-left edge). Three drills:
+## Practice: try it without a console
+Since v32.52 practice is part of every **Lucky Timer** page: press **Practice** beside Start (or **P**). The hub's third
+button, *Practice* in the footers and the old `dog-practice_<file>.html` addresses open it too. The small picture of Jack
+becomes a TV — the end of the pier with Jack, and the dog in its lower-left corner (on your TV it sits at the lower-left
+edge) — and **everything else on the screen is the real tool**: the histogram, the lamp, the dog-watch and its cards,
+the Freestyle bars, the wide-windows table, the numbered bites and the countdown. The dog on the TV is a real dog line of
+that game file, from the arrivals the tool itself weighs for the start at the end of the pier (by how often the route
+reaches each one, or the one line you pick under **Dog**), at a real timing; after your cast it does what the lab
+recorded for that cast frame, until it walks off the screen. Nothing in practice is logged, and the Lucky Timer learns
+nothing from it about your attempts.
 
-- **1 · Tune the dog.** The dog card plays the same line as the TV, at the tool's guess of your timing: your Space tap off
-  by up to 150 ms, and the line reached a few frames earlier or later than usual — just as on the Lucky Timer after you pick
-  a dog. Step it with your tuning keys until it turns at the very moment the TV dog does, then press **Enter**. The result:
-  how many game frames off you were, and what that does to the line's next Nut casts (one frame off misses every single
-  frame; a double forgives one frame on one side). **TV speed** ½× and ¼× slow the TV down while you learn what "in
-  step" looks like.
-- **2 · Read the dog.** Key what you see with your dog-watch keys — the facing whenever it turns (two keys at once = a
-  diagonal), long animations on their keys — and watch the cards re-weight with the Lucky Timer's own matcher. When the
-  top card is your dog, press **Enter** (or click the one that is). Right or wrong comes back with how sure the tool was
-  when you picked.
-- **3 · Whole attempt.** Tap your start key the moment Jack stops, read the dog, **Enter** for the top card, tune it,
-  **Enter** again when it is in step. Its Nut frames scroll under the TV with a countdown to the next double; **hold** your
-  start key on one to cast (here it is your B button, as the Lucky Timer reads a held Space) and **let go** when the float
-  bites — the 1st bite for green, the 2nd for gold. The catch is the lab's record of the exact frame you cast on.
+- **Whole attempt.** Jack walks to the end of the pier: tap your start key the moment he stops (READY: the tool's clock
+  starts, as on the console). Key the dog, **Enter** for the top card, tune it with your tuning keys, **Enter** when it is
+  in step. Wait for a wide window (the table beside the large dog), then **press and hold** your start key on it: here it
+  is your B button, and Jack casts the moment it goes down. Hold through the outlined numbered bites and **let go** at LET
+  GO NOW. The bites and the catch are the lab's record of the exact frame you cast on. The result card says which dog it
+  was, whether you picked and tuned it right (in game frames), where your cast frame sat against that dog's Nut windows,
+  how far into the bite's 334 ms window you let go, and every bite of that cast.
+- **Read the dog.** Tap at READY, key the TV dog; **Enter** picks the top card (or click one). Right or wrong, with how
+  sure the tool was.
+- **Tune the dog.** The tool starts by itself at READY with your tap off by up to 150 ms, and picks the right dog: step its
+  card until it turns with the TV dog, then **Enter**. Scored in game frames.
+- **Cast + bite** and **Bite.** The CAST countdown drill and the bite reaction drill (on the Settings page from v32.16 to
+  v32.51), now on the same TV.
 
-**Your keys.** The page uses the keys set on the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page
-(facing on arrows or W A S D, your animation keys, your tuning keys, your start key, your reaction at READY; on the website
-every page shares them; *change them in Settings* next to the key list). A whole attempt adds one to the shared attempt
-count, your tap when Jack stops is kept as a measure of your start-tap delay, and your release at a bite as a bite
-reaction (the same records as bite practice). A page saved to your computer keeps its own copy: the footer's
-*⇅ Settings file* moves them through a file. Keys are matched by
-where they sit on the keyboard, like the Lucky Timer's, and their labels follow your layout (AZERTY, QWERTZ, …) where the
-browser tells it, or once you have typed the key on the site. Your results (last 30 of each drill) stay in your browser.
+**Tips.** As an attempt goes, a callout points at the part of the screen the next step uses: READY, the dog, the cards,
+the tuning, the bars, the wide windows, the cast, the numbered bites, letting go. Switch them off with **Tips** in the
+practice bar (or *Tips off* on a callout) when you know the way.
 
-<img src="media/practice_whole.png" width="760" alt="Dog practice, the whole attempt: the TV, the tuned dog card and its Nut frames">
+**Your keys and records.** Practice uses the keys set on the [Settings](#settings-your-keys-timing-and-practice-in-one-place)
+page. A whole attempt adds one to the shared attempt count; your tap when Jack stops is kept as a measure of your
+start-tap delay, your release at a bite as a bite reaction and your presses in Cast + bite as cast presses (the same
+records as before). Your practice results (last 30 of each) stay in your browser. While practice is on, the Lucky Timer
+uses the start at the end of the pier (the TV starts there); the start you chose comes back when you leave practice.
+Practice is played on the keyboard: a controller's B is the console's, not the page's.
 
-<sub><b>Whole attempt</b> (Sunny → No horse): Space tapped at READY, Enter took the top card (L1, 15%), the three frames
-below it tune it; under the TV the dog's own Nut frames scroll by with the countdown "NEXT SINGLE · GOLD in 4.3 s".</sub>
+<img src="media/practice_walk.png" width="760" alt="Practice: Jack walks to the end of the pier, the first callout points at the TV">
 
-<img src="media/practice_read.png" width="760" alt="Dog practice, reading the dog: five dog cards re-weighted by one arrow">
+<sub><b>Practice, a whole attempt</b> (Sunny → No horse): the practice bar with its drills, the TV with Jack walking to the
+end of the pier, and the first callout: tap Space the moment he stops.</sub>
 
-<sub><b>Read the dog</b>: one arrow (↙) keyed; the most likely card (L1, 20%) sits on the right with its <kbd>Enter</kbd> tag.</sub>
+<img src="media/practice_bars.png" width="760" alt="Practice: the dog picked and tuned, its Nut bars and the wide windows still ahead">
+
+<sub>The TV dog read and its card tuned: the histogram is that dog's Nut frames, the table beside the large dog the wide
+windows still ahead, and the callout explains the bars.</sub>
+
+<img src="media/practice_hold.png" width="760" alt="Practice: cast held, the numbered bites and the countdown">
+
+<sub>Space held on a window: Jack has cast on the TV; the release lane numbers the cast's bites, the countdown says when
+to let go.</sub>
+
+<img src="media/practice_reveal.png" width="760" alt="Practice: the result card after a Power Nut">
+
+<sub>The result card: the dog, the pick and the tuning, the cast frame against the Nut windows, the release, and every
+bite of that cast from the lab.</sub>
 
 ---
 
@@ -1334,7 +1348,7 @@ push the stick after you have cast; fishing keeps him awake.
 
 ![The Lucky Timer front page with numbered areas](media/app_front.png)
 
-<sub><b>A fresh browser, nothing changed.</b> ① the histogram (section 5) · ② the lamp with its countdown, the stopwatch, Start and ▶ Preview · ③ the result keys H / M / E · ④ the Sparrows and Freestyle boxes, Freestyle's target menu · ⑤ the picture of Jack, the practice drills and your timing compass (both on the Settings page since v32.16) and the key list · ⑥ the Lucky plan (presets and the cast time) · ⑦ the dog-watch (section 6) · ⑧ the footer: How it works and ⚙ Settings (⚙ Options since v32.16; from v32 the footer's left end links to the ⌂ Hub and the Casting tables; the picture shows v31's two tabs there). Panels ⑤ ⑥ ⑦ can be dragged into any order by their •••• grip.</sub>
+<sub><b>A fresh browser, nothing changed</b> (pictured before v32.52: <b>Practice</b> now stands where ▶ Preview was). ① the histogram (section 5) · ② the lamp with its countdown, the stopwatch, Start and ▶ Preview · ③ the result keys H / M / E · ④ the Sparrows and Freestyle boxes, Freestyle's target menu · ⑤ the picture of Jack, the practice drills and your timing compass (both on the Settings page since v32.16) and the key list · ⑥ the Lucky plan (presets and the cast time) · ⑦ the dog-watch (section 6) · ⑧ the footer: How it works and ⚙ Settings (⚙ Options since v32.16; from v32 the footer's left end links to the ⌂ Hub and the Casting tables; the picture shows v31's two tabs there). Panels ⑤ ⑥ ⑦ can be dragged into any order by their •••• grip.</sub>
 
 A fresh browser opens the Lucky Timer ready:
 - Route **Beach-lineup2 · dog on the beach** (the file in section 2), **Sparrows at the door** off.
@@ -1388,9 +1402,7 @@ Lucky plan, and the picture of Jack with the key list.
 <sub>Freestyle on a rainy line (L11): green 1st bite, gold 2nd, red 4th, orange 5th, blue 6th and later (the 7 and 8 written on the bars).</sub>
 
 
-![A preview of a lucky attempt with Freestyle off](media/app_preview.gif)
-
-<sub><b>Freestyle off, ▶ Preview a lucky attempt (P).</b> The app plays the cues of one winning attempt so you can see the rhythm: the bold CAST line meets the white line (press B there and keep holding), the release windows follow on the histogram, bite 1 comes (keep holding B, tap Space as it bites) and bite 2 is the Nut (let go). The ▶▶ parts are sped up. A real attempt starts from your Space tap at READY instead.</sub>
+*Preview a lucky attempt* (P), which played the cues of one winning attempt, is gone since v32.52: [Practice](#practice-try-it-without-a-console) plays a real dog on a TV with the real tool, and P opens it.
 
 **The Lucky plan panel** shows the route name and **Cast at X after READY**, with − / + / best to move it, and
 **Auto ✓ / Back to best** (lit when you moved something by hand: click it to go back to the best plan). It also has a
@@ -1445,7 +1457,7 @@ nearest your TV.
 
 **2. Tune it.** A card plays at the tool's best guess of your timing, so it can run a little early or late. Press
 **[** (earlier) and **]** (later) to move it one game frame (33 ms), or **Shift + [ / ]** for 10 frames, until the
-large dog turns **exactly** with the dog on your TV, then press **Enter** (timing set). The three small frames show what one frame either way looks like. Practise this on the [Dog practice](#dog-practice-try-it-without-a-console) page.
+large dog turns **exactly** with the dog on your TV, then press **Enter** (timing set). The three small frames show what one frame either way looks like. Practise this in [Practice](#practice-try-it-without-a-console) (its *Tune the dog* drill).
 
 <img src="media/app_calibration.png" width="420" alt="The calibration view with numbered parts">
 
@@ -1593,9 +1605,10 @@ the same view when you open them, if their target can be found again without dou
 ---
 
 ## 9. Practice drills
-Since v32.16 the drills are on the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page (one place for
-every page), with the same timings and the same records as before. For the dog itself (tuning, reading, a whole attempt
-with no console) see [Dog practice](#dog-practice-try-it-without-a-console).
+Since v32.52 the drills run in the Lucky Timer's [Practice](#practice-try-it-without-a-console) (Practice → *Cast + bite* /
+*Bite*), on the same TV as the whole attempt, with the same timings and the same records as before; their records and
+options stay on the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page (from v32.16 to v32.51 the drills
+ran there).
 - **Cast + bite practice:** the whole motion as on the N64. The histogram counts down to CAST, you press Space (or a
   controller button on a USB pad) on the cue and **keep holding**, Jack casts, a bite comes 1.4–5.2 s later, and you
   **let go** the instant the rod dips. The lamp gives both results, e.g. **CAST +42 MS · CAUGHT 231 MS**. These feed your
@@ -1606,7 +1619,7 @@ with no console) see [Dog practice](#dog-practice-try-it-without-a-console).
 
 ![Cast + bite practice](media/app_drill.gif)
 
-<sub><b>Cast + bite practice</b> (in the Lucky Timer's preview, as it was until v32.16; the Settings page runs the same drill). Hold Space from the CAST cue, let go when the rod dips. The lamp gives both results: here the press was 43 ms late and the catch took 204 ms.</sub>
+<sub><b>Cast + bite practice</b> (the Lucky Timer's picture as it was until v32.16; since v32.52 the same drill runs in Practice). Hold Space from the CAST cue, let go when the rod dips. The lamp gives both results: here the press was 43 ms late and the catch took 204 ms.</sub>
 
 ---
 
@@ -1615,7 +1628,7 @@ with no console) see [Dog practice](#dog-practice-try-it-without-a-console).
 ### Front page
 | Control | What it does |
 |---|---|
-| **Start / Stop**, **▶ Preview a lucky attempt** | Start / stop by mouse (Space starts, Esc stops); Preview plays an attempt's cues with no console. |
+| **Start / Stop**, **Practice** (P) | Start / stop by mouse (Space starts, Esc stops). Practice: the real tool on a TV that plays a real dog from the lab, with drills (v32.52, [Practice](#practice-try-it-without-a-console)); Preview is gone. |
 | **Power Nut (H) · Fish / missed (M) · Empty line (E)** | Log the result (the same as the keys). |
 | **Sparrows at the door** (S) | Use the table for mornings with two sparrows at the house door (section 3.2). |
 | **Pier only** (X) | Only shown with the fade-in start: a one-attempt override that makes the next (or last) Space the end-of-pier tap. Hidden (and X does nothing) with the default one-tap start, which already is that tap. |
@@ -1626,7 +1639,7 @@ with no console) see [Dog practice](#dog-practice-try-it-without-a-console).
 | → **Mouseover forecast** (off) | Hover a card to list that dog's next moves with countdowns. |
 | → **No missed turns once I start** + late arrows allowed up to … ms | Strict arrow logging: once you start keying, every turn must be keyed (late entries allowed up to the limit). Lines that don't show your sequence drop out. |
 | **Lucky plan** panel | See section 5 (presets, Cast at … − + best, Auto ✓ / Back to best, the last attempt in a few lines). |
-| **Cast + bite practice**, **Bite practice** | On the Settings page since v32.16 (section 9). |
+| **Cast + bite practice**, **Bite practice** | In Practice since v32.52 (section 9); their records on the Settings page. |
 
 <table>
 <tr>
@@ -1754,7 +1767,9 @@ tables** gives a paper copy.
 | **Enter** | after the cast | lock the frame of the card you are tuning |
 | **Backspace** | — | undo: the chosen dog, a removed card, the last arrow, a Freestyle cast mark |
 | **Delete** | dog-watch | remove the top card |
-| **H / M / E / Esc** | — | Nut / fish / empty / stop without logging |
+| **H / M / E / Esc** | — | Nut / fish / empty / stop without logging (in Practice nothing is logged) |
+| **P** | not in an attempt | Practice on / off (v32.52; was Preview) |
+| **Space / Enter** | Practice | a new dog; then Space at READY, Space held = B (Jack casts), let go = B up |
 
 ### Feedback that helps
 Your browser and system; what you did; what you expected; what happened. **Copy report** from the attempt list
