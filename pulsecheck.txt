@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-08 15:38 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-08 15:45 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-08 15:38 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -166,14 +166,14 @@ newest log: pool-work2.log   (last written 15:35)
     | [Z8 0-20 s] pool: 1 Mac(s), 33.7 jobs/min (scotts-m4 33.7) - 53 jobs left in this list: 2 min for the pool
     | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 53 jobs left in them = 2 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's p
 
-=== thomass-mac-mini    reported 2026-12-08 15:35 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-08 15:45 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-winter-nohorse-4f3 12-08 15:16
+working on:      dogwatch casts-winter-baby-walk-horse-4f3 12-08 15:44
 board, as this machine sees it:
-    casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 3 62/100 parts); casts 0/4 lists
-    casts-winter-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 3 26/50 parts (1 lists not opened)); casts 0/4 lists
+    casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
+    casts-winter-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (assembly); casts 0/4 lists
     casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
@@ -182,7 +182,7 @@ board, as this machine sees it:
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
-next for this machine: dogwatch casts-winter-nohorse-4f3
+next for this machine: dogwatch casts-winter-baby-crawl-horse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -261,12 +261,13 @@ after-run casts-winter-baby-lie-horse-20261208-044646: done 12-08 07:05: upload 
 after-run casts-winter-baby-lie-nohorse-20261208-143954: done 12-08 15:22: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-20261208-065901: done 12-08 09:30: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-20261208-092412: done 12-08 11:28: upload ok, plan none
-newest log: pool-work.log   (last written 15:34)
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 240 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [Z8 20-40 s] block 12 done; 70 jobs here in 2 min (28.5 jobs/min)
-    | [Z8 20-40 s] pool: 1 Mac(s), 26.8 jobs/min (thomass-mac-mini 26.8) - 234 jobs left in this list: 9 min for the pool
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 234 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [Z8 20-40 s] block 13 done; 72 jobs here in 2 min (29.2 jobs/min)
-    | [Z8 20-40 s] pool: 1 Mac(s), 29.1 jobs/min (thomass-mac-mini 29.1) - 228 jobs left in this list: 8 min for the pool
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 228 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+after-run casts-winter-nohorse-4f3-20261208-151644: running 12-08 15:43 pid 73006
+newest log: pool-work.log   (last written 15:44)
+    | ==> GAME FILE winter-baby-walk-horse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> [winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Tue 15:44)
+    | [Z1 menus] 10/18  4.66 jobs/s  eta 0.0 min
+    | [Z1 menus] 18/18  6.91 jobs/s  eta 0.0 min
 
