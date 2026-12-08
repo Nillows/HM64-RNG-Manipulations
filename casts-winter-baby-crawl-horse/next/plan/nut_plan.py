@@ -67,8 +67,10 @@ for fdir in A.fd:
                 if "b" not in c or c.get("ok") is False:
                     continue
                 kk = (row["key"], c["k"])
-                sig = (until, json.dumps(c["b"]))
-                if kk in seen and seen[kk][0] == until and seen[kk][1] != sig[1]:
+                # 2026-12-07c: a simulated cast ("sim": 1) keys its bites by the simulator's state, an emulated one by
+                # cast_hash: the two kinds must agree on each bite's label and catch; casts of one kind on the hash too
+                sig = (until, json.dumps([[b[0], b[1]] for b in c["b"]]), c.get("sim") == 1, json.dumps([b[2:] for b in c["b"]]))
+                if kk in seen and seen[kk][0] == until and (seen[kk][1] != sig[1] or (seen[kk][2] == sig[2] and seen[kk][3] != sig[3])):
                     sys.exit(f"STOP: two rows of the same window disagree on {kk} ({fn}): the lab is deterministic, nothing is planned")
                 if kk not in seen or until > seen[kk][0]:
                     seen[kk] = sig; rows[kk] = (until, c)
