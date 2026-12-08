@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-08 07:33 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-08 07:43 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -9,7 +9,7 @@ board, as this machine sees it:
     casts-winter-baby-walk-horse (2026-12-07c): dog-watch 1/1 saves; casts 4/4 lists; Nut plan to do
     casts-winter-baby-crawl-horse (2026-12-07c): dog-watch 1/1 saves; casts 4/4 lists; Nut plan to do
     casts-winter-baby-lie-horse (2026-12-07c): dog-watch 1/1 saves; casts 4/4 lists; Nut plan to do
-    casts-winter-baby-liehigh-horse (2026-12-07c): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
+    casts-winter-baby-liehigh-horse (2026-12-07c): dog-watch 1/1 saves; casts 1/4 lists; Nut plan after the casts
     casts-winter-baby-walk-nohorse (2026-12-07c): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-crawl-nohorse (2026-12-07c): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
     casts-winter-baby-lie-nohorse (2026-12-07c): dog-watch 1/1 saves; casts 0/4 lists; Nut plan after the casts
@@ -70,7 +70,6 @@ after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: uploa
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-lie-horse-20261208-044623: done 12-08 07:06: upload ok, plan none
-after-run casts-winter-baby-liehigh-nohorse-20261207-024738: done 12-07 19:40: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-20261206-155549/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 132708, since 2026-12-07 02:41:01) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
@@ -78,13 +77,12 @@ after-run casts-winter-baby-walk-horse-20261206-230711: done 12-07 19:47: upload
 after-run casts-winter-baby-walk-horse-20261207-011620: done 12-07 20:06: upload ok, plan none
 after-run casts-winter-baby-walk-horse-20261208-001547: done 12-08 02:13: upload ok, plan none
 after-run casts-winter-horse-20261207-225405: done 12-08 00:23: upload ok, plan none
-after-run casts-winter-nohorse-20261207-030509: done 12-07 19:34: upload ok, plan none
-newest log: pool-work2.log   (last written 07:30)
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 5579 jobs left in them = 12 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool
-    | [FD block 0] block 43 done; 2306 jobs here in 25 min (91.0 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 463.3 jobs/min (desktop-4uutk80 90.9, scotts-m4 140.2, thomass-mac-mini 232.2) - 3934 jobs left in this list: 8 min for the pool
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 3934 jobs left in them = 8 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool'
-    | [FD block 0] block 39 done; 2639 jobs here in 29 min (92.3 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 465.0 jobs/min (desktop-4uutk80 92.1, scotts-m4 142.6, thomass-mac-mini 230.3) - 2618 jobs left in this list: 6 min for the pool
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 2618 jobs left in them = 6 min; 3 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool'
+newest log: pool-work2.log   (last written 07:42)
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 6686 jobs left in them = 45 min; 2 lists not opened yet (about 2.7 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 15 done; 300 jobs here in 6 min (51.4 jobs/min)
+    | [FD block 1] pool: 3 Mac(s), 202.7 jobs/min (desktop-4uutk80 50.0, scotts-m4 65.5, thomass-mac-mini 87.3) - 5956 jobs left in this list: 29 min for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 5956 jobs left in them = 29 min; 2 lists not opened yet (about 1.9 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 17 done; 438 jobs here in 7 min (61.4 jobs/min)
+    | [FD block 1] pool: 3 Mac(s), 262.4 jobs/min (desktop-4uutk80 61.4, scotts-m4 91.4, thomass-mac-mini 109.7) - 5226 jobs left in this list: 20 min for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 5226 jobs left in them = 20 min; 2 lists not opened yet (about 1.5 h more if they are like the opened ones) at the pool
 
