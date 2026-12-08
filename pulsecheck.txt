@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-08 17:06 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-08 17:09 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-08 16:59 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-08 17:09 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -9,7 +9,7 @@ working on:      dogwatch casts-winter-baby-walk-horse-4f3 12-08 16:35
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 3 7/50 parts (3 lists not opened)); casts 0/4 lists
+    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 3 10/50 parts (3 lists not opened)); casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
@@ -77,14 +77,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 132708, since 2026-12-07 02:41:01) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-walk-nohorse-20261208-092232: done 12-08 11:30: upload ok, plan none
-newest log: pool-work2.log   (last written 16:55)
-    | ==> GAME FILE winter-baby-walk-horse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
+newest log: pool-work2.log   (last written 17:00)
     | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
     | ==> [winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Tue 16:35)
     | dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06
     | [Z7 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the ne
+    | [Z7 0-20 s] block 9 done; 163 jobs here in 25 min (6.6 jobs/min)
+    | [Z7 0-20 s] pool: 3 Mac(s), 28.8 jobs/min (desktop-4uutk80 6.6, scotts-m4 5.9, thomass-mac-mini 16.3) - 6839 jobs left in this list: 4.0 h for the pool
+    | [Z7 0-20 s] campaign so far: 1 of 4 lists opened, 6839 jobs left in them = 4.0 h; 3 lists not opened yet (about 14.1 h more if they are like the opened ones) at the pool'
 
 === scotts-m4    reported 2026-12-08 17:06 EST    (pool script 2026-12-07a)
 lab run going:   YES
