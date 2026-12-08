@@ -1,0 +1,45 @@
+{
+ "name": "casts-winter-baby-walk-horse-4f3",
+ "version": "2026-12-08a",
+ "title": "SNOW FIX (2026-12-08a: dog lines keyed with the snow flakes' timers, zigzag-4f3; every cast frame cast on its own line; casts simulated, 1 in 25 checked on the emulator) - Game file winter-baby-walk-horse-4f3 (snowy, casts to 80 s, lines of 99% of mornings): job board - dog-watch and casts shared by every machine; the Nut check comes later",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch-p1/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f",
+  "states/dogwatch/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f/b"
+ ],
+ "needs_when": {
+  "results/dogwatch-p1/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f": "results/dogwatch-p1/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f/.done_phase1",
+  "states/dogwatch/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f/b": "results/dogwatch-p1/winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f/.done_phase1"
+ },
+ "shared": "job board (2026-12-06): every bag and list claimed on branch lab-coord by any machine, no direction",
+ "runner": "run_hm64_file.sh",
+ "presets": {
+  "preset": "dogwatch",
+  "windows": "d90:90:40:0-1 d140c90:140:90:2-3",
+  "kit": "fullday-2",
+  "blocks_per_list": 50,
+  "windows_sunny": "d90:90:40:0-1 d140c90:140:90:2-3"
+ },
+ "wave": "2026-12-08a snow fix (claude/HM64_SNOW_CORRECTION_PLAN_2026-12-08.md phase B): new campaign, new labels; dog-watch zigzag-4f3 from scratch (phase 1 + Z8 member checks; HM64_DW_SKIP_Z7=1); casts d90 + d140c90 (to 80 s), HM64_FD_OTHER_COVER=0.99, HM64_FD_NO_DEDUPE=1; kit fullday-2-sim (07c); no Nut plan. Replaces casts-winter-baby-walk-horse (07c, wave 1), which leaves the queue.",
+ "jobs": [
+  "dogwatch",
+  "casts"
+ ],
+ "board": {
+  "dogwatch": [
+   "winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f"
+  ],
+  "casts": [
+   "winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f.winter-baby-walk-horse-4f3-snowy-d90.FD_casts_b00",
+   "winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f.winter-baby-walk-horse-4f3-snowy-d90.FD_casts_b01",
+   "winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f.winter-baby-walk-horse-4f3-snowy-d140c90.FD_casts_b02",
+   "winter-baby-walk-horse-4f3-lineup2-snowy-6a93728f.winter-baby-walk-horse-4f3-snowy-d140c90.FD_casts_b03"
+  ]
+ }
+}
