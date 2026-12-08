@@ -1,0 +1,100 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job casts, campaign casts-winter-horse (2026-12-07c), LAN hub this machine
+
+==> GAME FILE winter-horse, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 22:52
+  lab code: ZZ_CODE = "zigzag-4f2 (2026-11-28: merge fingerprint + spawn variants of misc-an...
+  keeping the Mac awake: caffeinate -dims (pid 31410) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 78 GB
+
+==> 1/7 lab files
+  note: experiments/fullday_jobs.py in the lab differs from the kit's copy (fullday-2); the kit's copy is used
+  note: tools/fullday_campaign.py in the lab differs from the kit's copy (fullday-2); the kit's copy is used
+  note: tools/fullday_report.py in the lab differs from the kit's copy (fullday-2); the kit's copy is used
+  [coord 22:52:47] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 34260)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 34266)
+  [coord 22:52:52] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 22:52:52] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-horse-lineup2-snowy-16b46391   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-horse-snowy-winter16-y2-native.SaveRAM
+    winter-horse-lineup2-snowy-16b46391.SaveRAM  sha256 16b463910aaa  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather snow, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married False, baby False, wife 255; life events ['HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 44, 45, 60, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want snow     got snow
+      [PASS] horse    want yes      got yes
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-horse-lineup2-snowy-16b46391:
+  save 16b463910aaa: winter 16 year 2, weather 3, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1903], "wake": [213, 2236], "ready": [339, -92.0, 194.0, 2465]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> winter-horse-snowy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 22:52)
+  lines: done before
+
+==> winter-horse-snowy-d90 block 0 of 1  (Mon 22:53)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator)  block 0: casts 6..2398 VIs after READY on the heavy lines (203), 235572 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 9950 jobs, 3913 already done, 6037 to run
+[FD block 0] shared run: machine thomass-mac-mini, order any, 9950 jobs in 50 blocks; other machines: desktop-4uutk80, scotts-m4
+[FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 0] block 38/50 (next free): 67 jobs
+[FD block 0] block 38 done; 67 jobs here in 1 min (53.0 jobs/min)
+[FD block 0] pool: 3 Mac(s), 33.2 jobs/min (desktop-4uutk80 6.6, scotts-m4 6.6, thomass-mac-mini 19.9) - 2189 jobs left in this list: 66 min for the pool
+[FD block 0] campaign so far: 3 of 4 lists opened, 9865 jobs left in them = 5.0 h; 1 lists not opened yet (about 4.9 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 41/50 (next free): 199 jobs
+[FD block 0] block 41 done; 266 jobs here in 3 min (86.2 jobs/min)
+[FD block 0] pool: 3 Mac(s), 39.8 jobs/min (desktop-4uutk80 6.6, scotts-m4 6.6, thomass-mac-mini 26.5) - 1990 jobs left in this list: 50 min for the pool
+[FD block 0] campaign so far: 3 of 4 lists opened, 9666 jobs left in them = 4.0 h; 1 lists not opened yet (about 4.1 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 45/50 (next free): 199 jobs
+[FD block 0] block 45 done; 465 jobs here in 4 min (104.2 jobs/min)
+[FD block 0] pool: 3 Mac(s), 53.1 jobs/min (desktop-4uutk80 6.6, scotts-m4 13.3, thomass-mac-mini 33.2) - 1592 jobs left in this list: 30 min for the pool
+[FD block 0] campaign so far: 3 of 4 lists opened, 9268 jobs left in them = 2.9 h; 1 lists not opened yet (about 3.0 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 50/50 (next free): 199 jobs
+[FD block 0] block 50 done; 664 jobs here in 6 min (110.5 jobs/min)
+[FD block 0] pool: 3 Mac(s), 73.0 jobs/min (desktop-4uutk80 6.6, scotts-m4 26.5, thomass-mac-mini 39.8) - 995 jobs left in this list: 14 min for the pool
+[FD block 0] campaign so far: 3 of 4 lists opened, 8671 jobs left in them = 2.0 h; 1 lists not opened yet (about 2.2 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] block 49/50 (next free): 199 jobs
+[FD block 0] block 49 done; 863 jobs here in 7 min (117.9 jobs/min)
+[FD block 0] pool: 3 Mac(s), 92.9 jobs/min (desktop-4uutk80 13.3, scotts-m4 33.2, thomass-mac-mini 46.4) - 398 jobs left in this list: 4 min for the pool
+[FD block 0] campaign so far: 3 of 4 lists opened, 8074 jobs left in them = 87 min; 1 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 0] 2 blocks left, all held by other machines: skid empty - on to other work (863 jobs run here this time)
+  block 0: skid empty after 7 min (the rest is held by other machines)
+
+==> winter-horse-snowy-d90 block 1 of 1  (Mon 23:00)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator)  block 1: casts 6..2398 VIs after READY on the other lines (112), 124260 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 5304 jobs, 0 already done, 5304 to run
+[FD block 1] shared run: machine thomass-mac-mini, order any, 5304 jobs in 50 blocks; other machines: none seen yet
+[FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] block 2/50 (next free): 107 jobs
+[FD block 1] block 2 done; 107 jobs here in 2 min (67.5 jobs/min)
+[FD block 1] pool: 2 Mac(s), 53.5 jobs/min (scotts-m4 0.0, thomass-mac-mini 53.5) - 5197 jobs left in this list: 1.6 h for the pool
+[FD block 1] campaign so far: 4 of 4 lists opened, 13072 jobs left in them = 4.1 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 4/50 (next free): 107 jobs
+[FD block 1] block 4 done; 214 jobs here in 3 min (76.8 jobs/min)
+[FD block 1] pool: 3 Mac(s), 116.3 jobs/min (desktop-4uutk80 0.0, scotts-m4 39.5, thomass-mac-mini 76.7) - 4983 jobs left in this list: 43 min for the pool
+[FD block 1] campaign so far: 4 of 4 lists opened, 12659 jobs left in them = 1.8 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 9/50 (next free): 107 jobs
+[FD block 1] block 9 done; 321 jobs here in 4 min (81.0 jobs/min)
+[FD block 1] pool: 3 Mac(s), 135.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 55.1, thomass-mac-mini 80.9) - 4769 jobs left in this list: 35 min for the pool
+[FD block 1] campaign so far: 4 of 4 lists opened, 12445 jobs left in them = 1.5 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 12/50 (next free): 107 jobs
+[FD block 1] block 12 done; 428 jobs here in 5 min (82.9 jobs/min)
+[FD block 1] pool: 3 Mac(s), 145.9 jobs/min (desktop-4uutk80 0.0, scotts-m4 63.1, thomass-mac-mini 82.8) - 4555 jobs left in this list: 31 min for the pool
+[FD block 1] campaign so far: 4 of 4 lists opened, 12231 jobs left in them = 84 min at the pool's present speed (rough: jobs differ in length between lists)
