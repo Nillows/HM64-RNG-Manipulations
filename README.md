@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.52
+# HM64 Power Nut Tool v32.53
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -1770,6 +1770,16 @@ tables** gives a paper copy.
 | **H / M / E / Esc** | — | Nut / fish / empty / stop without logging (in Practice nothing is logged) |
 | **P** | not in an attempt | Practice on / off (v32.52; was Preview) |
 | **Space / Enter** | Practice | a new dog; then Space at READY, Space held = B (Jack casts), let go = B up |
+
+**Keys that do not register (v32.53).** A key only reaches the tool when the page has the keyboard. Until v32.52 a number
+field you had clicked (*late arrows allowed up to … ms* in the dog-watch options, *an attempt costs … s* in Setup &
+review) kept it: Space did not start the attempt and the arrows changed that setting. Since v32.53 the start key always
+goes to the tool from a number field, and in an attempt, Practice or a drill every key of the tool does; a button, box,
+fold or menu you click lets go of the keyboard after its action; the tool keeps its own number and letter keys from the
+browser even when they do nothing (Firefox's *search for text when you start typing* opened its find bar on them, and the
+bar keeps every key until you click the page); and a dog key in the first half second after Space at the pier end counts
+(it was dropped). When the keyboard is somewhere else (another window, the browser's find bar or address bar) during an
+attempt, the lamp says **CLICK THE PAGE**.
 
 ### Feedback that helps
 Your browser and system; what you did; what you expected; what happened. **Copy report** from the attempt list
