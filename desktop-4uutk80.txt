@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-09 18:11 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-09 18:21 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work middleout; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -14,7 +14,7 @@ board, as this machine sees it:
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-next for this machine: casts casts-winter-baby-lie-nohorse-4f3
+next for this machine: casts casts-winter-baby-walk-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -66,20 +66,24 @@ next campaign made before the job board: nothing
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
-after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: running 12-09 18:10 pid 2285783
-after-run casts-winter-baby-liehigh-horse-4f3-20261209-152532: running 12-09 18:10 pid 2285798
+after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: FAILED 12-09 18:13: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-112707/after.log)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181022)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181315)
+after-run casts-winter-baby-liehigh-horse-4f3-20261209-152532: FAILED 12-09 18:13: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-152532/after.log)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181011)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181306)
 after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-20261206-155549/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 132708, since 2026-12-07 02:41:01) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 18:11)
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-winter-baby-lie-nohorse-4f3 (2026-12-08a), LAN hub hm64-main
-    | ==> GAME FILE winter-baby-lie-nohorse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm6
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+newest log: pool-work2.log   (last written 18:21)
+    | [FD1 lines] 885/890  246.8 jobs/min  eta 0 min
+    | [FD1 lines] 890/890  248.0 jobs/min  eta 0 min
+    | ==> winter-baby-lie-nohorse-4f3-snowy-d90 block 0 of 1  (Wed 18:15)
+    | [FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
+    | [FD block 0] block 1 done; 475 jobs here in 6 min (84.9 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 84.9 jobs/min (desktop-4uutk80 84.9) - 23275 jobs left in this list: 4.6 h for the pool
+    | [FD block 0] campaign so far: 1 of 4 lists opened, 23275 jobs left in them = 4.6 h; 3 lists not opened yet (about 14.0 h more if they are like the opened ones) at the poo
 
