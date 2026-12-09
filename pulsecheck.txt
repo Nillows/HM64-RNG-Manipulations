@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 15:31 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 15:39 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-09 15:29 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-09 15:39 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work middleout; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -11,7 +11,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
-    casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 3/4 lists
+    casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 1/4 lists
     casts-winter-baby-walk-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
@@ -77,14 +77,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 15:26: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-112903)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
-newest log: pool-work2.log   (last written 15:29)
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
-    | ==> winter-baby-liehigh-horse-4f3-snowy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Wed 15:25)
-    | ==> winter-baby-liehigh-horse-4f3-snowy-d90 block 1 of 1  (Wed 15:26)
-    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
-    | [FD block 1] block 2 done; 205 jobs here in 3 min (77.1 jobs/min)
-    | [FD block 1] pool: 1 Mac(s), 77.3 jobs/min (desktop-4uutk80 77.3) - 10045 jobs left in this list: 2.2 h for the pool
-    | [FD block 1] campaign so far: 2 of 4 lists opened, 10045 jobs left in them = 2.2 h; 2 lists not opened yet (about 7.4 h more if they are like the opened ones) at the pool
+newest log: pool-work2.log   (last written 15:39)
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 9430 jobs left in them = 1.7 h; 2 lists not opened yet (about 6.1 h more if they are like the opened ones) at the pool'
+    | [FD block 1] block 6 done; 1029 jobs here in 10 min (98.2 jobs/min)
+    | [FD block 1] pool: 2 Mac(s), 97.8 jobs/min (desktop-4uutk80 97.8, thomass-mac-mini 0.0) - 9225 jobs left in this list: 1.6 h for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 9225 jobs left in them = 1.6 h; 2 lists not opened yet (about 5.9 h more if they are like the opened ones) at the pool'
+    | [FD block 1] block 8 done; 1235 jobs here in 13 min (97.7 jobs/min)
+    | [FD block 1] pool: 3 Mac(s), 155.4 jobs/min (desktop-4uutk80 97.4, scotts-m4 0.0, thomass-mac-mini 58.0) - 8815 jobs left in this list: 57 min for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 8815 jobs left in them = 57 min; 2 lists not opened yet (about 3.7 h more if they are like the opened ones) at the pool
 
 === scotts-m4    reported 2026-12-09 15:30 EST    (pool script 2026-12-07a)
 lab run going:   YES
