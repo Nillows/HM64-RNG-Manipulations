@@ -1,23 +1,23 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 00:21 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 00:24 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-09 00:14 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-09 00:24 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-walk-nohorse-4f3 12-08 23:29
+working on:      dogwatch casts-winter-baby-liehigh-nohorse-4f3 12-09 00:18
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 0/1 saves (assembly); casts 0/4 lists
+    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-    casts-winter-baby-walk-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
+    casts-winter-baby-walk-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
     casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
-next for this machine: dogwatch casts-winter-baby-lie-nohorse-4f3
+next for this machine: casts casts-winter-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -75,13 +75,15 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 132708, since 2026-12-07 02:41:01) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-walk-horse-4f3-20261208-163516: done 12-08 23:33: upload ok, plan none
-newest log: pool-work2.log   (last written 00:14)
-    | [Z6 lines r15] 650/704  5.92 jobs/s  eta 0.2 min
-    | [Z6 lines r15] 660/704  5.91 jobs/s  eta 0.1 min
-    | [Z6 lines r15] 670/704  5.96 jobs/s  eta 0.1 min
-    | [Z6 lines r15] 680/704  5.93 jobs/s  eta 0.1 min
-    | [Z6 lines r15] 690/704  5.90 jobs/s  eta 0.0 min
-    | [Z6 lines r15] 700/704  5.95 jobs/s  eta 0.0 min
+after-run casts-winter-baby-walk-nohorse-4f3-20261208-232945: uploading 12-09 00:18 pid 2714157
+newest log: pool-work2.log   (last written 00:24)
+    | [Z5 beach] 60/1024  1.05 jobs/s  eta 15.3 min
+    | [Z5 beach] 70/1024  1.19 jobs/s  eta 13.3 min
+    | [Z5 beach] 80/1024  1.15 jobs/s  eta 13.6 min
+    | [Z5 beach] 90/1024  1.10 jobs/s  eta 14.1 min
+    | [Z5 beach] 100/1024  1.09 jobs/s  eta 14.1 min
+    | [Z5 beach] 110/1024  1.17 jobs/s  eta 13.0 min
+    | [Z5 beach] 120/1024  1.13 jobs/s  eta 13.3 min
 
 === scotts-m4    reported 2026-12-09 00:21 EST    (pool script 2026-12-07a)
 lab run going:   YES
