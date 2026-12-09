@@ -30,4 +30,4 @@ Then check: `cd hm64-lab-data && shasum -a 256 -c <(awk 'NR>1 {print $1"  "$3}' 
 Last update: 2026-12-09.
 Not on the Mac at the last update: nothing missing
 Left out as unfinished at the last update: none
-A lab run was still going at the last update: its unfinished files are not here yet.
+No lab run was going at the last update.
