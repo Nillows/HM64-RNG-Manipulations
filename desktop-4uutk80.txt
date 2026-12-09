@@ -1,10 +1,10 @@
-=== desktop-4uutk80    reported 2026-12-09 01:14 EST    (pool script 2026-12-07a)
-lab run going:   YES
+=== desktop-4uutk80    reported 2026-12-09 01:25 EST    (pool script 2026-12-07a)
+lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
 working on:      dogwatch casts-winter-baby-liehigh-nohorse-4f3 12-09 00:18
 board, as this machine sees it:
-    casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
+    casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 1/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
@@ -13,7 +13,7 @@ board, as this machine sees it:
     casts-winter-baby-walk-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-    casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 0/1 saves (phase 1); casts 0/4 lists
+    casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
 next for this machine: casts casts-winter-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
@@ -68,15 +68,18 @@ after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: uploa
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-lie-nohorse-20261208-144029: done 12-08 16:47: upload ok, plan none
+after-run casts-winter-baby-liehigh-nohorse-4f3-20261209-001855: running 12-09 01:24 pid 3085117
 after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-20261206-155549/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 132708, since 2026-12-07 02:41:01) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-walk-horse-4f3-20261208-163516: done 12-08 23:33: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-4f3-20261208-232945: done 12-09 00:26: upload ok, plan none
-newest log: pool-work2.log   (last written 01:14)
-    | [Z6 lines r13] 400/1024  5.89 jobs/s  eta 1.8 min
-    | [Z6 lines r13] 410/1024  5.84 jobs/s  eta 1.8 min
-    | [Z6 lines r13] 420/1024  5.93 jobs/s  eta 1.7 min
-    | [Z6 lines r13] 430/1024  5.86 jobs/s  eta 1.7 min
-    | [Z6 lines r13] 440/1024  5.83 jobs/s  eta 1.7 min
+newest log: pool-work2.log   (last written 01:24)
+    | ==> [winter-baby-liehigh-nohorse-4f3-lineup2-snowy-55994d6f] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Wed 01:22
+    | dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06
+    | [dw] every part of phase 3 is done or running here
+    | ==> [winter-baby-liehigh-nohorse-4f3-lineup2-snowy-55994d6f] dog-watch assembly: every machine's phase-3 rows into one folder (Wed 01:23)
+    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] Z8: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] winter-baby-liehigh-nohorse-4f3-lineup2-snowy-55994d6f: phase 3 assembled from 1 sources (0 Z7 + 0 Z8 rows)
 
