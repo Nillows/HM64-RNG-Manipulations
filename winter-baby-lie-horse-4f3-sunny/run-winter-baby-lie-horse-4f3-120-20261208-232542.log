@@ -1,0 +1,54 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job dogwatch, campaign casts-winter-baby-lie-horse-4f3 (2026-12-08a), LAN hub this machine
+
+==> GAME FILE winter-baby-lie-horse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Tue 23:25
+  lab code: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line...
+  keeping the Mac awake: caffeinate -dims (pid 71805) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 60 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  [coord 23:25:42] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 75122)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 75128)
+  [coord 23:25:48] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 23:25:48] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-baby-lie-horse-4f3-lineup2-snowy-57934482   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-lying-low-snowy-winter16-y2-native.SaveRAM
+    winter-baby-lie-horse-4f3-lineup2-snowy-57934482.SaveRAM  sha256 579344821da0  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather snow, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 44, 45, 60, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want snow     got snow
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-baby-lie-horse-4f3-lineup2-snowy-57934482:
+  save 579344821da0: winter 16 year 2, weather 3, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 501], "farm": [1448, 898], "beach": [2264, 1965], "wake": [213, 2260], "ready": [339, -92.0, 194.0, 2481]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+  [winter-baby-lie-horse-4f3-lineup2-snowy-57934482] phase 1: another machine is making it
+  [winter-baby-lie-horse-4f3-lineup2-snowy-57934482] dog-watch phase 1: waiting on another machine (its foundation is not ready here yet)
+  [parts 23:26:48] ended
+  [coord 23:27:17] ended
+
+------------------------------------------------------------------------------------------------
+ GAME FILE winter-baby-lie-horse-4f3, job dogwatch on thomass-mac-mini: waiting on another machine (a foundation is not ready here yet)   (1 min, nothing run here)
+------------------------------------------------------------------------------------------------
