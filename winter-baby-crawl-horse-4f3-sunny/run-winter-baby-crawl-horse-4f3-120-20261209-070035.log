@@ -1,0 +1,249 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job casts, campaign casts-winter-baby-crawl-horse-4f3 (2026-12-08a), LAN hub this machine
+
+==> GAME FILE winter-baby-crawl-horse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Wed 07:00
+  lab code: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line...
+  keeping the Mac awake: caffeinate -dims (pid 80373) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 48 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  [coord 07:00:35] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 83923)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 83929)
+  [coord 07:00:41] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 07:00:41] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-baby-crawl-horse-4f3-lineup2-snowy-4558ec28   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-horse-married-baby-crawling-snowy-winter16-y2-native.SaveRAM
+    winter-baby-crawl-horse-4f3-lineup2-snowy-4558ec28.SaveRAM  sha256 4558ec284bae  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather snow, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 'HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 16, 21, 44, 45, 60, 62, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want snow     got snow
+      [PASS] horse    want yes      got yes
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-baby-crawl-horse-4f3-lineup2-snowy-4558ec28:
+  save 4558ec284bae: winter 16 year 2, weather 3, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 2229], "wake": [213, 2634], "ready": [339, -92.0, 194.0, 2823]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> winter-baby-crawl-horse-4f3-snowy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Wed 07:00)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  lines of results/dogwatch-p1/winter-baby-crawl-horse-4f3-lineup2-snowy-4558ec28  save /work/data/saves_dogspots/winter-baby-crawl-horse-4f3-lineup2-snowy-4558ec28.SaveRAM  workers 18  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 949 jobs, 0 already done, 949 to run
+[FD1 lines] 5/949  199.8 jobs/min  eta 5 min
+[FD1 lines] 10/949  347.4 jobs/min  eta 3 min
+[FD1 lines] 15/949  431.2 jobs/min  eta 2 min
+[FD1 lines] 20/949  439.6 jobs/min  eta 2 min
+[FD1 lines] 25/949  484.7 jobs/min  eta 2 min
+[FD1 lines] 30/949  528.1 jobs/min  eta 2 min
+[FD1 lines] 35/949  519.2 jobs/min  eta 2 min
+[FD1 lines] 40/949  532.0 jobs/min  eta 2 min
+[FD1 lines] 45/949  555.9 jobs/min  eta 2 min
+[FD1 lines] 50/949  576.8 jobs/min  eta 2 min
+[FD1 lines] 55/949  578.8 jobs/min  eta 2 min
+[FD1 lines] 60/949  580.1 jobs/min  eta 2 min
+[FD1 lines] 65/949  605.5 jobs/min  eta 1 min
+[FD1 lines] 70/949  593.2 jobs/min  eta 1 min
+[FD1 lines] 75/949  602.2 jobs/min  eta 1 min
+[FD1 lines] 80/949  606.8 jobs/min  eta 1 min
+[FD1 lines] 85/949  610.7 jobs/min  eta 1 min
+[FD1 lines] 90/949  619.7 jobs/min  eta 1 min
+[FD1 lines] 95/949  632.7 jobs/min  eta 1 min
+[FD1 lines] 100/949  609.6 jobs/min  eta 1 min
+[FD1 lines] 105/949  625.5 jobs/min  eta 1 min
+[FD1 lines] 110/949  644.0 jobs/min  eta 1 min
+[FD1 lines] 115/949  621.2 jobs/min  eta 1 min
+[FD1 lines] 120/949  630.6 jobs/min  eta 1 min
+[FD1 lines] 125/949  621.7 jobs/min  eta 1 min
+[FD1 lines] 130/949  628.8 jobs/min  eta 1 min
+[FD1 lines] 135/949  626.4 jobs/min  eta 1 min
+[FD1 lines] 140/949  633.0 jobs/min  eta 1 min
+[FD1 lines] 145/949  631.5 jobs/min  eta 1 min
+[FD1 lines] 150/949  631.9 jobs/min  eta 1 min
+[FD1 lines] 155/949  630.6 jobs/min  eta 1 min
+[FD1 lines] 160/949  624.2 jobs/min  eta 1 min
+[FD1 lines] 165/949  636.8 jobs/min  eta 1 min
+[FD1 lines] 170/949  634.7 jobs/min  eta 1 min
+[FD1 lines] 175/949  631.1 jobs/min  eta 1 min
+[FD1 lines] 180/949  634.8 jobs/min  eta 1 min
+[FD1 lines] 185/949  637.7 jobs/min  eta 1 min
+[FD1 lines] 190/949  642.4 jobs/min  eta 1 min
+[FD1 lines] 195/949  637.1 jobs/min  eta 1 min
+[FD1 lines] 200/949  639.3 jobs/min  eta 1 min
+[FD1 lines] 205/949  646.1 jobs/min  eta 1 min
+[FD1 lines] 210/949  634.0 jobs/min  eta 1 min
+[FD1 lines] 215/949  641.6 jobs/min  eta 1 min
+[FD1 lines] 220/949  640.0 jobs/min  eta 1 min
+[FD1 lines] 225/949  640.2 jobs/min  eta 1 min
+[FD1 lines] 230/949  643.8 jobs/min  eta 1 min
+[FD1 lines] 235/949  643.2 jobs/min  eta 1 min
+[FD1 lines] 240/949  646.3 jobs/min  eta 1 min
+[FD1 lines] 245/949  642.2 jobs/min  eta 1 min
+[FD1 lines] 250/949  644.4 jobs/min  eta 1 min
+[FD1 lines] 255/949  652.7 jobs/min  eta 1 min
+[FD1 lines] 260/949  644.2 jobs/min  eta 1 min
+[FD1 lines] 265/949  648.7 jobs/min  eta 1 min
+[FD1 lines] 270/949  650.5 jobs/min  eta 1 min
+[FD1 lines] 275/949  647.6 jobs/min  eta 1 min
+[FD1 lines] 280/949  655.4 jobs/min  eta 1 min
+[FD1 lines] 285/949  653.0 jobs/min  eta 1 min
+[FD1 lines] 290/949  654.3 jobs/min  eta 1 min
+[FD1 lines] 295/949  656.1 jobs/min  eta 1 min
+[FD1 lines] 300/949  657.5 jobs/min  eta 1 min
+[FD1 lines] 305/949  656.5 jobs/min  eta 1 min
+[FD1 lines] 310/949  656.6 jobs/min  eta 1 min
+[FD1 lines] 315/949  653.4 jobs/min  eta 1 min
+[FD1 lines] 320/949  652.9 jobs/min  eta 1 min
+[FD1 lines] 325/949  652.1 jobs/min  eta 1 min
+[FD1 lines] 330/949  656.7 jobs/min  eta 1 min
+[FD1 lines] 335/949  650.2 jobs/min  eta 1 min
+[FD1 lines] 340/949  651.8 jobs/min  eta 1 min
+[FD1 lines] 345/949  651.5 jobs/min  eta 1 min
+[FD1 lines] 350/949  652.2 jobs/min  eta 1 min
+[FD1 lines] 355/949  648.1 jobs/min  eta 1 min
+[FD1 lines] 360/949  653.7 jobs/min  eta 1 min
+[FD1 lines] 365/949  653.5 jobs/min  eta 1 min
+[FD1 lines] 370/949  650.9 jobs/min  eta 1 min
+[FD1 lines] 375/949  650.3 jobs/min  eta 1 min
+[FD1 lines] 380/949  646.7 jobs/min  eta 1 min
+[FD1 lines] 385/949  651.8 jobs/min  eta 1 min
+[FD1 lines] 390/949  646.9 jobs/min  eta 1 min
+[FD1 lines] 395/949  650.0 jobs/min  eta 1 min
+[FD1 lines] 400/949  648.7 jobs/min  eta 1 min
+[FD1 lines] 405/949  648.0 jobs/min  eta 1 min
+[FD1 lines] 410/949  647.9 jobs/min  eta 1 min
+[FD1 lines] 415/949  645.4 jobs/min  eta 1 min
+[FD1 lines] 420/949  647.6 jobs/min  eta 1 min
+[FD1 lines] 425/949  646.5 jobs/min  eta 1 min
+[FD1 lines] 430/949  645.4 jobs/min  eta 1 min
+[FD1 lines] 435/949  643.4 jobs/min  eta 1 min
+[FD1 lines] 440/949  645.1 jobs/min  eta 1 min
+[FD1 lines] 445/949  640.6 jobs/min  eta 1 min
+[FD1 lines] 450/949  638.8 jobs/min  eta 1 min
+[FD1 lines] 455/949  640.3 jobs/min  eta 1 min
+[FD1 lines] 460/949  644.7 jobs/min  eta 1 min
+[FD1 lines] 465/949  637.5 jobs/min  eta 1 min
+[FD1 lines] 470/949  640.5 jobs/min  eta 1 min
+[FD1 lines] 475/949  642.0 jobs/min  eta 1 min
+[FD1 lines] 480/949  639.4 jobs/min  eta 1 min
+[FD1 lines] 485/949  643.5 jobs/min  eta 1 min
+[FD1 lines] 490/949  641.4 jobs/min  eta 1 min
+[FD1 lines] 495/949  639.1 jobs/min  eta 1 min
+[FD1 lines] 500/949  642.3 jobs/min  eta 1 min
+[FD1 lines] 505/949  641.1 jobs/min  eta 1 min
+[FD1 lines] 510/949  643.8 jobs/min  eta 1 min
+[FD1 lines] 515/949  639.4 jobs/min  eta 1 min
+[FD1 lines] 520/949  641.9 jobs/min  eta 1 min
+[FD1 lines] 525/949  642.4 jobs/min  eta 1 min
+[FD1 lines] 530/949  644.7 jobs/min  eta 1 min
+[FD1 lines] 535/949  640.7 jobs/min  eta 1 min
+[FD1 lines] 540/949  643.7 jobs/min  eta 1 min
+[FD1 lines] 545/949  642.7 jobs/min  eta 1 min
+[FD1 lines] 550/949  641.9 jobs/min  eta 1 min
+[FD1 lines] 555/949  642.2 jobs/min  eta 1 min
+[FD1 lines] 560/949  643.2 jobs/min  eta 1 min
+[FD1 lines] 565/949  644.7 jobs/min  eta 1 min
+[FD1 lines] 570/949  642.4 jobs/min  eta 1 min
+[FD1 lines] 575/949  644.1 jobs/min  eta 1 min
+[FD1 lines] 580/949  643.4 jobs/min  eta 1 min
+[FD1 lines] 585/949  644.3 jobs/min  eta 1 min
+[FD1 lines] 590/949  644.3 jobs/min  eta 1 min
+[FD1 lines] 595/949  645.0 jobs/min  eta 1 min
+[FD1 lines] 600/949  643.6 jobs/min  eta 1 min
+[FD1 lines] 605/949  645.6 jobs/min  eta 1 min
+[FD1 lines] 610/949  648.5 jobs/min  eta 1 min
+[FD1 lines] 615/949  645.0 jobs/min  eta 1 min
+[FD1 lines] 620/949  647.9 jobs/min  eta 1 min
+[FD1 lines] 625/949  645.5 jobs/min  eta 1 min
+[FD1 lines] 630/949  646.8 jobs/min  eta 0 min
+[FD1 lines] 635/949  648.3 jobs/min  eta 0 min
+[FD1 lines] 640/949  644.1 jobs/min  eta 0 min
+[FD1 lines] 645/949  645.9 jobs/min  eta 0 min
+[FD1 lines] 650/949  648.0 jobs/min  eta 0 min
+[FD1 lines] 655/949  645.7 jobs/min  eta 0 min
+[FD1 lines] 660/949  648.5 jobs/min  eta 0 min
+[FD1 lines] 665/949  650.6 jobs/min  eta 0 min
+[FD1 lines] 670/949  647.8 jobs/min  eta 0 min
+[FD1 lines] 675/949  646.7 jobs/min  eta 0 min
+[FD1 lines] 680/949  645.6 jobs/min  eta 0 min
+[FD1 lines] 685/949  648.0 jobs/min  eta 0 min
+[FD1 lines] 690/949  650.4 jobs/min  eta 0 min
+[FD1 lines] 695/949  648.2 jobs/min  eta 0 min
+[FD1 lines] 700/949  647.5 jobs/min  eta 0 min
+[FD1 lines] 705/949  650.6 jobs/min  eta 0 min
+[FD1 lines] 710/949  652.8 jobs/min  eta 0 min
+[FD1 lines] 715/949  648.3 jobs/min  eta 0 min
+[FD1 lines] 720/949  649.2 jobs/min  eta 0 min
+[FD1 lines] 725/949  650.2 jobs/min  eta 0 min
+[FD1 lines] 730/949  650.7 jobs/min  eta 0 min
+[FD1 lines] 735/949  649.2 jobs/min  eta 0 min
+[FD1 lines] 740/949  650.6 jobs/min  eta 0 min
+[FD1 lines] 745/949  651.7 jobs/min  eta 0 min
+[FD1 lines] 750/949  650.5 jobs/min  eta 0 min
+[FD1 lines] 755/949  650.9 jobs/min  eta 0 min
+[FD1 lines] 760/949  649.0 jobs/min  eta 0 min
+[FD1 lines] 765/949  651.8 jobs/min  eta 0 min
+[FD1 lines] 770/949  651.7 jobs/min  eta 0 min
+[FD1 lines] 775/949  649.8 jobs/min  eta 0 min
+[FD1 lines] 780/949  651.9 jobs/min  eta 0 min
+[FD1 lines] 785/949  648.7 jobs/min  eta 0 min
+[FD1 lines] 790/949  649.4 jobs/min  eta 0 min
+[FD1 lines] 795/949  652.2 jobs/min  eta 0 min
+[FD1 lines] 800/949  651.1 jobs/min  eta 0 min
+[FD1 lines] 805/949  649.8 jobs/min  eta 0 min
+[FD1 lines] 810/949  650.2 jobs/min  eta 0 min
+[FD1 lines] 815/949  649.2 jobs/min  eta 0 min
+[FD1 lines] 820/949  648.8 jobs/min  eta 0 min
+[FD1 lines] 825/949  651.3 jobs/min  eta 0 min
+[FD1 lines] 830/949  646.9 jobs/min  eta 0 min
+[FD1 lines] 835/949  649.1 jobs/min  eta 0 min
+[FD1 lines] 840/949  649.5 jobs/min  eta 0 min
+[FD1 lines] 845/949  647.7 jobs/min  eta 0 min
+[FD1 lines] 850/949  648.5 jobs/min  eta 0 min
+[FD1 lines] 855/949  648.5 jobs/min  eta 0 min
+[FD1 lines] 860/949  648.3 jobs/min  eta 0 min
+[FD1 lines] 865/949  647.0 jobs/min  eta 0 min
+[FD1 lines] 870/949  648.5 jobs/min  eta 0 min
+[FD1 lines] 875/949  647.4 jobs/min  eta 0 min
+[FD1 lines] 880/949  648.2 jobs/min  eta 0 min
+[FD1 lines] 885/949  646.2 jobs/min  eta 0 min
+[FD1 lines] 890/949  645.9 jobs/min  eta 0 min
+[FD1 lines] 895/949  647.1 jobs/min  eta 0 min
+[FD1 lines] 900/949  647.4 jobs/min  eta 0 min
+[FD1 lines] 905/949  646.6 jobs/min  eta 0 min
+[FD1 lines] 910/949  646.8 jobs/min  eta 0 min
+[FD1 lines] 915/949  647.6 jobs/min  eta 0 min
+[FD1 lines] 920/949  645.8 jobs/min  eta 0 min
+[FD1 lines] 925/949  644.6 jobs/min  eta 0 min
+[FD1 lines] 930/949  646.1 jobs/min  eta 0 min
+[FD1 lines] 935/949  646.2 jobs/min  eta 0 min
+[FD1 lines] 940/949  647.2 jobs/min  eta 0 min
+[FD1 lines] 945/949  645.5 jobs/min  eta 0 min
+[FD1 lines] 949/949  646.3 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 2 lines (kept): [('680a37b9', [-226.9, 222.1]), ('2fc7526e', [-254.9, 222.1])]
+[FD1] 949 of 949 lines ran as planned; hashes against the dog-watch run: 944255 equal, 0 different; ended: [('limit', 5398)]
+
+==> winter-baby-crawl-horse-4f3-snowy-d90 block 0 of 1  (Wed 07:02)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  block 0: casts 6..2398 VIs after READY on the heavy lines (566), 677502 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 0] 28300 jobs, 0 already done, 28300 to run
+[FD block 0] shared run: machine thomass-mac-mini, order any, 28300 jobs in 50 blocks; other machines: scotts-m4
+[FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
