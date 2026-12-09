@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 05:07 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-09 05:14 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-09 05:07 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -164,15 +164,15 @@ newest log: pool-work2.log   (last written 05:04)
     | [FD1 lines] 310/550  409.1 jobs/min  eta 1 min
     | [FD1 lines] 315/550  409.6 jobs/min  eta 1 min
 
-=== thomass-mac-mini    reported 2026-12-09 05:04 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-09 05:14 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      casts casts-winter-horse-4f3 12-09 02:42
+working on:      casts casts-winter-baby-walk-horse-4f3 12-09 05:04
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
-    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
+    casts-winter-baby-walk-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 1/4 lists
     casts-winter-baby-crawl-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-lie-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
@@ -257,13 +257,14 @@ after-run casts-winter-baby-lie-nohorse-4f3-20261209-001637: done 12-09 00:55: u
 after-run casts-winter-baby-liehigh-horse-4f3-20261208-232725: done 12-09 00:06: upload ok, plan none
 after-run casts-winter-baby-walk-horse-4f3-20261208-154402: done 12-08 23:30: upload ok, plan none
 after-run casts-winter-baby-walk-horse-4f3-20261209-000302: done 12-09 00:22: upload ok, plan none
+after-run casts-winter-horse-4f3-20261209-024203: done 12-09 05:12: upload ok, plan none
 after-run casts-winter-nohorse-4f3-20261209-005159: done 12-09 02:47: upload ok, plan none
-newest log: pool-work.log   (last written 05:02)
-    | [FD block 3] campaign so far: 4 of 4 lists opened, 556 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 3] block 49 done; 4129 jobs here in 30 min (135.5 jobs/min)
-    | [FD block 3] pool: 2 Mac(s), 217.8 jobs/min (scotts-m4 83.4, thomass-mac-mini 134.4) - 417 jobs left in this list: 2 min for the pool
-    | [FD block 3] campaign so far: 4 of 4 lists opened, 417 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 3] block 50 done; 4170 jobs here in 31 min (134.2 jobs/min)
-    | [FD block 3] pool: 2 Mac(s), 231.7 jobs/min (scotts-m4 92.7, thomass-mac-mini 139.0) - 0 jobs left in this list: 0 min for the pool
-    | [FD block 3] campaign so far: 4 of 4 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work.log   (last written 05:13)
+    | [FD block 0] block 44 done; 1352 jobs here in 7 min (193.1 jobs/min)
+    | [FD block 0] pool: 3 Mac(s), 379.5 jobs/min (desktop-4uutk80 101.4, scotts-m4 84.8, thomass-mac-mini 193.4) - 338 jobs left in this list: 1 min for the pool
+    | [FD block 0] campaign so far: 2 of 4 lists opened, 6988 jobs left in them = 18 min; 2 lists not opened yet (about 62 min more if they are like the opened ones) at the poo
+    | [FD block 0] 1 blocks left, all held by other machines: skid empty - on to other work (1352 jobs run here this time)
+    |   block 0: skid empty after 7 min (the rest is held by other machines)
+    | ==> winter-baby-walk-horse-4f3-snowy-d90 block 1 of 1  (Wed 05:13)
+    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the n
 
