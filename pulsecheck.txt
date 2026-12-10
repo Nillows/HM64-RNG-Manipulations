@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 14:15 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 14:22 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-10 14:12 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-10 14:22 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work middleout; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-baby-walk-nohorse-4f3b 12-10 13:14
+working on:      casts casts-winter-baby-walk-nohorse-4f3b 12-10 14:16
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -15,9 +15,9 @@ board, as this machine sees it:
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
-    casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 0/4 lists
-    casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 0/1 saves (assembly); casts 0/4 lists
-next for this machine: dogwatch casts-winter-baby-liehigh-nohorse-4f3b
+    casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 1/4 lists
+    casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 0/4 lists
+next for this machine: casts casts-winter-baby-walk-nohorse-4f3b
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -93,14 +93,16 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 14:10)
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 7087 jobs left in them = 16 min; 3 lists not opened yet (about 2.1 h more if they are like the opened ones) at the pool
-    | [FD block 0] block 41 done; 4479 jobs here in 48 min (92.9 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 451.8 jobs/min (desktop-4uutk80 99.5, scotts-m4 130.1, thomass-mac-mini 222.2) - 4849 jobs left in this list: 11 min for the pool
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 4849 jobs left in them = 11 min; 3 lists not opened yet (about 2.1 h more if they are like the opened ones) at the pool
-    | [FD block 0] block 31 done; 4849 jobs here in 52 min (92.7 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 460.6 jobs/min (desktop-4uutk80 99.5, scotts-m4 124.9, thomass-mac-mini 236.2) - 2984 jobs left in this list: 6 min for the pool
-    | [FD block 0] campaign so far: 1 of 4 lists opened, 2984 jobs left in them = 6 min; 3 lists not opened yet (about 2.0 h more if they are like the opened ones) at the pool'
+after-run casts-winter-baby-walk-nohorse-4f3b-20261210-131404: FAILED 12-10 14:17: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-nohorse-4f3b-20261210-131404/after.log)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-141732)
+newest log: pool-work2.log   (last written 14:21)
+    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
+    | [FD block 1] block 3 done; 149 jobs here in 2 min (66.3 jobs/min)
+    | [FD block 1] pool: 2 Mac(s), 64.0 jobs/min (desktop-4uutk80 64.0, scotts-m4 0.0) - 7056 jobs left in this list: 1.8 h for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 7056 jobs left in them = 1.8 h; 2 lists not opened yet (about 6.7 h more if they are like the opened ones) at the pool'
+    | [FD block 1] block 2 done; 288 jobs here in 4 min (79.6 jobs/min)
+    | [FD block 1] pool: 2 Mac(s), 79.6 jobs/min (desktop-4uutk80 79.6, scotts-m4 0.0) - 6912 jobs left in this list: 87 min for the pool
+    | [FD block 1] campaign so far: 2 of 4 lists opened, 6912 jobs left in them = 87 min; 2 lists not opened yet (about 5.4 h more if they are like the opened ones) at the pool
 
 === scotts-m4    reported 2026-12-10 14:12 EST    (pool script 2026-12-07a)
 lab run going:   YES
