@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 02:49 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 02:56 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-10 02:46 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-10 02:56 EST    (pool script 2026-12-07a)
 lab run going:   no
 work loop:       running (work middleout; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -16,7 +16,7 @@ board, as this machine sees it:
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-next for this machine: casts casts-winter-baby-liehigh-nohorse-4f3
+next for this machine: 
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -77,7 +77,9 @@ after-run casts-winter-baby-lie-nohorse-4f3-20261209-221716: FAILED 12-10 02:39:
 after-run casts-winter-baby-lie-nohorse-4f3-20261210-001706: FAILED 12-10 02:41: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261210-001706/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-023850)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024104)
-after-run casts-winter-baby-lie-nohorse-4f3-20261210-014212: running 12-10 02:45 pid 1025874
+after-run casts-winter-baby-lie-nohorse-4f3-20261210-014212: FAILED 12-10 02:47: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261210-014212/after.log)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024311)
+    why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024731)
 after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: FAILED 12-09 22:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-112707/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181315)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-221829)
@@ -90,14 +92,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 02:45)
-    | ==> winter-baby-liehigh-nohorse-4f3-snowy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Thu 02:34)
-    | STOP: no finished lines (run the stage `lines` first)
-    | STOP: winter-baby-liehigh-nohorse-4f3-snowy-d90: no plan - see /home/boot_camper/Documents/hm64/runs/dogspots/run-winter-baby-liehigh-nohorse-4f3-120-20261210-023408.log
+newest log: pool-work2.log   (last written 02:54)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:34; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:38; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:41; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:45; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:47; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:52; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Thu 02:54; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
 
 === scotts-m4    reported 2026-12-10 02:47 EST    (pool script 2026-12-07a)
 lab run going:   no
