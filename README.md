@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.54
+# HM64 Power Nut Tool v32.55
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -44,7 +44,8 @@ Since v32.46 the weather is a choice of <b>Sunny</b>, <b>Rainy</b> or <b>Snowy</
 winter morning</b> has pages of its own, without and with the horse; every other winter file has its place on the hub,
 marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since v32.47 the sunny winter <b>horse + walking baby</b> too, since v32.48 the <b>horse + crawling baby</b>, since v32.49 the <b>horse + lying baby, affection under 50</b>, since v32.50 the <b>horse + lying baby, affection
 200 +</b> and the <b>walking, crawling and lying (affection under 50) babies without the horse</b>, and since v32.54
-the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file.
+the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file. Since v32.55 the first
+<b>snowy</b> files: <b>no horse</b> and <b>horse</b> ([Snowy mornings](#snowy-mornings-v3255)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -687,9 +688,43 @@ All were recorded with the dog-watch fix (zigzag-4f2): the dog lines on Thomas's
 lab's winter babies: walking 128 days, crawling 60, lying 10 days with affection 20 or 230. The pages' cast data was checked against the lab's raw rows (0 differences), and the dog's exit
 moments come from the same runs, so the winter Lucky Timer says when your dog has left the viewing screen and locks it in.
 
-**Being collected** (each has its place on the hub, greyed until its tables are in): every snowy file (no horse, horse
-and the babies). The falling snow draws random numbers all the way to the pier, so the snowy tables are built
-like the rainy ones (casts to 120 s, every Power Nut checked from the middle and the south of the pier end).
+**Snowy files:** no horse and horse have pages since v32.55 ([Snowy mornings](#snowy-mornings-v3255));
+**being collected**: the snowy babies (walking, crawling, lying with affection under 50 and 200 +, with and without the horse), each with its place on the hub, greyed until its tables are in.
+
+### Snowy mornings (v32.55)
+Snow falls only in winter, and the snowflakes falling at the pier draw random numbers all the time (about 96 a second;
+a sunny morning about 34). Which flake is where is part of what the dog does next, so a snowy file has tables of its own,
+built in a way of their own:
+
+- **The dog lines** were recorded again with the snowflakes' state in the line matching (the dog-watch fix zigzag-4f3,
+  2026-12-07/08). Without it, a quarter to a third of the routes joined to a snowy dog line did something else than the
+  line.
+- **The casts** (every cast frame from 0.1 to 80 s after Jack stops, on every dog line) were worked out by the lab's
+  simulator of the beach, started from the emulator's own state; 1 cast in 25 was also played on the emulator, and every
+  such pair agrees (no horse 29,139; horse 36,257). Casts during which the game's stay-awake push comes were played on the emulator.
+- **Where Jack stands decides what the dog does.** The game moves, animates and draws the dog only while it is on the
+  camera's visibility grid, and the pier end has six such grids (two per zone, north, middle and south; which one you get
+  depends on the camera's path to the pier, not only on the spot). A snowy dog's random numbers depend on that, so every
+  Power Nut was checked from every grid: a Nut the dog would lose from some spot (it leaves or comes back to the screen at
+  another moment before the bite, or the check cannot tell because the dog is right at the grid's edge) is not shown as a
+  Nut. The pages keep one table for the whole pier end.
+- **Played back on the emulator as you would play it** (random routes, spots and cast frames, against the finished
+  tables): no horse: 400 random mornings, 200 mornings on Power Nut frames (205 Power Nut bites, every one caught); horse: 400 random mornings, 200 mornings on Power Nut frames (208 Power Nut bites, every one caught). No morning failed: every Power Nut the page showed came on the same bite, and on the table's own
+  camera grid every bite came as the page showed it.
+
+| ❄ snowy file | dog lines | cast frames 0.1–80 s | Power Nut cast frames (bites 1–6) | Nuts left out by the check from every grid | after the dog left | Lucky Timer: Any (best cast after Jack stops) |
+|---|---:|---:|---:|---:|---:|---|
+| no horse | 398 | 738,276 | **55,172** | 7,456 | 332 | 0.57 s, 3.6% |
+| horse | 474 | 922,845 | **71,756** | 6,894 | 67 | 0.55 s, 3.6% |
+
+The odds are lower than on a sunny winter morning, although a larger share of the cast frames is a Power Nut: a snowy
+state almost never repeats, so two neighbouring cast frames go separate ways and the Nut frames stand alone instead of in
+runs, and with your timing spread a plan catches fewer of them. Each frame's table is exact.
+
+**The tables come from a second site.** A snowy cast state almost never repeats, so a snowy file's tables are many times
+a sunny one's (winter no horse: 546 MB as the sunny pages store them). A snowy page loads them when it opens (about
+18–23 MB, a progress line shows it, checked against its checksum) from a GitHub Pages site of their own
+(`Nillows/hm64-snow-1`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
 
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
@@ -712,6 +747,7 @@ in its needs list until its re-run is in:
 | ☂ married + horse | **corrected** (v32.42: the single horse file's corrected tables; the same, until its dog leaves the grid) | – |
 | ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby (v32.41) | **corrected** (recorded 2026-11-28 to 12-02 with the fix) | – |
 | ☀ winter, no horse; ☀ winter, horse (v32.46); ☀ winter, horse + walking baby (v32.47); ☀ winter, horse + crawling baby (v32.48); ☀ winter, horse + lying baby, affection under 50 (v32.49); ☀ winter, horse + lying baby 200 +, no horse + walking / crawling / lying < 50 baby (v32.50); ☀ winter, no horse + lying baby 200 + (v32.54) | **corrected** (recorded 2026-12-04 to 07 with the fix) | – |
+| ❄ no horse; ❄ horse (v32.55) | **corrected** (recorded 2026-12-08/09 with the snow fix zigzag-4f3) | – |
 
 Every file collected from now on is recorded with the fix. (site.json keeps the same list per set, key `tables`.)
 
@@ -931,7 +967,7 @@ it means for the tables:
 | **Baby's affection** (on the hub, with the age: lying baby only) | under 50 / 50–199 / 200 + | Read only by a lying baby, once per animation: under 50 and 200 + roll one number each time, 50–199 rolls none. | 50–199 = no baby. Under 50 and 200 + part 4.8 s into the house: their own tables when sunny; in the rain they meet again before READY. |
 | **Sparrows at the door** (on the page, sunny) | the morning's sparrow roll (menus 5–6 frames late) | The pair by the farm door draws on the farm: +12 without the horse, +10 with it (both land on 145). Where the ranch is open (the horse, or no horse after spring of year 1) it also adds 6 on the ranch. | Its own table (on every sunny page). With the door pair, a file without the horse after spring of year 1 meets the horse's line for good, 2.9 s after the farm loads (one route timing so far). |
 | **Winter** (on the hub, v32.46; for a sunny morning) | the season | No sparrows come to the farm and the ranch's animals stay in the barn: the farm and the ranch draw other numbers than on any other sunny morning. | Its own tables: one per file over menus 0–6 frames late (no sparrows), as rain. No horse and horse ready (v32.46), horse + walking baby (v32.47), horse + crawling baby (v32.48), horse + lying baby with affection under 50 (v32.49), horse + lying baby with affection 200 + and the walking, crawling and lying (affection under 50) babies without the horse (v32.50), the lying baby with affection 200 + without the horse (v32.54): every sunny winter file. |
-| **Weather: Snowy** (on the hub, v32.46) | snow, which falls only in winter | The falling snowflakes draw random numbers on every outdoor screen: about 96 a second at the pier (a sunny morning about 34, the rain about 559). | Its own tables: being collected. |
+| **Weather: Snowy** (on the hub, v32.46) | snow, which falls only in winter | The falling snowflakes draw random numbers on every outdoor screen: about 96 a second at the pier (a sunny morning about 34, the rain about 559). | Its own tables: no horse, horse ready (v32.55, [Snowy mornings](#snowy-mornings-v3255)); the babies being collected. |
 | the season (no box but Winter) | spring, summer, autumn | Nothing, except spring of year 1 without a horse (above). | Winter: the Winter box (above). |
 
 ### Melody and counterpoint: the fingerprints page (v32.31)
