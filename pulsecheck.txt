@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 01:49 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-10 01:56 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-10 01:46 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-10 01:56 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work middleout; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -17,7 +17,7 @@ board, as this machine sees it:
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 3/4 lists
     casts-winter-baby-liehigh-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 0/4 lists
-next for this machine: casts casts-winter-baby-lie-nohorse-4f3
+next for this machine: casts casts-winter-baby-walk-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -89,14 +89,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 01:44)
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
-    | ==> winter-baby-lie-nohorse-4f3-snowy-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Thu 01:42)
-    | ==> winter-baby-lie-nohorse-4f3-snowy-d140c90 block 2 of 5  (Thu 01:42)
-    | [FD block 2] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
-    | ==> winter-baby-lie-nohorse-4f3-snowy-d140c90 block 3 of 5  (Thu 01:43)
+newest log: pool-work2.log   (last written 01:54)
     | [FD block 3] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
+    | [FD block 3] block 3 done; 342 jobs here in 6 min (56.4 jobs/min)
+    | [FD block 3] pool: 3 Mac(s), 74.0 jobs/min (desktop-4uutk80 37.9, scotts-m4 0.0, thomass-mac-mini 36.1) - 11040 jobs left in this list: 2.5 h for the pool
+    | [FD block 3] campaign so far: 4 of 4 lists opened, 11040 jobs left in them = 2.5 h at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 3] block 9 done; 520 jobs here in 9 min (56.0 jobs/min)
+    | [FD block 3] pool: 3 Mac(s), 172.4 jobs/min (desktop-4uutk80 49.5, scotts-m4 27.0, thomass-mac-mini 95.9) - 9890 jobs left in this list: 57 min for the pool
+    | [FD block 3] campaign so far: 4 of 4 lists opened, 9890 jobs left in them = 57 min at the pool's present speed (rough: jobs differ in length between lists)
 
 === scotts-m4    reported 2026-12-10 01:46 EST    (pool script 2026-12-07a)
 lab run going:   YES
