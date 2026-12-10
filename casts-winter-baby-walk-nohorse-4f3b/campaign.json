@@ -1,0 +1,49 @@
+{
+ "name": "casts-winter-baby-walk-nohorse-4f3b",
+ "version": "2026-12-10a",
+ "title": "SNOW FIX again (2026-12-10a: the 08a campaign casts-winter-baby-walk-nohorse-4f3 with the dog-watch's sprite table carried into every lab and a phase 1 with job errors refused) - Game file winter-baby-walk-nohorse-4f3b (snowy, casts to 80 s, lines of 99% of mornings): job board - dog-watch and casts shared by every machine; the Nut check comes later",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch-p1/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1",
+  "states/dogwatch/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1/b"
+ ],
+ "needs_when": {
+  "results/dogwatch-p1/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1": "results/dogwatch-p1/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1/.done_phase1",
+  "states/dogwatch/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1/b": "results/dogwatch-p1/winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1/.done_phase1"
+ },
+ "shared": "job board (2026-12-06): every bag and list claimed on branch lab-coord by any machine, no direction",
+ "runner": "run_hm64_file.sh",
+ "presets": {
+  "preset": "dogwatch",
+  "windows": "d90:90:40:0-1 d140c90:140:90:2-3",
+  "kit": "fullday-2",
+  "blocks_per_list": 50,
+  "windows_sunny": "d90:90:40:0-1 d140c90:140:90:2-3"
+ },
+ "wave": "2026-12-10a: replaces casts-winter-baby-walk-nohorse-4f3 (08a), whose dog-watch phase 1 ran on the PC without hm64/data/sprite_equivalence.json: every Z6 job failed, no line was made, the casts never started. Same work as 08a otherwise (zigzag-4f3 dog-watch from scratch, HM64_DW_SKIP_Z7=1, casts d90 + d140c90 to 80 s, HM64_FD_OTHER_COVER=0.99, HM64_FD_NO_DEDUPE=1, kit fullday-2-sim, no Nut plan).",
+ "jobs": [
+  "dogwatch",
+  "casts"
+ ],
+ "board": {
+  "dogwatch": [
+   "winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1"
+  ],
+  "casts": [
+   "winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1.winter-baby-walk-nohorse-4f3b-snowy-d90.FD_casts_b00",
+   "winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1.winter-baby-walk-nohorse-4f3b-snowy-d90.FD_casts_b01",
+   "winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1.winter-baby-walk-nohorse-4f3b-snowy-d140c90.FD_casts_b02",
+   "winter-baby-walk-nohorse-4f3b-lineup2-snowy-391368a1.winter-baby-walk-nohorse-4f3b-snowy-d140c90.FD_casts_b03"
+  ],
+  "dw_lists": [
+   "Z8p0",
+   "Z8p1"
+  ]
+ }
+}
