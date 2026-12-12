@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-12 11:18 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-12 11:24 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-12 11:14 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-12 11:24 EST    (pool script 2026-12-07a)
 lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -14,8 +14,8 @@ board, as this machine sees it:
     casts-winter-baby-liehigh-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-crawl-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
-    casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 2/4 lists
-    casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 0/4 lists
+    casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
+    casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
 next for this machine: 
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
@@ -93,14 +93,15 @@ after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: 
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
 after-run casts-winter-baby-walk-nohorse-4f3b-20261210-131404: done 12-12 11:13: upload ok, plan none
-newest log: pool-work2.log   (last written 11:14)
-    | ==> GAME FILE winter-baby-liehigh-nohorse-4f3b, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (imag
+after-run casts-winter-baby-walk-nohorse-4f3b-20261212-111828: uploading 12-12 11:22 pid 95999
+newest log: pool-work2.log   (last written 11:20)
+    | ==> 4/4 the run
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-winter-baby-walk-nohorse-4f3b (2026-12-10a), LAN hub hm64-main
+    | ==> GAME FILE winter-baby-walk-nohorse-4f3b, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image h
     | ==> 1/7 lab files
-    | STOP: cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the machines cannot share the work. Nothing was run.
-    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sat 10:55; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
-    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sat 11:01; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
-    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sat 11:07; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
-    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sat 11:14; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sat 11:20; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
 
 === scotts-m4    reported 2026-12-12 11:18 EST    (pool script 2026-12-07a)
 lab run going:   no
