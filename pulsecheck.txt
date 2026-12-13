@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 18:05 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 18:10 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-13 18:00 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-13 18:10 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-rain-nohorse-4f3 12-13 16:08
+working on:      casts casts-rain-baby-walk-horse-4f3 12-13 18:04
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -18,7 +18,7 @@ board, as this machine sees it:
     casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
     casts-rain-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
-    casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 7/8 lists
+    casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
@@ -26,7 +26,7 @@ board, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
-next for this machine: casts casts-rain-nohorse-4f3
+next for this machine: casts casts-rain-baby-walk-horse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -89,6 +89,7 @@ after-run casts-rain-baby-walk-horse-4f3-20261213-125058: done 12-13 13:27: uplo
 after-run casts-rain-baby-walk-horse-4f3-20261213-134307: done 12-13 14:24: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-123142: done 12-13 13:06: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-143350: done 12-13 16:31: upload ok, plan none
+after-run casts-rain-nohorse-4f3-20261213-160822: uploading 12-13 18:06 pid 2718474
 after-run casts-sun-nohorse-4f3-20261213-134807: done 12-13 14:52: upload ok, plan none
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
@@ -117,14 +118,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 18:00)
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1029 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 29 done; 930 jobs here in 15 min (61.0 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 101.5 jobs/min (desktop-4uutk80 57.8, scotts-m4 6.9, thomass-mac-mini 36.8) - 980 jobs left in this list: 10 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 980 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 41 done; 931 jobs here in 16 min (59.6 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 116.1 jobs/min (desktop-4uutk80 59.6, scotts-m4 10.0, thomass-mac-mini 46.5) - 735 jobs left in this list: 6 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 735 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 18:10)
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2745 jobs left in them = 36 min; 7 lists not opened yet (about 4.7 h more if they are like the opened ones) at the pool
+    | [FD block 0] block 10 done; 269 jobs here in 5 min (54.9 jobs/min)
+    | [FD block 0] pool: 2 Mac(s), 99.4 jobs/min (desktop-4uutk80 49.8, thomass-mac-mini 49.6) - 2562 jobs left in this list: 26 min for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2562 jobs left in them = 26 min; 7 lists not opened yet (about 3.6 h more if they are like the opened ones) at the pool
+    | [FD block 0] block 12 done; 322 jobs here in 6 min (58.2 jobs/min)
+    | [FD block 0] pool: 2 Mac(s), 99.2 jobs/min (desktop-4uutk80 55.2, thomass-mac-mini 44.0) - 2501 jobs left in this list: 25 min for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2501 jobs left in them = 25 min; 7 lists not opened yet (about 3.6 h more if they are like the opened ones) at the pool
 
 === scotts-m4    reported 2026-12-13 18:05 EST    (pool script 2026-12-07a)
 lab run going:   YES
