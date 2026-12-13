@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:41 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:42 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-13 14:38 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -219,11 +219,11 @@ newest log: pool-work2.log   (last written 14:40)
     | [FD block 0] pool: 3 Mac(s), 49.9 jobs/min (desktop-4uutk80 19.9, scotts-m4 30.0, thomass-mac-mini 0.0) - 1450 jobs left in this list: 29 min for the pool
     | [FD block 0] campaign so far: 1 of 8 lists opened, 1450 jobs left in them = 29 min; 7 lists not opened yet (about 5.8 h more if they are like the opened ones) at the pool
 
-=== thomass-mac-mini    reported 2026-12-13 14:32 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-13 14:42 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-rain-baby-lie-horse-4f3 12-13 14:31
+working on:      casts casts-rain-horse-4f3 12-13 14:36
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -239,10 +239,10 @@ board, as this machine sees it:
     casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
-    casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (assembly); casts 0/8 lists
+    casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
-    casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 0/1 saves (assembly); casts 0/8 lists
+    casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
 next for this machine: casts casts-rain-horse-4f3
 queue, as this machine sees it:
@@ -328,16 +328,17 @@ pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
 after-run casts-rain-baby-crawl-nohorse-4f3-20261213-131753: done 12-13 13:54: upload ok, plan none
 after-run casts-rain-baby-lie-horse-4f3-20261213-134942: done 12-13 14:03: upload ok, plan none
+after-run casts-rain-baby-lie-horse-4f3-20261213-143200: done 12-13 14:38: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261213-125111: done 12-13 13:00: upload ok, plan none
 after-run casts-rain-baby-walk-nohorse-4f3-20261213-125538: done 12-13 13:16: upload ok, plan none
 after-run casts-rain-nohorse-4f3-20261213-123342: done 12-13 12:54: upload ok, plan none
-after-run casts-sun-married-nohorse-4f3-20261213-135725: running 12-13 14:30 pid 6624
-newest log: pool-work.log   (last written 14:32)
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = thomass-mac-mini, job dogwatch, campaign casts-rain-baby-lie-horse-4f3 (2026-12-13a), LAN hub this machine
-    | ==> GAME FILE rain-baby-lie-horse-4f3, tables to 120 s: saves [rainy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-la
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+after-run casts-sun-married-nohorse-4f3-20261213-135725: done 12-13 14:35: upload ok, plan none
+newest log: pool-work.log   (last written 14:41)
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 1200 jobs left in them = 11 min; 7 lists not opened yet (about 2.7 h more if they are like the opened ones) at the pool
+    | [FD block 0] block 36 done; 266 jobs here in 5 min (50.8 jobs/min)
+    | [FD block 0] pool: 3 Mac(s), 117.4 jobs/min (desktop-4uutk80 41.4, scotts-m4 28.3, thomass-mac-mini 47.7) - 1000 jobs left in this list: 9 min for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 1000 jobs left in them = 9 min; 7 lists not opened yet (about 2.5 h more if they are like the opened ones) at the pool'
+    | [FD block 0] block 37 done; 300 jobs here in 5 min (56.0 jobs/min)
+    | [FD block 0] pool: 3 Mac(s), 125.0 jobs/min (desktop-4uutk80 40.7, scotts-m4 28.3, thomass-mac-mini 56.0) - 950 jobs left in this list: 8 min for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 950 jobs left in them = 8 min; 7 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's
 
