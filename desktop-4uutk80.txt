@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-13 12:36 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-13 12:47 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -14,14 +14,14 @@ board, as this machine sees it:
     casts-winter-baby-lie-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-walk-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
-    casts-rain-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
-    casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
-    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
+    casts-rain-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (assembly); casts 0/8 lists
+    casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 3 69/84 parts); casts 0/8 lists
+    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 3 7/46 parts (1 lists not opened)); casts 0/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
-next for this machine: dogwatch casts-rain-baby-walk-nohorse-4f3
+next for this machine: dogwatch casts-rain-baby-walk-horse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -104,12 +104,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 12:36)
-    | [Z6 lines r0] 70/128  5.37 jobs/s  eta 0.2 min
-    | [Z6 lines r0] 80/128  5.29 jobs/s  eta 0.2 min
-    | [Z6 lines r0] 90/128  5.15 jobs/s  eta 0.1 min
-    | [Z6 lines r0] 100/128  5.17 jobs/s  eta 0.1 min
-    | [Z6 lines r0] 110/128  5.51 jobs/s  eta 0.1 min
-    | [Z6 lines r0] 120/128  5.50 jobs/s  eta 0.0 min
-    | [Z6 lines r0] 128/128  5.64 jobs/s  eta 0.0 min
+newest log: pool-work2.log   (last written 12:46)
+    | [Z8 20-40 s] block 50 done; 98 jobs here in 4 min (24.6 jobs/min)
+    | [Z8 20-40 s] pool: 1 Mac(s), 24.6 jobs/min (desktop-4uutk80 24.6) - 2 jobs left in this list: 0 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 2 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [Z8 20-40 s] block 1 done; 100 jobs here in 4 min (24.9 jobs/min)
+    | [Z8 20-40 s] pool: 1 Mac(s), 25.0 jobs/min (desktop-4uutk80 25.0) - 0 jobs left in this list: 0 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [dw] every part of phase 3 is done or running here
 
