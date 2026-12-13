@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-13 18:20 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-13 18:30 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -16,7 +16,7 @@ board, as this machine sees it:
     casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
     casts-rain-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
-    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
+    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 1/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
@@ -86,7 +86,7 @@ after-run casts-rain-baby-walk-horse-4f3-20261213-125058: done 12-13 13:27: uplo
 after-run casts-rain-baby-walk-horse-4f3-20261213-134307: done 12-13 14:24: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-123142: done 12-13 13:06: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-143350: done 12-13 16:31: upload ok, plan none
-after-run casts-rain-nohorse-4f3-20261213-160822: uploading 12-13 18:06 pid 2718474
+after-run casts-rain-nohorse-4f3-20261213-160822: done 12-13 18:28: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261213-134807: done 12-13 14:52: upload ok, plan none
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
@@ -115,12 +115,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 18:19)
-    | [FD block 0] block 39 done; 1098 jobs here in 15 min (75.0 jobs/min)
-    | [FD block 0] pool: 3 Mac(s), 195.9 jobs/min (desktop-4uutk80 75.0, scotts-m4 8.6, thomass-mac-mini 112.3) - 244 jobs left in this list: 1 min for the pool
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 244 jobs left in them = 1 min; 7 lists not opened yet (about 1.8 h more if they are like the opened ones) at the pool's
-    | [FD block 0] 4 blocks left, all held by other machines: skid empty - on to other work (1098 jobs run here this time)
-    |   block 0: skid empty after 14 min (the rest is held by other machines)
-    | ==> rain-baby-walk-horse-4f3-rainy-d90 block 1 of 1  (Sun 18:19)
-    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
+newest log: pool-work2.log   (last written 18:30)
+    | [FD block 1] campaign so far: 2 of 8 lists opened, 1232 jobs left in them = 13 min; 6 lists not opened yet (about 2.7 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 29 done; 440 jobs here in 10 min (43.6 jobs/min)
+    | [FD block 1] pool: 3 Mac(s), 106.6 jobs/min (desktop-4uutk80 43.5, scotts-m4 0.0, thomass-mac-mini 63.0) - 1100 jobs left in this list: 10 min for the pool
+    | [FD block 1] campaign so far: 2 of 8 lists opened, 1100 jobs left in them = 10 min; 6 lists not opened yet (about 2.5 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 30 done; 484 jobs here in 11 min (44.6 jobs/min)
+    | [FD block 1] pool: 3 Mac(s), 116.5 jobs/min (desktop-4uutk80 44.6, scotts-m4 5.2, thomass-mac-mini 66.6) - 924 jobs left in this list: 8 min for the pool
+    | [FD block 1] campaign so far: 2 of 8 lists opened, 924 jobs left in them = 8 min; 6 lists not opened yet (about 2.3 h more if they are like the opened ones) at the pool's
 
