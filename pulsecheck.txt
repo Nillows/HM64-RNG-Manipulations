@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 12:59 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 13:01 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-13 12:57 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -207,11 +207,11 @@ newest log: pool-work2.log   (last written 12:58)
     | [Z1 menus] 10/18  1.91 jobs/s  eta 0.1 min
     | [Z1 menus] 18/18  2.04 jobs/s  eta 0.0 min
 
-=== thomass-mac-mini    reported 2026-12-13 12:51 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-13 13:01 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-rain-baby-walk-horse-4f3 12-13 12:51
+working on:      dogwatch casts-rain-baby-walk-nohorse-4f3 12-13 12:55
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -225,8 +225,8 @@ board, as this machine sees it:
     casts-winter-baby-liehigh-nohorse-4f3b (2026-12-10a): dog-watch 1/1 saves; casts 4/4 lists
     casts-rain-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
-    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 3 46/96 parts); casts 0/8 lists
-    casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
+    casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (assembly); casts 0/8 lists
+    casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 3 9/40 parts (1 lists not opened)); casts 0/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 0/1 saves (phase 1); casts 0/8 lists
@@ -310,13 +310,14 @@ pier-zone plan winter-baby-walk-horse: 2026-12-06 01:45 no Nut check: sunny save
 pier-zone plan winter-baby-walk-nohorse: 2026-12-06 03:23 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
-after-run casts-rain-nohorse-4f3-20261213-123342: running 12-13 12:49 pid 84387
-newest log: pool-work.log   (last written 12:51)
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = thomass-mac-mini, job dogwatch, campaign casts-rain-baby-walk-horse-4f3 (2026-12-13a), LAN hub this machine
-    | ==> GAME FILE rain-baby-walk-horse-4f3, tables to 120 s: saves [rainy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-l
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+after-run casts-rain-baby-walk-horse-4f3-20261213-125111: done 12-13 13:00: upload ok, plan none
+after-run casts-rain-nohorse-4f3-20261213-123342: done 12-13 12:54: upload ok, plan none
+newest log: pool-work.log   (last written 13:00)
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 131 jobs left in them = 9 min; 1 lists not opened yet (about 11 min more if they are like the opened ones) at the pool's
+    | [Z8 0-20 s] block 11 done; 35 jobs here in 1 min (37.1 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 16.0 jobs/min (thomass-mac-mini 16.0) - 127 jobs left in this list: 8 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 127 jobs left in them = 8 min; 1 lists not opened yet (about 10 min more if they are like the opened ones) at the pool's
+    | [Z8 0-20 s] block 10 done; 36 jobs here in 1 min (38.2 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 18.0 jobs/min (thomass-mac-mini 18.0) - 123 jobs left in this list: 7 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 123 jobs left in them = 7 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's 
 
