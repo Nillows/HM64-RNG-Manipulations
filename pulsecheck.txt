@@ -1,7 +1,7 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:52 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:58 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-13 14:48 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-13 14:58 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -88,7 +88,7 @@ after-run casts-rain-baby-crawl-horse-4f3-20261213-130014: done 12-13 14:08: upl
 after-run casts-rain-baby-walk-horse-4f3-20261213-125058: done 12-13 13:27: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261213-134307: done 12-13 14:24: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-123142: done 12-13 13:06: upload ok, plan none
-after-run casts-sun-nohorse-4f3-20261213-134807: uploading 12-13 14:35 pid 1293676
+after-run casts-sun-nohorse-4f3-20261213-134807: done 12-13 14:52: upload ok, plan none
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
@@ -116,14 +116,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 14:48)
-    | [FD block 0] 3 blocks left, all held by other machines: skid empty - on to other work (600 jobs run here this time)
-    |   block 0: skid empty after 12 min (the rest is held by other machines)
-    | ==> rain-horse-4f3-rainy-d90 block 1 of 1  (Sun 14:46)
-    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
-    | [FD block 1] block 1 done; 18 jobs here in 1 min (16.1 jobs/min)
-    | [FD block 1] pool: 2 Mac(s), 9.0 jobs/min (desktop-4uutk80 9.0, thomass-mac-mini 0.0) - 882 jobs left in this list: 1.6 h for the pool
-    | [FD block 1] campaign so far: 2 of 8 lists opened, 932 jobs left in them = 1.7 h; 6 lists not opened yet (about 18.9 h more if they are like the opened ones) at the pool'
+newest log: pool-work2.log   (last written 14:58)
+    | [FD1 lines] 50/68  154.9 jobs/min  eta 0 min
+    | [FD1 lines] 55/68  169.5 jobs/min  eta 0 min
+    | [FD1 lines] 60/68  155.6 jobs/min  eta 0 min
+    | [FD1 lines] 65/68  167.6 jobs/min  eta 0 min
+    | [FD1 lines] 68/68  175.0 jobs/min  eta 0 min
+    | ==> rain-horse-4f3-rainy-d140c90 block 2 of 5  (Sun 14:58)
+    | [FD block 2] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
 
 === scotts-m4    reported 2026-12-13 14:51 EST    (pool script 2026-12-07a)
 lab run going:   YES
