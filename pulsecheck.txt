@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:18 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-13 14:21 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-13 14:18 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -124,7 +124,7 @@ newest log: pool-work2.log   (last written 14:18)
     | [Z8 0-20 s] pool: 1 Mac(s), 31.5 jobs/min (desktop-4uutk80 31.5) - 150 jobs left in this list: 5 min for the pool
     | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 150 jobs left in them = 5 min; 1 lists not opened yet (about 10 min more if they are like the opened ones) at the pool's
 
-=== scotts-m4    reported 2026-12-13 14:11 EST    (pool script 2026-12-07a)
+=== scotts-m4    reported 2026-12-13 14:21 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -147,9 +147,9 @@ board, as this machine sees it:
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 0/1 saves (assembly); casts 0/8 lists
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
-    casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 0/1 saves (phase 1); casts 0/8 lists
-    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 0/1 saves (phase 1); casts 0/8 lists
-next for this machine: casts casts-rain-horse-4f3
+    casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 0/1 saves (phase 3 34/50 parts (1 lists not opened)); casts 0/8 lists
+    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 0/1 saves (phase 3 50/100 parts); casts 0/8 lists
+next for this machine: dogwatch casts-sun-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -209,14 +209,14 @@ queue, as this machine sees it:
 next campaign made before the job board: nothing
 after-run casts-rain-baby-lie-horse-4f3-20261213-125749: uploading 12-13 14:03 pid 32250
 after-run casts-rain-baby-walk-horse-4f3-20261213-123545: done 12-13 13:24: upload ok, plan none
-newest log: pool-work2.log   (last written 14:10)
-    | [FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the n
-    | [FD block 0] block 3 done; 50 jobs here in 3 min (14.8 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 14.8 jobs/min (scotts-m4 14.8) - 2450 jobs left in this list: 2.8 h for the pool
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 2450 jobs left in them = 2.8 h; 7 lists not opened yet (about 19.7 h more if they are like the opened ones) at the pool
-    | [FD block 0] block 1 done; 100 jobs here in 5 min (18.3 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 18.3 jobs/min (scotts-m4 18.3) - 2400 jobs left in this list: 2.2 h for the pool
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 2400 jobs left in them = 2.2 h; 7 lists not opened yet (about 15.9 h more if they are like the opened ones) at the pool
+newest log: pool-work2.log   (last written 14:19)
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2250 jobs left in them = 1.7 h; 7 lists not opened yet (about 13.3 h more if they are like the opened ones) at the pool
+    | [FD block 0] block 8 done; 305 jobs here in 13 min (23.8 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 23.4 jobs/min (scotts-m4 23.4) - 2200 jobs left in this list: 1.6 h for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2200 jobs left in them = 1.6 h; 7 lists not opened yet (about 12.5 h more if they are like the opened ones) at the pool
+    | [FD block 0] block 5 done; 355 jobs here in 15 min (24.4 jobs/min)
+    | [FD block 0] pool: 1 Mac(s), 24.0 jobs/min (scotts-m4 24.0) - 2150 jobs left in this list: 90 min for the pool
+    | [FD block 0] campaign so far: 1 of 8 lists opened, 2150 jobs left in them = 90 min; 7 lists not opened yet (about 12.2 h more if they are like the opened ones) at the poo
 
 === thomass-mac-mini    reported 2026-12-13 14:12 EST    (pool script 2026-12-07a)
 lab run going:   YES
