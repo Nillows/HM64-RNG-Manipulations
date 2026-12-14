@@ -1,0 +1,79 @@
+
+==> JOB BOARD run: this machine = scotts-m4, job casts, campaign casts-winter-horse-s180 (2026-12-14a), LAN hub hm64-main
+
+==> GAME FILE winter-horse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 17:44
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 32371) until this script ends - display, idle, disk and system sleep held off
+  free disk: 37 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 17:44:32] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 44339)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 44345)
+  [coord 17:44:40] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 17:44:40] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     winter-horse-s180-lineup2-sunny-9c32d14c   <- /Users/thomaswollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-horse-sunny-winter16-y2-native.SaveRAM
+    winter-horse-s180-lineup2-sunny-9c32d14c.SaveRAM  sha256 9c32d14c9443  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -196.908 z 222.092  tile 18:23
+      horse    YES (HAVE_HORSE True, ranch cutscene seen True); block: farm (map 82) x 449.012 z -338.988, grown 1, age 20, flags 0x0003
+      family   married False, baby False, wife 255; life events ['HAVE_HORSE', 'RANCH_GET_HORSE_CUTSCENE', 44, 45, 60, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want yes      got yes
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-horse-s180-lineup2-sunny-9c32d14c:
+  save 9c32d14c9443: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -196.91 z 222.09
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1071], "wake": [213, 1178], "ready": [339, -92.0, 194.0, 1255]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> winter-horse-s180-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 17:45)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  lines of results/dogwatch-p1/winter-horse-s180-lineup2-sunny-9c32d14c  save /work/data/saves_dogspots/winter-horse-s180-lineup2-sunny-9c32d14c.SaveRAM  workers 13  dog at [-196.91, 222.09]
+  followed to 5398 VIs after READY
+[FD1 lines] 82 jobs, 0 already done, 82 to run
+[FD1 lines] 5/82  159.1 jobs/min  eta 0 min
+[FD1 lines] 10/82  256.5 jobs/min  eta 0 min
+[FD1 lines] 15/82  272.2 jobs/min  eta 0 min
+[FD1 lines] 20/82  313.5 jobs/min  eta 0 min
+[FD1 lines] 25/82  301.0 jobs/min  eta 0 min
+[FD1 lines] 30/82  330.0 jobs/min  eta 0 min
+[FD1 lines] 35/82  351.6 jobs/min  eta 0 min
+[FD1 lines] 40/82  343.4 jobs/min  eta 0 min
+[FD1 lines] 45/82  359.3 jobs/min  eta 0 min
+[FD1 lines] 50/82  353.8 jobs/min  eta 0 min
+[FD1 lines] 55/82  356.2 jobs/min  eta 0 min
+[FD1 lines] 60/82  373.3 jobs/min  eta 0 min
+[FD1 lines] 65/82  370.8 jobs/min  eta 0 min
+[FD1 lines] 70/82  376.6 jobs/min  eta 0 min
+[FD1 lines] 75/82  381.1 jobs/min  eta 0 min
+[FD1 lines] 80/82  384.2 jobs/min  eta 0 min
+[FD1 lines] 82/82  389.5 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 1 lines (kept): [('fcfb8bc7', [-221.7, 219.3])]
+[FD1] 82 of 82 lines ran as planned; hashes against the dog-watch run: 81590 equal, 0 different; ended: [('limit', 5398)]
+
+==> winter-horse-s180-sunny-d90 block 1 of 1  (Mon 17:45)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  block 1: casts 6..2398 VIs after READY on the other lines (56), 67032 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 2800 jobs, 0 already done, 2800 to run
+[FD block 1] shared run: machine scotts-m4, order any, 2800 jobs in 50 blocks; other machines: desktop-4uutk80
+[FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] block 38/50 (next free): 56 jobs
+[FD block 1] block 38 done; 56 jobs here in 1 min (53.1 jobs/min)
+[FD block 1] pool: 2 Mac(s), 114.5 jobs/min (desktop-4uutk80 86.5, scotts-m4 28.0) - 1232 jobs left in this list: 11 min for the pool
+[FD block 1] campaign so far: 2 of 6 lists opened, 1232 jobs left in them = 11 min; 4 lists not opened yet (about 72 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
