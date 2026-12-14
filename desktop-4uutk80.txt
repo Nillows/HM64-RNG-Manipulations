@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-13 20:32 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-13 20:42 EST    (pool script 2026-12-07a)
 lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -22,7 +22,7 @@ board, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
-next for this machine: casts casts-rain-baby-walk-horse-4f3
+next for this machine: 
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -114,12 +114,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 20:32)
-    | [FD block 5] pool: 3 Mac(s), 101.5 jobs/min (desktop-4uutk80 57.8, scotts-m4 6.9, thomass-mac-mini 36.8) - 980 jobs left in this list: 10 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 980 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 41 done; 931 jobs here in 16 min (59.6 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 116.1 jobs/min (desktop-4uutk80 59.6, scotts-m4 10.0, thomass-mac-mini 46.5) - 735 jobs left in this list: 6 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 735 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 45 done; 1067 jobs here in 18 min (59.4 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 112.2 jobs/min (desktop-4uutk80 54.6, scotts-m4 8.7, thomass-mac-mini 48.9) - 539 jobs left in this list: 5 min for the pool
+newest log: pool-work2.log   (last written 20:41)
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-sun-married-nohorse-4f3 (2026-12-13b), LAN hub hm64-main
+    | ==> GAME FILE sun-married-nohorse-4f3, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-la
+    | ==> 1/7 lab files
+    | STOP: cannot reach the lab-coord branch on GitHub (network, or this Mac's key ~/.ssh/hm64_github_ed25519). Without it the machines cannot share the work. Nothing was run.
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sun 20:35; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sun 20:39; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Sun 20:41; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
 
