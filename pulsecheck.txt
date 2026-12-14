@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 10:38 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 10:45 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-14 10:38 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -225,11 +225,10 @@ newest log: pool-work2.log   (last written 10:34)
     | [FD block 5] pool: 3 Mac(s), 171.0 jobs/min (desktop-4uutk80 35.2, scotts-m4 15.0, thomass-mac-mini 120.8) - 1710 jobs left in this list: 10 min for the pool
     | [FD block 5] campaign so far: 8 of 8 lists opened, 1710 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
 
-=== thomass-mac-mini    reported 2026-12-14 10:35 EST    (pool script 2026-12-07a)
-lab run going:   YES
+=== thomass-mac-mini    reported 2026-12-14 10:45 EST    (pool script 2026-12-07a)
+lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      casts casts-sun-married-nohorse-4f3 12-14 08:51
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -249,8 +248,8 @@ board, as this machine sees it:
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
-    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 7/8 lists
-next for this machine: casts casts-sun-married-nohorse-4f3
+    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
+next for this machine: 
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -336,13 +335,14 @@ after-run casts-rain-baby-crawl-horse-4f3-20261214-013139: done 12-14 04:12: upl
 after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040628: done 12-14 07:07: upload ok, plan none
 after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-rain-baby-walk-nohorse-4f3-20261213-205749: done 12-13 22:48: upload ok, plan none
+after-run casts-sun-married-nohorse-4f3-20261214-085117: done 12-14 10:45: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070220: done 12-14 08:56: upload ok, plan none
-newest log: pool-work.log   (last written 10:35)
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1710 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 39 done; 2447 jobs here in 17 min (140.6 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 169.1 jobs/min (desktop-4uutk80 34.6, scotts-m4 0.0, thomass-mac-mini 134.5) - 1620 jobs left in this list: 10 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1620 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 40 done; 2569 jobs here in 18 min (143.1 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 175.9 jobs/min (desktop-4uutk80 33.4, scotts-m4 7.0, thomass-mac-mini 135.4) - 1440 jobs left in this list: 8 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1440 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work.log   (last written 10:40)
+    | [FD block 5] campaign so far: 8 of 8 lists opened, 180 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 5] 2 blocks left, all held by other machines: skid empty - on to other work (3240 jobs run here this time)
+    |   block 5: skid empty after 21 min (the rest is held by other machines)
+    |   [sun-married-nohorse-4f3-lineup2-sunny-237e3d1d] casts d170c120: skid empty (every part left is held by another machine)
+    |  GAME FILE sun-married-nohorse-4f3, job casts on thomass-mac-mini: skid empty (the rest is held by other machines)   (108 min)
+    |   casts of casts-sun-married-nohorse-4f3: skid empty (the rest is held by other machines)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Mon 10:40; stop: touch /Users/thomwollin/Documents/hm64/pool/work.stop)
 
