@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 13:18 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 13:20 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-14 13:09 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 13:20 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-horse-s180 12-14 12:55
+working on:      dogwatch casts-winter-baby-liehigh-nohorse-s180 12-14 13:12
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -27,7 +27,7 @@ board, as this machine sees it:
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
     casts-winter-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 1/6 lists
-    casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
+    casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 1/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
@@ -46,7 +46,7 @@ board, as this machine sees it:
     casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-next for this machine: dogwatch casts-winter-baby-liehigh-nohorse-s180
+next for this machine: dogwatch casts-baby-lie-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -163,15 +163,16 @@ after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: 
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
 after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
-after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: uploading 12-14 12:39 pid 1546586
-newest log: pool-work2.log   (last written 13:09)
-    | [FD block 0] campaign so far: 1 of 6 lists opened, 260 jobs left in them = 3 min; 5 lists not opened yet (about 84 min more if they are like the opened ones) at the pool'
-    | [FD block 0] block 43 done; 1077 jobs here in 14 min (78.7 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 77.9 jobs/min (desktop-4uutk80 77.9) - 234 jobs left in this list: 3 min for the pool
-    | [FD block 0] campaign so far: 1 of 6 lists opened, 234 jobs left in them = 3 min; 5 lists not opened yet (about 83 min more if they are like the opened ones) at the pool'
-    | [FD block 0] block 44 done; 1105 jobs here in 14 min (79.4 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 78.4 jobs/min (desktop-4uutk80 78.4) - 208 jobs left in this list: 3 min for the pool
-    | [FD block 0] campaign so far: 1 of 6 lists opened, 208 jobs left in them = 3 min; 5 lists not opened yet (about 83 min more if they are like the opened ones) at the pool'
+after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
+after-run casts-winter-horse-s180-20261214-125504: uploading 12-14 13:14 pid 1904736
+newest log: pool-work2.log   (last written 13:20)
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> [winter-baby-liehigh-nohorse-s180-lineup2-sunny-97c25650] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 13:13)
+    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] Z8: 600 jobs in the lists, 600 have a row, 0 missing
+    | [assemble] winter-baby-liehigh-nohorse-s180-lineup2-sunny-97c25650: phase 3 assembled from 5 sources (0 Z7 + 600 Z8 rows)
 
 === scotts-m4    reported 2026-12-14 13:18 EST    (pool script 2026-12-07a)
 lab run going:   YES
