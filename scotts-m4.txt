@@ -1,8 +1,8 @@
-=== scotts-m4    reported 2026-12-14 17:03 EST    (pool script 2026-12-07a)
+=== scotts-m4    reported 2026-12-14 17:13 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-crawl-nohorse-s180 12-14 16:21
+working on:      casts casts-winter-nohorse-s180 12-14 17:13
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -42,7 +42,7 @@ board, as this machine sees it:
     casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
-    casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 27/50 parts (1 lists not opened)); casts 0/6 lists
+    casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
     casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
-next for this machine: dogwatch casts-winter-baby-lie-nohorse-s180
+next for this machine: casts casts-winter-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -168,17 +168,19 @@ after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040754: done 12-14 07:35: u
 after-run casts-ranch-open-s180-20261214-130900: done 12-14 14:04: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-085913: done 12-14 11:10: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070107: done 12-14 09:32: upload ok, plan none
+after-run casts-winter-baby-crawl-nohorse-s180-20261214-162157: done 12-14 17:13: upload ok, plan none
 after-run casts-winter-baby-lie-horse-s180-20261214-155409: done 12-14 16:39: upload ok, plan none
+after-run casts-winter-baby-lie-nohorse-s180-20261214-170802: running 12-14 17:12 pid 35476
 after-run casts-winter-baby-liehigh-horse-s180-20261214-121635: done 12-14 13:01: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-120015: done 12-14 12:32: upload ok, plan none
 after-run casts-winter-nohorse-s180-20261214-112907: done 12-14 12:05: upload ok, plan none
 after-run casts-winter-nohorse-s180-20261214-125238: done 12-14 13:16: upload ok, plan none
-newest log: pool-work2.log   (last written 17:03)
-    | [Z8 20-40 s] pool: 1 Mac(s), 33.0 jobs/min (scotts-m4 33.0) - 0 jobs left in this list: 0 min for the pool
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [dw] every part of phase 3 is done or running here
-    | ==> [winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 17:00)
-    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
-    | [assemble] Z8: 600 jobs in the lists, 600 have a row, 0 missing
-    | [assemble] winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72: phase 3 assembled from 3 sources (0 Z7 + 600 Z8 rows)
+newest log: pool-work2.log   (last written 17:13)
+    | ==> 4/4 the run
+    | ==> JOB BOARD run: this machine = scotts-m4, job casts, campaign casts-winter-nohorse-s180 (2026-12-14a), LAN hub hm64-main
+    | ==> GAME FILE winter-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:
+    | ==> 1/7 lab files
+    | ==> 2/7 the saves
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> winter-nohorse-s180-sunny-d180c120: casts to 120 s, everything to 180 s after READY, blocks 4-5  (Mon 17:13)
 
