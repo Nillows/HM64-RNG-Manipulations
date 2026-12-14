@@ -1,0 +1,87 @@
+
+==> JOB BOARD run: this machine = scotts-m4, job dogwatch, campaign casts-winter-baby-crawl-nohorse-s180 (2026-12-14b), LAN hub hm64-main
+
+==> GAME FILE winter-baby-crawl-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 16:21
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 26363) until this script ends - display, idle, disk and system sleep held off
+  free disk: 38 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - t...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 16:21:57] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 31603)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 31609)
+  [coord 16:22:04] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 16:22:04] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72   <- /Users/thomaswollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-crawling-sunny-winter16-y2-native.SaveRAM
+    winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72.SaveRAM  sha256 6bf3ba7265de  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 44, 45, 62, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72:
+  save 6bf3ba7265de: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 503], "farm": [1448, 1020], "beach": [2264, 1381], "wake": [213, 1488], "ready": [339, -92.0, 194.0, 1563]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> [winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Mon 16:22)
+zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals - in the merge fingerprint, stage_hash: routes that met at the ranch with an animal in another action state had other futures; states without one unchanged; zigzag-4f3 2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72.SaveRAM  workers 13
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-baby-crawl-nohorse-s180-lineup2-sunny-6bf3ba72.SaveRAM  sha256 6bf3ba7265de  winter 16 year 2  weather 1  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  3.91 jobs/s  eta 0.0 min
+[Z1 menus] 18/18  4.38 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.08 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 21 farm states within 8
+[Z3 cross] 21 jobs, 0 already done, 21 to run
+[Z3 cross] 10/21  0.81 jobs/s  eta 0.2 min
+[Z3 cross] 20/21  1.00 jobs/s  eta 0.0 min
+[Z3 cross] 21/21  1.04 jobs/s  eta 0.0 min
+[Z3] fastest ranch arrival 586 VIs after the farm load; 84 ranch states
+[Z4 ranch] 84 jobs, 0 already done, 84 to run
+[Z4 ranch] 10/84  13.59 jobs/s  eta 0.1 min
+[Z4 ranch] 20/84  18.77 jobs/s  eta 0.1 min
+[Z4 ranch] 30/84  22.48 jobs/s  eta 0.0 min
+[Z4 ranch] 40/84  25.87 jobs/s  eta 0.0 min
+[Z4 ranch] 50/84  28.33 jobs/s  eta 0.0 min
+[Z4 ranch] 60/84  28.91 jobs/s  eta 0.0 min
+[Z4 ranch] 70/84  29.35 jobs/s  eta 0.0 min
+[Z4 ranch] 80/84  28.14 jobs/s  eta 0.0 min
+[Z4 ranch] 84/84  29.04 jobs/s  eta 0.0 min
+[Z4] 84 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 1344 beach starts
+[Z5] 1344 beach states, 0 already decided for D 84-86
+[Z5 beach] 1344 jobs, 0 already done, 1344 to run
+[Z5 beach] 10/1344  1.57 jobs/s  eta 14.2 min
+[Z5 beach] 20/1344  1.59 jobs/s  eta 13.9 min
+[Z5 beach] 30/1344  1.68 jobs/s  eta 13.1 min
+[Z5 beach] 40/1344  1.79 jobs/s  eta 12.1 min
+[Z5 beach] 50/1344  1.95 jobs/s  eta 11.1 min
+[Z5 beach] 60/1344  1.91 jobs/s  eta 11.2 min
