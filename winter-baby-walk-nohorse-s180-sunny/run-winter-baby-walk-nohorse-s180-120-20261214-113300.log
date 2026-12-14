@@ -1,0 +1,599 @@
+
+==> JOB BOARD run: this machine = desktop-4uutk80, job dogwatch, campaign casts-winter-baby-walk-nohorse-s180 (2026-12-14a), LAN hub hm64-main
+
+==> GAME FILE winter-baby-walk-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:amd64-nd)  Mon 11:33
+  lab code: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line...
+  (no caffeinate on this machine: nothing keeps it awake)
+  free disk: 914 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 11:33:00] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 994088)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-desktop-4uutk80; pid 994094)
+  [coord 11:33:05] machine desktop-4uutk80, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 11:33:05] machine desktop-4uutk80, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab
+  workers  14
+
+==> 2/7 the saves
+  save     winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7   <- /home/boot_camper/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-walking-sunny-winter16-y2-native.SaveRAM
+    winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7.SaveRAM  sha256 5e102ce781b1  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 44, 45, 62, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  14  (this Mac's benchmark: /home/boot_camper/Documents/hm64/pool/bench_3b4ab031b02d_16.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test skipped (no Spring 9 save in /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab/data/saves)
+  winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7:
+  save 5e102ce781b1: winter 16 year 2, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 501], "farm": [1448, 728], "beach": [2264, 1093], "wake": [213, 1200], "ready": [339, -92.0, 194.0, 1275]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> [winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7] dog-watch phase 1: route recipe + dog lines + what the dog shows after READY (Mon 11:34)
+zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /work/data/saves_dogspots/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7.SaveRAM  workers 14
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7.SaveRAM  sha256 5e102ce781b1  winter 16 year 2  weather 1  6:00  rod in hand: True
+[Z0] dog at the house load: beach (map 9) x -198.51 z 223.49 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  2.31 jobs/s  eta 0.1 min
+[Z1 menus] 18/18  2.62 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.08 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 16 farm states within 8
+[Z3 cross] 16 jobs, 0 already done, 16 to run
+[Z3 cross] 10/16  0.55 jobs/s  eta 0.2 min
+[Z3 cross] 16/16  0.59 jobs/s  eta 0.0 min
+[Z3] fastest ranch arrival 586 VIs after the farm load; 64 ranch states
+[Z4 ranch] 64 jobs, 0 already done, 64 to run
+[Z4 ranch] 10/64  10.82 jobs/s  eta 0.1 min
+[Z4 ranch] 20/64  14.00 jobs/s  eta 0.1 min
+[Z4 ranch] 30/64  16.15 jobs/s  eta 0.0 min
+[Z4 ranch] 40/64  20.49 jobs/s  eta 0.0 min
+[Z4 ranch] 50/64  20.98 jobs/s  eta 0.0 min
+[Z4 ranch] 60/64  22.39 jobs/s  eta 0.0 min
+[Z4 ranch] 64/64  23.37 jobs/s  eta 0.0 min
+[Z4] 64 distinct beach states
+[Z4] x 16 beach waits (W 0-30 VIs before the first step) = 1024 beach starts
+[Z5] 1024 beach states, 0 already decided for D 84-86
+[Z5 beach] 1024 jobs, 0 already done, 1024 to run
+[Z5 beach] 10/1024  0.90 jobs/s  eta 18.8 min
+[Z5 beach] 20/1024  0.93 jobs/s  eta 18.0 min
+[Z5 beach] 30/1024  0.92 jobs/s  eta 17.9 min
+[Z5 beach] 40/1024  1.21 jobs/s  eta 13.5 min
+[Z5 beach] 50/1024  1.14 jobs/s  eta 14.2 min
+[Z5 beach] 60/1024  1.11 jobs/s  eta 14.5 min
+[Z5 beach] 70/1024  1.28 jobs/s  eta 12.4 min
+[Z5 beach] 80/1024  1.23 jobs/s  eta 12.8 min
+[Z5 beach] 90/1024  1.18 jobs/s  eta 13.2 min
+[Z5 beach] 100/1024  1.15 jobs/s  eta 13.4 min
+[Z5 beach] 110/1024  1.25 jobs/s  eta 12.2 min
+[Z5 beach] 120/1024  1.22 jobs/s  eta 12.3 min
+[Z5 beach] 130/1024  1.20 jobs/s  eta 12.4 min
+[Z5 beach] 140/1024  1.28 jobs/s  eta 11.5 min
+[Z5 beach] 150/1024  1.25 jobs/s  eta 11.7 min
+[Z5 beach] 160/1024  1.22 jobs/s  eta 11.8 min
+[Z5 beach] 170/1024  1.19 jobs/s  eta 11.9 min
+[Z5 beach] 180/1024  1.25 jobs/s  eta 11.2 min
+[Z5 beach] 190/1024  1.23 jobs/s  eta 11.3 min
+[Z5 beach] 200/1024  1.21 jobs/s  eta 11.3 min
+[Z5 beach] 210/1024  1.27 jobs/s  eta 10.7 min
+[Z5 beach] 220/1024  1.25 jobs/s  eta 10.7 min
+[Z5 beach] 230/1024  1.23 jobs/s  eta 10.8 min
+[Z5 beach] 240/1024  1.22 jobs/s  eta 10.7 min
+[Z5 beach] 250/1024  1.26 jobs/s  eta 10.3 min
+[Z5 beach] 260/1024  1.24 jobs/s  eta 10.2 min
+[Z5 beach] 270/1024  1.23 jobs/s  eta 10.2 min
+[Z5 beach] 280/1024  1.26 jobs/s  eta 9.8 min
+[Z5 beach] 290/1024  1.25 jobs/s  eta 9.8 min
+[Z5 beach] 300/1024  1.24 jobs/s  eta 9.7 min
+[Z5 beach] 310/1024  1.23 jobs/s  eta 9.7 min
+[Z5 beach] 320/1024  1.26 jobs/s  eta 9.3 min
+[Z5 beach] 330/1024  1.25 jobs/s  eta 9.2 min
+[Z5 beach] 340/1024  1.24 jobs/s  eta 9.2 min
+[Z5 beach] 350/1024  1.27 jobs/s  eta 8.9 min
+[Z5 beach] 360/1024  1.26 jobs/s  eta 8.8 min
+[Z5 beach] 370/1024  1.25 jobs/s  eta 8.7 min
+[Z5 beach] 380/1024  1.25 jobs/s  eta 8.6 min
+[Z5 beach] 390/1024  1.27 jobs/s  eta 8.3 min
+[Z5 beach] 400/1024  1.26 jobs/s  eta 8.3 min
+[Z5 beach] 410/1024  1.25 jobs/s  eta 8.2 min
+[Z5 beach] 420/1024  1.27 jobs/s  eta 7.9 min
+[Z5 beach] 430/1024  1.26 jobs/s  eta 7.8 min
+[Z5 beach] 440/1024  1.25 jobs/s  eta 7.8 min
+[Z5 beach] 450/1024  1.25 jobs/s  eta 7.6 min
+[Z5 beach] 460/1024  1.27 jobs/s  eta 7.4 min
+[Z5 beach] 470/1024  1.26 jobs/s  eta 7.3 min
+[Z5 beach] 480/1024  1.25 jobs/s  eta 7.2 min
+[Z5 beach] 490/1024  1.27 jobs/s  eta 7.0 min
+[Z5 beach] 500/1024  1.27 jobs/s  eta 6.9 min
+[Z5 beach] 510/1024  1.26 jobs/s  eta 6.8 min
+[Z5 beach] 520/1024  1.26 jobs/s  eta 6.7 min
+[Z5 beach] 530/1024  1.27 jobs/s  eta 6.5 min
+[Z5 beach] 540/1024  1.26 jobs/s  eta 6.4 min
+[Z5 beach] 550/1024  1.26 jobs/s  eta 6.3 min
+[Z5 beach] 560/1024  1.27 jobs/s  eta 6.1 min
+[Z5 beach] 570/1024  1.27 jobs/s  eta 6.0 min
+[Z5 beach] 580/1024  1.26 jobs/s  eta 5.9 min
+[Z5 beach] 590/1024  1.26 jobs/s  eta 5.7 min
+[Z5 beach] 600/1024  1.26 jobs/s  eta 5.6 min
+[Z5 beach] 610/1024  1.26 jobs/s  eta 5.5 min
+[Z5 beach] 620/1024  1.26 jobs/s  eta 5.3 min
+[Z5 beach] 630/1024  1.27 jobs/s  eta 5.2 min
+[Z5 beach] 640/1024  1.27 jobs/s  eta 5.1 min
+[Z5 beach] 650/1024  1.26 jobs/s  eta 4.9 min
+[Z5 beach] 660/1024  1.26 jobs/s  eta 4.8 min
+[Z5 beach] 670/1024  1.27 jobs/s  eta 4.7 min
+[Z5 beach] 680/1024  1.26 jobs/s  eta 4.5 min
+[Z5 beach] 690/1024  1.26 jobs/s  eta 4.4 min
+[Z5 beach] 700/1024  1.27 jobs/s  eta 4.3 min
+[Z5 beach] 710/1024  1.27 jobs/s  eta 4.1 min
+[Z5 beach] 720/1024  1.26 jobs/s  eta 4.0 min
+[Z5 beach] 730/1024  1.26 jobs/s  eta 3.9 min
+[Z5 beach] 740/1024  1.27 jobs/s  eta 3.7 min
+[Z5 beach] 750/1024  1.27 jobs/s  eta 3.6 min
+[Z5 beach] 760/1024  1.26 jobs/s  eta 3.5 min
+[Z5 beach] 770/1024  1.27 jobs/s  eta 3.3 min
+[Z5 beach] 780/1024  1.27 jobs/s  eta 3.2 min
+[Z5 beach] 790/1024  1.26 jobs/s  eta 3.1 min
+[Z5 beach] 800/1024  1.26 jobs/s  eta 3.0 min
+[Z5 beach] 810/1024  1.27 jobs/s  eta 2.8 min
+[Z5 beach] 820/1024  1.27 jobs/s  eta 2.7 min
+[Z5 beach] 830/1024  1.26 jobs/s  eta 2.6 min
+[Z5 beach] 840/1024  1.27 jobs/s  eta 2.4 min
+[Z5 beach] 850/1024  1.26 jobs/s  eta 2.3 min
+[Z5 beach] 860/1024  1.26 jobs/s  eta 2.2 min
+[Z5 beach] 870/1024  1.26 jobs/s  eta 2.0 min
+[Z5 beach] 880/1024  1.27 jobs/s  eta 1.9 min
+[Z5 beach] 890/1024  1.26 jobs/s  eta 1.8 min
+[Z5 beach] 900/1024  1.26 jobs/s  eta 1.6 min
+[Z5 beach] 910/1024  1.27 jobs/s  eta 1.5 min
+[Z5 beach] 920/1024  1.26 jobs/s  eta 1.4 min
+[Z5 beach] 930/1024  1.27 jobs/s  eta 1.2 min
+[Z5 beach] 940/1024  1.26 jobs/s  eta 1.1 min
+[Z5 beach] 950/1024  1.26 jobs/s  eta 1.0 min
+[Z5 beach] 960/1024  1.26 jobs/s  eta 0.8 min
+[Z5 beach] 970/1024  1.26 jobs/s  eta 0.7 min
+[Z5 beach] 980/1024  1.27 jobs/s  eta 0.6 min
+[Z5 beach] 990/1024  1.26 jobs/s  eta 0.4 min
+[Z5 beach] 1000/1024  1.27 jobs/s  eta 0.3 min
+[Z5 beach] 1010/1024  1.26 jobs/s  eta 0.2 min
+[Z5 beach] 1020/1024  1.27 jobs/s  eta 0.1 min
+[Z5 beach] 1024/1024  1.27 jobs/s  eta 0.0 min
+[Z5] scan jobs: 1024, walks 45056, fell back to the full grid: 0
+[Z5] 1024 dog lines (line keys) from 45056 (beach state, D, B) members
+[Z6 lines r0] 1024 jobs, 0 already done, 1024 to run
+[Z6 lines r0] 10/1024  4.04 jobs/s  eta 4.2 min
+[Z6 lines r0] 20/1024  4.26 jobs/s  eta 3.9 min
+[Z6 lines r0] 30/1024  4.43 jobs/s  eta 3.7 min
+[Z6 lines r0] 40/1024  5.71 jobs/s  eta 2.9 min
+[Z6 lines r0] 50/1024  5.56 jobs/s  eta 2.9 min
+[Z6 lines r0] 60/1024  5.35 jobs/s  eta 3.0 min
+[Z6 lines r0] 70/1024  6.19 jobs/s  eta 2.6 min
+[Z6 lines r0] 80/1024  6.02 jobs/s  eta 2.6 min
+[Z6 lines r0] 90/1024  5.64 jobs/s  eta 2.8 min
+[Z6 lines r0] 100/1024  5.63 jobs/s  eta 2.7 min
+[Z6 lines r0] 110/1024  6.01 jobs/s  eta 2.5 min
+[Z6 lines r0] 120/1024  5.89 jobs/s  eta 2.6 min
+[Z6 lines r0] 130/1024  5.80 jobs/s  eta 2.6 min
+[Z6 lines r0] 140/1024  6.15 jobs/s  eta 2.4 min
+[Z6 lines r0] 150/1024  6.08 jobs/s  eta 2.4 min
+[Z6 lines r0] 160/1024  5.96 jobs/s  eta 2.4 min
+[Z6 lines r0] 170/1024  5.82 jobs/s  eta 2.4 min
+[Z6 lines r0] 180/1024  6.06 jobs/s  eta 2.3 min
+[Z6 lines r0] 190/1024  5.97 jobs/s  eta 2.3 min
+[Z6 lines r0] 200/1024  5.91 jobs/s  eta 2.3 min
+[Z6 lines r0] 210/1024  6.11 jobs/s  eta 2.2 min
+[Z6 lines r0] 220/1024  6.05 jobs/s  eta 2.2 min
+[Z6 lines r0] 230/1024  5.96 jobs/s  eta 2.2 min
+[Z6 lines r0] 240/1024  5.93 jobs/s  eta 2.2 min
+[Z6 lines r0] 250/1024  6.09 jobs/s  eta 2.1 min
+[Z6 lines r0] 260/1024  5.99 jobs/s  eta 2.1 min
+[Z6 lines r0] 270/1024  5.95 jobs/s  eta 2.1 min
+[Z6 lines r0] 280/1024  6.11 jobs/s  eta 2.0 min
+[Z6 lines r0] 290/1024  6.04 jobs/s  eta 2.0 min
+[Z6 lines r0] 300/1024  6.02 jobs/s  eta 2.0 min
+[Z6 lines r0] 310/1024  5.98 jobs/s  eta 2.0 min
+[Z6 lines r0] 320/1024  6.12 jobs/s  eta 1.9 min
+[Z6 lines r0] 330/1024  6.07 jobs/s  eta 1.9 min
+[Z6 lines r0] 340/1024  6.00 jobs/s  eta 1.9 min
+[Z6 lines r0] 350/1024  6.11 jobs/s  eta 1.8 min
+[Z6 lines r0] 360/1024  6.07 jobs/s  eta 1.8 min
+[Z6 lines r0] 370/1024  6.06 jobs/s  eta 1.8 min
+[Z6 lines r0] 380/1024  6.03 jobs/s  eta 1.8 min
+[Z6 lines r0] 390/1024  6.13 jobs/s  eta 1.7 min
+[Z6 lines r0] 400/1024  6.10 jobs/s  eta 1.7 min
+[Z6 lines r0] 410/1024  6.07 jobs/s  eta 1.7 min
+[Z6 lines r0] 420/1024  6.16 jobs/s  eta 1.6 min
+[Z6 lines r0] 430/1024  6.10 jobs/s  eta 1.6 min
+[Z6 lines r0] 440/1024  6.07 jobs/s  eta 1.6 min
+[Z6 lines r0] 450/1024  6.04 jobs/s  eta 1.6 min
+[Z6 lines r0] 460/1024  6.13 jobs/s  eta 1.5 min
+[Z6 lines r0] 470/1024  6.10 jobs/s  eta 1.5 min
+[Z6 lines r0] 480/1024  6.07 jobs/s  eta 1.5 min
+[Z6 lines r0] 490/1024  6.16 jobs/s  eta 1.4 min
+[Z6 lines r0] 500/1024  6.11 jobs/s  eta 1.4 min
+[Z6 lines r0] 510/1024  6.05 jobs/s  eta 1.4 min
+[Z6 lines r0] 520/1024  6.03 jobs/s  eta 1.4 min
+[Z6 lines r0] 530/1024  6.10 jobs/s  eta 1.3 min
+[Z6 lines r0] 540/1024  6.09 jobs/s  eta 1.3 min
+[Z6 lines r0] 550/1024  6.07 jobs/s  eta 1.3 min
+[Z6 lines r0] 560/1024  6.13 jobs/s  eta 1.3 min
+[Z6 lines r0] 570/1024  6.12 jobs/s  eta 1.2 min
+[Z6 lines r0] 580/1024  6.10 jobs/s  eta 1.2 min
+[Z6 lines r0] 590/1024  6.06 jobs/s  eta 1.2 min
+[Z6 lines r0] 600/1024  6.11 jobs/s  eta 1.2 min
+[Z6 lines r0] 610/1024  6.10 jobs/s  eta 1.1 min
+[Z6 lines r0] 620/1024  6.09 jobs/s  eta 1.1 min
+[Z6 lines r0] 630/1024  6.14 jobs/s  eta 1.1 min
+[Z6 lines r0] 640/1024  6.13 jobs/s  eta 1.0 min
+[Z6 lines r0] 650/1024  6.11 jobs/s  eta 1.0 min
+[Z6 lines r0] 660/1024  6.10 jobs/s  eta 1.0 min
+[Z6 lines r0] 670/1024  6.15 jobs/s  eta 1.0 min
+[Z6 lines r0] 680/1024  6.10 jobs/s  eta 0.9 min
+[Z6 lines r0] 690/1024  6.09 jobs/s  eta 0.9 min
+[Z6 lines r0] 700/1024  6.15 jobs/s  eta 0.9 min
+[Z6 lines r0] 710/1024  6.13 jobs/s  eta 0.9 min
+[Z6 lines r0] 720/1024  6.11 jobs/s  eta 0.8 min
+[Z6 lines r0] 730/1024  6.10 jobs/s  eta 0.8 min
+[Z6 lines r0] 740/1024  6.15 jobs/s  eta 0.8 min
+[Z6 lines r0] 750/1024  6.12 jobs/s  eta 0.7 min
+[Z6 lines r0] 760/1024  6.08 jobs/s  eta 0.7 min
+[Z6 lines r0] 770/1024  6.14 jobs/s  eta 0.7 min
+[Z6 lines r0] 780/1024  6.11 jobs/s  eta 0.7 min
+[Z6 lines r0] 790/1024  6.10 jobs/s  eta 0.6 min
+[Z6 lines r0] 800/1024  6.09 jobs/s  eta 0.6 min
+[Z6 lines r0] 810/1024  6.13 jobs/s  eta 0.6 min
+[Z6 lines r0] 820/1024  6.12 jobs/s  eta 0.6 min
+[Z6 lines r0] 830/1024  6.11 jobs/s  eta 0.5 min
+[Z6 lines r0] 840/1024  6.14 jobs/s  eta 0.5 min
+[Z6 lines r0] 850/1024  6.09 jobs/s  eta 0.5 min
+[Z6 lines r0] 860/1024  6.07 jobs/s  eta 0.5 min
+[Z6 lines r0] 870/1024  6.06 jobs/s  eta 0.4 min
+[Z6 lines r0] 880/1024  6.10 jobs/s  eta 0.4 min
+[Z6 lines r0] 890/1024  6.09 jobs/s  eta 0.4 min
+[Z6 lines r0] 900/1024  6.08 jobs/s  eta 0.3 min
+[Z6 lines r0] 910/1024  6.11 jobs/s  eta 0.3 min
+[Z6 lines r0] 920/1024  6.10 jobs/s  eta 0.3 min
+[Z6 lines r0] 930/1024  6.07 jobs/s  eta 0.3 min
+[Z6 lines r0] 940/1024  6.07 jobs/s  eta 0.2 min
+[Z6 lines r0] 950/1024  6.10 jobs/s  eta 0.2 min
+[Z6 lines r0] 960/1024  6.09 jobs/s  eta 0.2 min
+[Z6 lines r0] 970/1024  6.07 jobs/s  eta 0.1 min
+[Z6 lines r0] 980/1024  6.12 jobs/s  eta 0.1 min
+[Z6 lines r0] 990/1024  6.11 jobs/s  eta 0.1 min
+[Z6 lines r0] 1000/1024  6.09 jobs/s  eta 0.1 min
+[Z6 lines r0] 1010/1024  6.07 jobs/s  eta 0.0 min
+[Z6 lines r0] 1020/1024  6.10 jobs/s  eta 0.0 min
+[Z6 lines r0] 1024/1024  6.10 jobs/s  eta 0.0 min
+[Z6] round 0: 1707 lines (683 new, their paths run next round); 26528 members on another line's path or not matched yet
+[Z6 lines r1] 1707 jobs, 1024 already done, 683 to run
+[Z6 lines r1] 10/683  3.27 jobs/s  eta 3.4 min
+[Z6 lines r1] 20/683  3.97 jobs/s  eta 2.8 min
+[Z6 lines r1] 30/683  4.15 jobs/s  eta 2.6 min
+[Z6 lines r1] 40/683  5.41 jobs/s  eta 2.0 min
+[Z6 lines r1] 50/683  5.28 jobs/s  eta 2.0 min
+[Z6 lines r1] 60/683  5.20 jobs/s  eta 2.0 min
+[Z6 lines r1] 70/683  5.86 jobs/s  eta 1.7 min
+[Z6 lines r1] 80/683  5.69 jobs/s  eta 1.8 min
+[Z6 lines r1] 90/683  5.46 jobs/s  eta 1.8 min
+[Z6 lines r1] 100/683  5.39 jobs/s  eta 1.8 min
+[Z6 lines r1] 110/683  5.79 jobs/s  eta 1.6 min
+[Z6 lines r1] 120/683  5.75 jobs/s  eta 1.6 min
+[Z6 lines r1] 130/683  5.65 jobs/s  eta 1.6 min
+[Z6 lines r1] 140/683  5.96 jobs/s  eta 1.5 min
+[Z6 lines r1] 150/683  5.88 jobs/s  eta 1.5 min
+[Z6 lines r1] 160/683  5.76 jobs/s  eta 1.5 min
+[Z6 lines r1] 170/683  5.58 jobs/s  eta 1.5 min
+[Z6 lines r1] 180/683  5.78 jobs/s  eta 1.5 min
+[Z6 lines r1] 190/683  5.70 jobs/s  eta 1.4 min
+[Z6 lines r1] 200/683  5.67 jobs/s  eta 1.4 min
+[Z6 lines r1] 210/683  5.84 jobs/s  eta 1.4 min
+[Z6 lines r1] 220/683  5.81 jobs/s  eta 1.3 min
+[Z6 lines r1] 230/683  5.77 jobs/s  eta 1.3 min
+[Z6 lines r1] 240/683  5.75 jobs/s  eta 1.3 min
+[Z6 lines r1] 250/683  5.89 jobs/s  eta 1.2 min
+[Z6 lines r1] 260/683  5.80 jobs/s  eta 1.2 min
+[Z6 lines r1] 270/683  5.78 jobs/s  eta 1.2 min
+[Z6 lines r1] 280/683  5.92 jobs/s  eta 1.1 min
+[Z6 lines r1] 290/683  5.87 jobs/s  eta 1.1 min
+[Z6 lines r1] 300/683  5.85 jobs/s  eta 1.1 min
+[Z6 lines r1] 310/683  5.85 jobs/s  eta 1.1 min
+[Z6 lines r1] 320/683  5.96 jobs/s  eta 1.0 min
+[Z6 lines r1] 330/683  5.91 jobs/s  eta 1.0 min
+[Z6 lines r1] 340/683  5.84 jobs/s  eta 1.0 min
+[Z6 lines r1] 350/683  5.94 jobs/s  eta 0.9 min
+[Z6 lines r1] 360/683  5.89 jobs/s  eta 0.9 min
+[Z6 lines r1] 370/683  5.85 jobs/s  eta 0.9 min
+[Z6 lines r1] 380/683  5.85 jobs/s  eta 0.9 min
+[Z6 lines r1] 390/683  5.95 jobs/s  eta 0.8 min
+[Z6 lines r1] 400/683  5.92 jobs/s  eta 0.8 min
+[Z6 lines r1] 410/683  5.91 jobs/s  eta 0.8 min
+[Z6 lines r1] 420/683  5.99 jobs/s  eta 0.7 min
+[Z6 lines r1] 430/683  5.90 jobs/s  eta 0.7 min
+[Z6 lines r1] 440/683  5.88 jobs/s  eta 0.7 min
+[Z6 lines r1] 450/683  5.84 jobs/s  eta 0.7 min
+[Z6 lines r1] 460/683  5.92 jobs/s  eta 0.6 min
+[Z6 lines r1] 470/683  5.90 jobs/s  eta 0.6 min
+[Z6 lines r1] 480/683  5.88 jobs/s  eta 0.6 min
+[Z6 lines r1] 490/683  5.96 jobs/s  eta 0.5 min
+[Z6 lines r1] 500/683  5.93 jobs/s  eta 0.5 min
+[Z6 lines r1] 510/683  5.86 jobs/s  eta 0.5 min
+[Z6 lines r1] 520/683  5.84 jobs/s  eta 0.5 min
+[Z6 lines r1] 530/683  5.91 jobs/s  eta 0.4 min
+[Z6 lines r1] 540/683  5.90 jobs/s  eta 0.4 min
+[Z6 lines r1] 550/683  5.87 jobs/s  eta 0.4 min
+[Z6 lines r1] 560/683  5.95 jobs/s  eta 0.3 min
+[Z6 lines r1] 570/683  5.95 jobs/s  eta 0.3 min
+[Z6 lines r1] 580/683  5.90 jobs/s  eta 0.3 min
+[Z6 lines r1] 590/683  5.86 jobs/s  eta 0.3 min
+[Z6 lines r1] 600/683  5.93 jobs/s  eta 0.2 min
+[Z6 lines r1] 610/683  5.91 jobs/s  eta 0.2 min
+[Z6 lines r1] 620/683  5.89 jobs/s  eta 0.2 min
+[Z6 lines r1] 630/683  5.97 jobs/s  eta 0.1 min
+[Z6 lines r1] 640/683  5.95 jobs/s  eta 0.1 min
+[Z6 lines r1] 650/683  5.93 jobs/s  eta 0.1 min
+[Z6 lines r1] 660/683  5.92 jobs/s  eta 0.1 min
+[Z6 lines r1] 670/683  5.99 jobs/s  eta 0.0 min
+[Z6 lines r1] 680/683  5.94 jobs/s  eta 0.0 min
+[Z6 lines r1] 683/683  5.96 jobs/s  eta 0.0 min
+[Z6] round 1: 1754 lines (47 new, their paths run next round); 940 members on another line's path or not matched yet
+[Z6 lines r2] 1754 jobs, 1707 already done, 47 to run
+[Z6 lines r2] 10/47  3.52 jobs/s  eta 0.2 min
+[Z6 lines r2] 20/47  4.09 jobs/s  eta 0.1 min
+[Z6 lines r2] 30/47  4.35 jobs/s  eta 0.1 min
+[Z6 lines r2] 40/47  5.69 jobs/s  eta 0.0 min
+[Z6 lines r2] 47/47  5.76 jobs/s  eta 0.0 min
+[Z6] round 2: 1778 lines (24 new, their paths run next round); 126 members on another line's path or not matched yet
+[Z6 lines r3] 1778 jobs, 1754 already done, 24 to run
+[Z6 lines r3] 10/24  3.50 jobs/s  eta 0.1 min
+[Z6 lines r3] 20/24  4.20 jobs/s  eta 0.0 min
+[Z6 lines r3] 24/24  5.02 jobs/s  eta 0.0 min
+[Z6] round 3: 1798 lines (20 new, their paths run next round); 78 members on another line's path or not matched yet
+[Z6 lines r4] 1798 jobs, 1778 already done, 20 to run
+[Z6 lines r4] 10/20  3.74 jobs/s  eta 0.0 min
+[Z6 lines r4] 20/20  4.59 jobs/s  eta 0.0 min
+[Z6] round 4: 1817 lines (19 new, their paths run next round); 38 members on another line's path or not matched yet
+[Z6 lines r5] 1817 jobs, 1798 already done, 19 to run
+[Z6 lines r5] 10/19  3.63 jobs/s  eta 0.0 min
+[Z6 lines r5] 19/19  4.74 jobs/s  eta 0.0 min
+[Z6] round 5: 119 lines (0 new, their paths run next round); 0 members on another line's path or not matched yet
+stopping after Z6 (--stop-after)
+[dogwatch] gear           3 s: right line on top 28%, posterior on it 25%, >= 90% sure 13%, lines left 39.5
+[dogwatch] gear           5 s: right line on top 41%, posterior on it 36%, >= 90% sure 21%, lines left 33.8
+[dogwatch] gear          10 s: right line on top 54%, posterior on it 49%, >= 90% sure 30%, lines left 25.0
+[dogwatch] gear          15 s: right line on top 62%, posterior on it 58%, >= 90% sure 32%, lines left 18.9
+[dogwatch] gear          20 s: right line on top 68%, posterior on it 61%, >= 90% sure 34%, lines left 18.5
+[dogwatch] gear-arrows    3 s: right line on top 28%, posterior on it 18%, >= 90% sure 4%, lines left 41.7
+[dogwatch] gear-arrows    5 s: right line on top 31%, posterior on it 23%, >= 90% sure 8%, lines left 38.0
+[dogwatch] gear-arrows   10 s: right line on top 48%, posterior on it 37%, >= 90% sure 12%, lines left 29.4
+[dogwatch] gear-arrows   15 s: right line on top 62%, posterior on it 50%, >= 90% sure 17%, lines left 22.0
+[dogwatch] gear-arrows   20 s: right line on top 56%, posterior on it 48%, >= 90% sure 17%, lines left 23.5
+[dogwatch] thomas         3 s: right line on top 20%, posterior on it 19%, >= 90% sure 10%, lines left 90.2
+[dogwatch] thomas         5 s: right line on top 30%, posterior on it 28%, >= 90% sure 17%, lines left 75.6
+[dogwatch] thomas        10 s: right line on top 46%, posterior on it 41%, >= 90% sure 24%, lines left 50.0
+[dogwatch] thomas        15 s: right line on top 50%, posterior on it 44%, >= 90% sure 22%, lines left 41.7
+[dogwatch] thomas        20 s: right line on top 54%, posterior on it 48%, >= 90% sure 24%, lines left 34.1
+[dogwatch] facing         3 s: right line on top 13%, posterior on it 9%, >= 90% sure 5%, lines left 108.2
+[dogwatch] facing         5 s: right line on top 19%, posterior on it 13%, >= 90% sure 6%, lines left 101.2
+[dogwatch] facing        10 s: right line on top 28%, posterior on it 16%, >= 90% sure 4%, lines left 83.6
+[dogwatch] facing        15 s: right line on top 36%, posterior on it 23%, >= 90% sure 4%, lines left 63.5
+[dogwatch] facing        20 s: right line on top 40%, posterior on it 28%, >= 90% sure 8%, lines left 55.2
+[dogwatch] anim+facing    3 s: right line on top 71%, posterior on it 65%, >= 90% sure 47%, lines left 19.9
+[dogwatch] anim+facing    5 s: right line on top 87%, posterior on it 84%, >= 90% sure 69%, lines left 3.5
+[dogwatch] anim+facing   10 s: right line on top 91%, posterior on it 88%, >= 90% sure 74%, lines left 2.1
+[dogwatch] anim+facing   15 s: right line on top 90%, posterior on it 87%, >= 90% sure 73%, lines left 1.8
+[dogwatch] anim+facing   20 s: right line on top 92%, posterior on it 87%, >= 90% sure 72%, lines left 2.2
+[dogwatch] anim           3 s: right line on top 72%, posterior on it 66%, >= 90% sure 45%, lines left 19.2
+[dogwatch] anim           5 s: right line on top 86%, posterior on it 83%, >= 90% sure 68%, lines left 4.3
+[dogwatch] anim          10 s: right line on top 91%, posterior on it 86%, >= 90% sure 71%, lines left 1.9
+[dogwatch] anim          15 s: right line on top 89%, posterior on it 87%, >= 90% sure 72%, lines left 1.8
+[dogwatch] anim          20 s: right line on top 92%, posterior on it 87%, >= 90% sure 71%, lines left 1.8
+[dogwatch] tap            3 s: right line on top 24%, posterior on it 10%, >= 90% sure 0%, lines left 56.4
+[dogwatch] tap            5 s: right line on top 41%, posterior on it 25%, >= 90% sure 3%, lines left 28.8
+[dogwatch] tap           10 s: right line on top 74%, posterior on it 61%, >= 90% sure 26%, lines left 6.4
+[dogwatch] tap           15 s: right line on top 81%, posterior on it 71%, >= 90% sure 39%, lines left 3.2
+[dogwatch] tap           20 s: right line on top 82%, posterior on it 72%, >= 90% sure 40%, lines left 3.1
+[dogwatch] wrote results/dogwatch/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7/DOGWATCH.md
+  phase-1 files: /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab/results/dogwatch-p1/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7
+  states/dogwatch/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7/b: on the LAN hub (38M)
+  results/dogwatch/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7: on the LAN hub (235M)
+  results/dogwatch-p1/winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7: on the LAN hub (217M)
+  [winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7] phase 1 done (24 min, 64 beach savestates), on the LAN hub
+
+==> [winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Mon 11:58)
+dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06e: the command line on Python 3.11 / 3.12)  winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7: phase 3 as 4 shared lists (Z7p0 938, Z8p0 300, Z7p1 645, Z8p1 300 jobs)
+[Z8 0-20 s] shared run: machine desktop-4uutk80, order any, 300 jobs in 50 blocks; other machines: none seen yet
+[Z8 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[Z8 0-20 s] block 2/50 (next free): 6 jobs
+[Z8 0-20 s] block 3/50 (next free): 6 jobs
+[Z8 0-20 s] block 4/50 (next free): 6 jobs
+[Z8 0-20 s] block 5/50 (next free): 6 jobs
+[Z8 0-20 s] block 6/50 (next free): 6 jobs
+[Z8 0-20 s] block 3 done; 12 jobs here in 1 min (13.5 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 3.0 jobs/min (desktop-4uutk80 3.0) - 294 jobs left in this list: 1.6 h for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 294 jobs left in them = 1.6 h; 1 lists not opened yet (about 1.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 2 done; 13 jobs here in 1 min (14.5 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 6.0 jobs/min (desktop-4uutk80 6.0) - 288 jobs left in this list: 48 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 288 jobs left in them = 48 min; 1 lists not opened yet (about 50 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 4 done; 22 jobs here in 1 min (21.5 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 9.0 jobs/min (desktop-4uutk80 9.0) - 282 jobs left in this list: 31 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 282 jobs left in them = 31 min; 1 lists not opened yet (about 33 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 5 done; 27 jobs here in 1 min (25.9 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 12.0 jobs/min (desktop-4uutk80 12.0) - 276 jobs left in this list: 23 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 276 jobs left in them = 23 min; 1 lists not opened yet (about 25 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 6 done; 30 jobs here in 1 min (27.6 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 15.0 jobs/min (desktop-4uutk80 15.0) - 270 jobs left in this list: 18 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 270 jobs left in them = 18 min; 1 lists not opened yet (about 20 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 7/50 (next free): 6 jobs
+[Z8 0-20 s] block 8/50 (next free): 6 jobs
+[Z8 0-20 s] block 9/50 (next free): 6 jobs
+[Z8 0-20 s] block 10/50 (next free): 6 jobs
+[Z8 0-20 s] block 11/50 (next free): 6 jobs
+[Z8 0-20 s] block 8 done; 43 jobs here in 2 min (20.7 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 17.3 jobs/min (desktop-4uutk80 17.3) - 264 jobs left in this list: 15 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 264 jobs left in them = 15 min; 1 lists not opened yet (about 17 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 7 done; 44 jobs here in 2 min (21.1 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 20.1 jobs/min (desktop-4uutk80 20.1) - 258 jobs left in this list: 13 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 258 jobs left in them = 13 min; 1 lists not opened yet (about 15 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 9 done; 50 jobs here in 2 min (23.1 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 22.1 jobs/min (desktop-4uutk80 22.1) - 252 jobs left in this list: 11 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 252 jobs left in them = 11 min; 1 lists not opened yet (about 14 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 10 done; 56 jobs here in 2 min (25.7 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 24.7 jobs/min (desktop-4uutk80 24.7) - 246 jobs left in this list: 10 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 246 jobs left in them = 10 min; 1 lists not opened yet (about 12 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 11 done; 60 jobs here in 2 min (27.1 jobs/min)
+[Z8 0-20 s] pool: 1 Mac(s), 27.0 jobs/min (desktop-4uutk80 27.0) - 240 jobs left in this list: 9 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 240 jobs left in them = 9 min; 1 lists not opened yet (about 11 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 17/50 (next free): 6 jobs
+[Z8 0-20 s] block 18/50 (next free): 6 jobs
+[Z8 0-20 s] block 19/50 (next free): 6 jobs
+[Z8 0-20 s] block 20/50 (next free): 6 jobs
+[Z8 0-20 s] block 17 done; 73 jobs here in 3 min (22.4 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 20.2 jobs/min (desktop-4uutk80 20.2, scotts-m4 0.0) - 234 jobs left in this list: 12 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 234 jobs left in them = 12 min; 1 lists not opened yet (about 15 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 18 done; 74 jobs here in 3 min (22.6 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 21.9 jobs/min (desktop-4uutk80 21.9, scotts-m4 0.0) - 228 jobs left in this list: 10 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 228 jobs left in them = 10 min; 1 lists not opened yet (about 14 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 19 done; 79 jobs here in 3 min (23.6 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 23.2 jobs/min (desktop-4uutk80 23.2, scotts-m4 0.0) - 222 jobs left in this list: 10 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 222 jobs left in them = 10 min; 1 lists not opened yet (about 13 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 20 done; 84 jobs here in 3 min (24.9 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 24.8 jobs/min (desktop-4uutk80 24.8, scotts-m4 0.0) - 216 jobs left in this list: 9 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 216 jobs left in them = 9 min; 1 lists not opened yet (about 12 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 1/50 (next free): 6 jobs
+[Z8 0-20 s] block 21/50 (next free): 6 jobs
+[Z8 0-20 s] block 27/50 (next free): 6 jobs
+[Z8 0-20 s] block 21 done; 96 jobs here in 4 min (21.4 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 30.5 jobs/min (desktop-4uutk80 20.0, scotts-m4 10.5) - 180 jobs left in this list: 6 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 180 jobs left in them = 6 min; 1 lists not opened yet (about 10 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 1 done; 97 jobs here in 4 min (21.6 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 31.8 jobs/min (desktop-4uutk80 21.4, scotts-m4 10.5) - 174 jobs left in this list: 5 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 174 jobs left in them = 5 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 27 done; 102 jobs here in 5 min (22.4 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 32.6 jobs/min (desktop-4uutk80 22.4, scotts-m4 10.3) - 168 jobs left in this list: 5 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 168 jobs left in them = 5 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] block 38/50 (next free): 6 jobs
+[Z8 0-20 s] block 38 done; 108 jobs here in 6 min (19.1 jobs/min)
+[Z8 0-20 s] pool: 2 Mac(s), 34.1 jobs/min (desktop-4uutk80 19.1, scotts-m4 14.9) - 132 jobs left in this list: 4 min for the pool
+[Z8 0-20 s] campaign so far: 1 of 2 lists opened, 132 jobs left in them = 4 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 0-20 s] 6 blocks left, all held by other machines: skid empty - on to other work (108 jobs run here this time)
+[Z8 20-40 s] shared run: machine desktop-4uutk80, order any, 300 jobs in 50 blocks; other machines: none seen yet
+[Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[Z8 20-40 s] block 3/50 (next free): 6 jobs
+[Z8 20-40 s] block 4/50 (next free): 6 jobs
+[Z8 20-40 s] block 5/50 (next free): 6 jobs
+[Z8 20-40 s] block 6/50 (next free): 6 jobs
+[Z8 20-40 s] block 7/50 (next free): 6 jobs
+[Z8 20-40 s] block 4 done; 11 jobs here in 1 min (8.0 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 3.0 jobs/min (desktop-4uutk80 3.0, scotts-m4 0.0) - 294 jobs left in this list: 1.6 h for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 294 jobs left in them = 1.6 h at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 3 done; 14 jobs here in 1 min (10.0 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 6.0 jobs/min (desktop-4uutk80 6.0, scotts-m4 0.0) - 288 jobs left in this list: 48 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 288 jobs left in them = 48 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 5 done; 23 jobs here in 2 min (15.2 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 9.0 jobs/min (desktop-4uutk80 9.0, scotts-m4 0.0) - 282 jobs left in this list: 31 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 282 jobs left in them = 31 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 6 done; 24 jobs here in 2 min (15.7 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 12.0 jobs/min (desktop-4uutk80 12.0, scotts-m4 0.0) - 276 jobs left in this list: 23 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 276 jobs left in them = 23 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 7 done; 30 jobs here in 2 min (19.0 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 15.0 jobs/min (desktop-4uutk80 15.0, scotts-m4 0.0) - 270 jobs left in this list: 18 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 270 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 8/50 (next free): 6 jobs
+[Z8 20-40 s] block 8 done; 36 jobs here in 3 min (14.3 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 14.3 jobs/min (desktop-4uutk80 14.3, scotts-m4 0.0) - 264 jobs left in this list: 18 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 264 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 20/50 (next free): 6 jobs
+[Z8 20-40 s] block 21/50 (next free): 6 jobs
+[Z8 20-40 s] block 22/50 (next free): 6 jobs
+[Z8 20-40 s] block 23/50 (next free): 6 jobs
+[Z8 20-40 s] block 24/50 (next free): 6 jobs
+[Z8 20-40 s] block 20 done; 48 jobs here in 4 min (12.7 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 19.1 jobs/min (desktop-4uutk80 11.1, scotts-m4 8.0) - 228 jobs left in this list: 12 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 228 jobs left in them = 12 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 21 done; 50 jobs here in 4 min (13.2 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 20.7 jobs/min (desktop-4uutk80 12.7, scotts-m4 8.0) - 222 jobs left in this list: 11 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 222 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 22 done; 58 jobs here in 4 min (14.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 21.6 jobs/min (desktop-4uutk80 13.8, scotts-m4 7.8) - 216 jobs left in this list: 10 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 216 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 23 done; 60 jobs here in 4 min (15.3 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 23.1 jobs/min (desktop-4uutk80 15.3, scotts-m4 7.8) - 210 jobs left in this list: 9 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 210 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 24 done; 66 jobs here in 4 min (16.6 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 24.3 jobs/min (desktop-4uutk80 16.6, scotts-m4 7.6) - 204 jobs left in this list: 8 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 204 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 14/50 (next free): 6 jobs
+[Z8 20-40 s] block 33/50 (next free): 6 jobs
+[Z8 20-40 s] block 34/50 (next free): 6 jobs
+[Z8 20-40 s] block 35/50 (next free): 6 jobs
+[Z8 20-40 s] block 36/50 (next free): 6 jobs
+[Z8 20-40 s] block 14 done; 77 jobs here in 6 min (12.4 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 29.3 jobs/min (desktop-4uutk80 11.6, scotts-m4 17.6) - 120 jobs left in this list: 4 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 120 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 33 done; 80 jobs here in 6 min (12.9 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 30.2 jobs/min (desktop-4uutk80 12.6, scotts-m4 17.6) - 114 jobs left in this list: 4 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 114 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 34 done; 87 jobs here in 6 min (13.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 30.5 jobs/min (desktop-4uutk80 13.3, scotts-m4 17.2) - 108 jobs left in this list: 4 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 108 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 35 done; 92 jobs here in 6 min (14.5 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 31.4 jobs/min (desktop-4uutk80 14.2, scotts-m4 17.2) - 102 jobs left in this list: 3 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 102 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 36 done; 96 jobs here in 6 min (15.0 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 32.1 jobs/min (desktop-4uutk80 15.0, scotts-m4 17.1) - 96 jobs left in this list: 3 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 96 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 42/50 (next free): 6 jobs
+[Z8 20-40 s] block 43/50 (next free): 6 jobs
+[Z8 20-40 s] block 44/50 (next free): 6 jobs
+[Z8 20-40 s] block 45/50 (next free): 6 jobs
+[Z8 20-40 s] block 46/50 (next free): 6 jobs
+[Z8 20-40 s] block 43 done; 109 jobs here in 7 min (14.7 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 30.9 jobs/min (desktop-4uutk80 13.8, scotts-m4 17.1) - 72 jobs left in this list: 2 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 72 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 42 done; 110 jobs here in 7 min (14.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 31.7 jobs/min (desktop-4uutk80 14.6, scotts-m4 17.1) - 66 jobs left in this list: 2 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 66 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 44 done; 116 jobs here in 8 min (15.4 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 32.0 jobs/min (desktop-4uutk80 15.2, scotts-m4 16.9) - 60 jobs left in this list: 2 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 60 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 45 done; 123 jobs here in 8 min (16.3 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 32.7 jobs/min (desktop-4uutk80 15.9, scotts-m4 16.8) - 54 jobs left in this list: 2 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 54 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 46 done; 126 jobs here in 8 min (16.6 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 33.3 jobs/min (desktop-4uutk80 16.6, scotts-m4 16.7) - 48 jobs left in this list: 1 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 48 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 41/50 (next free): 6 jobs
+[Z8 20-40 s] block 40/50 (next free): 6 jobs
+[Z8 20-40 s] block 40 done; 136 jobs here in 9 min (15.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 34.3 jobs/min (desktop-4uutk80 15.4, scotts-m4 19.0) - 6 jobs left in this list: 0 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 6 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 41 done; 138 jobs here in 9 min (16.0 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 35.0 jobs/min (desktop-4uutk80 16.0, scotts-m4 18.9) - 0 jobs left in this list: 0 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] every block is done (138 jobs run here this time)
+[dw] the parts of phase 3 left are all held by other machines: skid empty
+  this machine's phase-3 rows: /home/boot_camper/Documents/hm64/runs/hm64-winter-baby-walk-nohorse-s180-120-20261214-113300/hm64-dwcasts-winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7@desktop-4uutk80.zip
+  [winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7] dog-watch phase 3: skid empty (every part left is held by another machine)
+  [parts 12:15:45] ended
+  [coord 12:16:14] ended
