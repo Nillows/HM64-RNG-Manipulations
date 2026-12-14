@@ -1,0 +1,106 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job dogwatch, campaign casts-winter-baby-lie-nohorse-s180 (2026-12-14b), LAN hub this machine
+
+==> GAME FILE winter-baby-lie-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 17:05
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 61974) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 113 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - t...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 17:05:43] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 68391)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 68397)
+  [coord 17:05:51] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 17:05:51] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-lying-low-sunny-winter16-y2-native.SaveRAM
+    winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404.SaveRAM  sha256 d369d4043052  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404: pre-flight passed on this machine 2026-12-14 16:25
+
+==> [winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Mon 17:05)
+dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06e: the command line on Python 3.11 / 3.12)  winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404: phase 3 as 4 shared lists (Z7p0 1635, Z8p0 300, Z7p1 1231, Z8p1 300 jobs)
+[Z8 0-20 s] shared run: machine thomass-mac-mini, order any, 300 jobs in 50 blocks; other machines: desktop-4uutk80
+[Z8 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[Z8 0-20 s] every block is done (0 jobs run here this time)
+[Z8 20-40 s] shared run: machine thomass-mac-mini, order any, 300 jobs in 50 blocks; other machines: desktop-4uutk80
+[Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[Z8 20-40 s] block 8/50 (next free): 6 jobs
+[Z8 20-40 s] block 9/50 (next free): 6 jobs
+[Z8 20-40 s] block 10/50 (next free): 6 jobs
+[Z8 20-40 s] block 11/50 (next free): 6 jobs
+[Z8 20-40 s] block 12/50 (next free): 6 jobs
+[Z8 20-40 s] block 13/50 (next free): 6 jobs
+[Z8 20-40 s] block 10 done; 16 jobs here in 1 min (11.4 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 14.7 jobs/min (desktop-4uutk80 11.7, thomass-mac-mini 3.0) - 264 jobs left in this list: 18 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 264 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 8 done; 17 jobs here in 1 min (12.2 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 17.7 jobs/min (desktop-4uutk80 11.7, thomass-mac-mini 6.0) - 258 jobs left in this list: 15 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 258 jobs left in them = 15 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 9 done; 18 jobs here in 1 min (12.9 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 20.7 jobs/min (desktop-4uutk80 11.7, thomass-mac-mini 9.0) - 252 jobs left in this list: 12 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 252 jobs left in them = 12 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 11 done; 29 jobs here in 1 min (19.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 23.4 jobs/min (desktop-4uutk80 11.4, thomass-mac-mini 12.0) - 246 jobs left in this list: 11 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 246 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 12 done; 34 jobs here in 1 min (23.1 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 26.3 jobs/min (desktop-4uutk80 11.3, thomass-mac-mini 15.0) - 240 jobs left in this list: 9 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 240 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 13 done; 36 jobs here in 1 min (24.2 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 29.3 jobs/min (desktop-4uutk80 11.3, thomass-mac-mini 18.0) - 234 jobs left in this list: 8 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 234 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 22/50 (next free): 6 jobs
+[Z8 20-40 s] block 22 done; 42 jobs here in 3 min (15.8 jobs/min)
+[Z8 20-40 s] pool: 2 Mac(s), 25.2 jobs/min (desktop-4uutk80 9.4, thomass-mac-mini 15.8) - 222 jobs left in this list: 9 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 222 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 23/50 (next free): 6 jobs
+[Z8 20-40 s] block 29/50 (next free): 6 jobs
+[Z8 20-40 s] block 30/50 (next free): 6 jobs
+[Z8 20-40 s] block 31/50 (next free): 6 jobs
+[Z8 20-40 s] block 32/50 (next free): 6 jobs
+[Z8 20-40 s] block 30 done; 57 jobs here in 4 min (14.3 jobs/min)
+[Z8 20-40 s] pool: 3 Mac(s), 29.5 jobs/min (desktop-4uutk80 17.4, scotts-m4 0.0, thomass-mac-mini 12.0) - 162 jobs left in this list: 5 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 162 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 29 done; 59 jobs here in 4 min (14.8 jobs/min)
+[Z8 20-40 s] pool: 3 Mac(s), 30.9 jobs/min (desktop-4uutk80 17.4, scotts-m4 0.0, thomass-mac-mini 13.5) - 156 jobs left in this list: 5 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 156 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 23 done; 60 jobs here in 4 min (15.0 jobs/min)
+[Z8 20-40 s] pool: 3 Mac(s), 32.4 jobs/min (desktop-4uutk80 17.4, scotts-m4 0.0, thomass-mac-mini 15.0) - 150 jobs left in this list: 5 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 150 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 31 done; 68 jobs here in 4 min (16.9 jobs/min)
+[Z8 20-40 s] pool: 3 Mac(s), 33.7 jobs/min (desktop-4uutk80 17.3, scotts-m4 0.0, thomass-mac-mini 16.4) - 144 jobs left in this list: 4 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 144 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] block 32 done; 72 jobs here in 4 min (17.8 jobs/min)
+[Z8 20-40 s] pool: 3 Mac(s), 35.1 jobs/min (desktop-4uutk80 17.3, scotts-m4 0.0, thomass-mac-mini 17.9) - 138 jobs left in this list: 4 min for the pool
+[Z8 20-40 s] campaign so far: 2 of 2 lists opened, 138 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+[Z8 20-40 s] 9 blocks left, all held by other machines: skid empty - on to other work (72 jobs run here this time)
+[dw] the parts of phase 3 left are all held by other machines: skid empty
+  this machine's phase-3 rows: /Users/thomwollin/Documents/hm64/runs/hm64-winter-baby-lie-nohorse-s180-120-20261214-170543/hm64-dwcasts-winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404@thomass-mac-mini.zip
+  [winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404] dog-watch phase 3: skid empty (every part left is held by another machine)
+  [parts 17:12:52] ended
+  [coord 17:13:20] ended
