@@ -1,8 +1,7 @@
-=== desktop-4uutk80    reported 2026-12-14 10:38 EST    (pool script 2026-12-07a)
-lab run going:   YES
+=== desktop-4uutk80    reported 2026-12-14 10:48 EST    (pool script 2026-12-07a)
+lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-sun-married-nohorse-4f3 12-14 08:48
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -22,7 +21,7 @@ board, as this machine sees it:
     casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
-    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 7/8 lists
+    casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
 next for this machine: 
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
@@ -87,6 +86,7 @@ after-run casts-rain-baby-crawl-nohorse-4f3-20261214-011117: done 12-14 02:38: u
 after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040551: done 12-14 07:28: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261214-021651: done 12-14 02:57: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-021851: done 12-14 03:14: upload ok, plan none
+after-run casts-sun-married-nohorse-4f3-20261214-084816: uploading 12-14 10:43 pid 808873
 after-run casts-sun-nohorse-4f3-20261214-023943: done 12-14 03:36: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070204: done 12-14 09:15: upload ok, plan none
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
@@ -116,12 +116,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 10:38)
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1440 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 45 done; 910 jobs here in 18 min (51.1 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 181.8 jobs/min (desktop-4uutk80 45.5, scotts-m4 12.4, thomass-mac-mini 123.9) - 1080 jobs left in this list: 6 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1080 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 46 done; 1003 jobs here in 19 min (52.4 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 191.6 jobs/min (desktop-4uutk80 47.0, scotts-m4 11.4, thomass-mac-mini 133.2) - 630 jobs left in this list: 3 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 630 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 10:41)
+    | [FD block 5] campaign so far: 8 of 8 lists opened, 90 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 5] 1 blocks left, all held by other machines: skid empty - on to other work (1080 jobs run here this time)
+    |   block 5: skid empty after 21 min (the rest is held by other machines)
+    |   [sun-married-nohorse-4f3-lineup2-sunny-237e3d1d] casts d170c120: skid empty (every part left is held by another machine)
+    |  GAME FILE sun-married-nohorse-4f3, job casts on desktop-4uutk80: skid empty (the rest is held by other machines)   (112 min)
+    |   casts of casts-sun-married-nohorse-4f3: skid empty (the rest is held by other machines)
+    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Mon 10:41; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
 
