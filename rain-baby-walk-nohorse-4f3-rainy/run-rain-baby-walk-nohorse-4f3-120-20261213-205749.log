@@ -1,0 +1,61 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job casts, campaign casts-rain-baby-walk-nohorse-4f3 (2026-12-13a), LAN hub this machine
+
+==> GAME FILE rain-baby-walk-nohorse-4f3, tables to 120 s: saves [rainy], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Sun 20:57
+  lab code: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line...
+  keeping the Mac awake: caffeinate -dims (pid 13364) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 129 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 20:57:49] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 17718)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 17723)
+  [coord 20:57:58] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 20:57:58] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     rain-baby-walk-nohorse-4f3-lineup2-rainy-4847d919   <- /Users/thomwollin/Documents/hm64/sourcefiles/baby-walk-nohorse-rain/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-walking-rainy-summer10-y3-native.SaveRAM
+    rain-baby-walk-nohorse-4f3-lineup2-rainy-4847d919.SaveRAM  sha256 4847d9194365  (bizhawk-saveram, checksum valid)
+      day      year 3 summer 10 (day of week 0), weather rain, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 45, 62, 64, 65, 66, 72, 76, 78, 79, 216]
+      [PASS] weather  want rain     got rain
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want summer   got summer
+      [PASS] day      want 10       got 10
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  rain-baby-walk-nohorse-4f3-lineup2-rainy-4847d919: pre-flight passed on this machine 2026-12-13 12:55
+
+==> rain-baby-walk-nohorse-4f3-rainy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Sun 20:58)
+  lines: done before
+
+==> rain-baby-walk-nohorse-4f3-rainy-d90 block 1 of 1  (Sun 20:58)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  block 1: casts 6..2398 VIs after READY on the other lines (31), 37107 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 1550 jobs, 0 already done, 1550 to run
+[FD block 1] shared run: machine thomass-mac-mini, order any, 1550 jobs in 50 blocks; other machines: scotts-m4
+[FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 1] block 5/50 (next free): 31 jobs
+[FD block 1] block 6/50 (next free): 31 jobs
+[FD block 1] block 5 done; 40 jobs here in 2 min (24.3 jobs/min)
+[FD block 1] pool: 2 Mac(s), 15.5 jobs/min (scotts-m4 0.0, thomass-mac-mini 15.5) - 1519 jobs left in this list: 1.6 h for the pool
+[FD block 1] campaign so far: 2 of 8 lists opened, 1519 jobs left in them = 1.6 h; 6 lists not opened yet (about 14.7 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 1] block 6 done; 62 jobs here in 2 min (35.5 jobs/min)
+[FD block 1] pool: 2 Mac(s), 31.0 jobs/min (scotts-m4 0.0, thomass-mac-mini 31.0) - 1488 jobs left in this list: 48 min for the pool
+[FD block 1] campaign so far: 2 of 8 lists opened, 1488 jobs left in them = 48 min; 6 lists not opened yet (about 7.3 h more if they are like the opened ones) at the pool's present speed (rough: jobs differ in length between lists)
