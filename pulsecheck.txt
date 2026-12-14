@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 04:08 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 04:11 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-14 04:03 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -226,11 +226,11 @@ newest log: pool-work2.log   (last written 04:08)
     | ==> 2/7 the saves
     | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
 
-=== thomass-mac-mini    reported 2026-12-14 04:01 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-14 04:11 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      casts casts-rain-baby-crawl-horse-4f3 12-14 01:31
+working on:      casts casts-rain-baby-crawl-nohorse-4f3 12-14 04:06
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -247,11 +247,11 @@ board, as this machine sees it:
     casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
-    casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 7/8 lists
+    casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 1/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 1/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 1/8 lists
-next for this machine: casts casts-rain-baby-crawl-horse-4f3
+next for this machine: casts casts-rain-baby-crawl-nohorse-4f3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -333,6 +333,7 @@ pier-zone plan winter-baby-walk-horse: 2026-12-06 01:45 no Nut check: sunny save
 pier-zone plan winter-baby-walk-nohorse: 2026-12-06 03:23 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
+after-run casts-rain-baby-crawl-horse-4f3-20261214-013139: uploading 12-14 04:08 pid 87620
 after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261213-180444: done 12-13 20:33: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261213-205007: done 12-13 21:03: upload ok, plan none
@@ -340,12 +341,12 @@ after-run casts-rain-baby-walk-nohorse-4f3-20261213-202802: done 12-13 20:55: up
 after-run casts-rain-baby-walk-nohorse-4f3-20261213-205749: done 12-13 22:48: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-143605: done 12-13 16:11: upload ok, plan none
 after-run casts-rain-nohorse-4f3-20261213-160628: done 12-13 18:10: upload ok, plan none
-newest log: pool-work.log   (last written 04:00)
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1584 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 41 done; 2572 jobs here in 18 min (144.2 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 196.2 jobs/min (desktop-4uutk80 51.5, scotts-m4 6.0, thomass-mac-mini 138.7) - 1485 jobs left in this list: 8 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1485 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 37 done; 2574 jobs here in 18 min (141.9 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 209.9 jobs/min (desktop-4uutk80 56.2, scotts-m4 11.8, thomass-mac-mini 141.9) - 1188 jobs left in this list: 6 min for the pool
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 1188 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work.log   (last written 04:10)
+    | [FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the n
+    | [FD block 1] block 1 done; 153 jobs here in 1 min (117.5 jobs/min)
+    | [FD block 1] pool: 2 Mac(s), 76.5 jobs/min (desktop-4uutk80 0.0, thomass-mac-mini 76.5) - 7497 jobs left in this list: 1.6 h for the pool
+    | [FD block 1] campaign so far: 2 of 8 lists opened, 7497 jobs left in them = 1.6 h; 6 lists not opened yet (about 8.7 h more if they are like the opened ones) at the pool'
+    | [FD block 1] block 5 done; 306 jobs here in 3 min (106.0 jobs/min)
+    | [FD block 1] pool: 2 Mac(s), 148.0 jobs/min (desktop-4uutk80 41.8, thomass-mac-mini 106.3) - 7191 jobs left in this list: 49 min for the pool
+    | [FD block 1] campaign so far: 2 of 8 lists opened, 7191 jobs left in them = 49 min; 6 lists not opened yet (about 4.5 h more if they are like the opened ones) at the pool
 
