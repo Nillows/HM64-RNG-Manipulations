@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 11:38 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 11:46 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-14 11:38 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -250,7 +250,7 @@ newest log: pool-work2.log   (last written 11:36)
     | [Z6 lines r0] 490/704  11.83 jobs/s  eta 0.3 min
     | [Z6 lines r0] 500/704  11.86 jobs/s  eta 0.3 min
 
-=== thomass-mac-mini    reported 2026-12-14 11:35 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-14 11:46 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -275,13 +275,13 @@ board, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
-    casts-winter-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-    casts-winter-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 32/48 parts (1 lists not opened)); casts 0/6 lists
+    casts-winter-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 50/97 parts); casts 0/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-next for this machine: dogwatch casts-winter-baby-walk-horse-s180
+next for this machine: dogwatch casts-winter-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -374,12 +374,12 @@ after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040628: done 12-14 07:07: u
 after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-085117: done 12-14 10:45: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070220: done 12-14 08:56: upload ok, plan none
-newest log: pool-work.log   (last written 11:36)
-    | [Z5 beach] 480/576  2.94 jobs/s  eta 0.5 min
-    | [Z5 beach] 490/576  2.95 jobs/s  eta 0.5 min
-    | [Z5 beach] 500/576  2.96 jobs/s  eta 0.4 min
-    | [Z5 beach] 510/576  2.97 jobs/s  eta 0.4 min
-    | [Z5 beach] 520/576  2.98 jobs/s  eta 0.3 min
-    | [Z5 beach] 530/576  3.00 jobs/s  eta 0.3 min
-    | [Z5 beach] 540/576  3.00 jobs/s  eta 0.2 min
+newest log: pool-work.log   (last written 11:45)
+    | [Z8 0-20 s] block 34 done; 299 jobs here in 7 min (40.2 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 39.6 jobs/min (thomass-mac-mini 39.6) - 6 jobs left in this list: 0 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 6 jobs left in them = 0 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's pr
+    | [Z8 0-20 s] block 33 done; 300 jobs here in 7 min (40.3 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 40.3 jobs/min (thomass-mac-mini 40.3) - 0 jobs left in this list: 0 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 0 jobs left in them = 0 min; 1 lists not opened yet (about 7 min more if they are like the opened ones) at the pool's pr
+    | [Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the n
 
