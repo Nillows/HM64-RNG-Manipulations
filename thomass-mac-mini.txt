@@ -1,4 +1,4 @@
-=== thomass-mac-mini    reported 2026-12-14 13:37 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-14 13:47 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -29,8 +29,8 @@ board, as this machine sees it:
     casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
-    casts-ranch-open-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 60/100 parts); casts 0/6 lists
-    casts-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-ranch-open-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
+    casts-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 0/50 parts (1 lists not opened)); casts 0/6 lists
     casts-baby-walk-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-baby-liehigh-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
@@ -43,7 +43,7 @@ board, as this machine sees it:
     casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-next for this machine: dogwatch casts-ranch-open-s180
+next for this machine: dogwatch casts-baby-lie-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -147,19 +147,18 @@ pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
 after-run casts-rain-baby-crawl-horse-4f3-20261214-013139: done 12-14 04:12: upload ok, plan none
 after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040628: done 12-14 07:07: upload ok, plan none
-after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-085117: done 12-14 10:45: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070220: done 12-14 08:56: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-s180-20261214-122704: done 12-14 12:59: upload ok, plan none
 after-run casts-winter-baby-walk-horse-s180-20261214-115748: done 12-14 12:27: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-113011: done 12-14 12:02: upload ok, plan none
 after-run casts-winter-nohorse-s180-20261214-125735: done 12-14 13:37: upload ok, plan none
-newest log: pool-work.log   (last written 13:37)
-    | [Z6 lines r0] 1030/1776  17.51 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1040/1776  17.41 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1050/1776  17.45 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1060/1776  17.38 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1070/1776  17.35 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1080/1776  17.25 jobs/s  eta 0.7 min
-    | [Z6 lines r0] 1090/1776  16.45 jobs/s  eta 0.7 min
+newest log: pool-work.log   (last written 13:46)
+    | [Z6 lines r4] 20/21  13.21 jobs/s  eta 0.0 min
+    | [Z6 lines r4] 21/21  12.87 jobs/s  eta 0.0 min
+    | [Z6 lines r5] 10/18  9.02 jobs/s  eta 0.0 min
+    | [Z6 lines r5] 18/18  13.06 jobs/s  eta 0.0 min
+    | ==> [baby-lie-nohorse-s180-lineup2-sunny-8ca2cc00] dog-watch phase 3 (shared): Lucky Timer cast tables, every game frame 0.1-40 s, every bite to 90 s (Mon 13:46)
+    | dw-shared-3 (2026-12-06: the dog-watch's phase 3 (Z7 casts, Z8 member checks) as shared lists + assembly; 12-06c: reopen, empty lists done; 12-06d: HM64_DW_SKIP_Z7; 12-06
+    | [Z8 0-20 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the ne
 
