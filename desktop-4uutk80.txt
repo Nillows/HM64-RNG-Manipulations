@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-14 12:19 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 12:29 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -26,10 +26,10 @@ board, as this machine sees it:
     casts-winter-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (assembly); casts 0/6 lists
-    casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 72/100 parts); casts 0/6 lists
+    casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 0/1 saves (assembly); casts 0/6 lists
     casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-next for this machine: dogwatch casts-winter-baby-walk-horse-s180
+next for this machine: dogwatch casts-winter-baby-walk-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -130,12 +130,12 @@ after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: 
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: uploading 12-14 12:18 pid 1316243
-newest log: pool-work2.log   (last written 12:19)
-    | [Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
-    | [Z8 20-40 s] block 26 done; 13 jobs here in 2 min (5.5 jobs/min)
-    | [Z8 20-40 s] pool: 2 Mac(s), 29.1 jobs/min (desktop-4uutk80 2.5, thomass-mac-mini 26.6) - 162 jobs left in this list: 6 min for the pool
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 162 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [Z8 20-40 s] block 25 done; 14 jobs here in 2 min (5.9 jobs/min)
-    | [Z8 20-40 s] pool: 2 Mac(s), 31.6 jobs/min (desktop-4uutk80 5.0, thomass-mac-mini 26.5) - 156 jobs left in this list: 5 min for the pool
-    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 156 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 12:29)
+    | [Z8 20-40 s] pool: 2 Mac(s), 45.9 jobs/min (desktop-4uutk80 17.1, thomass-mac-mini 28.8) - 0 jobs left in this list: 0 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [dw] every part of phase 3 is done or running here
+    | ==> [winter-baby-walk-horse-s180-lineup2-sunny-b5b7b469] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 12:22)
+    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] Z8: 600 jobs in the lists, 600 have a row, 0 missing
+    | [assemble] winter-baby-walk-horse-s180-lineup2-sunny-b5b7b469: phase 3 assembled from 3 sources (0 Z7 + 600 Z8 rows)
 
