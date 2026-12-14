@@ -1,0 +1,83 @@
+
+==> JOB BOARD run: this machine = scotts-m4, job casts, campaign casts-sun-married-nohorse-4f3 (2026-12-13b), LAN hub hm64-main
+
+==> GAME FILE sun-married-nohorse-4f3, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Mon 08:59
+  lab code: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in the dog-line key, line...
+  keeping the Mac awake: caffeinate -dims (pid 12571) until this script ends - display, idle, disk and system sleep held off
+  free disk: 49 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f3 (2026-12-08: the weather sprites in th...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 08:59:13] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 17314)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 17319)
+  [coord 08:59:39] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 08:59:39] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     sun-married-nohorse-4f3-lineup2-sunny-237e3d1d   <- /Users/thomaswollin/Documents/hm64/sourcefiles/married/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-sunny.spring9.SaveRAM
+    sun-married-nohorse-4f3-lineup2-sunny-237e3d1d.SaveRAM  sha256 237e3d1dfe5d  (bizhawk-saveram, checksum valid)
+      day      year 1 spring 9 (day of week 2), weather sunny, forecast rain
+      Jack     gold 300, stamina 100/100, tools [24, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -197.272 z 222.243  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby False, wife 4; life events ['MARRIED', 16, 62]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want spring   got spring
+      [PASS] day      want 9        got 9
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  sun-married-nohorse-4f3-lineup2-sunny-237e3d1d:
+  save 237e3d1dfe5d: spring 9 year 1, weather 1, rod in hand True; dog at the beach load: beach x -197.27 z 222.24
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1073], "wake": [213, 1180], "ready": [339, -92.0, 194.0, 1259]}
+  equal to Claude's sandbox record of this save (x86 build): OK
+
+==> sun-married-nohorse-4f3-sunny-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 09:00)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  lines of results/dogwatch-p1/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d  save /work/data/saves_dogspots/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d.SaveRAM  workers 13  dog at [-197.27, 222.24]
+  followed to 5398 VIs after READY
+[FD1 lines] 120 jobs, 0 already done, 120 to run
+[FD1 lines] 5/120  38.6 jobs/min  eta 3 min
+[FD1 lines] 10/120  64.4 jobs/min  eta 2 min
+[FD1 lines] 15/120  57.7 jobs/min  eta 2 min
+[FD1 lines] 20/120  67.0 jobs/min  eta 1 min
+[FD1 lines] 25/120  58.9 jobs/min  eta 2 min
+[FD1 lines] 30/120  63.8 jobs/min  eta 1 min
+[FD1 lines] 35/120  68.6 jobs/min  eta 1 min
+[FD1 lines] 40/120  65.1 jobs/min  eta 1 min
+[FD1 lines] 45/120  68.1 jobs/min  eta 1 min
+[FD1 lines] 50/120  68.0 jobs/min  eta 1 min
+[FD1 lines] 55/120  67.5 jobs/min  eta 1 min
+[FD1 lines] 60/120  70.6 jobs/min  eta 1 min
+[FD1 lines] 65/120  72.2 jobs/min  eta 1 min
+[FD1 lines] 70/120  71.2 jobs/min  eta 1 min
+[FD1 lines] 75/120  70.7 jobs/min  eta 1 min
+[FD1 lines] 80/120  70.2 jobs/min  eta 1 min
+[FD1 lines] 85/120  70.8 jobs/min  eta 0 min
+[FD1 lines] 90/120  70.7 jobs/min  eta 0 min
+[FD1 lines] 95/120  70.7 jobs/min  eta 0 min
+[FD1 lines] 100/120  71.6 jobs/min  eta 0 min
+[FD1 lines] 105/120  70.8 jobs/min  eta 0 min
+[FD1 lines] 110/120  71.8 jobs/min  eta 0 min
+[FD1 lines] 115/120  73.9 jobs/min  eta 0 min
+[FD1 lines] 120/120  75.1 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 1 lines (kept): [('eeb412a8', [-222.1, 219.4])]
+[FD1] 120 of 120 lines ran as planned; hashes against the dog-watch run: 119400 equal, 0 different; ended: [('limit', 5398)]
+
+==> sun-married-nohorse-4f3-sunny-d90 block 1 of 1  (Mon 09:02)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  block 1: casts 6..2398 VIs after READY on the other lines (90), 107730 casts, each held to 5398 VIs after READY (and to its 2nd bite)
+[FD block 1] 4500 jobs, 0 already done, 4500 to run
+[FD block 1] shared run: machine scotts-m4, order any, 4500 jobs in 50 blocks; other machines: desktop-4uutk80, thomass-mac-mini
+[FD block 1] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
