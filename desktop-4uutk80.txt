@@ -1,7 +1,8 @@
-=== desktop-4uutk80    reported 2026-12-14 11:28 EST    (pool script 2026-12-07a)
-lab run going:   no
+=== desktop-4uutk80    reported 2026-12-14 11:38 EST    (pool script 2026-12-07a)
+lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
+working on:      dogwatch casts-winter-baby-walk-nohorse-s180 12-14 11:32
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -22,7 +23,13 @@ board, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
-next for this machine: 
+    casts-winter-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 0/50 parts (1 lists not opened)); casts 0/6 lists
+    casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+next for this machine: dogwatch casts-winter-baby-walk-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -79,6 +86,12 @@ queue, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a)    on the job board
     casts-sun-nohorse-4f3 (2026-12-13b)    on the job board
     casts-sun-married-nohorse-4f3 (2026-12-13b)    on the job board
+    casts-winter-nohorse-s180 (2026-12-14a)    on the job board
+    casts-winter-horse-s180 (2026-12-14a)    on the job board
+    casts-winter-baby-walk-nohorse-s180 (2026-12-14a)    on the job board
+    casts-winter-baby-walk-horse-s180 (2026-12-14a)    on the job board
+    casts-winter-baby-liehigh-horse-s180 (2026-12-14a)    on the job board
+    casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a)    on the job board
 next campaign made before the job board: nothing
 after-run casts-rain-baby-crawl-horse-4f3-20261214-002128: done 12-14 01:42: upload ok, plan none
 after-run casts-rain-baby-crawl-horse-4f3-20261214-030031: done 12-14 04:34: upload ok, plan none
@@ -116,12 +129,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 10:41)
-    | [FD block 5] campaign so far: 8 of 8 lists opened, 90 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] 1 blocks left, all held by other machines: skid empty - on to other work (1080 jobs run here this time)
-    |   block 5: skid empty after 21 min (the rest is held by other machines)
-    |   [sun-married-nohorse-4f3-lineup2-sunny-237e3d1d] casts d170c120: skid empty (every part left is held by another machine)
-    |  GAME FILE sun-married-nohorse-4f3, job casts on desktop-4uutk80: skid empty (the rest is held by other machines)   (112 min)
-    |   casts of casts-sun-married-nohorse-4f3: skid empty (the rest is held by other machines)
-    | ==> nothing runnable on the board for this machine: looking again every 2 min  (Mon 10:41; stop: touch /home/boot_camper/Documents/hm64/pool/work.stop)
+newest log: pool-work2.log   (last written 11:38)
+    | [Z5 beach] 100/1024  1.15 jobs/s  eta 13.4 min
+    | [Z5 beach] 110/1024  1.25 jobs/s  eta 12.2 min
+    | [Z5 beach] 120/1024  1.22 jobs/s  eta 12.3 min
+    | [Z5 beach] 130/1024  1.20 jobs/s  eta 12.4 min
+    | [Z5 beach] 140/1024  1.28 jobs/s  eta 11.5 min
+    | [Z5 beach] 150/1024  1.25 jobs/s  eta 11.7 min
+    | [Z5 beach] 160/1024  1.22 jobs/s  eta 11.8 min
 
