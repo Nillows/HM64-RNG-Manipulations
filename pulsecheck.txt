@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 17:30 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 17:33 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-14 17:23 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 17:33 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-lie-nohorse-s180 12-14 17:20
+working on:      casts casts-winter-horse-s180 12-14 17:28
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -26,7 +26,7 @@ board, as this machine sees it:
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 8/8 lists
-    casts-winter-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 4/6 lists
+    casts-winter-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 5/6 lists
     casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 1/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
@@ -65,7 +65,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
-next for this machine: casts casts-winter-nohorse-s180
+next for this machine: casts casts-winter-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -185,7 +185,7 @@ after-run casts-winter-baby-lie-nohorse-4f3-20261210-001706: FAILED 12-10 02:41:
 after-run casts-winter-baby-lie-nohorse-4f3-20261210-014212: FAILED 12-10 02:47: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261210-014212/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024311)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024731)
-after-run casts-winter-baby-lie-nohorse-s180-20261214-162434: uploading 12-14 17:15 pid 3971900
+after-run casts-winter-baby-lie-nohorse-s180-20261214-162434: done 12-14 17:32: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: FAILED 12-09 22:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-112707/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181315)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-221829)
@@ -204,14 +204,14 @@ after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: u
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-125504: done 12-14 14:13: upload ok, plan none
-newest log: pool-work2.log   (last written 17:21)
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = desktop-4uutk80, job dogwatch, campaign casts-winter-baby-lie-nohorse-s180 (2026-12-14b), LAN hub hm64-main
-    | ==> GAME FILE winter-baby-lie-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
-    | ==> [winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 17:21)
+newest log: pool-work2.log   (last written 17:33)
+    | [FD block 1] campaign so far: 2 of 6 lists opened, 2688 jobs left in them = 70 min; 4 lists not opened yet (about 3.6 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 4 done; 180 jobs here in 4 min (42.5 jobs/min)
+    | [FD block 1] pool: 1 Mac(s), 39.6 jobs/min (desktop-4uutk80 39.6) - 2632 jobs left in this list: 66 min for the pool
+    | [FD block 1] campaign so far: 2 of 6 lists opened, 2632 jobs left in them = 66 min; 4 lists not opened yet (about 3.5 h more if they are like the opened ones) at the pool
+    | [FD block 1] block 5 done; 224 jobs here in 5 min (48.5 jobs/min)
+    | [FD block 1] pool: 1 Mac(s), 48.4 jobs/min (desktop-4uutk80 48.4) - 2576 jobs left in this list: 53 min for the pool
+    | [FD block 1] campaign so far: 2 of 6 lists opened, 2576 jobs left in them = 53 min; 4 lists not opened yet (about 2.8 h more if they are like the opened ones) at the pool
 
 === scotts-m4    reported 2026-12-14 17:23 EST    (pool script 2026-12-07a)
 lab run going:   YES
