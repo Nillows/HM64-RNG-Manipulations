@@ -1,0 +1,40 @@
+{
+ "name": "casts-sun-married-nohorse-4f3-t180",
+ "version": "2026-12-14c",
+ "title": "TOP-UP to the standard (2026-12-14c, casts only): the table sunny married no horse, spring of year 1 - d180c120:180:120:4-5 on the dog-watch of casts-sun-married-nohorse-4f3; casts simulated, 1 in 25 checked on the emulator) - Game file sun-married-nohorse-4f3 (sunny): job board - casts shared by every machine",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [
+  "results/dogwatch-p1/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d",
+  "states/dogwatch/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d/b"
+ ],
+ "needs_when": {
+  "results/dogwatch-p1/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d": "results/dogwatch-p1/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d/.done_phase1",
+  "states/dogwatch/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d/b": "results/dogwatch-p1/sun-married-nohorse-4f3-lineup2-sunny-237e3d1d/.done_phase1"
+ },
+ "shared": "job board (2026-12-06): every bag and list claimed on branch lab-coord by any machine, no direction",
+ "runner": "run_hm64_file.sh",
+ "presets": {
+  "preset": "dogwatch",
+  "windows": "d180c120:180:120:4-5",
+  "kit": "fullday-2",
+  "blocks_per_list": 50,
+  "windows_sunny": "d180c120:180:120:4-5"
+ },
+ "wave": "2026-12-14c top-up to the standard (Thomas 2026-12-13 18:10; 2026-12-14 13:08 use the data already collected): casts only, the labels and tags of casts-sun-married-nohorse-4f3 (dog-watch sun-married-nohorse-4f3-lineup2-sunny-237e3d1d from the LAN hub), windows d180c120:180:120:4-5, HM64_FD_OTHER_COVER=1, HM64_FD_NO_DEDUPE=1, 'rare' windows HM64_FD_LEFT_OUT_OF=0.99; kit fullday-2 2026-12-14c; no Nut plan.",
+ "jobs": [
+  "casts"
+ ],
+ "board": {
+  "casts": [
+   "sun-married-nohorse-4f3-lineup2-sunny-237e3d1d.sun-married-nohorse-4f3-sunny-d180c120.FD_casts_b04",
+   "sun-married-nohorse-4f3-lineup2-sunny-237e3d1d.sun-married-nohorse-4f3-sunny-d180c120.FD_casts_b05"
+  ]
+ },
+ "tops_up": "casts-sun-married-nohorse-4f3"
+}
