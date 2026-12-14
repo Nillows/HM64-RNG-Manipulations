@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 01:09 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 01:11 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-14 01:01 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 01:11 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-rain-baby-crawl-horse-4f3 12-14 00:21
+working on:      casts casts-rain-baby-crawl-nohorse-4f3 12-14 01:11
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -22,7 +22,7 @@ board, as this machine sees it:
     casts-rain-baby-walk-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-walk-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 8/8 lists
     casts-rain-baby-lie-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 6/8 lists
-    casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
+    casts-rain-baby-crawl-horse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 1/8 lists
     casts-rain-baby-crawl-nohorse-4f3 (2026-12-13a): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
     casts-sun-married-nohorse-4f3 (2026-12-13b): dog-watch 1/1 saves; casts 0/8 lists
@@ -85,9 +85,9 @@ queue, as this machine sees it:
     casts-sun-married-nohorse-4f3 (2026-12-13b)    on the job board
 next campaign made before the job board: nothing
 after-run casts-rain-baby-crawl-horse-4f3-20261213-130014: done 12-13 14:08: upload ok, plan none
+after-run casts-rain-baby-crawl-horse-4f3-20261214-002128: running 12-14 01:11 pid 855507
 after-run casts-rain-baby-walk-horse-4f3-20261213-125058: done 12-13 13:27: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-20261213-134307: done 12-13 14:24: upload ok, plan none
-after-run casts-rain-horse-4f3-20261213-123142: done 12-13 13:06: upload ok, plan none
 after-run casts-rain-horse-4f3-20261213-143350: done 12-13 16:31: upload ok, plan none
 after-run casts-rain-nohorse-4f3-20261213-160822: done 12-13 18:28: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261213-134807: done 12-13 14:52: upload ok, plan none
@@ -118,14 +118,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 01:01)
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 1068 jobs left in them = 11 min; 7 lists not opened yet (about 5.1 h more if they are like the opened ones) at the pool
-    | [FD block 0] block 40 done; 3480 jobs here in 37 min (93.0 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 100.9 jobs/min (desktop-4uutk80 100.9) - 979 jobs left in this list: 10 min for the pool
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 979 jobs left in them = 10 min; 7 lists not opened yet (about 5.1 h more if they are like the opened ones) at the pool'
-    | [FD block 0] block 36 done; 3572 jobs here in 38 min (93.1 jobs/min)
-    | [FD block 0] pool: 1 Mac(s), 100.9 jobs/min (desktop-4uutk80 100.9) - 890 jobs left in this list: 9 min for the pool
-    | [FD block 0] campaign so far: 1 of 8 lists opened, 890 jobs left in them = 9 min; 7 lists not opened yet (about 5.1 h more if they are like the opened ones) at the pool's
+newest log: pool-work2.log   (last written 01:11)
+    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> rain-baby-crawl-nohorse-4f3-rainy-d90: casts to 40 s, everything to 90 s after READY, blocks 0-1  (Mon 01:11)
+    | [FD1 lines] 5/267  90.4 jobs/min  eta 3 min
+    | [FD1 lines] 10/267  177.5 jobs/min  eta 1 min
+    | [FD1 lines] 15/267  142.3 jobs/min  eta 2 min
+    | [FD1 lines] 20/267  186.1 jobs/min  eta 1 min
+    | [FD1 lines] 25/267  230.1 jobs/min  eta 1 min
 
 === scotts-m4    reported 2026-12-14 01:04 EST    (pool script 2026-12-07a)
 lab run going:   YES
