@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 15:01 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 15:08 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-14 15:01 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -376,7 +376,7 @@ newest log: pool-work2.log   (last written 15:00)
     | [Z8 0-20 s] pool: 1 Mac(s), 34.2 jobs/min (scotts-m4 34.2) - 24 jobs left in this list: 1 min for the pool
     | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 24 jobs left in them = 1 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's p
 
-=== thomass-mac-mini    reported 2026-12-14 14:58 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-14 15:08 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -412,9 +412,9 @@ board, as this machine sees it:
     casts-baby-walk-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-liehigh-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
-    casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 27/50 parts (1 lists not opened)); casts 0/6 lists
-    casts-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 18/50 parts (1 lists not opened)); casts 0/6 lists
-    casts-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 12/50 parts (1 lists not opened)); casts 0/6 lists
+    casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
+    casts-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 77/100 parts); casts 0/6 lists
+    casts-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 82/100 parts); casts 0/6 lists
     casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-baby-walk-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
@@ -436,6 +436,10 @@ board, as this machine sees it:
     casts-winter-baby-lie-nohorse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-liehigh-nohorse-4f3b-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-nohorse-4f3-t180 (2026-12-14c): casts 0/4 lists
+    casts-winter-nohorse-4f3-t180 (2026-12-14c): casts 0/4 lists
+    casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
+    casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
+    casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
 next for this machine: dogwatch casts-baby-crawl-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
@@ -528,6 +532,10 @@ queue, as this machine sees it:
     casts-winter-baby-lie-nohorse-4f3-t180 (2026-12-14c)    on the job board
     casts-winter-baby-liehigh-nohorse-4f3b-t180 (2026-12-14c)    on the job board
     casts-winter-baby-crawl-nohorse-4f3-t180 (2026-12-14c)    on the job board
+    casts-winter-nohorse-4f3-t180 (2026-12-14c)    on the job board
+    casts-winter-horse-4f3-t180 (2026-12-14c)    on the job board
+    casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c)    on the job board
+    casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c)    on the job board
 next campaign made before the job board: nothing
 pier-zone plan baby-crawl-horse: 2026-11-30 09:12 zones-baby-crawl-horse is on GitHub and in the queue
 pier-zone plan baby-crawl-nohorse-rain: 2026-12-02 10:02 zones-baby-crawl-nohorse-rain is on GitHub and in the queue
@@ -563,12 +571,12 @@ after-run casts-winter-baby-liehigh-nohorse-s180-20261214-122704: done 12-14 12:
 after-run casts-winter-baby-walk-horse-s180-20261214-115748: done 12-14 12:27: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-113011: done 12-14 12:02: upload ok, plan none
 after-run casts-winter-nohorse-s180-20261214-125735: done 12-14 13:37: upload ok, plan none
-newest log: pool-work.log   (last written 14:57)
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 240 jobs left in them = 9 min; 1 lists not opened yet (about 11 min more if they are like the opened ones) at the pool's
-    | [Z8 0-20 s] block 11 done; 71 jobs here in 2 min (30.6 jobs/min)
-    | [Z8 0-20 s] pool: 1 Mac(s), 28.6 jobs/min (thomass-mac-mini 28.6) - 234 jobs left in this list: 8 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 234 jobs left in them = 8 min; 1 lists not opened yet (about 11 min more if they are like the opened ones) at the pool's
-    | [Z8 0-20 s] block 12 done; 72 jobs here in 2 min (31.0 jobs/min)
-    | [Z8 0-20 s] pool: 1 Mac(s), 31.1 jobs/min (thomass-mac-mini 31.1) - 228 jobs left in this list: 7 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 228 jobs left in them = 7 min; 1 lists not opened yet (about 10 min more if they are like the opened ones) at the pool's
+newest log: pool-work.log   (last written 15:07)
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 120 jobs left in them = 4 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [Z8 20-40 s] block 32 done; 186 jobs here in 5 min (34.6 jobs/min)
+    | [Z8 20-40 s] pool: 1 Mac(s), 34.6 jobs/min (thomass-mac-mini 34.6) - 114 jobs left in this list: 3 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 114 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [Z8 20-40 s] block 33 done; 192 jobs here in 5 min (35.6 jobs/min)
+    | [Z8 20-40 s] pool: 1 Mac(s), 35.6 jobs/min (thomass-mac-mini 35.6) - 108 jobs left in this list: 3 min for the pool
+    | [Z8 20-40 s] campaign so far: 2 of 2 lists opened, 108 jobs left in them = 3 min at the pool's present speed (rough: jobs differ in length between lists)
 
