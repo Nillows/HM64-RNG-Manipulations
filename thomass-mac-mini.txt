@@ -1,8 +1,8 @@
-=== thomass-mac-mini    reported 2026-12-14 12:26 EST    (pool script 2026-12-07a)
-lab run going:   no
+=== thomass-mac-mini    reported 2026-12-14 12:36 EST    (pool script 2026-12-07a)
+lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
-working on:      dogwatch casts-winter-baby-walk-nohorse-s180 12-14 12:22
+working on:      dogwatch casts-winter-baby-liehigh-nohorse-s180 12-14 12:27
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -26,10 +26,10 @@ board, as this machine sees it:
     casts-winter-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (assembly); casts 0/6 lists
-    casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 0/1 saves (assembly); casts 0/6 lists
-    casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
+    casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
+    casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 5/50 parts (1 lists not opened)); casts 0/6 lists
     casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-next for this machine: dogwatch casts-winter-baby-walk-nohorse-s180
+next for this machine: dogwatch casts-winter-baby-liehigh-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -122,14 +122,14 @@ after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040628: done 12-14 07:07: u
 after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-085117: done 12-14 10:45: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070220: done 12-14 08:56: upload ok, plan none
-after-run casts-winter-baby-walk-horse-s180-20261214-115748: uploading 12-14 12:24 pid 27340
+after-run casts-winter-baby-walk-horse-s180-20261214-115748: done 12-14 12:27: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-113011: done 12-14 12:02: upload ok, plan none
-newest log: pool-work.log   (last written 12:24)
-    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
-    | [assemble] Z8: 600 jobs in the lists, 0 have a row, 600 missing
-    | [assemble] not complete yet (first missing: ['m0:d7e2532a26478bc7:7959e4054b4d1de6@w26:86:135', 'm0:d9b4860697a7c0f0:4a2a69471b44014e@w22:86:120'])
-    | [reopen] winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7.dw.Z8p0: 300 jobs, 300 without a row; parts missing 50, reopened none, waiting for ['desktop-4uutk80', 'scot
-    | [reopen] winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7.dw.Z8p1: 300 jobs, 300 without a row; parts missing 50, reopened none, waiting for ['desktop-4uutk80', 'scot
-    |   [winter-baby-walk-nohorse-s180-lineup2-sunny-5e102ce7] dog-watch assembly: waiting on another machine (its foundation is not ready here yet)
-    |  GAME FILE winter-baby-walk-nohorse-s180, job dogwatch on thomass-mac-mini: waiting on another machine (a foundation is not ready here yet)   (1 min)
+newest log: pool-work.log   (last written 12:36)
+    | [Z6 lines r1] 510/634  20.39 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 520/634  20.28 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 530/634  20.43 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 540/634  20.30 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 550/634  20.28 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 560/634  20.20 jobs/s  eta 0.1 min
+    | [Z6 lines r1] 570/634  20.21 jobs/s  eta 0.1 min
 
