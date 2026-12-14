@@ -1,4 +1,4 @@
-=== desktop-4uutk80    reported 2026-12-14 15:52 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 16:02 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
@@ -37,9 +37,9 @@ board, as this machine sees it:
     casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
-    casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
-    casts-baby-walk-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
-    casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
+    casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 3 43/50 parts (1 lists not opened)); casts 0/6 lists
+    casts-baby-walk-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
+    casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (phase 1); casts 0/6 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
-next for this machine: dogwatch casts-winter-baby-lie-horse-s180
+next for this machine: dogwatch casts-baby-liehigh-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -198,12 +198,12 @@ after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: u
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-125504: done 12-14 14:13: upload ok, plan none
-newest log: pool-work2.log   (last written 15:52)
-    | [Z6 lines r3] 10/21  3.73 jobs/s  eta 0.0 min
-    | [Z6 lines r3] 20/21  4.65 jobs/s  eta 0.0 min
-    | [Z6 lines r3] 21/21  4.86 jobs/s  eta 0.0 min
-    | [Z6 lines r4] 10/17  3.86 jobs/s  eta 0.0 min
-    | [Z6 lines r4] 17/17  4.75 jobs/s  eta 0.0 min
-    | [Z6 lines r5] 10/12  3.65 jobs/s  eta 0.0 min
-    | [Z6 lines r5] 12/12  4.37 jobs/s  eta 0.0 min
+newest log: pool-work2.log   (last written 16:02)
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 42 jobs left in them = 1 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's p
+    | [Z8 0-20 s] block 45 done; 266 jobs here in 8 min (34.5 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 34.2 jobs/min (desktop-4uutk80 34.2) - 36 jobs left in this list: 1 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 36 jobs left in them = 1 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's p
+    | [Z8 0-20 s] block 46 done; 270 jobs here in 8 min (34.8 jobs/min)
+    | [Z8 0-20 s] pool: 1 Mac(s), 34.8 jobs/min (desktop-4uutk80 34.8) - 30 jobs left in this list: 1 min for the pool
+    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 30 jobs left in them = 1 min; 1 lists not opened yet (about 9 min more if they are like the opened ones) at the pool's p
 
