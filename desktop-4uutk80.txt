@@ -1,8 +1,7 @@
-=== desktop-4uutk80    reported 2026-12-14 18:44 EST    (pool script 2026-12-07a)
-lab run going:   YES
-work loop:       running (work; pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 18:54 EST    (pool script 2026-12-07a)
+lab run going:   no
+work loop:       NOT running (this machine takes nothing new from the queue)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-horse-s180 12-14 17:28
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -62,7 +61,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
-next for this machine: casts casts-winter-horse-s180
+next for this machine: casts casts-winter-baby-walk-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -201,12 +200,13 @@ after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: u
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-125504: done 12-14 14:13: upload ok, plan none
-newest log: pool-work2.log   (last written 18:44)
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 1792 jobs left in them = 17 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 36 done; 503 jobs here in 12 min (42.7 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 130.8 jobs/min (desktop-4uutk80 38.1, scotts-m4 61.3, thomass-mac-mini 31.4) - 1176 jobs left in this list: 9 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 1176 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 37 done; 504 jobs here in 12 min (41.8 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 132.7 jobs/min (desktop-4uutk80 41.9, scotts-m4 60.0, thomass-mac-mini 30.8) - 1120 jobs left in this list: 8 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 1120 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+after-run casts-winter-horse-s180-20261214-172834: uploading 12-14 18:49 pid 633018
+newest log: pool-work2.log   (last written 18:47)
+    | [FD block 5] 12 blocks left, all held by other machines: skid empty - on to other work (560 jobs run here this time)
+    |   block 5: skid empty after 14 min (the rest is held by other machines)
+    |   [winter-horse-s180-lineup2-sunny-9c32d14c] casts d180c120: skid empty (every part left is held by another machine)
+    |  GAME FILE winter-horse-s180, job casts on desktop-4uutk80: skid empty (the rest is held by other machines)   (78 min)
+    |   casts of casts-winter-horse-s180: skid empty (the rest is held by other machines)
+    | ==> work.stop found: stopping
+    | ==> WORK ENDED on this machine  Mon 18:47
 
