@@ -1,8 +1,8 @@
-=== desktop-4uutk80    reported 2026-12-14 17:13 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 17:23 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-lie-horse-s180 12-14 17:13
+working on:      dogwatch casts-winter-baby-lie-nohorse-s180 12-14 17:20
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -40,7 +40,7 @@ board, as this machine sees it:
     casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-walk-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
-    casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
+    casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 0/1 saves (assembly); casts 0/6 lists
     casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -169,6 +169,7 @@ after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: uploa
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
 after-run casts-winter-baby-lie-horse-s180-20261214-161837: done 12-14 17:09: upload ok, plan none
+after-run casts-winter-baby-lie-horse-s180-20261214-171313: uploading 12-14 17:21 pid 4052251
 after-run casts-winter-baby-lie-nohorse-4f3-20261209-181101: FAILED 12-10 02:35: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261209-181101/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-014423)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-023501)
@@ -181,7 +182,7 @@ after-run casts-winter-baby-lie-nohorse-4f3-20261210-001706: FAILED 12-10 02:41:
 after-run casts-winter-baby-lie-nohorse-4f3-20261210-014212: FAILED 12-10 02:47: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261210-014212/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024311)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-024731)
-after-run casts-winter-baby-lie-nohorse-s180-20261214-162434: running 12-14 17:12 pid 3971900
+after-run casts-winter-baby-lie-nohorse-s180-20261214-162434: uploading 12-14 17:15 pid 3971900
 after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: FAILED 12-09 22:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-112707/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181315)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-221829)
@@ -200,12 +201,12 @@ after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: u
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-125504: done 12-14 14:13: upload ok, plan none
-newest log: pool-work2.log   (last written 17:13)
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
+newest log: pool-work2.log   (last written 17:21)
     | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = desktop-4uutk80, job dogwatch, campaign casts-winter-baby-lie-horse-s180 (2026-12-14b), LAN hub hm64-main
-    | ==> GAME FILE winter-baby-lie-horse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job dogwatch, campaign casts-winter-baby-lie-nohorse-s180 (2026-12-14b), LAN hub hm64-main
+    | ==> GAME FILE winter-baby-lie-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm
     | ==> 1/7 lab files
     | ==> 2/7 the saves
     | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+    | ==> [winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404] dog-watch assembly: every machine's phase-3 rows into one folder (Mon 17:21)
 
