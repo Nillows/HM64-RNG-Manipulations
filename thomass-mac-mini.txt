@@ -1,5 +1,5 @@
-=== thomass-mac-mini    reported 2026-12-14 12:46 EST    (pool script 2026-12-07a)
-lab run going:   YES
+=== thomass-mac-mini    reported 2026-12-14 12:56 EST    (pool script 2026-12-07a)
+lab run going:   no
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
 working on:      dogwatch casts-winter-baby-liehigh-nohorse-s180 12-14 12:27
@@ -27,9 +27,9 @@ board, as this machine sees it:
     casts-winter-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-nohorse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-walk-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
-    casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 76/100 parts); casts 0/6 lists
-    casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (phase 3 50/100 parts); casts 0/6 lists
-next for this machine: dogwatch casts-winter-baby-liehigh-horse-s180
+    casts-winter-baby-liehigh-horse-s180 (2026-12-14a): dog-watch 1/1 saves; casts 0/6 lists
+    casts-winter-baby-liehigh-nohorse-s180 (2026-12-14a): dog-watch 0/1 saves (assembly); casts 0/6 lists
+next for this machine: dogwatch casts-winter-baby-liehigh-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -122,14 +122,15 @@ after-run casts-rain-baby-crawl-nohorse-4f3-20261214-040628: done 12-14 07:07: u
 after-run casts-rain-baby-lie-horse-4f3-20261213-224325: done 12-14 01:37: upload ok, plan none
 after-run casts-sun-married-nohorse-4f3-20261214-085117: done 12-14 10:45: upload ok, plan none
 after-run casts-sun-nohorse-4f3-20261214-070220: done 12-14 08:56: upload ok, plan none
+after-run casts-winter-baby-liehigh-nohorse-s180-20261214-122704: running 12-14 12:55 pid 90542
 after-run casts-winter-baby-walk-horse-s180-20261214-115748: done 12-14 12:27: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-113011: done 12-14 12:02: upload ok, plan none
-newest log: pool-work.log   (last written 12:46)
-    | [Z8 0-20 s] block 35 done; 144 jobs here in 5 min (29.3 jobs/min)
-    | [Z8 0-20 s] pool: 2 Mac(s), 40.1 jobs/min (desktop-4uutk80 10.9, thomass-mac-mini 29.2) - 126 jobs left in this list: 3 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 126 jobs left in them = 3 min; 1 lists not opened yet (about 7 min more if they are like the opened ones) at the pool's 
-    | [Z8 0-20 s] block 45 done; 150 jobs here in 6 min (24.5 jobs/min)
-    | [Z8 0-20 s] pool: 2 Mac(s), 39.6 jobs/min (desktop-4uutk80 15.1, thomass-mac-mini 24.5) - 90 jobs left in this list: 2 min for the pool
-    | [Z8 0-20 s] campaign so far: 1 of 2 lists opened, 90 jobs left in them = 2 min; 1 lists not opened yet (about 8 min more if they are like the opened ones) at the pool's p
-    | [Z8 20-40 s] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the n
+newest log: pool-work.log   (last written 12:55)
+    | [assemble] Z7: 0 jobs in the lists, 0 have a row, 0 missing
+    | [assemble] Z8: 600 jobs in the lists, 378 have a row, 222 missing
+    | [assemble] not complete yet (first missing: ['m0:fd844ea7efbd9d45:02b2b117b280b576@w20:84:135', 'm0:cf9ef7cadcfa503a:0df1eb46c72cb32c@w16:84:125'])
+    | [reopen] winter-baby-liehigh-nohorse-s180-lineup2-sunny-97c25650.dw.Z8p0: 300 jobs, 150 without a row; parts missing 25, reopened none, waiting for ['desktop-4uutk80'] (2
+    | [reopen] winter-baby-liehigh-nohorse-s180-lineup2-sunny-97c25650.dw.Z8p1: 300 jobs, 72 without a row; parts missing 12, reopened none, waiting for ['desktop-4uutk80'] (12
+    |   [winter-baby-liehigh-nohorse-s180-lineup2-sunny-97c25650] dog-watch assembly: waiting on another machine (its foundation is not ready here yet)
+    |  GAME FILE winter-baby-liehigh-nohorse-s180, job dogwatch on thomass-mac-mini: waiting on another machine (a foundation is not ready here yet)   (27 min)
 
