@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 16:29 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-14 16:33 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-14 16:22 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-14 16:32 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      dogwatch casts-winter-baby-crawl-nohorse-s180 12-14 16:22
+working on:      dogwatch casts-winter-baby-lie-nohorse-s180 12-14 16:24
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -65,7 +65,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/4 lists
-next for this machine: dogwatch casts-winter-baby-lie-nohorse-s180
+next for this machine: dogwatch casts-winter-baby-lie-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -172,7 +172,7 @@ after-run casts-sun-nohorse-4f3-20261214-070204: done 12-14 09:15: upload ok, pl
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
-after-run casts-winter-baby-lie-horse-s180-20261214-161837: running 12-14 16:22 pid 3524239
+after-run casts-winter-baby-lie-horse-s180-20261214-161837: uploading 12-14 16:24 pid 3524239
 after-run casts-winter-baby-lie-nohorse-4f3-20261209-181101: FAILED 12-10 02:35: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261209-181101/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-014423)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-023501)
@@ -203,14 +203,14 @@ after-run casts-winter-baby-walk-horse-s180-20261214-121629: done 12-14 12:51: u
 after-run casts-winter-baby-walk-nohorse-s180-20261214-113300: done 12-14 12:34: upload ok, plan none
 after-run casts-winter-baby-walk-nohorse-s180-20261214-123157: done 12-14 13:12: upload ok, plan none
 after-run casts-winter-horse-s180-20261214-125504: done 12-14 14:13: upload ok, plan none
-newest log: pool-work2.log   (last written 16:22)
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | ==> JOB BOARD run: this machine = desktop-4uutk80, job dogwatch, campaign casts-winter-baby-crawl-nohorse-s180 (2026-12-14b), LAN hub hm64-main
-    | ==> GAME FILE winter-baby-crawl-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image 
-    | ==> 1/7 lab files
-    | ==> 2/7 the saves
-    | ==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+newest log: pool-work2.log   (last written 16:32)
+    | [Z5 beach] 310/1216  1.18 jobs/s  eta 12.8 min
+    | [Z5 beach] 320/1216  1.21 jobs/s  eta 12.3 min
+    | [Z5 beach] 330/1216  1.20 jobs/s  eta 12.3 min
+    | [Z5 beach] 340/1216  1.18 jobs/s  eta 12.4 min
+    | [Z5 beach] 350/1216  1.20 jobs/s  eta 12.0 min
+    | [Z5 beach] 360/1216  1.20 jobs/s  eta 11.9 min
+    | [Z5 beach] 370/1216  1.19 jobs/s  eta 11.9 min
 
 === scotts-m4    reported 2026-12-14 16:22 EST    (pool script 2026-12-07a)
 lab run going:   YES
