@@ -1,8 +1,8 @@
-=== scotts-m4    reported 2026-12-15 09:49 EST    (pool script 2026-12-07a)
+=== scotts-m4    reported 2026-12-15 09:59 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-baby-crawl-nohorse-s180 12-15 08:36
+working on:      casts casts-baby-crawl-horse-s180 12-15 09:56
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -33,7 +33,7 @@ board, as this machine sees it:
     casts-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-walk-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-liehigh-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
-    casts-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 5/6 lists
+    casts-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-baby-crawl-nohorse-s180
+next for this machine: casts casts-baby-crawl-horse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -159,6 +159,7 @@ queue, as this machine sees it:
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e)    on the job board
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e)    on the job board
 next campaign made before the job board: nothing
+after-run casts-baby-crawl-nohorse-s180-20261215-083649: uploading 12-15 09:58 pid 97721
 after-run casts-baby-lie-nohorse-s180-20261215-032134: done 12-15 04:59: upload ok, plan none
 after-run casts-baby-liehigh-nohorse-s180-20261215-061234: done 12-15 08:52: upload ok, plan none
 after-run casts-baby-walk-horse-s180-20261215-045011: done 12-15 06:24: upload ok, plan none
@@ -166,12 +167,12 @@ after-run casts-ranch-open-s180-20261215-012252: done 12-15 03:42: upload ok, pl
 after-run casts-winter-baby-liehigh-horse-s180-20261214-220041: done 12-15 00:26: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-s180-20261215-001351: done 12-15 01:35: upload ok, plan none
 after-run casts-winter-baby-walk-horse-s180-20261214-202529: done 12-14 22:11: upload ok, plan none
-newest log: pool-work2.log   (last written 09:49)
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 3480 jobs left in them = 14 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 25 done; 1660 jobs here in 18 min (93.7 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 246.2 jobs/min (desktop-4uutk80 46.7, scotts-m4 90.1, thomass-mac-mini 109.4) - 3190 jobs left in this list: 13 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 3190 jobs left in them = 13 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 37 done; 1808 jobs here in 19 min (94.2 jobs/min)
-    | [FD block 5] pool: 3 Mac(s), 249.7 jobs/min (desktop-4uutk80 50.5, scotts-m4 90.7, thomass-mac-mini 108.4) - 2755 jobs left in this list: 11 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 2755 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 09:59)
+    | [FD1 lines] 265/269  355.4 jobs/min  eta 0 min
+    | [FD1 lines] 269/269  357.1 jobs/min  eta 0 min
+    | ==> baby-crawl-horse-s180-sunny-d90 block 0 of 1  (Tue 09:57)
+    | [FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the n
+    | [FD block 0] block 2 done; 116 jobs here in 2 min (67.5 jobs/min)
+    | [FD block 0] pool: 2 Mac(s), 58.0 jobs/min (desktop-4uutk80 0.0, scotts-m4 58.0) - 5684 jobs left in this list: 1.6 h for the pool
+    | [FD block 0] campaign so far: 1 of 6 lists opened, 5684 jobs left in them = 1.6 h; 5 lists not opened yet (about 8.3 h more if they are like the opened ones) at the pool'
 
