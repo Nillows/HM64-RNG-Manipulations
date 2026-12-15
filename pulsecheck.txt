@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-15 11:03 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-15 11:03 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-15 10:58 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -385,7 +385,7 @@ newest log: pool-work2.log   (last written 11:01)
     | ==> baby-crawl-horse-s180-sunny-d140c90 block 3 of 5  (Tue 10:59)
     | [FD block 3] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 13 workers; the n
 
-=== thomass-mac-mini    reported 2026-12-15 10:53 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-15 11:03 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -421,7 +421,7 @@ board, as this machine sees it:
     casts-baby-walk-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-liehigh-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
-    casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 2/6 lists
+    casts-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 3/6 lists
     casts-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
@@ -577,12 +577,12 @@ after-run casts-baby-walk-horse-s180-20261215-044607: done 12-15 06:16: upload o
 after-run casts-ranch-open-s180-20261215-012235: done 12-15 03:31: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-s180-20261214-215700: done 12-15 00:15: upload ok, plan none
 after-run casts-winter-baby-liehigh-nohorse-s180-20261215-000907: done 12-15 01:28: upload ok, plan none
-newest log: pool-work.log   (last written 10:53)
-    | [FD block 2] campaign so far: 3 of 6 lists opened, 3016 jobs left in them = 14 min; 3 lists not opened yet (about 1.5 h more if they are like the opened ones) at the pool
-    | [FD block 2] block 34 done; 1873 jobs here in 14 min (133.2 jobs/min)
-    | [FD block 2] pool: 3 Mac(s), 207.9 jobs/min (desktop-4uutk80 27.6, scotts-m4 56.5, thomass-mac-mini 123.7) - 2900 jobs left in this list: 14 min for the pool
-    | [FD block 2] campaign so far: 3 of 6 lists opened, 2900 jobs left in them = 14 min; 3 lists not opened yet (about 1.5 h more if they are like the opened ones) at the pool
-    | [FD block 2] block 35 done; 1991 jobs here in 15 min (135.2 jobs/min)
-    | [FD block 2] pool: 3 Mac(s), 223.8 jobs/min (desktop-4uutk80 43.7, scotts-m4 54.0, thomass-mac-mini 126.0) - 2552 jobs left in this list: 11 min for the pool
-    | [FD block 2] campaign so far: 3 of 6 lists opened, 2552 jobs left in them = 11 min; 3 lists not opened yet (about 86 min more if they are like the opened ones) at the poo
+newest log: pool-work.log   (last written 11:03)
+    | [FD block 2] 4 blocks left, all held by other machines: skid empty - on to other work (2900 jobs run here this time)
+    |   block 2: skid empty after 20 min (the rest is held by other machines)
+    | ==> baby-crawl-horse-s180-sunny-d140c90 block 3 of 5  (Tue 10:59)
+    | [FD block 3] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the n
+    | [FD block 3] block 2 done; 153 jobs here in 2 min (70.0 jobs/min)
+    | [FD block 3] pool: 2 Mac(s), 70.0 jobs/min (scotts-m4 0.0, thomass-mac-mini 70.0) - 7497 jobs left in this list: 1.8 h for the pool
+    | [FD block 3] campaign so far: 4 of 6 lists opened, 7497 jobs left in them = 1.8 h; 2 lists not opened yet (about 3.2 h more if they are like the opened ones) at the pool'
 
