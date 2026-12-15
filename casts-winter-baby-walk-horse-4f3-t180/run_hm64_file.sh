@@ -105,6 +105,9 @@ DW_SKIP_Z7=${HM64_DW_SKIP_Z7:-1}
 #   at FD_RARE_OF of the route weight (kit 2026-12-14c: HM64_FD_LEFT_OUT_OF).
 FD_OTHER_COVER=${HM64_FD_OTHER_COVER:-1}
 FD_RARE_OF=${HM64_FD_RARE_OF:-0.99}
+# 2026-12-14e (Thomas 19:45): the emulator spot-check of the simulated casts is 1 in 100 for the snow top-ups (1 in 25
+#   before; ~575,000 checks on snow and sunny winter, 0 different). The rows do not depend on it.
+FD_SIM_VERIFY=${HM64_FD_SIM_VERIFY:-100}
 if [ "$DW_SKIP_Z7" = 1 ]; then DW_P3="Z8p0 Z8p1"; else DW_P3="Z7p0 Z8p0 Z7p1 Z8p1"; fi
 # 2026-12-06e: the dog-watch assembly never ran on the machines (tools/dw_shared.py's command line was refused by the
 #   lab image's Python 3.11 / 3.12 with exit 2, read here as "rows missing"; the sandbox ran 3.13). Fixed in
@@ -259,7 +262,7 @@ lab_run() {     # lab_run [-e K=V ...] -- command: one command in the native ARM
     -e HM64_COORD_NOWAIT="$( [ "$JOB" = all ] && echo 0 || echo 1 )" \
     -e HM64_COORD_CAMPAIGN="$CUR" -e HM64_COORD_BLOCKS="${HM64_COORD_BLOCKS:-50}" -e HM64_COORD_LISTS="${HM64_COORD_LISTS:-8}" \
     -e HM64_COORD_STALE_MIN="${HM64_COORD_STALE_MIN:-30}" -e HM64_JB_LOST_MIN="${HM64_JB_LOST_MIN:-60}" -e HM64_JB_STUCK_H="${HM64_JB_STUCK_H:-6}" \
-    -e HM64_DW_SKIP_Z7="$DW_SKIP_Z7" -e HM64_FD_OTHER_COVER="$FD_OTHER_COVER" -e HM64_FD_NO_DEDUPE=1 \
+    -e HM64_DW_SKIP_Z7="$DW_SKIP_Z7" -e HM64_FD_OTHER_COVER="$FD_OTHER_COVER" -e HM64_FD_NO_DEDUPE=1 -e HM64_FD_SIM_VERIFY="$FD_SIM_VERIFY" \
     ${envs[@]+"${envs[@]}"} "$IMAGE" "$@" </dev/null
 }
 AUTOW=0
