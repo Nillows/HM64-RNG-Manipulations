@@ -1,8 +1,8 @@
-=== desktop-4uutk80    reported 2026-12-15 23:50 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-16 00:01 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-baby-lie-horse-s180 12-15 21:30
+working on:      casts casts-winter-baby-lie-nohorse-s180 12-15 23:57
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -40,7 +40,7 @@ board, as this machine sees it:
     casts-baby-liehigh-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-baby-walk-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-winter-baby-crawl-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
-    casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 5/6 lists
+    casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 0/6 lists
     casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-winter-baby-lie-horse-s180
+next for this machine: casts casts-winter-baby-lie-nohorse-s180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -170,6 +170,7 @@ after-run casts-winter-baby-crawl-horse-s180-20261215-194515: done 12-15 22:05: 
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
+after-run casts-winter-baby-lie-horse-s180-20261215-213020: uploading 12-15 23:57 pid 2093555
 after-run casts-winter-baby-lie-nohorse-4f3-20261209-181101: FAILED 12-10 02:35: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-nohorse-4f3-20261209-181101/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-014423)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261210-023501)
@@ -194,12 +195,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 23:50)
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 2489 jobs left in them = 13 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 38 done; 1571 jobs here in 24 min (65.2 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 197.8 jobs/min (desktop-4uutk80 59.8, thomass-mac-mini 138.0) - 1965 jobs left in this list: 10 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 1965 jobs left in them = 10 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 39 done; 1661 jobs here in 25 min (65.3 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 208.4 jobs/min (desktop-4uutk80 61.8, thomass-mac-mini 146.6) - 1441 jobs left in this list: 7 min for the pool
-    | [FD block 5] campaign so far: 6 of 6 lists opened, 1441 jobs left in them = 7 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 00:00)
+    | [FD1 lines] 210/230  222.5 jobs/min  eta 0 min
+    | [FD1 lines] 215/230  216.7 jobs/min  eta 0 min
+    | [FD1 lines] 220/230  220.5 jobs/min  eta 0 min
+    | [FD1 lines] 225/230  219.3 jobs/min  eta 0 min
+    | [FD1 lines] 230/230  222.8 jobs/min  eta 0 min
+    | ==> winter-baby-lie-nohorse-s180-sunny-d90 block 0 of 1  (Tue 23:58)
+    | [FD block 0] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
 
