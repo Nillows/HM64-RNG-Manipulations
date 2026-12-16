@@ -1,0 +1,113 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job casts, campaign casts-winter-baby-lie-nohorse-s180 (2026-12-14b), LAN hub this machine
+
+==> GAME FILE winter-baby-lie-nohorse-s180, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Wed 03:39
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 83188) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 106 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - t...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 03:39:13] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 89599)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 89605)
+  [coord 03:39:22] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 03:39:22] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404   <- /Users/thomwollin/Documents/hm64/sourcefiles/native/Harvest Moon 64 (USA).beach-lineup2-nohorse-married-baby-lying-low-sunny-winter16-y2-native.SaveRAM
+    winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404.SaveRAM  sha256 d369d4043052  (bizhawk-saveram, checksum valid)
+      day      year 2 winter 16 (day of week 2), weather sunny, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married True, baby True, wife 4; life events ['MARRIED', 'HAVE_BABY', 16, 21, 44, 45, 62, 65, 66, 72, 76, 78, 79]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want yes      got yes
+      [PASS] wife     want karen    got karen
+      [PASS] baby     want yes      got yes
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want winter   got winter
+      [PASS] day      want 16       got 16
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+[PASS] lcg        index(0x705EE83C)=1716
+[PASS] save       Harvest_Moon_64_USA3.SaveRAM: bizhawk-saveram, diary slots [0]
+[PASS] boot       load anchor VI 922 idx 503; control anchor VI 1184 idx 650
+[PASS] roundtrip  900 VIs
+[PASS] dogmodel   100 decisions explained, 1 whistle resets, 0 unexplained
+[PASS] poke       diary+4 (idx 505) vs load_d0+poke over 1800 VIs
+[SKIP] visual     xvfb-run not installed
+[SKIP] qs2        states/qs2.st missing (convert QuickSave2(1) with tools/convert_bizhawk_state.py)
+[PASS] route      fishing_ready VI 2668 draw 1312
+[PASS] ladder     cast 130 whistle [] from rung 120: bite 1148 vs 1148; cast 200 whistle [140] from rung 120: bite 1462 vs 1462
+
+SMOKE: ALL PASSED
+  winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404: pre-flight passed on this machine 2026-12-14 16:25
+
+==> winter-baby-lie-nohorse-s180-sunny-d140c90: casts to 90 s, everything to 140 s after READY, blocks 2-3  (Wed 03:39)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  lines of results/dogwatch-p1/winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404  save /work/data/saves_dogspots/winter-baby-lie-nohorse-s180-lineup2-sunny-d369d404.SaveRAM  workers 18  dog at [-198.51, 223.49]
+  followed to 8398 VIs after READY
+[FD1 lines] 230 jobs, 0 already done, 230 to run
+[FD1 lines] 5/230  142.7 jobs/min  eta 2 min
+[FD1 lines] 10/230  279.8 jobs/min  eta 1 min
+[FD1 lines] 15/230  312.2 jobs/min  eta 1 min
+[FD1 lines] 20/230  308.4 jobs/min  eta 1 min
+[FD1 lines] 25/230  351.8 jobs/min  eta 1 min
+[FD1 lines] 30/230  403.9 jobs/min  eta 0 min
+[FD1 lines] 35/230  386.4 jobs/min  eta 1 min
+[FD1 lines] 40/230  398.8 jobs/min  eta 0 min
+[FD1 lines] 45/230  410.8 jobs/min  eta 0 min
+[FD1 lines] 50/230  423.8 jobs/min  eta 0 min
+[FD1 lines] 55/230  419.9 jobs/min  eta 0 min
+[FD1 lines] 60/230  414.5 jobs/min  eta 0 min
+[FD1 lines] 65/230  420.2 jobs/min  eta 0 min
+[FD1 lines] 70/230  429.8 jobs/min  eta 0 min
+[FD1 lines] 75/230  435.8 jobs/min  eta 0 min
+[FD1 lines] 80/230  426.3 jobs/min  eta 0 min
+[FD1 lines] 85/230  435.9 jobs/min  eta 0 min
+[FD1 lines] 90/230  436.7 jobs/min  eta 0 min
+[FD1 lines] 95/230  426.0 jobs/min  eta 0 min
+[FD1 lines] 100/230  439.9 jobs/min  eta 0 min
+[FD1 lines] 105/230  445.6 jobs/min  eta 0 min
+[FD1 lines] 110/230  432.9 jobs/min  eta 0 min
+[FD1 lines] 115/230  431.7 jobs/min  eta 0 min
+[FD1 lines] 120/230  429.8 jobs/min  eta 0 min
+[FD1 lines] 125/230  435.6 jobs/min  eta 0 min
+[FD1 lines] 130/230  428.6 jobs/min  eta 0 min
+[FD1 lines] 135/230  433.6 jobs/min  eta 0 min
+[FD1 lines] 140/230  436.0 jobs/min  eta 0 min
+[FD1 lines] 145/230  433.9 jobs/min  eta 0 min
+[FD1 lines] 150/230  436.2 jobs/min  eta 0 min
+[FD1 lines] 155/230  445.4 jobs/min  eta 0 min
+[FD1 lines] 160/230  442.9 jobs/min  eta 0 min
+[FD1 lines] 165/230  437.6 jobs/min  eta 0 min
+[FD1 lines] 170/230  438.0 jobs/min  eta 0 min
+[FD1 lines] 175/230  442.9 jobs/min  eta 0 min
+[FD1 lines] 180/230  448.4 jobs/min  eta 0 min
+[FD1 lines] 185/230  438.3 jobs/min  eta 0 min
+[FD1 lines] 190/230  445.1 jobs/min  eta 0 min
+[FD1 lines] 195/230  441.9 jobs/min  eta 0 min
+[FD1 lines] 200/230  441.2 jobs/min  eta 0 min
+[FD1 lines] 205/230  445.3 jobs/min  eta 0 min
+[FD1 lines] 210/230  445.8 jobs/min  eta 0 min
+[FD1 lines] 215/230  443.3 jobs/min  eta 0 min
+[FD1 lines] 220/230  442.3 jobs/min  eta 0 min
+[FD1 lines] 225/230  447.6 jobs/min  eta 0 min
+[FD1 lines] 230/230  448.8 jobs/min  eta 0 min
+[FD1] 230 of 230 lines ran as planned; hashes against the dog-watch run: 228850 equal, 0 different; ended: [('limit', 8398)]
+
+==> winter-baby-lie-nohorse-s180-sunny-d140c90 block 3 of 5  (Wed 03:40)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE)  block 3: casts 2400..4798 VIs after READY on the other lines (111), 133200 casts, each held to 8398 VIs after READY (and to its 2nd bite)
+[FD block 3] 5550 jobs, 0 already done, 5550 to run
+[FD block 3] shared run: machine thomass-mac-mini, order any, 5550 jobs in 50 blocks; other machines: desktop-4uutk80
+[FD block 3] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
