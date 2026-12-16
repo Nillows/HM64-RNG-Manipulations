@@ -1,0 +1,52 @@
+
+==> JOB BOARD run: this machine = scotts-m4, job casts, campaign casts-rain-nohorse-4f3-t180 (2026-12-14c), LAN hub hm64-main
+
+==> GAME FILE rain-nohorse-4f3, tables to 120 s: saves [rainy], preset dogwatch, work folder /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Wed 10:16
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 64206) until this script ends - display, idle, disk and system sleep held off
+  free disk: 39 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - t...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 10:16:58] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 70702)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-scotts-m4; pid 70708)
+  [coord 10:17:06] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 10:17:06] machine scotts-m4, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomaswollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  9
+
+==> 2/7 the saves
+  save     rain-nohorse-4f3-lineup2-rainy-8e972d75   <- /Users/thomaswollin/Documents/hm64/sourcefiles/rain/Harvest_Moon_64_USA.beach-lineup2-nohorse-rainy.SaveRAM
+    rain-nohorse-4f3-lineup2-rainy-8e972d75.SaveRAM  sha256 8e972d756d3e  (bizhawk-saveram, checksum valid)
+      day      year 1 spring 5 (day of week 5), weather rain, forecast sunny
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [62]
+      [PASS] weather  want rain     got rain
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want spring   got spring
+      [PASS] day      want 5        got 5
+      [PASS] checksum want valid    got valid
+  workers  13  (this Mac's benchmark: /Users/thomaswollin/Documents/hm64/pool/bench_9b61e93aed50_10.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  rain-nohorse-4f3-lineup2-rainy-8e972d75:
+  save 8e972d756d3e: spring 5 year 1, weather 2, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 7429], "wake": [213, 9382], "ready": [339, -92.0, 194.0, 10593]}
+  no sandbox record of this save yet: the structural checks passed (repeatable, weather, rod, house / farm loads, dog on the beach, READY) - send this line to Claude with the results
+  [parts 10:17:33] 11 result files on GitHub (branch lab-parts-scotts-m4)
+  [parts 10:17:33] ended
+  [coord 10:18:06] ended
+
+------------------------------------------------------------------------------------------------
+ GAME FILE rain-nohorse-4f3, job casts on scotts-m4: done (every bag of it is done or running here)   (1 min, nothing run here)
+------------------------------------------------------------------------------------------------
