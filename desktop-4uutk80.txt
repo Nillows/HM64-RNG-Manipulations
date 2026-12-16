@@ -1,8 +1,8 @@
-=== desktop-4uutk80    reported 2026-12-16 05:36 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-16 05:47 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-rain-nohorse-4f3-t180 12-16 05:06
+working on:      casts casts-rain-horse-4f3-t180 12-16 05:44
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -43,7 +43,7 @@ board, as this machine sees it:
     casts-winter-baby-lie-horse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-winter-baby-crawl-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
     casts-winter-baby-lie-nohorse-s180 (2026-12-14b): dog-watch 1/1 saves; casts 6/6 lists
-    casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 1/2 lists
+    casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-baby-walk-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-rain-nohorse-4f3-t180
+next for this machine: casts casts-rain-horse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -160,6 +160,7 @@ queue, as this machine sees it:
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e)    on the job board
 next campaign made before the job board: nothing
 after-run casts-baby-liehigh-horse-s180-20261215-155857: done 12-15 18:42: upload ok, plan none
+after-run casts-rain-nohorse-4f3-t180-20261216-050702: uploading 12-16 05:46 pid 1026896
 after-run casts-winter-baby-crawl-horse-s180-20261215-180342: done 12-15 19:33: upload ok, plan none
 after-run casts-winter-baby-crawl-horse-s180-20261215-185444: done 12-15 20:17: upload ok, plan none
 after-run casts-winter-baby-crawl-horse-s180-20261215-194515: done 12-15 22:05: upload ok, plan none
@@ -182,7 +183,7 @@ after-run casts-winter-baby-lie-nohorse-4f3-20261210-014212: FAILED 12-10 02:47:
 after-run casts-winter-baby-lie-nohorse-s180-20261215-235710: done 12-16 01:37: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-s180-20261216-005656: done 12-16 02:31: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-s180-20261216-015014: done 12-16 04:07: upload ok, plan none
-after-run casts-winter-baby-lie-nohorse-s180-20261216-032613: uploading 12-16 05:08 pid 656266
+after-run casts-winter-baby-lie-nohorse-s180-20261216-032613: done 12-16 05:43: upload ok, plan none
 after-run casts-winter-baby-liehigh-horse-4f3-20261209-112707: FAILED 12-09 22:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-liehigh-horse-4f3-20261209-112707/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181315)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-221829)
@@ -195,12 +196,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 05:36)
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1813 jobs left in them = 26 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 11 done; 486 jobs here in 10 min (47.3 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 69.6 jobs/min (desktop-4uutk80 38.2, thomass-mac-mini 31.4) - 1764 jobs left in this list: 25 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1764 jobs left in them = 25 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 16 done; 551 jobs here in 11 min (48.6 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 76.6 jobs/min (desktop-4uutk80 39.0, thomass-mac-mini 37.6) - 1617 jobs left in this list: 21 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1617 jobs left in them = 21 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 05:45)
+    | [FD1 lines] 50/68  120.7 jobs/min  eta 0 min
+    | [FD1 lines] 55/68  130.3 jobs/min  eta 0 min
+    | [FD1 lines] 60/68  117.6 jobs/min  eta 0 min
+    | [FD1 lines] 65/68  126.6 jobs/min  eta 0 min
+    | [FD1 lines] 68/68  132.0 jobs/min  eta 0 min
+    | ==> rain-horse-4f3-rainy-d180c120 block 4 of 5  (Wed 05:45)
+    | [FD block 4] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
 
