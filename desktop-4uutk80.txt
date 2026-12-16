@@ -1,8 +1,8 @@
-=== desktop-4uutk80    reported 2026-12-16 07:48 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-16 07:59 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-rain-baby-crawl-horse-4f3-t180 12-16 06:56
+working on:      casts casts-rain-baby-walk-nohorse-4f3-t180 12-16 07:55
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -46,7 +46,7 @@ board, as this machine sees it:
     casts-rain-nohorse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-baby-walk-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
-    casts-rain-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 1/2 lists
+    casts-rain-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-baby-lie-horse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-baby-walk-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-rain-baby-crawl-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-rain-baby-crawl-horse-4f3-t180
+next for this machine: casts casts-rain-baby-walk-nohorse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -159,6 +159,7 @@ queue, as this machine sees it:
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e)    on the job board
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e)    on the job board
 next campaign made before the job board: nothing
+after-run casts-rain-baby-crawl-horse-4f3-t180-20261216-065627: uploading 12-16 07:56 pid 2287921
 after-run casts-rain-baby-walk-horse-4f3-t180-20261216-061838: done 12-16 07:37: upload ok, plan none
 after-run casts-rain-horse-4f3-t180-20261216-054457: done 12-16 06:53: upload ok, plan none
 after-run casts-rain-nohorse-4f3-t180-20261216-050702: done 12-16 06:16: upload ok, plan none
@@ -196,12 +197,12 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 07:48)
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1980 jobs left in them = 15 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 34 done; 1470 jobs here in 24 min (60.0 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 142.9 jobs/min (desktop-4uutk80 56.6, thomass-mac-mini 86.3) - 1584 jobs left in this list: 11 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1584 jobs left in them = 11 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 33 done; 1570 jobs here in 26 min (60.2 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 149.7 jobs/min (desktop-4uutk80 56.9, thomass-mac-mini 92.8) - 1188 jobs left in this list: 8 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1188 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 07:59)
+    | [FD1 lines] 75/91  124.8 jobs/min  eta 0 min
+    | [FD1 lines] 80/91  130.8 jobs/min  eta 0 min
+    | [FD1 lines] 85/91  124.8 jobs/min  eta 0 min
+    | [FD1 lines] 90/91  130.9 jobs/min  eta 0 min
+    | [FD1 lines] 91/91  132.3 jobs/min  eta 0 min
+    | ==> rain-baby-walk-nohorse-4f3-rainy-d180c120 block 4 of 5  (Wed 07:56)
+    | [FD block 4] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 14 workers; the n
 
