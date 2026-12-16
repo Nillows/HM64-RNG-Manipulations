@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-16 10:46 EST by scotts-m4.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-16 10:51 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-16 10:41 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-16 10:51 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-sun-nohorse-4f3-t180 12-16 10:10
+working on:      casts casts-sun-married-nohorse-4f3-t180 12-16 10:51
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -54,7 +54,7 @@ board, as this machine sees it:
     casts-rain-baby-walk-nohorse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-baby-crawl-nohorse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-sun-nohorse-4f3-t180 (2026-12-14c): casts 1/2 lists
-    casts-sun-married-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
+    casts-sun-married-nohorse-4f3-t180 (2026-12-14c): casts 1/2 lists
     casts-winter-baby-walk-nohorse-4f3b-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-lie-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-liehigh-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
@@ -65,7 +65,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-sun-nohorse-4f3-t180
+next for this machine: casts casts-sun-married-nohorse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -163,11 +163,12 @@ queue, as this machine sees it:
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e)    on the job board
 next campaign made before the job board: nothing
 after-run casts-rain-baby-crawl-horse-4f3-t180-20261216-065627: done 12-16 08:37: upload ok, plan none
-after-run casts-rain-baby-crawl-nohorse-4f3-t180-20261216-090818: uploading 12-16 10:12 pid 3555144
+after-run casts-rain-baby-crawl-nohorse-4f3-t180-20261216-090818: done 12-16 10:49: upload ok, plan none
 after-run casts-rain-baby-walk-horse-4f3-t180-20261216-061838: done 12-16 07:37: upload ok, plan none
 after-run casts-rain-baby-walk-nohorse-4f3-t180-20261216-075523: done 12-16 09:46: upload ok, plan none
 after-run casts-rain-horse-4f3-t180-20261216-054457: done 12-16 06:53: upload ok, plan none
 after-run casts-rain-nohorse-4f3-t180-20261216-050702: done 12-16 06:16: upload ok, plan none
+after-run casts-sun-nohorse-4f3-t180-20261216-101048: running 12-16 10:51 pid 3952445
 after-run casts-winter-baby-lie-horse-20261206-214821: FAILED 12-07 02:18: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-lie-horse-20261206-214821/after.log)
     why: STOP (lab data): git push failed. The commit is safe in /home/boot_camper/Documents/hm64/lab-data; run the same command again to push it.
     why: STOP (lab data): another lab-data upload on this machine (process 420294, since 2026-12-07 02:09:31) is still going after 60 min. Nothing was changed. Run this again when it has finished (if no upload
@@ -200,14 +201,14 @@ after-run casts-winter-baby-walk-horse-20261206-155549: FAILED 12-07 03:13: uplo
 after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: upload FAILED, plan none (log /home/boot_camper/Documents/hm64/pool/bg/casts-winter-baby-walk-horse-4f3-20261209-024226/after.log)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
-newest log: pool-work2.log   (last written 10:41)
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 3420 jobs left in them = 35 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 15 done; 377 jobs here in 10 min (38.0 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 107.8 jobs/min (desktop-4uutk80 27.2, thomass-mac-mini 80.6) - 3150 jobs left in this list: 29 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 3150 jobs left in them = 29 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 16 done; 456 jobs here in 11 min (40.1 jobs/min)
-    | [FD block 5] pool: 2 Mac(s), 110.5 jobs/min (desktop-4uutk80 31.6, thomass-mac-mini 78.8) - 2970 jobs left in this list: 27 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 2970 jobs left in them = 27 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work2.log   (last written 10:51)
+    | ==> 1/4 the container
+    | ==> 2/4 the lab code
+    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
+    | ==> 4/4 the run
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-sun-married-nohorse-4f3-t180 (2026-12-14c), LAN hub hm64-main
+    | ==> GAME FILE sun-married-nohorse-4f3, tables to 120 s: saves [sunny], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-la
+    | ==> 1/7 lab files
 
 === scotts-m4    reported 2026-12-16 10:46 EST    (pool script 2026-12-07a)
 lab run going:   YES
