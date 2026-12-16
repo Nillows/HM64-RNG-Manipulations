@@ -1,0 +1,91 @@
+
+==> JOB BOARD run: this machine = thomass-mac-mini, job casts, campaign casts-sun-nohorse-4f3-t180 (2026-12-14c), LAN hub this machine
+
+==> GAME FILE sun-nohorse-4f3, tables to 120 s: saves [sunny], preset dogwatch, work folder /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:arm64)  Wed 10:10
+  lab code: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals -...
+  keeping the Mac awake: caffeinate -dims (pid 46187) until this script ends - display, idle, disk and system sleep held off
+  note: Energy Mode is Automatic. High Power (System Settings > Energy > Energy Mode) keeps the M4 Pro at full clock with the fans up; optional.
+  free disk: 104 GB
+
+==> 1/7 lab files
+  dog-watch code now: ZZ_CODE = "zigzag-4f4 (2026-12-14: the live misc animals - t...
+  hm64/data/sprite_equivalence.json in the lab (the dog-watch's sprite table)
+  [coord 10:10:58] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  claims sync with GitHub (branch lab-coord): running (pid 52691)
+  this Mac's result parts go to GitHub every 30 min (branch lab-parts-thomass-mac-mini; pid 52697)
+  [coord 10:11:07] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [parts 10:11:07] machine thomass-mac-mini, every 30 min (rev 2026-11-25a)
+  fullday-2 kit, save_check.py, married_z0_check.py, save_redate.py -> /Users/thomwollin/Documents/hm64/runs/dogspots/hm64-lab
+  workers  13
+
+==> 2/7 the saves
+  save     sun-nohorse-4f3-lineup2-sunny-52cfd712   <- /Users/thomwollin/Documents/hm64/sourcefiles/lineup/2/Harvest Moon 64 (USA).beach-lineup2.SaveRAM
+    sun-nohorse-4f3-lineup2-sunny-52cfd712.SaveRAM  sha256 52cfd7120954  (bizhawk-saveram, checksum valid)
+      day      year 1 spring 4 (day of week 4), weather sunny, forecast rain
+      Jack     gold 300, stamina 100/100, tools [2, 1, 3, 4, 5, 0, 0, 0, 24], in hand 24 (fishing rod)
+      dog      beach (map 9) x -198.515 z 223.485  tile 18:23
+      horse    no (HAVE_HORSE False, ranch cutscene seen False); block: farm (map 82) x 0.0 z 0.0, grown 0, age 0, flags 0x0000
+      family   married False, baby False, wife 255; life events [62]
+      [PASS] weather  want sunny    got sunny
+      [PASS] horse    want no       got no
+      [PASS] married  want no       got no
+      [PASS] baby     want no       got no
+      [PASS] dog      want beach    got beach
+      [PASS] tile     want 18:23    got 18:23
+      [PASS] rod      want yes      got yes
+      [PASS] season   want spring   got spring
+      [PASS] day      want 4        got 4
+      [PASS] checksum want valid    got valid
+  workers  18  (this Mac's benchmark: /Users/thomwollin/Documents/hm64/pool/bench_9b61e93aed50_14.json; delete that file to measure again)
+
+==> 3/7 lab health + each save's reference route from power-on (twice) - once per save and campaign version on this machine
+  lab health test: passed today already
+  sun-nohorse-4f3-lineup2-sunny-52cfd712:
+  save 52cfd7120954: spring 4 year 1, weather 1, rod in hand True; dog at the beach load: beach x -198.51 z 223.49
+  reference route: {"house": [1036, 499], "farm": [1448, 704], "beach": [2264, 1073], "wake": [213, 1180], "ready": [339, -92.0, 194.0, 1259]}
+  no sandbox record of this save yet: the structural checks passed (repeatable, weather, rod, house / farm loads, dog on the beach, READY) - send this line to Claude with the results
+
+==> sun-nohorse-4f3-sunny-d180c120: casts to 120 s, everything to 180 s after READY, blocks 4-5  (Wed 10:11)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE; 2026-12-14c: HM64_FD_LEFT_OUT_OF)  lines of results/dogwatch-p1/sun-nohorse-4f3-lineup2-sunny-52cfd712  save /work/data/saves_dogspots/sun-nohorse-4f3-lineup2-sunny-52cfd712.SaveRAM  workers 18  dog at [-198.51, 223.49]
+  followed to 10798 VIs after READY
+[FD1 lines] 120 jobs, 0 already done, 120 to run
+[FD1 lines] 5/120  112.5 jobs/min  eta 1 min
+[FD1 lines] 10/120  200.5 jobs/min  eta 1 min
+[FD1 lines] 15/120  261.4 jobs/min  eta 0 min
+[FD1 lines] 20/120  238.9 jobs/min  eta 0 min
+[FD1 lines] 25/120  269.4 jobs/min  eta 0 min
+[FD1 lines] 30/120  301.2 jobs/min  eta 0 min
+[FD1 lines] 35/120  322.1 jobs/min  eta 0 min
+[FD1 lines] 40/120  308.1 jobs/min  eta 0 min
+[FD1 lines] 45/120  316.9 jobs/min  eta 0 min
+[FD1 lines] 50/120  339.0 jobs/min  eta 0 min
+[FD1 lines] 55/120  338.1 jobs/min  eta 0 min
+[FD1 lines] 60/120  341.5 jobs/min  eta 0 min
+[FD1 lines] 65/120  346.4 jobs/min  eta 0 min
+[FD1 lines] 70/120  344.1 jobs/min  eta 0 min
+[FD1 lines] 75/120  350.5 jobs/min  eta 0 min
+[FD1 lines] 80/120  349.2 jobs/min  eta 0 min
+[FD1 lines] 85/120  356.4 jobs/min  eta 0 min
+[FD1 lines] 90/120  361.6 jobs/min  eta 0 min
+[FD1 lines] 95/120  354.9 jobs/min  eta 0 min
+[FD1 lines] 100/120  360.6 jobs/min  eta 0 min
+[FD1 lines] 105/120  363.2 jobs/min  eta 0 min
+[FD1 lines] 110/120  365.2 jobs/min  eta 0 min
+[FD1 lines] 115/120  362.9 jobs/min  eta 0 min
+[FD1 lines] 120/120  372.3 jobs/min  eta 0 min
+  the dog had already left its tile at READY on 1 lines (kept): [('f167efa6', [-223.3, 220.7])]
+[FD1] 120 of 120 lines ran as planned; hashes against the dog-watch run: 119400 equal, 0 different; ended: [('limit', 10798)]
+
+==> sun-nohorse-4f3-sunny-d180c120 block 4 of 5  (Wed 10:11)
+fullday-2 (2026-11-20: limits - casts to 40 s, everything to 90 s after READY by default; 2026-12-07c: casts simulated, 1 in 25 checked on the emulator; 2026-12-08a: HM64_FD_NO_DEDUPE; 2026-12-14c: HM64_FD_LEFT_OUT_OF)  block 4: casts 4800..7198 VIs after READY on the heavy lines (30), 36000 casts, each held to 10798 VIs after READY (and to its 2nd bite)
+[FD block 4] 1500 jobs, 0 already done, 1500 to run
+[FD block 4] shared run: machine thomass-mac-mini, order any, 1500 jobs in 50 blocks; other machines: none seen yet
+[FD block 4] rolling worker (rolling-2 (2026-12-06: job board - no direction, skid empty = exit 5; 2026-11-29: claims ahead, one worker pool per list)): 18 workers; the next parts are claimed while these run (jobs ahead from the job rate and the claim travel time, at most 25 parts per claim)
+[FD block 4] block 3/50 (next free): 30 jobs
+[FD block 4] block 4/50 (next free): 30 jobs
+[FD block 4] block 4 done; 59 jobs here in 1 min (52.7 jobs/min)
+[FD block 4] pool: 1 Mac(s), 15.0 jobs/min (thomass-mac-mini 15.0) - 1470 jobs left in this list: 1.6 h for the pool
+[FD block 4] campaign so far: 9 of 2 lists opened, 1470 jobs left in them = 1.6 h at the pool's present speed (rough: jobs differ in length between lists)
+[FD block 4] block 3 done; 60 jobs here in 1 min (40.1 jobs/min)
+[FD block 4] pool: 1 Mac(s), 30.0 jobs/min (thomass-mac-mini 30.0) - 1440 jobs left in this list: 48 min for the pool
+[FD block 4] campaign so far: 9 of 2 lists opened, 1440 jobs left in them = 48 min at the pool's present speed (rough: jobs differ in length between lists)
