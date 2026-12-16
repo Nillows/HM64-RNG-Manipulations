@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-16 08:50 EST by desktop-4uutk80.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-16 08:51 EST by thomass-mac-mini.
 
 === desktop-4uutk80    reported 2026-12-16 08:50 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -377,7 +377,7 @@ newest log: pool-work2.log   (last written 08:44)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Wed 08:38; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
     | ==> nothing runnable on the board for this machine: looking again every 2 min  (Wed 08:40; stop: touch /Users/thomaswollin/Documents/hm64/pool/work.stop)
 
-=== thomass-mac-mini    reported 2026-12-16 08:41 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-16 08:51 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -426,8 +426,8 @@ board, as this machine sees it:
     casts-rain-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-baby-walk-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
     casts-rain-baby-crawl-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
-    casts-rain-baby-lie-horse-4f3-t180 (2026-12-14c): casts 1/2 lists
-    casts-rain-baby-walk-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
+    casts-rain-baby-lie-horse-4f3-t180 (2026-12-14c): casts 2/2 lists
+    casts-rain-baby-walk-nohorse-4f3-t180 (2026-12-14c): casts 1/2 lists
     casts-rain-baby-crawl-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-sun-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
     casts-sun-married-nohorse-4f3-t180 (2026-12-14c): casts 0/2 lists
@@ -441,7 +441,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
-next for this machine: casts casts-rain-baby-lie-horse-4f3-t180
+next for this machine: casts casts-rain-baby-walk-nohorse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -570,12 +570,12 @@ after-run casts-winter-baby-crawl-horse-s180-20261215-195456: done 12-15 21:34: 
 after-run casts-winter-baby-crawl-nohorse-s180-20261215-235736: done 12-16 03:46: upload ok, plan none
 after-run casts-winter-baby-lie-horse-s180-20261215-212809: done 12-16 00:04: upload ok, plan none
 after-run casts-winter-baby-lie-nohorse-s180-20261216-033913: done 12-16 05:13: upload ok, plan none
-newest log: pool-work.log   (last written 08:41)
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1800 jobs left in them = 20 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 22 done; 1306 jobs here in 14 min (95.7 jobs/min)
-    | [FD block 5] pool: 1 Mac(s), 92.4 jobs/min (thomass-mac-mini 92.4) - 1740 jobs left in this list: 19 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1740 jobs left in them = 19 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 23 done; 1463 jobs here in 15 min (100.7 jobs/min)
-    | [FD block 5] pool: 1 Mac(s), 90.9 jobs/min (thomass-mac-mini 90.9) - 1680 jobs left in this list: 18 min for the pool
-    | [FD block 5] campaign so far: 10 of 2 lists opened, 1680 jobs left in them = 18 min at the pool's present speed (rough: jobs differ in length between lists)
+newest log: pool-work.log   (last written 08:50)
+    | [FD block 5] campaign so far: 10 of 2 lists opened, 120 jobs left in them = 1 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 5] block 50 done; 2999 jobs here in 24 min (126.2 jobs/min)
+    | [FD block 5] pool: 1 Mac(s), 123.7 jobs/min (thomass-mac-mini 123.7) - 60 jobs left in this list: 0 min for the pool
+    | [FD block 5] campaign so far: 10 of 2 lists opened, 60 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 5] block 42 done; 3000 jobs here in 24 min (125.5 jobs/min)
+    | [FD block 5] pool: 1 Mac(s), 125.6 jobs/min (thomass-mac-mini 125.6) - 0 jobs left in this list: 0 min for the pool
+    | [FD block 5] campaign so far: 10 of 2 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
 
