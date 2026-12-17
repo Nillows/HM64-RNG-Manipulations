@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-17 07:24 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-17 07:33 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-17 07:23 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-17 07:33 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-nohorse-4f3-t180 12-17 06:18
+working on:      casts casts-winter-horse-4f3-t180 12-17 07:33
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -61,11 +61,11 @@ board, as this machine sees it:
     casts-winter-baby-lie-nohorse-4f3-t180 (2026-12-14e): casts 4/4 lists
     casts-winter-baby-liehigh-nohorse-4f3b-t180 (2026-12-14e): casts 4/4 lists
     casts-winter-baby-crawl-nohorse-4f3-t180 (2026-12-14e): casts 1/4 lists
-    casts-winter-nohorse-4f3-t180 (2026-12-14e): casts 3/4 lists
+    casts-winter-nohorse-4f3-t180 (2026-12-14e): casts 4/4 lists
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 1/4 lists
-next for this machine: casts casts-winter-baby-crawl-nohorse-4f3-t180
+next for this machine: casts casts-winter-horse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -194,14 +194,15 @@ after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: 
 after-run casts-winter-nohorse-4f3-t180-20261217-004857: done 12-17 04:06: upload ok, plan none
 after-run casts-winter-nohorse-4f3-t180-20261217-031726: done 12-17 06:16: upload ok, plan none
 after-run casts-winter-nohorse-4f3-t180-20261217-053438: done 12-17 07:05: upload ok, plan none
-newest log: pool-work2.log   (last written 07:22)
-    | [FD block 3] campaign so far: 8 of 4 lists opened, 630 jobs left in them = 9 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 3] block 46 done; 4094 jobs here in 59 min (69.0 jobs/min)
-    | [FD block 3] pool: 1 Mac(s), 72.0 jobs/min (desktop-4uutk80 72.0) - 540 jobs left in this list: 8 min for the pool
-    | [FD block 3] campaign so far: 8 of 4 lists opened, 540 jobs left in them = 8 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 3] block 41 done; 4193 jobs here in 61 min (69.2 jobs/min)
-    | [FD block 3] pool: 1 Mac(s), 72.0 jobs/min (desktop-4uutk80 72.0) - 450 jobs left in this list: 6 min for the pool
-    | [FD block 3] campaign so far: 8 of 4 lists opened, 450 jobs left in them = 6 min at the pool's present speed (rough: jobs differ in length between lists)
+after-run casts-winter-nohorse-4f3-t180-20261217-061824: running 12-17 07:31 pid 2290225
+newest log: pool-work2.log   (last written 07:33)
+    | ==> 1/4 the container
+    | ==> 2/4 the lab code
+    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
+    | ==> 4/4 the run
+    | ==> JOB BOARD run: this machine = desktop-4uutk80, job casts, campaign casts-winter-horse-4f3-t180 (2026-12-14e), LAN hub hm64-main
+    | ==> GAME FILE winter-horse-4f3, tables to 120 s: saves [snowy], preset dogwatch, work folder /home/boot_camper/Documents/hm64/runs/dogspots/hm64-lab (image hm64-lab:amd64
+    | ==> 1/7 lab files
 
 === scotts-m4    reported 2026-12-17 00:13 EST    (pool script 2026-12-07a)
 lab run going:   YES
