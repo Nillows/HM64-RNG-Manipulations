@@ -1,11 +1,11 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-17 05:32 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-17 05:41 EST by desktop-4uutk80.
 
-=== desktop-4uutk80    reported 2026-12-17 05:31 EST    (pool script 2026-12-07a)
+=== desktop-4uutk80    reported 2026-12-17 05:41 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      casts casts-winter-nohorse-4f3-t180 12-17 03:17
+working on:      casts casts-winter-nohorse-4f3-t180 12-17 05:34
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -65,7 +65,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 0/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 1/4 lists
-next for this machine: casts casts-winter-baby-liehigh-nohorse-4f3b-t180
+next for this machine: casts casts-winter-nohorse-4f3-t180
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:55
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -192,14 +192,15 @@ after-run casts-winter-baby-walk-horse-4f3-20261209-024226: FAILED 12-09 18:10: 
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-152641)
     why: STOP (lab data): could not tidy /home/boot_camper/Documents/hm64/lab-data (its leftovers are in /home/boot_camper/Documents/hm64/lab-data.leftover-20261209-181032)
 after-run casts-winter-nohorse-4f3-t180-20261217-004857: done 12-17 04:06: upload ok, plan none
-newest log: pool-work2.log   (last written 05:28)
-    | [FD block 5] campaign so far: 6 of 4 lists opened, 376 jobs left in them = 5 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 43 done; 9344 jobs here in 129 min (72.6 jobs/min)
-    | [FD block 5] pool: 1 Mac(s), 75.2 jobs/min (desktop-4uutk80 75.2) - 188 jobs left in this list: 2 min for the pool
-    | [FD block 5] campaign so far: 6 of 4 lists opened, 188 jobs left in them = 2 min at the pool's present speed (rough: jobs differ in length between lists)
-    | [FD block 5] block 50 done; 9400 jobs here in 130 min (72.2 jobs/min)
-    | [FD block 5] pool: 1 Mac(s), 81.5 jobs/min (desktop-4uutk80 81.5) - 0 jobs left in this list: 0 min for the pool
-    | [FD block 5] campaign so far: 6 of 4 lists opened, 0 jobs left in them = 0 min at the pool's present speed (rough: jobs differ in length between lists)
+after-run casts-winter-nohorse-4f3-t180-20261217-031726: uploading 12-17 05:34 pid 1088345
+newest log: pool-work2.log   (last written 05:41)
+    | [FD block 1] campaign so far: 7 of 4 lists opened, 4410 jobs left in them = 1.6 h at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 1] block 1 done; 180 jobs here in 3 min (63.5 jobs/min)
+    | [FD block 1] pool: 1 Mac(s), 63.6 jobs/min (desktop-4uutk80 63.6) - 4320 jobs left in this list: 68 min for the pool
+    | [FD block 1] campaign so far: 7 of 4 lists opened, 4320 jobs left in them = 68 min at the pool's present speed (rough: jobs differ in length between lists)
+    | [FD block 1] block 4 done; 286 jobs here in 4 min (68.7 jobs/min)
+    | [FD block 1] pool: 1 Mac(s), 64.9 jobs/min (desktop-4uutk80 64.9) - 4230 jobs left in this list: 65 min for the pool
+    | [FD block 1] campaign so far: 7 of 4 lists opened, 4230 jobs left in them = 65 min at the pool's present speed (rough: jobs differ in length between lists)
 
 === scotts-m4    reported 2026-12-17 00:13 EST    (pool script 2026-12-07a)
 lab run going:   YES
