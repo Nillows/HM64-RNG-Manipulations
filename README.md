@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.60
+# HM64 Power Nut Tool v32.61
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -46,7 +46,7 @@ marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since
 200 +</b> and the <b>walking, crawling and lying (affection under 50) babies without the horse</b>, and since v32.54
 the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file. Since v32.55 the first
 <b>snowy</b> files: <b>no horse</b> and <b>horse</b> ([Snowy mornings](#snowy-mornings-v3255)), and since v32.56
-the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file.
+the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -289,7 +289,8 @@ those are out the zones hardly differ:
 | v32.34: the same without the Nuts after the dog left the grid (the tables until v32.41) | 13,077 | 8,983 | 12,715 |
 | what a zone's own table would have added to it then (North / Middle / South) | +208 / +362 / +220 | +201 / +285 / +152 | +553 / +420 / +282 |
 | v32.42: the corrected tables ([below](#the-four-older-rainy-files-corrected-v3242); the married pages use the single files') | 12,348 | 8,583 | 12,348 |
-| **v32.43: every recorded Power Nut checked** (the tables now; [below](#every-recorded-power-nut-checked-v3243)) | **12,557** | **8,728** | **12,557** |
+| v32.43: every recorded Power Nut checked (the tables until v32.60; [below](#every-recorded-power-nut-checked-v3243)) | 12,557 | 8,728 | 12,557 |
+| **v32.61: re-made at the lab's standard** (the tables now; [below](#the-rainy-files-at-the-labs-standard-v3261)) | **13,041** | **8,961** | **13,041** |
 
 That is 2–4% of the Power Nut frames, not worth a second setting, so the **2nd-cut buttons are gone from the rainy
 pages**: the Lucky plan keeps only your first step (Any / Clean / Small fix / Big fix), and the Casting tables and Dog
@@ -734,6 +735,47 @@ a sunny one's (winter no horse: 546 MB as the sunny pages store them). A snowy p
 18–48 MB, a progress line shows it, checked against its checksum) from GitHub Pages sites of their own
 (`Nillows/hm64-snow-1`, `Nillows/hm64-snow-2`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
 
+### The rainy files at the lab's standard (v32.61)
+Until v32.60 the rainy tables were put together from several lab runs: casts shared between dog lines wherever a short
+fingerprint of the game's state matched, Nut checks cast from the middle and the south of the pier end, and dog lines made
+before the lab's line matching read the falling rain drops' timers. Since v32.61 every rainy file is one recording made
+the same way, the lab's standard for every game file from now on:
+
+- **every dog line** of the file (none left out as too rare), found with the rain drops' timers in the line matching
+  (two mornings are one dog line only if every drop is at the same point of its animation);
+- **every cast frame from 0.1 to 120 s after READY, cast on its own dog line**: no cast is borrowed from another line or
+  from another frame. A cast in the first 40 s is followed to 90 s after READY, a cast at 40–80 s to 140 s, a cast at
+  80–120 s to 180 s;
+- the casts are run by the lab's **simulator** of the game's beach, and 1 cast in 25 is run again on the emulator:
+  137,578 such pairs on the seven rainy recordings, none different (3,507,075 casts in all);
+- a Power Nut counts only if it holds from **all three camera grids** of the rainy pier end (north, middle, south: the
+  simulator follows the dog's place on each grid for every cast frame with a recorded Power Nut) and bites **before the dog
+  leaves the grid** (no horse and horse: on either of the two dog spots the lab recorded, the single file's and the married
+  file's, as since v32.42).
+
+| ☂ file | dog lines | cast frames 0.1–120 s | with a recorded Power Nut (bites 1–6) | fish from another grid / dog too close to Jack | after the dog left | **Power Nut cast frames** | v32.60 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| no horse (and married, no horse) | 99 | 356,103 | 16,553 | 3,066 / 28 | 418 | **13,041** | 12,557 |
+| horse (and married + horse) | 68 | 244,596 | 10,904 | 1,632 / 8 | 303 | **8,961** | 8,728 |
+| married, no horse, walking baby | 91 | 327,327 | 15,340 | 2,866 / 26 | 146 | **12,302** | 12,335 |
+| married + horse, walking baby | 105 | 377,685 | 16,977 | 2,225 / 26 | 154 | **14,572** | 14,595 |
+| married + horse, lying baby | 157 | 564,729 | 24,510 | 3,199 / 80 | 308 | **20,923** | 20,999 |
+| married + horse, crawling baby | 188 | 676,236 | 29,503 | 3,721 / 74 | 255 | **25,453** | 24,952 |
+| married, no horse, crawling baby | 267 | 960,399 | 44,521 | 8,349 / 304 | 609 | **35,259** | 34,511 |
+
+The married files without a baby use their single file's table, as before. What changed against v32.60, cast frame by cast
+frame (the first six bites of each): most cells are the same or one table simply follows the cast longer than the other;
+the cells where a bite itself differs are few — per file, with in brackets how many of them the lab had also run on the
+emulator (every one of those came out as the new table says): no horse (and married, no horse) 179 (9); horse (and married + horse) 115 (4); married, no horse, walking baby 190 (8); married + horse, walking baby 220 (12); married + horse, lying baby 258 (11); married + horse, crawling baby 357 (19); married, no horse, crawling baby 562 (29). On rainy no horse 76 mornings (0.9%)
+had also been put on a neighbouring dog line, which the new dog lines put right.
+
+Checks: for each of the seven recordings, 400 random mornings and 200 mornings on the table's Power Nut frames played on
+the emulator from the save to the cast and held, against the new table: no failure, every one of the
+1,425 Power Nut bites of the Nut mornings caught. The rainy pages now load their cast data
+the way the snowy pages do (one file for the bites, the dog after the cast line by line as the Lucky Timer needs it),
+132 MB for the seven recordings. The example casts quoted in the rainy sections above are from the tables of
+their version; the pages always show the current tables.
+
 ### Which tables are corrected (the dog-watch fix of 2026-11-28)
 On 2026-11-28 the lab found that its dog-watch joined some routes whose futures differ (the morning's spawn variants on
 sunny mornings with the ranch open, the falling rain drops on rainy ones) and fixed it (zigzag-4f2). The dog lines and the
@@ -749,11 +791,11 @@ in its needs list until its re-run is in:
 | ☀ married + horse + walking / crawling baby | **corrected** (recorded 2026-11-28/29 with the fix) | – |
 | ☀ married + horse + lying baby (under 50, 200 +); ☀ married, no horse + walking / crawling baby | **corrected** (recorded 2026-11-29/30 with the fix) | – |
 | ☀ married, no horse + lying baby (under 50, 200 +); ☀ no horse, after spring of year 1 (v32.40) | **corrected** (recorded 2026-11-29 to 12-01 with the fix) | – |
-| ☂ no horse | **corrected** (v32.42: the re-run casts-fix-nohorse and its Nut check zones-fix2-nohorse) | – |
-| ☂ horse | **corrected** (v32.42: the re-run casts-fix-horse and its Nut check zones-fix2-horse) | – |
-| ☂ married, no horse | **corrected** (v32.42: the single no-horse file's corrected tables; the same numbers on every frame until its dog leaves the grid) | – |
-| ☂ married + horse | **corrected** (v32.42: the single horse file's corrected tables; the same, until its dog leaves the grid) | – |
-| ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby (v32.41) | **corrected** (recorded 2026-11-28 to 12-02 with the fix) | – |
+| ☂ no horse | **corrected**, and re-made at the lab's standard (v32.61: recorded 2026-12-13 to 12-16, rain drops' timers in the line matching) | – |
+| ☂ horse | **corrected**, and re-made at the lab's standard (v32.61) | – |
+| ☂ married, no horse | **corrected** (v32.61: the single no-horse file's table at the lab's standard; the same numbers on every frame until its dog leaves the grid) | – |
+| ☂ married + horse | **corrected** (v32.61: the single horse file's table at the lab's standard; the same, until its dog leaves the grid) | – |
+| ☂ married + horse + walking / crawling / lying baby; ☂ married, no horse + walking / crawling baby | **corrected**, and re-made at the lab's standard (v32.61) | – |
 | ☀ winter, no horse; ☀ winter, horse (v32.46); ☀ winter, horse + walking baby (v32.47); ☀ winter, horse + crawling baby (v32.48); ☀ winter, horse + lying baby, affection under 50 (v32.49); ☀ winter, horse + lying baby 200 +, no horse + walking / crawling / lying < 50 baby (v32.50); ☀ winter, no horse + lying baby 200 + (v32.54) | **corrected** (recorded 2026-12-04 to 07 with the fix) | – |
 | ❄ no horse; ❄ horse (v32.55); ❄ horse + walking baby; ❄ horse + crawling baby (v32.56); ❄ horse + lying baby, affection under 50 (v32.57); ❄ no horse + crawling baby, ❄ no horse + lying baby, affection under 50, ❄ horse + lying baby, affection 200 + (v32.58); ❄ no horse + lying baby, affection 200 + (v32.59); ❄ no horse + walking baby (v32.60) | **corrected** (recorded 2026-12-08/09 with the snow fix zigzag-4f3) | – |
 
