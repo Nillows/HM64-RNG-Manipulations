@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.62
+# HM64 Power Nut Tool v32.63
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -46,7 +46,7 @@ marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since
 200 +</b> and the <b>walking, crawling and lying (affection under 50) babies without the horse</b>, and since v32.54
 the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file. Since v32.55 the first
 <b>snowy</b> files: <b>no horse</b> and <b>horse</b> ([Snowy mornings](#snowy-mornings-v3255)), and since v32.56
-the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)).
+the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)). Since v32.63 so has every <b>sunny winter</b> file ([The sunny winter files at the lab's standard](#the-sunny-winter-files-at-the-labs-standard-v3263)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -734,6 +734,32 @@ runs, and with your timing spread a plan catches fewer of them. Each frame's tab
 a sunny one's (winter no horse: 546 MB as the sunny pages store them). A snowy page loads them when it opens (about
 18–48 MB, a progress line shows it, checked against its checksum) from GitHub Pages sites of their own
 (`Nillows/hm64-snow-1`, `Nillows/hm64-snow-2`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
+
+### The sunny winter files at the lab's standard (v32.63)
+The ten sunny winter files are now one recording each at the lab's standard, like the rainy (v32.61) and the sunny ranch-open
+files (v32.62): every dog line, every cast frame from 0.1 to 120 s after READY cast on its own dog line (80 s before) and
+followed to 90 / 140 / 180 s; 5,852,319 casts by the lab's simulator, 1 in 25 cast again on the emulator with no difference;
+a Power Nut counts only if it holds from every camera grid of the pier end (six on a sunny morning) and bites before the dog
+leaves the grid. 600 mornings per table were played on the emulator against the finished tables.
+
+Nothing had to be corrected here: in winter no animal is out on the ranch, and the new dog-watches found exactly the dog
+lines of the earlier tables, each as often as before. What changes is small: the casts at 80–120 s (the third number of
+each row) and the Power Nut frames that do not hold from every camera grid (fish now; these tables did not have that check).
+
+| file | dog lines | cast frames 0.1–120 s | recorded Power Nut cast frames | fish: the dog's grid differs by spot | **Power Nut cast frames** (casts at 0–40 / 40–80 / 80–120 s) | v32.62 (casts to 80 s) |
+|---|---|---|---|---|---|---|
+| ☀ winter, no horse | 62 | 223,014 | 8,033 | 0 | **8,033** (5,045 / 2,961 / 27) | 7,998 |
+| ☀ winter, horse | 82 | 294,954 | 10,946 | 4 | **10,942** (6,911 / 3,998 / 33) | 10,904 |
+| ☀ winter, married, no horse + walking baby | 119 | 428,043 | 17,525 | 24 | **17,501** (11,108 / 6,360 / 33) | 17,479 |
+| ☀ winter, married + horse + walking baby | 119 | 428,043 | 17,349 | 29 | **17,320** (11,355 / 5,930 / 35) | 17,301 |
+| ☀ winter, married + horse + lying baby, affection 200 + | 180 | 647,460 | 23,122 | 12 | **23,110** (14,541 / 8,551 / 18) | 23,131 |
+| ☀ winter, married, no horse + lying baby, affection 200 + | 185 | 665,445 | 23,847 | 25 | **23,822** (15,176 / 8,630 / 16) | 23,863 |
+| ☀ winter, married + horse + lying baby, affection under 50 | 198 | 712,206 | 25,524 | 16 | **25,508** (16,249 / 9,245 / 14) | 25,541 |
+| ☀ winter, married, no horse + lying baby, affection under 50 | 230 | 827,310 | 29,915 | 34 | **29,881** (19,094 / 10,759 / 28) | 29,924 |
+| ☀ winter, married + horse + crawling baby | 213 | 766,161 | 28,079 | 5 | **28,074** (18,050 / 9,988 / 36) | 28,082 |
+| ☀ winter, married, no horse + crawling baby | 239 | 859,683 | 30,318 | 12 | **30,306** (19,375 / 10,893 / 38) | 30,326 |
+
+These pages now load their cast data from `Nillows/hm64-data-1` too, and need the internet to start.
 
 ### The sunny ranch-open files at the lab's standard (v32.62)
 On a sunny spring–autumn morning with the ranch open (you own the horse, or spring of year 1 is over), a few animals are out
