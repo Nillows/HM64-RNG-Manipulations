@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.63
+# HM64 Power Nut Tool v32.64
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -46,7 +46,7 @@ marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since
 200 +</b> and the <b>walking, crawling and lying (affection under 50) babies without the horse</b>, and since v32.54
 the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file. Since v32.55 the first
 <b>snowy</b> files: <b>no horse</b> and <b>horse</b> ([Snowy mornings](#snowy-mornings-v3255)), and since v32.56
-the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)). Since v32.63 so has every <b>sunny winter</b> file ([The sunny winter files at the lab's standard](#the-sunny-winter-files-at-the-labs-standard-v3263)).
+the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)). Since v32.63 so has every <b>sunny winter</b> file ([The sunny winter files at the lab's standard](#the-sunny-winter-files-at-the-labs-standard-v3263)). Since v32.64 so has every <b>snowy</b> file ([The snowy files at the lab's standard](#the-snowy-files-at-the-labs-standard-v3264)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -690,7 +690,7 @@ All were recorded with the dog-watch fix (zigzag-4f2): the dog lines on Thomas's
 lab's winter babies: walking 128 days, crawling 60, lying 10 days with affection 20 or 230. The pages' cast data was checked against the lab's raw rows (0 differences), and the dog's exit
 moments come from the same runs, so the winter Lucky Timer says when your dog has left the viewing screen and locks it in.
 
-**Snowy files:** no horse and horse have pages since v32.55, horse + walking baby and horse + crawling baby since v32.56, horse + lying baby (affection under 50) since v32.57, no horse + crawling baby, no horse + lying baby (affection under 50) and horse + lying baby (affection 200 +) since v32.58, no horse + lying baby (affection 200 +) since v32.59, no horse + walking baby since v32.60 ([Snowy mornings](#snowy-mornings-v3255)): every snowy file has its pages.
+**Snowy files:** no horse and horse have pages since v32.55, horse + walking baby and horse + crawling baby since v32.56, horse + lying baby (affection under 50) since v32.57, no horse + crawling baby, no horse + lying baby (affection under 50) and horse + lying baby (affection 200 +) since v32.58, no horse + lying baby (affection 200 +) since v32.59, no horse + walking baby since v32.60 ([Snowy mornings](#snowy-mornings-v3255)): every snowy file has its pages. Since v32.64 their tables are re-made at the lab's standard ([The snowy files at the lab's standard](#the-snowy-files-at-the-labs-standard-v3264)).
 
 ### Snowy mornings (v32.55)
 Snow falls only in winter, and the snowflakes falling at the pier draw random numbers all the time (about 96 a second;
@@ -713,6 +713,8 @@ built in a way of their own:
   tables): no horse: 400 random mornings, 200 mornings on Power Nut frames (205 Power Nut bites, every one caught); horse: 400 random mornings, 200 mornings on Power Nut frames (208 Power Nut bites, every one caught); horse, walking baby: 400 random mornings, 200 mornings on Power Nut frames (206 Power Nut bites, every one caught); horse, crawling baby: 400 random mornings, 200 mornings on Power Nut frames (207 Power Nut bites, every one caught); horse, lying baby (under 50): 400 random mornings, 200 mornings on Power Nut frames (209 Power Nut bites, every one caught); no horse, crawling baby: 400 random mornings, 200 mornings on Power Nut frames (209 Power Nut bites, every one caught); no horse, lying baby (under 50): 400 random mornings, 200 mornings on Power Nut frames (209 Power Nut bites, every one caught); horse, lying baby (200 +): 400 random mornings, 200 mornings on Power Nut frames (206 Power Nut bites, every one caught); no horse, lying baby (200 +): 400 random mornings, 200 mornings on Power Nut frames (204 Power Nut bites, every one caught); no horse, walking baby: 400 random mornings, 200 mornings on Power Nut frames (207 Power Nut bites, every one caught). No morning failed: every Power Nut the page showed came on the same bite, and on the table's own
   camera grid every bite came as the page showed it.
 
+The table below is the first stage (v32.55 to v32.63: casts to 80 s on the dog lines of 99% of mornings). The tables since v32.64 are in [The snowy files at the lab's standard](#the-snowy-files-at-the-labs-standard-v3264).
+
 | ❄ snowy file | dog lines | cast frames 0.1–80 s | Power Nut cast frames (bites 1–6) | Nuts left out by the check from every grid | after the dog left | Lucky Timer: Any (best cast after Jack stops) |
 |---|---:|---:|---:|---:|---:|---|
 | no horse | 398 | 738,276 | **55,172** | 7,456 | 332 | 0.57 s, 3.6% |
@@ -732,8 +734,42 @@ runs, and with your timing spread a plan catches fewer of them. Each frame's tab
 
 **The tables come from a second site.** A snowy cast state almost never repeats, so a snowy file's tables are many times
 a sunny one's (winter no horse: 546 MB as the sunny pages store them). A snowy page loads them when it opens (about
-18–48 MB, a progress line shows it, checked against its checksum) from GitHub Pages sites of their own
-(`Nillows/hm64-snow-1`, `Nillows/hm64-snow-2`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
+18–48 MB until v32.63, 36–108 MB since v32.64; a progress line shows it, checked against its checksum) from GitHub Pages sites of their own
+(`Nillows/hm64-snow-1` to `Nillows/hm64-snow-6`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
+
+### The snowy files at the lab's standard (v32.64)
+The ten snowy files are now one recording each at the lab's standard, like the rainy (v32.61), the sunny ranch-open (v32.62)
+and the sunny winter files (v32.63): **every** dog line (7,823 in the ten files; before: the lines of 99% of mornings),
+every cast frame from 0.1 to 120 s after READY cast on its own dog line (80 s before) and followed to 90 / 140 / 180 s;
+28,139,331 casts by the lab's simulator, 1 in 25 (1 in 100 for the casts added in December) cast again on the emulator with no
+difference. A Power Nut counts only if it holds from every camera grid of the winter pier end (six) and bites before the dog
+first leaves the grid. 600 mornings per table were then played on the emulator against the finished tables: no bite came
+otherwise than the table says, and every one of the 2,088 Power Nuts the tables promised on the Nut mornings was caught.
+
+Snow keeps giving Power Nuts as long as you wait: the casts at 80–120 s hold about as many Nut frames as those at 40–80 s
+(the third and second number of each row), where a sunny morning has next to none after 80 s. So the snowy tables now
+have about twice the Power Nut cast frames they had.
+
+One rule is stricter than before: a dog that walks off the camera's grid and comes back counts as gone from its first exit
+(after it, what the dog does depends on its exact spot in its tile). The earlier tables took such a dog's later exit.
+
+| ❄ snowy file | dog lines | cast frames 0.1–120 s | recorded Power Nut cast frames | fish: the dog's grid differs by spot | fish: the dog too close to Jack for the check | fish: after the dog left | **Power Nut cast frames** (casts at 0–40 / 40–80 / 80–120 s) | v32.63 (casts to 80 s, 99% of mornings) |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| no horse | 398 | 1,431,606 | 133,492 | 18,952 | 1,036 | 1,487 | **112,017** (30,286 / 40,754 / 40,977) | 55,172 of 738,276 |
+| horse | 474 | 1,704,978 | 159,480 | 16,604 | 909 | 906 | **141,061** (36,960 / 51,568 / 52,533) | 71,756 of 922,845 |
+| horse, walking baby | 550 | 1,978,350 | 184,998 | 18,700 | 1,455 | 1,422 | **163,421** (42,658 / 59,527 / 61,236) | 87,463 of 1,128,987 |
+| horse, crawling baby | 949 | 3,413,553 | 321,203 | 28,923 | 2,030 | 3,712 | **286,538** (75,146 / 105,314 / 106,078) | 153,049 of 1,929,585 |
+| horse, lying baby (under 50) | 851 | 3,061,047 | 288,610 | 24,890 | 1,909 | 3,531 | **258,280** (67,118 / 95,196 / 95,966) | 121,278 of 1,526,889 |
+| horse, lying baby (200 +) | 889 | 3,197,733 | 301,468 | 26,908 | 1,847 | 3,459 | **269,254** (70,118 / 98,886 / 100,250) | 131,158 of 1,646,739 |
+| no horse, walking baby | 645 | 2,320,065 | 216,635 | 27,958 | 1,560 | 2,497 | **184,620** (48,694 / 67,247 / 68,679) | 92,967 of 1,239,249 |
+| no horse, crawling baby | 1,194 | 4,294,818 | 405,289 | 50,582 | 3,273 | 5,412 | **346,022** (93,194 / 127,217 / 125,611) | 182,104 of 2,370,633 |
+| no horse, lying baby (under 50) | 890 | 3,201,330 | 301,072 | 37,581 | 2,390 | 4,535 | **256,566** (68,466 / 94,539 / 93,561) | 129,514 of 1,689,885 |
+| no horse, lying baby (200 +) | 983 | 3,535,851 | 332,615 | 42,485 | 2,769 | 5,576 | **281,785** (75,521 / 104,011 / 102,253) | 138,026 of 1,802,544 |
+
+The cast tables come from six GitHub Pages sites now (`Nillows/hm64-snow-1` to `-6`; 36–108 MB for the bites of a
+file when its page opens). One file's bites are over the 100 MiB GitHub takes for a single file, so they are stored in two
+pieces that the page joins and then checks as one file. The Lucky Timer's and the Casting tables' odds are worked out in
+the page from these tables, so they changed with them; the earlier section's "Any" column is the earlier tables'.
 
 ### The sunny winter files at the lab's standard (v32.63)
 The ten sunny winter files are now one recording each at the lab's standard, like the rainy (v32.61) and the sunny ranch-open
