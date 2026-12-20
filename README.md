@@ -1,4 +1,4 @@
-# HM64 Power Nut Tool v32.64
+# HM64 Power Nut Tool v32.65
 
 A timing aid for catching the **Power Nut** from the ocean pier in **Harvest Moon 64 (USA, NTSC)** on a real N64.
 
@@ -11,8 +11,9 @@ buttons open that file's pages:
 - **Practice** (part of the Lucky Timer since v32.52): the real tool on a TV that plays a real dog from the lab, with no
   console.
 
-Each page is a single file with only that game file's tables. It runs in your browser, needs no install and sends
-nothing anywhere. Save a page (right-click its link in the hub → *Save link as…*) and it works offline.
+Each page is for one game file. It runs in your browser, needs no install and sends nothing anywhere. As it opens it loads
+that file's cast tables from the lab's data sites (1–9 MB on a sunny or rainy file, 36–108 MB on a snowy one), so it needs
+the internet to start (since v32.65 every tool page; until v32.60 the tables sat inside the page and a saved page worked offline).
 
 There are three help pages: the **Guide** (`guide.html`: setting up each game file, the route, the beach), **Not
 working?** (`not-working.html`: what to check) and **How it works** (`how-it-works.html`: the forest pictures). The
@@ -46,7 +47,7 @@ marked <i>Being collected</i> ([Winter mornings](#winter-mornings-v3246)). Since
 200 +</b> and the <b>walking, crawling and lying (affection under 50) babies without the horse</b>, and since v32.54
 the <b>lying baby, affection 200 +, without the horse</b>: every sunny winter file. Since v32.55 the first
 <b>snowy</b> files: <b>no horse</b> and <b>horse</b> ([Snowy mornings](#snowy-mornings-v3255)), and since v32.56
-the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)). Since v32.63 so has every <b>sunny winter</b> file ([The sunny winter files at the lab's standard](#the-sunny-winter-files-at-the-labs-standard-v3263)). Since v32.64 so has every <b>snowy</b> file ([The snowy files at the lab's standard](#the-snowy-files-at-the-labs-standard-v3264)).
+the <b>horse + walking baby</b> and the <b>horse + crawling baby</b>, since v32.57 the <b>horse + lying baby, affection under 50</b>, since v32.58 the <b>crawling baby</b> and the <b>lying baby, affection under 50</b> without the horse and the <b>horse + lying baby, affection 200 +</b>, since v32.59 the <b>lying baby, affection 200 +, without the horse</b>, and since v32.60 the <b>walking baby without the horse</b>: every snowy file. Since v32.61 every <b>rainy</b> file has tables re-made at the lab's standard: every dog line, every cast frame to 120 s cast on its own line and followed to 180 s ([The rainy files at the lab's standard](#the-rainy-files-at-the-labs-standard-v3261)). Since v32.62 so has every <b>sunny</b> spring–autumn file with the ranch open (the horse, no horse after spring of year 1, and all eight babies), with the ranch's animals in the line matching ([The sunny ranch-open files at the lab's standard](#the-sunny-ranch-open-files-at-the-labs-standard-v3262)). Since v32.63 so has every <b>sunny winter</b> file ([The sunny winter files at the lab's standard](#the-sunny-winter-files-at-the-labs-standard-v3263)). Since v32.64 so has every <b>snowy</b> file ([The snowy files at the lab's standard](#the-snowy-files-at-the-labs-standard-v3264)). Since v32.65 so have the last two, the <b>sunny spring-of-year-1 files without the horse</b> (single and married): every table on the site is now made the same way ([The last two files at the lab's standard](#the-last-two-files-at-the-labs-standard-v3265)).
 Since v32.32 three more boxes, so every game file the lab knows of has its place: <b>Spring of year 1</b> (on as the hub opens;
 it counts only for a sunny file without the horse: untick it for any other season or year, where the ranch is open),
 <b>Wife left</b> (the game places neither wife nor baby, so the hub opens the single file's pages) and <b>Baby</b> (its age, and
@@ -552,7 +553,7 @@ own line) with the table: 326,153 casts, 5 different, none of them with a Power 
 involved (one cast hash each, on every line that carries it) are taken out of the tables as frames without a cast.
 
 **Smaller pages.** Since v32.41 a page's tables are stored compressed inside the page and unpacked as it opens (fflate,
-MIT License): still one file that works offline, the same tables, about a quarter of the size. The whole site went from
+MIT License): still one file that worked offline then (since v32.55 to v32.65 the tables moved out of the pages, file by file, to data sites the pages load from), the same tables, about a quarter of the size. The whole site went from
 1,175 MB (v32.40) to about 450 MB with the five new files, under GitHub Pages' 1 GB.
 
 ### The four older rainy files, corrected (v32.42)
@@ -736,6 +737,27 @@ runs, and with your timing spread a plan catches fewer of them. Each frame's tab
 a sunny one's (winter no horse: 546 MB as the sunny pages store them). A snowy page loads them when it opens (about
 18–48 MB until v32.63, 36–108 MB since v32.64; a progress line shows it, checked against its checksum) from GitHub Pages sites of their own
 (`Nillows/hm64-snow-1` to `Nillows/hm64-snow-6`), and the dog of a line the first time a card shows it. The snowy pages need the internet to start.
+
+### The last two files at the lab's standard (v32.65)
+The two sunny files for spring of year 1 without the horse (the ranch closed: single, and married with no baby) are now one
+recording each at the lab's standard, like every other file on the site: every dog line, every cast frame from 0.1 to
+120 s after READY cast on its own dog line and followed to 90 / 140 / 180 s, by the lab's simulator with 1 cast in 25 cast
+again on the emulator and no difference; a Power Nut counts only if it holds from every camera grid of the pier end and
+bites before the dog first leaves the grid, on either of the two dog spots the lab recorded (the single file's and the
+married file's). 600 mornings per table were played on the emulator against the finished tables.
+
+Nothing had to be corrected: the new recordings found exactly the dog lines of the earlier tables, each as often as before,
+and **every cast frame that was a Power Nut is one still, and no other is** (compared cell by cell, 431,640 cast frames per
+file: every Power Nut bite is the same bite at the same moment). What differs is only how far a cast's later bites are followed:
+on about one cast frame in six one table's list of bites is the other's with later fish bites added (mostly the new one's,
+which follows a cast to 90 / 140 / 180 s by the standard).
+
+| file | dog lines | cast frames 0.1–120 s | recorded Power Nut cast frames | fish: the dog's grid differs by spot | fish: after the dog left on the other dog spot | **Power Nut cast frames** (casts at 0–40 / 40–80 / 80–120 s) | v32.64 |
+|---|---:|---:|---:|---:|---:|---|---:|
+| ☀ no horse (spring of year 1) | 120 | 431,640 | 16,827 | 12 | 43 | **16,772** (10,371 / 6,387 / 14) | 16,772 |
+| ☀ married, no horse (spring of year 1) | 120 | 431,640 | 16,784 | 12 | 0 | **16,772** (10,371 / 6,387 / 14) | 16,772 |
+
+These two pages now load their cast data from `Nillows/hm64-data-1` too, as every tool page does, and need the internet to start.
 
 ### The snowy files at the lab's standard (v32.64)
 The ten snowy files are now one recording each at the lab's standard, like the rainy (v32.61), the sunny ranch-open (v32.62)
@@ -1551,8 +1573,8 @@ stored settings win over these defaults; change them by hand, or clear the site'
 Your settings, practice data and attempt history are stored **in your own browser**, for this site. Nothing is sent
 anywhere or shared with other players. Clearing the browser's site data resets the tool.
 
-The page also works offline: save it with your browser (File → Save Page As…) and open the saved file. A saved copy
-keeps its own settings, separate from the website's.
+A copy saved with your browser (File → Save Page As…) keeps its own settings, separate from the website's, but like the
+website's page it loads its cast tables from the internet when it opens.
 
 The **Lucky Timer** page is the tool. The **Casting tables** page (a link in its footer and in the hub) is the Dog
 reference, a printable manual method; its first tab is [Optimal Blind Casting](#optimal-blind-casting) (more in section 10).
