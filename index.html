@@ -32,15 +32,43 @@ ul,ol{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
 footer{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
 .guide{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.gbtn{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px}
 .gbtn b{font-size:14px}.gbtn span{font-size:12px;color:var(--mut)}.gbtn:hover{border-color:var(--acc)}.gbtn.nw b{color:var(--warn)}
+/* the Power Nut chooser */
+.nuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.nuts button{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:74px}
+.nuts button b{font-size:15px;color:#fff}.nuts button span{font-size:12px;color:var(--mut)}.nuts button:hover:not(:disabled){border-color:var(--acc)}.nuts button[aria-pressed=true]{border-color:var(--ok);background:#16324a;box-shadow:0 0 0 1px var(--ok) inset}
+.nuts button:disabled{opacity:.45;cursor:default;border-style:dashed}[hidden]{display:none!important}@media (max-width:640px){.nuts{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
 <h1>HM64 Power Nut Tool <span class="mut small">v32.65</span></h1>
-<div>Catch the <b>Power Nut</b> from the ocean pier in <b>Harvest Moon 64</b> (USA, NTSC) on a real N64.</div>
-<p class="small mut">The dog on the beach shows where the game's random numbers are. The tables behind every page come from an
-emulator lab, and they hold for one kind of game file: tick what is true of yours, then open its page. Each page is for one
-file and loads that file's cast tables from the lab's data sites as it opens (1–9 MB on a sunny or rainy file, 36–108 MB on a snowy one), so it needs the internet to start. Nothing is sent anywhere.</p>
+<div>Catch a <b>Power Nut</b> in <b>Harvest Moon 64</b> (USA, NTSC) on a real N64: from the ocean pier, or from your own field.</div>
+<p class="small mut">Your dog shows where the game's random numbers are. The data behind every page comes from an emulator lab, and it holds
+for one kind of game file: pick the Power Nut, tick what is true of your file, then open its page. Nothing is sent anywhere.</p>
 
 <div class="small" id="problemLink" style="margin:-2px 0 4px"><a href="problem.html">What problem does this solve?</a></div>
+
+<section class="box" id="nutPick">
+ <div><b style="font-size:16px">Which Power Nut are you going for?</b></div>
+ <div class="nuts" id="hubNuts">
+  <button type="button" data-nut="ocean" aria-pressed="true"><b>The ocean</b><span>Fishing off the end of the pier. Every weather, 42 kinds of game file.</span></button>
+  <button type="button" data-nut="farm" aria-pressed="false"><b>The farm</b><span>Digging your field with the hoe. Test version: a sunny morning in spring of year 1.</span></button>
+  <button type="button" disabled><b>The mine</b><span>Later.</span></button>
+ </div>
+</section>
+
+<section class="box" id="farmHub" hidden>
+ <div class="file" style="margin-top:0"><b>The farm · sunny, spring of year 1, horse or no horse</b><span class="badge collecting">Test</span></div>
+ <div class="small mut">Every swing that digs soil is one roll, 1 in 480. The page finds your dog, shows its winning frames, and you let go of B on one. If you miss, it shows the new dog lines that miss leads to, and you go again.</div>
+ <div class="go">
+  <a data-kind="farm" href="farm-timer_sunny.html"><b>Farm Timer</b><span>Find the dog, hold B, let go on the winning frame.</span></a>
+  <a data-kind="farm-practice" href="farm-timer_sunny.html#practice"><b>Practice</b><span>The same page on a TV that plays a real dog. No console needed.</span></a>
+  <a data-kind="farm-help" href="farm-timer_sunny.html#help"><b>How it works</b><span>An attempt step by step, and what is measured.</span></a>
+ </div>
+ <details open><summary>Your game file needs</summary><ul class="small">
+  <li>A sunny morning in spring of year 1 that starts with no cutscene, saved in the first diary slot, the hoe in Jack's hand. With or without the horse: both draw the same dogs.</li>
+  <li>The dog left on the farm on the lab's spot: to the right of where the weed stops Jack, between the stones (the page shows the picture).</li>
+  <li>The horse, if you have one, far from the house, off the screen.</li></ul></details>
+ <p class="small mut" style="margin:8px 0 0">Checked on the lab's emulator only: nobody has caught this one on a console with the page yet. Winter has no farm Nut (the field cannot be dug).</p>
+ <div class="guide"><a class="gbtn" href="settings.html"><b>Settings</b><span>your keys · your start tap, shared by every page</span></a></div>
+</section>
 
 <section class="box" id="hub">
  <div class="small mut" style="margin-bottom:6px">Your game file — pick the morning's weather, then tick what is true of it:</div>
@@ -53,6 +81,7 @@ file and loads that file's cast tables from the lab's data sites as it opens (1�
  <div class="guide"><a class="gbtn" id="hubGuide" href="guide.html"><b>Guide</b><span>set up your file · the route · the beach</span></a><a class="gbtn nw" id="hubNW" href="not-working.html"><b>Not working?</b><span>what to check, step by step</span></a><a class="gbtn" id="hubSettings" href="settings.html"><b>Settings</b><span>your keys · timing · practice<span id="hubAtt"></span></span></a></div>
 </section>
 <noscript><section class="box"><b>Every page</b><ul class="small">
+  <li><a href="farm-timer_sunny.html">Farm Timer · the farm's Power Nut, sunny (test)</a></li>
   <li><a href="lucky-timer_sunny-no-horse.html">Lucky Timer · Sunny, No horse</a></li>
   <li><a href="casting-tables_sunny-no-horse.html">Casting tables · Sunny, No horse</a></li>
   <li><a href="dog-practice_sunny-no-horse.html">Practice · Sunny, No horse</a></li>
@@ -181,7 +210,9 @@ file and loads that file's cast tables from the lab's data sites as it opens (1�
   <li><a href="dog-practice_snowy-horse-baby-lying-high.html">Practice · Snowy, Married, horse, lying baby (affection 200 +)</a></li>
 </ul></section></noscript>
 
+<div id="oceanMore">
 <h2>Before you start</h2>
+<p class="small mut" style="margin:0 0 6px">Each fishing page is for one game file and loads that file's cast tables from the lab's data sites as it opens (1–9 MB on a sunny or rainy file, 36–108 MB on a snowy one), so it needs the internet to start.</p>
 <ul class="small">
  <li><b>Match your file.</b> Check <i>Your game file needs</i> above. A file that differs (another weather, a horse, the dog
   somewhere else) puts the dog on paths the tables do not have.</li>
@@ -194,6 +225,7 @@ file and loads that file's cast tables from the lab's data sites as it opens (1�
   route do not match the lab's.</li>
  <li>A desktop browser with a keyboard. Cast and reel on the controller; the keyboard is only for the tool.</li>
 </ul>
+</div>
 
 <footer class="small mut">HM64 Power Nut Tool v32.65 · built 2026-12-20 · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> ·
 the odds on every page are emulator data, not measured on a console.</footer>
@@ -205,6 +237,16 @@ the odds on every page are emulator data, not measured on a console.</footer>
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const KEY = 'hm64v32_hub';
   let pick = {};
+  /* the Power Nut (2026-12-21): the ocean's picker below as before, or the farm's page. Remembered; #farm opens the farm, #<set id> the ocean */
+  const NKEY = 'hm64v33_nut'; let nut = 'ocean';
+  try { nut = localStorage.getItem(NKEY) === 'farm' ? 'farm' : 'ocean'; } catch (e) { /* storage off */ }
+  const nutHash = () => { if (location.hash === '#farm') nut = 'farm'; else if (HUB.sets.some(x => '#' + x.id === location.hash)) nut = 'ocean'; };
+  nutHash();
+  function showNut() {
+    $('hub').hidden = $('oceanMore').hidden = nut !== 'ocean'; $('farmHub').hidden = nut !== 'farm';
+    for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.setAttribute('aria-pressed', String(b.dataset.nut === nut));
+  }
+  for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.onclick = () => { nut = b.dataset.nut; try { localStorage.setItem(NKEY, nut); } catch (e) { /* storage off */ } history.replaceState(null, '', nut === 'farm' ? '#farm' : location.pathname + location.search); showNut(); show(); };
   try { pick = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { pick = {}; }
   if (pick.weather === undefined && pick.rainy !== undefined) pick.weather = pick.rainy ? 'rainy' : 'sunny';   // v32.46: ticks stored before the weather choice
   for (const t of HUB.traits) if (pick[t.id] === undefined) pick[t.id] = t.type === 'choice' ? (t.default || t.options[0].v) : !!t.default;   // v32.32: boxes added later start at their default
@@ -299,11 +341,11 @@ the odds on every page are emulator data, not measured on a console.</footer>
     $('hubGuide').href = real ? `${g}?set=${encodeURIComponent(s.id)}#setup-${encodeURIComponent(s.id)}` : g;
     const nw = $('hubNW').getAttribute('href').split(/[?#]/)[0];               // v32.15: Not working? is its own page
     $('hubNW').href = real ? `${nw}?set=${encodeURIComponent(s.id)}` : nw;
-    if (s && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
+    if (s && nut === 'ocean' && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
     try { const n = JSON.parse(localStorage.getItem('hm64v32_attempts') || 'null'); $('hubAtt').textContent = Number.isFinite(n) ? ` · ${n.toLocaleString()} attempt${n === 1 ? '' : 's'}` : ''; } catch (e) { /* storage off */ }   // v32.16: the one count of every page
   }
-  window.addEventListener('hashchange', () => { fromHash(); ticks(); show(); });
-  ticks(); show();
+  window.addEventListener('hashchange', () => { nutHash(); fromHash(); ticks(); show(); showNut(); });
+  ticks(); show(); showNut();
   window.HM64Hub = { show, setOf, now, canon };
 })();
 </script>
