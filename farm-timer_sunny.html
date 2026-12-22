@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>HM64 Farm Timer · Sunny · test 2</title>
+<title>HM64 Farm Timer · Sunny · test 3</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--bad:#ef6f6f;--hold:#e7c14a;--foot:30px}
@@ -227,7 +227,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 #fmPart{position:absolute;top:182px;left:0;right:0;height:208px;border:1px dashed #2b3b47;border-radius:8px;padding:8px 10px;overflow:hidden}
 .fmtune{display:flex;gap:8px;justify-content:flex-end}
 .fmahead{flex:1 1 0;min-width:0;height:180px;border:1px dashed #2b3b47;border-radius:8px;padding:10px 12px;overflow:hidden;background:#0d161e}
-.fmahead h4{margin:0 0 6px;font-size:12.5px;color:#7fd6ff}.fmrow{display:flex;gap:8px;align-items:center;height:22px;white-space:nowrap;overflow:hidden;font-size:12px}.fmrow i{flex:0 0 5px;height:15px;background:#5fd38d;border-radius:1px}.fmrow.gone{opacity:.4}.fmrow b{min-width:52px}.fmrow .mut{overflow:hidden;text-overflow:ellipsis}
+.fmahead h4{margin:0 0 6px;font-size:12.5px;color:#7fd6ff}.fmrow{display:flex;gap:8px;align-items:center;height:22px;white-space:nowrap;overflow:hidden;font-size:12px}.fmrow i{flex:0 0 5px;height:15px;background:#5fd38d;border-radius:1px}.fmrow[data-k]{cursor:pointer}.fmrow[data-k]:hover b{color:#8cc8ff}.fmrow.gone{opacity:.4}.fmrow b{min-width:52px}.fmrow .mut{overflow:hidden;text-overflow:ellipsis}
 .fmleft{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px}.fmahead.fmn2{height:205px}.fmahead{flex:0 0 auto!important}#fmPartTxt{height:52px;overflow:hidden}.fmnxs{display:flex;gap:16px;margin-top:4px}.fmnxs>div{flex:1 1 0;min-width:0}.fmnh{display:block;height:18px;line-height:18px;color:#7fd6ff}.fmnr{display:flex;align-items:center;gap:8px;height:28px}.fmnr img{width:28px;height:28px;image-rendering:pixelated;flex:0 0 28px}.fmnr .a{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fmnr .b{color:#8fa3b3;flex:0 0 auto}.fmn2 .fmnr{height:33px}
 .fmright{flex:0 0 312px;width:312px}.fmright .lkdog{height:180px;width:312px;padding:5px 8px;border-color:var(--acc);overflow:hidden;cursor:pointer;display:block}
 .fmright .lkdog img.big{width:108px;height:108px;margin:0 auto}.fmright .lkdog .cardtxt{font-size:13px;height:17px;line-height:17px;text-align:center}
@@ -263,11 +263,11 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
     <div class="lkkeys small"><span class="lkkey"><kbd>Space</kbd> Jack stops · then tap it as you let go of B</span><span class="lkkey"><kbd>B</kbd> (controller) hold any time, let go on the cue</span><span class="lkkey"><kbd>← ↑ → ↓</kbd> dog facing (two keys = diagonal)</span><span class="lkkey"><kbd>Num 0–9</kbd> dog animation</span><span class="lkkey"><kbd>[ ]</kbd> one frame earlier / later</span><span class="lkkey"><kbd>Enter</kbd> pick the top dog, again: timing set</span><span class="lkkey"><kbd>⌫</kbd> undo</span><span class="lkkey"><kbd>Del</kbd> not this dog</span><span class="lkkey"><kbd>M</kbd> missed</span><span class="lkkey"><kbd>H</kbd> Nut</span><span class="lkkey"><kbd>Esc</kbd> stop</span></div>
    </div>
    <div class="lkplanbox" id="lkPlanBox">
-    <div class="row between" style="flex-wrap:nowrap;height:24px"><b class="small lkrname" id="fmHead"></b><button id="lkAutoPlan" title="The first window you can still make">First ✓</button></div>
+    <div class="row between" style="flex-wrap:nowrap;height:24px"><b class="small lkrname" id="fmHead"></b><button id="lkAutoPlan" title="The first window you can still make: as good as any choice, over a whole day">First ✓</button></div>
     <div class="lkplans" id="fmPlans"></div>
     <div class="row between" style="height:26px;flex-wrap:nowrap"><div class="fl1" style="font-size:12.5px"><span class="small mut">Let go at</span> <b class="mono" id="lkT"></b> <span class="small mut">after Jack stops →</span> <b id="lkP"></b></div><div class="row" style="flex:0 0 auto"><button id="lkMinus" title="1 game frame earlier">−</button><button id="lkPlus" title="1 game frame later">+</button></div></div>
     <div class="small fl2" id="fmOdds" style="margin-top:4px"></div>
-    <div class="row between" style="margin-top:6px;height:20px;flex-wrap:nowrap"><b class="small" style="color:#7fd6ff">If you miss</b><span class="fmseg small mut">misses plotted <button data-depth="1">1</button><button data-depth="2">2</button><button data-depth="3">3</button></span></div>
+    <div class="row between" style="margin-top:6px;height:20px;flex-wrap:nowrap"><b class="small" style="color:#7fd6ff">If you miss</b><span class="fmseg small mut">from <button data-every="1" title="What a miss at each window of your dog leads to">every window</button><button data-every="0">this one</button> · misses <button data-depth="1">1</button><button data-depth="2">2</button><button data-depth="3">3</button></span></div>
     <canvas id="fmTree" style="margin-top:4px"></canvas>
     <div class="small mut fl2" id="fmTreeTxt" style="margin-top:4px"></div>
     <div class="lklast"><b class="small mut">This morning</b><div id="lkLast" class="small"></div></div>
@@ -308,7 +308,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono">test 2</span></b><span class="chip set">Sunny · spring of year 1 · horse or no horse</span>
+ <b>HM64 Farm Timer <span class="mono">test 3</span></b><span class="chip set">Sunny · spring of year 1 · horse or no horse</span>
  <span style="flex:1"></span><button id="helpBtn">How it works</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
@@ -324,10 +324,11 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
  <li>Now tap <b>Right, once and short</b> (under 0.2 s), so he faces his soil, then <b>press and hold B</b>, whenever you like. Holding changes nothing in the game's numbers, and Jack stays awake while you hold. After southeast alone he faces the weed and a swing digs nothing; a second Right tap can walk him off the soil. So southeast first, Right last, then only B for the rest of the morning.</li>
  <li><b>Let go</b> on the cue, and tap <kbd>Space</kbd> as you do. The brackets mark half a second around the Power Nut.</li>
  <li>No Nut, although the page says you were on the frame? Then the card is a frame off your TV: step it with <kbd>[</kbd> <kbd>]</kbd>.</li>
- <li>No Nut? The page already shows the next dog: the 14 frames around a Power Nut lead to only one to four new dog lines. Press and hold B again (no more Right: he still stands right), check that the card still turns with your TV (re-key and re-tune it if not), and let go at the next window. Not letting go is fine too: keep holding and take a later window.</li>
+ <li>No Nut? The page already shows the next dog: the 14 frames around a Power Nut lead to only one to four new dog lines. Press and hold B again (no more Right: he still stands right), check that the card still turns with your TV (re-key and re-tune it if not), and let go at the next window. You need not go for the next one: click any window, keep holding, and take that one.</li>
  <li>The hoe hit the weed instead of the soil? Then nothing was rolled and the dog line is the same: <kbd>⌫</kbd> takes the release back.</li></ol>
  <h4>The odds</h4>
- <p>For one window: how likely your dog is the right one, times how likely your release lands on that frame. Release practice measures the second part for you. "This morning" adds up every window you can still reach before 5 PM, about 130 s after Jack stops.</p>
+ <p>For one window: how likely your dog is the right one, times how likely your release lands on that frame. Release practice measures the second part for you. The number beside each window is the whole day: a Power Nut at some point before 5 PM (about 130 s after Jack stops) if you go for that window next and keep trying on whatever dog line each miss leads to. Taking the first window you can make, every time, is as good as any cleverer choice: over all mornings choosing adds 0.3 points.</p>
+<p>The odds count your hand only. Tuning that is a frame off costs hits too: a simulated player with a hand of &plusmn;35 ms ended up &plusmn;43 ms from the Power Nut once his tuning mistakes were counted, and got one on 69% of 196 mornings where the page says about 79%. So spend the first quiet stretch on the tuning.</p>
  <h4>What is measured, and what is not</h4>
  <p>The page knows 49 dogs: every way out of the house the lab tested, up to 34 video frames later than the fastest. After a miss it computes the dog and the numbers itself, the way the game does; that was checked against the lab's emulator (see the notes). Nothing here has been tried on a console yet. If your TV and the card drift apart after you set the timing, the console is dropping frames where the emulator does not: tune again, and please note it.</p>
 </div><form method="dialog"><button class="primary">Close</button></form></dialog>
@@ -1061,7 +1062,7 @@ window.HM64FarmSim = { World, Dog, u2f };
 })();
 </script>
 <script>
-/* HM64 Farm Timer, test 2 (2026-12-21): find the dog, hold B, let go on a Power Nut frame, miss, go again.
+/* HM64 Farm Timer, test 3 (2026-12-21): find the dog, hold B, let go on a Power Nut frame, miss, go again, all day.
    Lab facts it stands on (claude/HM64_FARM_TREE_2026-12-21.md, HM64_FARM_PAGE_2026-12-21.md):
      - while B is held nothing in the numbers changes and Jack stays awake; the swing, and its roll, come from LETTING GO;
      - a swing that digs takes two numbers, once, 54 VIs after the step that reads the release (27 game steps);
@@ -1075,7 +1076,7 @@ window.HM64FarmSim = { World, Dog, u2f };
 const F = window.HM64_FARM, W = window.HM64DogWatch, TM = window.HM64Timing, SIM = window.HM64FarmSim, $ = id => document.getElementById(id);
 const VIMS = TM.viMs(), SEC = 1000 / VIMS, now = () => performance.now();
 const KEY = { set: 'hm64v33_farm', rel: 'hm64v33_farm_release', log: 'hm64v33_farm_attempts' };
-const S = Object.assign({ biasAuto: true, biasMs: 0, sdAuto: true, sdMs: 35, tvMs: 0, startSdMs: 50, glow: true, depth: 2 }, TM.get(KEY.set, {}) || {});
+const S = Object.assign({ biasAuto: true, biasMs: 0, sdAuto: true, sdMs: 35, tvMs: 0, startSdMs: 50, glow: true, depth: 1, every: true }, TM.get(KEY.set, {}) || {});
 const saveS = () => TM.set(KEY.set, S);
 const ARROW = W.ARROW, FAC = W.FACING, NAME = b => F.names[b] || (b === 32 ? 'stand' : 'anim ' + b);
 const ROLL = 54, HALF_WIN = 14, AGAIN = 64, REL = (F.rel[0] + F.rel[1]) / 2, HALF = (F.rel[1] - F.rel[0]) / 2, LIM = F.limit, END = 8001;
@@ -1112,7 +1113,7 @@ function groups(L, Ka, Kb) {
     const g = g0.clone(); g.step(true); const nut = g.nut; for (let k = K + ROLL; k < kc; k += 2) g.step(false);
     const q = stateKey(g); let m = by.get(q); if (!m) by.set(q, m = { ks: [] }); m.ks.push(K); of[K] = nut ? 'nut' : m; g0.step(false);
   }
-  const list = [...by.values()].sort((a, b) => b.ks.length - a.ks.length); list.forEach((m, i) => { m.i = i; m.name = L.name + 'abcdefghijklmnop'[i]; m.parent = L; });
+  const list = [...by.values()].sort((a, b) => b.ks.length - a.ks.length); const wn = L.nuts.indexOf((Ka + Kb) / 2) + 1; list.forEach((m, i) => { m.i = i; m.name = L.name + (L.parent ? '' : '-') + (wn || 'x') + 'abcdefghijklmnop'[i]; m.parent = L; });      // A1-2b = dog A1, missed its 2nd window, line b
   for (const K in of) if (of[K] !== 'nut') of[K] = of[K].i;
   r = { list, of, Ka, Kb }; L.kc.set(key, r); return r;
 }
@@ -1193,27 +1194,35 @@ function buildPlan() {
   const t = T(), ld = on() ? lead(t) : null, sd = spreadVI();
   if (!ld) { plan = { lead: null, L: null, wins: [], aim: null, sd }; run.tgt = null; return; }
   const L = run.lines[ld.i], ph = ld.p * hitP(2 * run.nudge, sd);
-  const wins = L.nuts.filter(K => K <= LIM).map(K => ({ K, T: relT(K), cue: cueOf(K), p: ph, dead: !canMiss(L, K) }));
+  const wins = L.nuts.filter(K => K <= LIM).map(K => ({ K, T: relT(K), cue: cueOf(K), p: ph, dead: !canMiss(L, K), day: null }));
+  if (L.grown) for (const [K, v] of day(L, sd)) { const w = wins.find(q => q.K === K); if (w) w.day = v; }
+  const open = wins.filter(w => !w.dead && w.cue >= t + AHEAD), star = wins.filter(w => !w.dead && w.day != null && (w.cue >= t + AHEAD || w.cue > t && run.tgt && run.tgt.K === w.K)), best = star.length ? star.reduce((x, y) => (y.day > x.day + 1e-9 ? y : x)) : null;
   let a = null;
   if (run.tgt && run.tgt.L === L) { a = wins.find(w => w.K === run.tgt.K) || null; if (a && t > a.cue + 0.5 * SEC) { run.passed = { K: a.K, L, cue: a.cue }; if (run.aimK === a.K) run.aimK = null; a = null; } }
   if (run.aimK != null) { const w = wins.find(x => x.K === run.aimK); if (w && w.cue > t) a = w; }
-  if (!a) a = wins.find(w => !w.dead && w.cue >= t + AHEAD) || null;
+  if (!a) a = open[0] || null;
   if (ld.soft && run.round === 1) a = null;                     // the first dog is yours to confirm: no countdown before that
   if (run.tgt && a && run.tgt.K !== a.K) run.nudge = run.tgt.L === L && run.passed && run.passed.K === run.tgt.K ? 0 : run.nudge;
   run.tgt = a ? { L, K: a.K } : null;
-  plan = { lead: ld, L, wins, aim: a, sd, first: wins.find(w => !w.dead && w.cue >= t + AHEAD) || null };
+  plan = { lead: ld, L, wins, aim: a, sd, first: open[0] || null, best };
 }
-/* the whole afternoon: first window, a miss, the new line's first window ... */
-function chance(L, kFrom, sd, depth, box) {
-  const K = L.nuts.find(q => q >= kFrom && canMiss(L, q)); if (K == null || depth > 9 || ++box.n > 260) return { v: 0, n: 0 };
-  const p = hitP(0, sd), ks = kids(winOf(L, K), K + REL, sd, L); let v = 0, n = 0; for (const q of ks) { if (q.p < 0.03) continue; const c = chance(kidLine(q.m), K + AGAIN + SEC, sd, depth + 1, box); v += q.p * c.v; n += q.p * c.n; }
-  return { v: p + (1 - p) * v, n: 1 + n };
+/* the whole day: every window of a line, every dog line a miss there leads to, and so on to 5 PM (at most a few hundred lines).
+   Grown a little per frame, then each window is worth: the Nut there, or else the days its misses lead to. */
+const missOf = (L, K) => { const G = winOf(L, K); return G.list.filter(m => m.ks.some(q => G.of[q] !== 'nut' && q >= L.from)); };
+function* grow(L) { if (L.grown) return; for (const K of L.nuts) { if (!canMiss(L, K)) continue; for (const m of missOf(L, K)) { const q = kidLine(m); yield; yield* grow(q); } } L.grown = true; }
+function size(L) { if (L.size) return L.size; let lines = 1, wins = 0, tries = 0; for (const K of L.nuts) { if (!canMiss(L, K)) continue; wins++; tries = Math.max(tries, 1); for (const m of missOf(L, K)) { const q = size(kidLine(m)); lines += q.lines; wins += q.wins; tries = Math.max(tries, 1 + q.tries); } } return (L.size = { lines, wins, tries }); }
+function sizeFrom(L, k) { let lines = 1, wins = 0, tries = 0; for (const K of L.nuts) { if (K < k || !canMiss(L, K)) continue; wins++; tries = Math.max(tries, 1); for (const m of missOf(L, K)) { const q = size(kidLine(m)); lines += q.lines; wins += q.wins; tries = Math.max(tries, 1 + q.tries); } } return { lines, wins, tries }; }
+const HAND = SEC;                                               // a second to take B again and look, on top of the swing
+function day(L, sd) {                                     // [K, worth] of every window of a grown line; V(k) = what the line is worth from k on
+  const key = Math.round(sd * 20); if (L.dayKey === key) return L.dayV; const p = hitP(0, sd), out = [];
+  for (const K of L.nuts) { if (!canMiss(L, K)) continue; let v = 0, z = 0; for (const q of kids(winOf(L, K), K + REL, sd, L)) { v += q.p * worth(kidLine(q.m), K + AGAIN + HAND, sd); z += q.p; } out.push([K, p + (1 - p) * (z ? v / z : 0)]); }
+  L.dayKey = key; return (L.dayV = out);
 }
-const nWin = n => { const r = Math.round(n * 2) / 2; return r <= 1 ? 'one window' : `about ${r} windows`; };
-let chanceKey = '', chanceVal = null, chanceBusy = null;
-function wantChance() {
-  if (!plan || !plan.aim || run.rel) return; const key = plan.L.id + ':' + plan.aim.K + ':' + Math.round(plan.sd * 8); if (key === chanceKey || chanceBusy) return;
-  const L = plan.L, K = plan.aim.K, sd = plan.sd; chanceBusy = setTimeout(() => { chanceBusy = null; chanceKey = key; chanceVal = chance(L, K, sd, 0, { n: 0 }); planBox(); }, 60);
+const worth = (L, k, sd) => { const v = day(L, sd).find(q => q[0] >= k); return v ? v[1] : 0; };        // going for the first window every time: choosing among them adds 0.3 points (gain.js), so the plan keeps it simple
+let growing = null;
+function growStep() {                                           // a few ms per frame, never close to a cue
+  const L = plan && plan.L; if (!L) { growing = null; return; } if (L.grown) return; if (!growing || growing.L !== L) growing = { L, it: grow(L) };
+  if (plan.aim && plan.aim.cue - T() < 2.5 * SEC && plan.aim.cue > T() - 0.5 * SEC) return; const t0 = now(); let n = 0; while (n++ < 12 && now() - t0 < 5) if (growing.it.next().done) { growing = null; buildPlan(); planBox(); drawTree(true); return; }
 }
 
 /* ------------------------------------------------------------ the lamp */
@@ -1329,27 +1338,28 @@ $('lkTimeline').onclick = e => { const x = e.clientX - e.target.getBoundingClien
 /* the tree: this dog line, and the lines a miss leads to */
 let treeKey = '';
 function drawTree(force) {
-  const cv = $('fmTree'), [g, Wd, H, dpr] = fit(cv, 206), t = T(), key = (plan.aim ? plan.L.id + ':' + plan.aim.K + ':' + plan.wins.length : '-') + run.nudge + S.depth + run.round + Math.floor(t / 30) + ':' + Wd; if (!force && key === treeKey) return; treeKey = key;
+  const cv = $('fmTree'), [g, Wd, H, dpr] = fit(cv, 206), t = T(), key = (plan.aim ? plan.L.id + ':' + plan.aim.K + ':' + plan.wins.length + ':' + (plan.best ? plan.best.K : '') : '-') + run.nudge + S.depth + S.every + (plan.L && plan.L.grown ? 'g' : '') + run.round + Math.floor(t / 30) + ':' + Wd; if (!force && key === treeKey) return; treeKey = key;
   g.fillStyle = '#0b141c'; g.fillRect(0, 0, Wd, H); g.font = `${10 * dpr}px system-ui`;
   if (!plan.aim) { g.fillStyle = '#8ea3b2'; g.textAlign = 'center'; g.fillText(on() ? 'Pick your dog: its windows and what a miss leads to' : 'During an attempt: your dog\'s windows, and what a miss leads to', Wd / 2, H / 2); g.textAlign = 'left'; $('fmTreeTxt').textContent = ''; return; }
   const a = plan.aim, rows = []; let more = 0;
   (function add(L, K, depth, p, col, up) {
-    if (rows.length >= 11) { more++; return; } const r = { L, K, depth, p, col, up, y: rows.length }; rows.push(r); if (K == null || depth >= S.depth) return;
-    const ks = kids(winOf(L, K), K + REL, plan.sd, L).filter(q => q.p >= 0.02).slice(0, 3); for (const q of ks) { const l = kidLine(q.m), n = l.nuts.find(x => x >= K + AGAIN + SEC && canMiss(l, x)); add(l, n == null ? null : n, depth + 1, q.p, KID[q.m.i % KID.length], r); }
+    if (rows.length >= 12) { more++; return; } const r = { L, K, depth, p, col, up, y: rows.length, ks: K == null ? [] : S.every && !depth ? plan.wins.filter(w => !w.dead && w.cue > t).map(w => w.K) : [K] }; rows.push(r); if (depth >= S.depth) return;
+    for (const K1 of r.ks) for (const m of missOf(L, K1)) { const l = kidLine(m), ns = l.nuts.filter(x => x >= K1 + AGAIN + HAND && canMiss(l, x)); add(l, ns.length ? ns[0] : null, depth + 1, 0, KID[m.i % KID.length], { K: K1, y: r.y }); }
   })(plan.L, a.K, 0, 1, '#5fd38d', null);
-  const v0 = t - 2 * SEC, v1 = relT(LIM) + 2 * SEC, x0 = 46 * dpr, X = v => x0 + (v - v0) / (v1 - v0) * (Wd - x0 - 6 * dpr), rh = Math.min(22 * dpr, (H - 20 * dpr) / rows.length), Y = i => 10 * dpr + rh * (i + 0.5) - 4 * dpr;
+  const v0 = t - 2 * SEC, v1 = relT(LIM) + 2 * SEC, x0 = 60 * dpr, X = v => x0 + (v - v0) / (v1 - v0) * (Wd - x0 - 6 * dpr), rh = Math.min(22 * dpr, (H - 20 * dpr) / rows.length), Y = i => 10 * dpr + rh * (i + 0.5) - 4 * dpr;
   g.fillStyle = '#8ea3b2'; for (let s = Math.ceil(v0 / SEC / 20) * 20; s * SEC < v1; s += 20) if (s >= 0) { g.fillStyle = '#1b2a35'; g.fillRect(X(s * SEC), 0, dpr, H - 14 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(s + 's', X(s * SEC) + 2 * dpr, H - 3 * dpr); }
   for (const r of rows) {
     const y = Y(r.y), xs = r.up ? X(relT(r.up.K)) : X(t); g.strokeStyle = r.col; g.lineWidth = 1.5 * dpr; if (r.up) { g.beginPath(); g.moveTo(xs, Y(r.up.y) + 5 * dpr); g.lineTo(xs, y); g.stroke(); }
     g.globalAlpha = 0.55; g.beginPath(); g.moveTo(xs, y); g.lineTo(X(relT(LIM)), y); g.stroke(); g.globalAlpha = 1;
-    for (const K of r.L.nuts) { if (r.up ? K < r.up.K + AGAIN : relT(K) < t) continue; const x = X(relT(K)), aim = K === r.K; g.fillStyle = aim ? '#5fd38d' : '#5fd38d77'; g.fillRect(x - (aim ? 2 : 1) * dpr, y - (aim ? 6 : 4) * dpr, (aim ? 4 : 2) * dpr, (aim ? 12 : 8) * dpr); }
+    for (const K of r.L.nuts) { if (r.up ? K < r.up.K + AGAIN : relT(K) < t) continue; const x = X(relT(K)), aim = K === r.K || !r.depth && r.ks.includes(K); g.fillStyle = aim ? '#5fd38d' : '#5fd38d77'; g.fillRect(x - (aim ? 2 : 1) * dpr, y - (aim ? 6 : 4) * dpr, (aim ? 4 : 2) * dpr, (aim ? 12 : 8) * dpr); }
     g.fillStyle = r.col; g.font = `600 ${10 * dpr}px system-ui`; g.fillText(r.L.name, 4 * dpr, y + 3 * dpr);
   }
-  const G = winOf(plan.L, a.K), fr = G.list.map(m => m.ks.filter(K => K !== a.K).length).filter(n => n);
-  setT($('fmTreeTxt'), `The 14 frames around ${s1(a.T)} that miss lead to ${fr.length === 1 ? 'one and the same new dog line' : `${fr.length} new dog lines (${fr.join(', ')} frames)`}. Thick bar: a line's next window.${more ? ` ${more} more not drawn.` : ''}`);
+  const fr = missOf(plan.L, a.K).length, z = plan.L.grown ? sizeFrom(plan.L, kRel(t)) : null;
+  setT($('fmTreeTxt'), `A miss at ${s1(a.T)} leads to ${fr === 1 ? 'one new dog line' : fr + ' new dog lines'}.${z ? ` The whole day from here: ${z.lines} dog lines, ${z.wins} windows, up to ${z.tries} ${z.tries === 1 ? 'try' : 'tries'}.` : ''}${more ? ` (${more} more not drawn)` : ''}`);
 }
 document.querySelectorAll('[data-depth]').forEach(b => { b.onclick = () => { S.depth = +b.dataset.depth; saveS(); depthBtns(); drawTree(true); }; });
-const depthBtns = () => document.querySelectorAll('[data-depth]').forEach(b => b.classList.toggle('on', +b.dataset.depth === S.depth));
+const depthBtns = () => { document.querySelectorAll('[data-depth]').forEach(b => b.classList.toggle('on', +b.dataset.depth === S.depth)); document.querySelectorAll('[data-every]').forEach(b => b.classList.toggle('on', (b.dataset.every === '1') === S.every)); };
+document.querySelectorAll('[data-every]').forEach(b => { b.onclick = () => { S.every = b.dataset.every === '1'; saveS(); depthBtns(); drawTree(true); }; });
 
 /* ------------------------------------------------------------ dog-watch: cards, picking, tuning */
 const DIRKEY = { arrows: { ArrowUp: 'N', ArrowDown: 'S', ArrowLeft: 'W', ArrowRight: 'E' }, wasd: { KeyW: 'N', KeyS: 'S', KeyA: 'W', KeyD: 'E' } };
@@ -1407,7 +1417,7 @@ function cards(t) {
     $('lkCar').querySelectorAll('.carrow').forEach(el => { const o = +el.dataset.o; paint(el, L, k + 2 * o); setT(el.querySelector('.nm'), o ? `${L.name} · 33 ms ${o < 0 ? 'earlier' : 'later'}` : `${L.name} · ${run.tuned ? 'timing set' : 'tuning'}`); if (!o) el.classList.toggle('exact', run.tuned); });
     const n = Math.round(run.adj / 2); setT($('lkCar').querySelector('.cn b'), sgn(n) || '0'); setT($('lkCar').querySelector('.cn .ms'), sgn(Math.round(run.adj * VIMS)) + ' ms'); $('lkCar').querySelector('.cn').classList.toggle('zero', !n);
     forecast($('fmNextT'), L, k, `${L.name} next`); const up = plan.wins.filter(w => !w.dead && w.cue > t - 0.5 * SEC), a = plan.aim;
-    setH($('fmAhead'), `<h4>Windows still ahead · ${L.name}</h4>` + (up.length ? up.slice(0, 5).map(w => `<div class="fmrow"><i${a && a.K === w.K ? '' : ' style="opacity:.45"'}></i><b>${s1(w.cue)}</b><span class="mut">${a && a.K === w.K ? 'this one' : ''} in ${Math.max(0, Math.ceil((w.cue - t) / SEC))} s</span></div>`).join('') : '<div class="fmrow gone">none left before 5 PM</div>') + `<div class="fl2 mut" style="margin-top:6px">${chanceVal && a ? `${nWin(chanceVal.n)} before 5 PM, misses included` : ''}</div>`);
+    setH($('fmAhead'), `<h4>Windows still ahead · ${L.name}</h4>` + (up.length ? up.slice(0, 5).map(w => `<div class="fmrow" data-k="${w.K}"><i${a && a.K === w.K ? '' : ' style="opacity:.45"'}></i><b>${s1(w.cue)}</b><span class="mut" style="flex:1 1 0">${a && a.K === w.K ? 'this one, ' : ''}in ${Math.max(0, Math.ceil((w.cue - t) / SEC))} s</span>${w.day != null ? `<span style="color:${a && a.K === w.K ? '#5fd38d' : '#9fb3c2'}">${pct(w.day * plan.lead.p)}</span>` : ''}</div>`).join('') : '<div class="fmrow gone">none left before 5 PM</div>') + `<div class="fl2 mut" style="margin-top:6px">${a && L.grown ? 'Click one to go for it. The number: a Nut at some point today if you do' : ''}</div>`);
   }
   const dud = dudNow(t);     // on the winning frame by the card, and no Nut: the card itself is off
   setT($('lkDwSum'), !on() ? '' : cal ? (dud ? 'On the frame, but no Nut: this card is probably a frame off your TV. Step it with [ ]' : run.tuned ? (run.round > 1 ? `NEW DOG LINE ${run.lines[cal.i].name} · same clock: check it still turns with your TV, [ ] if not` : 'Timing set: this clock is your dog\'s now') : 'Calibrate your dog · [ ] = one frame · Shift = 10 · Enter = set · Backspace = the other dogs') : run.round > 1 ? `After miss ${run.round - 1}: ${run.lines.length} dog lines are possible now. Key it again, or click it` : fam[0] ? `top dog ${run.lines[fam[0].i].name} ${Math.round(100 * fam[0].p)}% · ${fam.filter(f => f.p >= 0.01).length} dogs ≥ 1%` : '');
@@ -1431,21 +1441,22 @@ function aimAt(K) { run.aimK = K; run.nudge = 0; run.tgt = null; refresh(); }
 function planBox() {
   const a = plan.aim, t = T(), up = plan.wins.filter(b => !b.dead && b.cue > t);
   setT($('fmHead'), `Farm plan · attempt ${run.round}${plan.L ? ' · dog ' + plan.L.name : ''}`);
-  setH($('fmPlans'), up.length ? up.slice(0, 5).map(b => `<div class="lkcard${a && a.K === b.K ? ' sel' : ''}" data-k="${b.K}" title="Aim at this window"><span class="share">${s1(b.cue)}</span></div>`).join('') : `<span class="small mut">${on() && plan.L ? 'No window left before 5 PM.' : 'The windows of your dog, once you know it.'}</span>`);
+  setH($('fmPlans'), up.length ? up.slice(0, 4).map(b => `<div class="lkcard${a && a.K === b.K ? ' sel' : ''}" data-k="${b.K}" title="Go for this window. The second number: a Power Nut at some point today, if you go for this one next"><span class="share">${s1(b.cue)}</span>${b.day != null ? `<span class="small">${pct(b.day * plan.lead.p)}</span>` : ''}</div>`).join('') : `<span class="small mut">${on() && plan.L ? 'No window left before 5 PM.' : 'The windows of your dog, once you know it.'}</span>`);
   $('fmPlans').querySelectorAll('.lkcard').forEach(el => { el.onclick = () => aimAt(+el.dataset.k); });
   setT($('lkT'), a ? secs(a.cue) : '—'); setT($('lkP'), a ? pct(a.p) : '');
-  setH($('fmOdds'), a ? `<b style="color:#5fd38d">${pct(a.p)}</b> on this window${chanceVal && !plan.lead.soft ? ` · <b>${pct(chanceVal.v * plan.lead.p)}</b> this morning, if you go for every first window (${nWin(chanceVal.n)} before 5 PM)` : run.pick ? '' : '. Pick your dog and tune it: the odds go up'}` : on() ? '<span class="mut">First the dog: key what it does until one card stands out.</span>' : '<span class="mut">You go for the first window you can make. A miss is not the end: it leads to new dog lines with new windows.</span>');
-  const first = !a || (plan.first && a.K === plan.first.K && !run.nudge); $('lkAutoPlan').classList.toggle('on', first); setT($('lkAutoPlan'), first ? 'First ✓' : 'Back to first');
-  wantChance();
+  const bk = plan.best && a && plan.best.K !== a.K && plan.best.day > a.day + 0.02 ? plan.best : null, z = a && plan.L.grown ? sizeFrom(plan.L, a.K) : null;
+  setH($('fmOdds'), a ? `<b style="color:#5fd38d">${pct(a.p)}</b> on this window${a.day != null && !plan.lead.soft ? ` · <b>${pct(a.day * plan.lead.p)}</b> for the whole day, trying on to 5 PM (up to ${z.tries} ${z.tries === 1 ? 'try' : 'tries'})${bk ? ` · better today: ${s1(bk.cue)}, ${pct(bk.day * plan.lead.p)}` : ''}` : run.pick ? ' · working out the whole day …' : '. Pick your dog and tune it: the odds go up'}` : on() ? '<span class="mut">First the dog: key what it does until one card stands out.</span>' : '<span class="mut">Go for the first window you can make, or click any other. A miss is not the end: it leads to new dog lines with new windows, all day long.</span>');
+  const first = !a || plan.first && a.K === plan.first.K && !run.nudge || a.cue - t < AHEAD; $('lkAutoPlan').classList.toggle('on', first); setT($('lkAutoPlan'), first ? 'First ✓' : 'Back to first');
 }
 $('lkAutoPlan').onclick = () => { run.aimK = null; run.nudge = 0; run.tgt = null; refresh(); };
+$('fmAhead').onclick = e => { const q = e.target.closest('[data-k]'); if (q) aimAt(+q.dataset.k); };
 $('lkMinus').onclick = () => { run.nudge--; refresh(); }; $('lkPlus').onclick = () => { run.nudge++; refresh(); };
 function lastRows() { const L = run.hist; setH($('lkLast'), L.length ? L.slice(-5).reverse().map(h => `<div class="fl1">${h.n}. ${h.nut ? '<b style="color:#5fd38d">Power Nut</b>' : h.txt} <span class="mut">${secs(h.t)}${h.off != null ? ` · ${sgn(h.off)} ms` : ''}${h.to ? ` → ${h.to}` : ''}</span></div>`).join('') : '<div class="fl1 mut">nothing released yet</div>'); }
 
 /* ------------------------------------------------------------ an attempt */
 const clear = () => Object.assign(run, { round: 1, logs: [], pick: null, adj: 0, out: [], outN: [], aimK: null, nudge: 0, tgt: null, passed: null, down: null, tuned: false, clkOk: false, hist: [], back: [], done: null, flash: null });
-function start(at) { clear(); run.t0 = at - startTap(); setLines(ROOTS, ROOTS.map(l => l.w)); chanceKey = ''; chanceVal = null; lastRows(); refresh(); }
-function stop() { if (on() && run.hist.length && !run.done && !run.prac) logAttempt('none'); clear(); Object.assign(run, { t0: null, prac: null, drill: null }); setLines(ROOTS, ROOTS.map(l => l.w)); chanceKey = ''; chanceVal = null; $('pmReveal').hidden = true; $('pmBar').hidden = true; lastRows(); refresh(); review(); }
+function start(at) { clear(); run.t0 = at - startTap(); setLines(ROOTS, ROOTS.map(l => l.w)); lastRows(); refresh(); }
+function stop() { if (on() && run.hist.length && !run.done && !run.prac) logAttempt('none'); clear(); Object.assign(run, { t0: null, prac: null, drill: null }); setLines(ROOTS, ROOTS.map(l => l.w)); $('pmReveal').hidden = true; $('pmBar').hidden = true; lastRows(); refresh(); review(); }
 /* B came up at stopwatch t: a miss unless H says otherwise; the plan goes on with the dog lines this release leads to */
 function release(t, tapped) {
   const ld = plan.lead; if (!ld || ld.soft && run.round === 1) return flash('ready', 'PICK YOUR DOG FIRST', 'a release can only be followed on a dog line', 1100);
@@ -1464,7 +1475,7 @@ function release(t, tapped) {
   const Z = all.reduce((a, q) => a + q.p, 0); all.sort((a, b) => b.p - a.p); all.forEach(q => { q.p /= Z; });
   run.back.push({ round: run.round, lines: run.lines, w: CANDS.map(c => c.w), logs: run.logs, pick: run.pick, tuned: run.tuned, out: run.out, outN: run.outN, clkOk: run.clkOk });
   run.clkOk = run.clkOk || run.tuned; run.round++; setLines(all.map(q => q.L), all.map(q => q.p)); h.to = all.length === 1 ? all[0].L.name : `${all.length} dog lines`;
-  Object.assign(run, { logs: [], out: [], outN: [], aimK: null, nudge: 0, tgt: null, passed: null, pick: all[0].p >= 0.97 ? { i: 0, auto: true } : null }); run.tuned = !!run.pick && run.clkOk; chanceVal = null;
+  Object.assign(run, { logs: [], out: [], outN: [], aimK: null, nudge: 0, tgt: null, passed: null, pick: all[0].p >= 0.97 ? { i: 0, auto: true } : null }); run.tuned = !!run.pick && run.clkOk;
   flash(inside ? 'go' : 'info', inside ? 'ON THE FRAME' : inWin ? h.txt.toUpperCase() : 'OUTSIDE THE WINDOW', inside ? 'the Nut comes out about a second after you let go: H' : `no Nut? ${all.length === 1 ? 'one new dog line' : all.length + ' dog lines are possible now'}: the page goes on with ${all.length === 1 ? 'it' : 'them'}`, 1500);
   lastRows(); refresh();
 }
@@ -1581,14 +1592,15 @@ function frame() {
   const t = T(), n = now();
   if (on() && !run.done) {
     if (n - lastPost > 400 && run.logs.length && !(plan.aim && plan.aim.cue - t < 2.5 * SEC)) { post = posterior(); lastPost = n; }
-    if (n - lastPlan > 120) { const a = plan.aim && plan.aim.K + ':' + plan.L.id; buildPlan(); if ((plan.aim && plan.aim.K + ':' + plan.L.id) !== a) planBox(); lastPlan = n; if (!(plan.aim && plan.aim.cue - t < 1.2 * SEC && plan.aim.cue > t)) drawTree(); }
+    if (n - lastPlan > 120) { const sg = () => plan.aim && plan.aim.K + ':' + plan.L.id + ':' + (plan.best && plan.best.K) + ':' + plan.wins.filter(w => w.cue > t).length, a = sg(); buildPlan(); if (sg() !== a) planBox(); lastPlan = n; if (!(plan.aim && plan.aim.cue - t < 1.2 * SEC && plan.aim.cue > t)) drawTree(); }
+    growStep();
     if (kOf(t) > LIM + 420) stop();
   }
   renderCue(t); drawTimeline(t); drawTv(t); cards(t); status(t); setT($('lkClock'), (on() ? t / SEC : 0).toFixed(2) + ' s');
   requestAnimationFrame(frame);
 }
 setLines(ROOTS, ROOTS.map(l => l.w)); depthBtns(); lastRows(); refresh(); review(); requestAnimationFrame(frame); if (location.hash === '#practice') pracStart(); else if (location.hash === '#help') $('helpDlg').showModal(); window.addEventListener('resize', () => { drawOff(); drawTree(true); });
-window.HM64Farm = { run, F, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get chance() { return chanceVal; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, release, winOf, kids, kidLine, groups, chanceOf: chance, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
+window.HM64Farm = { run, F, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, release, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
 })();
 
 </script>
