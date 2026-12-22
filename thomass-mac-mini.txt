@@ -1,4 +1,4 @@
-=== thomass-mac-mini    reported 2026-12-22 09:21 EST    (pool script 2026-12-07a)
+=== thomass-mac-mini    reported 2026-12-22 09:31 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; this machine is the LAN hub
@@ -62,7 +62,7 @@ board, as this machine sees it:
     casts-winter-horse-4f3-t180 (2026-12-14e): casts 4/4 lists
     casts-winter-baby-walk-horse-4f3-t180 (2026-12-14e): casts 4/4 lists
     casts-winter-baby-crawl-horse-4f3-t180 (2026-12-14e): casts 4/4 lists
-    farm-nohorse-sunny-spring9-y1 (2026-12-22a): zones 0/1 lists
+    farm-nohorse-sunny-spring9-y1 (2026-12-22a): zones 1/1 lists
     farm-nohorse-rainy-summer10-y1 (2026-12-22a): zones 1/1 lists
     farm-nohorse-baby-walking-sunny-summer10-y3 (2026-12-22a): zones 0/1 lists
     farm-nohorse-baby-walking-rainy-summer10-y3 (2026-12-22a): zones 1/1 lists
@@ -87,7 +87,7 @@ board, as this machine sees it:
     farm-horse-baby-crawling-rainy-summer10-y2 (2026-12-22a): zones 0/1 lists
     farm-horse-baby-lying-low-rainy-summer10-y2 (2026-12-22a): zones 0/1 lists
     farm-horse-baby-lying-high-rainy-summer10-y2 (2026-12-22a): zones 0/1 lists
-next for this machine: zones farm-nohorse-baby-walking-sunny-summer10-y3
+next for this machine: zones farm-nohorse-baby-lying-low-rainy-summer10-y2
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 18:02
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:18
@@ -233,13 +233,14 @@ pier-zone plan winter-baby-walk-horse: 2026-12-06 01:45 no Nut check: sunny save
 pier-zone plan winter-baby-walk-nohorse: 2026-12-06 03:23 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-horse: 2026-12-06 01:34 no Nut check: sunny saves only (99% = 100%)
 pier-zone plan winter-nohorse: 2026-12-06 01:30 no Nut check: sunny saves only (99% = 100%)
-after-run farm-nohorse-baby-crawling-rainy-summer10-y2-20261222-091306: uploading 12-22 09:21 pid 65701
+after-run farm-nohorse-baby-crawling-rainy-summer10-y2-20261222-091306: done 12-22 09:29: upload ok, plan none
 after-run farm-nohorse-baby-walking-rainy-summer10-y3-20261222-083542: done 12-22 08:51: upload ok, plan none
-newest log: pool/work-farm-nohorse-baby-lying-low-sunny-summer10-y2.zones.log   (last written 09:20)
-    | ==> campaign farm-nohorse-baby-lying-low-sunny-summer10-y2 (any) on Thomass-Mac-mini   pool script 2026-12-07a
-    | ==> 1/4 the container
-    | ==> 2/4 the lab code
-    | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
-    | ==> 4/4 the run
-    | ==> FARM POWER NUT, game file nohorse-baby-lying-low-sunny-summer10-y2 (farm-nohorse-baby-lying-low-sunny-summer10-y2 2026-12-22a, full) on thomass-mac-mini   Tue 09:20
+newest log: pool/work-farm-nohorse-baby-lying-low-sunny-summer10-y2.zones.log   (last written 09:31)
+    | [mornings] 112/112  5.66 jobs/s  eta 0.0 min
+    | [every attempt] 10/427  0.04 jobs/s  eta 195.6 min
+    | [every attempt] 20/427  0.06 jobs/s  eta 119.8 min
+    | [every attempt] 30/427  0.08 jobs/s  eta 87.8 min
+    | [every attempt] 40/427  0.10 jobs/s  eta 67.6 min
+    | [every attempt] 50/427  0.11 jobs/s  eta 57.1 min
+    | [every attempt] 60/427  0.12 jobs/s  eta 49.5 min
 
