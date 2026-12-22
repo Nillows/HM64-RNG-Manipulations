@@ -51,8 +51,9 @@ def sparrows_awake(e):
 
 
 def state(e):
+    seed = e.u32(A.RAND_SEED); seed = seed * 1103515245 + 12345 & 0xFFFFFFFF if e.u8(0x80205208) else seed       # stepMainLoop: a step not finished lacks its last number (farm2_jobs.full)
     spr = GS + e.u16(ED + 0x52) * SPR; sf = e.u16(spr + 0x9A); nx = e.u16(ED + 0x56); s = {
-        'seed': e.u32(A.RAND_SEED), 'dog': [e.u8(DOG + 0x17), e.u8(DOG + 0x18), e.u8(DOG + 0x19), e.u8(DOG + 0x1A), e.u16(DOG + 0x1E), e.u16(ED + 0x54)], 'xz': [e.u32(ED + 0x28), e.u32(ED + 0x30)],
+        'seed': seed, 'dog': [e.u8(DOG + 0x17), e.u8(DOG + 0x18), e.u8(DOG + 0x19), e.u8(DOG + 0x1A), e.u16(DOG + 0x1E), e.u16(ED + 0x54)], 'xz': [e.u32(ED + 0x28), e.u32(ED + 0x30)],
         'dspr': [bool(sf & 2), e.u8(spr + 0x90), e.u8(spr + 0x91), bool(sf & 0x40), None if nx == 0xFFFF else nx], 'jack': [e.u32(EP + 0x28), e.u32(EP + 0x30)], 'clock': [e.u8(A.HOUR), e.u8(A.MINUTES), e.u8(A.SECONDS)]}
     w = drops(e)
     if w: s['ws'] = w
