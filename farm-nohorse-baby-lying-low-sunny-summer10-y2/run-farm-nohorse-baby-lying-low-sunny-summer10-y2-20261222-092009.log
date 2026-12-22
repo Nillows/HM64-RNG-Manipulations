@@ -37,3 +37,125 @@ stopping after Z2 (--stop-after)
 [mornings] 112/112  5.66 jobs/s  eta 0.0 min
 [farm2] 80 different mornings, 428 Power Nuts on them; problems: none; job errors 0; worlds {'28c64e5d87c3': 21, 'bacf1b230992': 59}; 69 s
 [every attempt] 427 jobs, 0 already done, 427 to run
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 7709: too many ways
+
+[every attempt] 10/427  0.04 jobs/s  eta 195.6 min
+[every attempt] 20/427  0.06 jobs/s  eta 119.8 min
+[every attempt] 30/427  0.08 jobs/s  eta 87.8 min
+[every attempt] 40/427  0.10 jobs/s  eta 67.6 min
+[every attempt] 50/427  0.11 jobs/s  eta 57.1 min
+[every attempt] 60/427  0.12 jobs/s  eta 49.5 min
+[every attempt] 70/427  0.13 jobs/s  eta 44.4 min
+[every attempt] 80/427  0.15 jobs/s  eta 39.6 min
+[every attempt] 90/427  0.16 jobs/s  eta 35.8 min
+[every attempt] 100/427  0.17 jobs/s  eta 32.7 min
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 7703: too many ways
+
+[every attempt] 110/427  0.18 jobs/s  eta 29.8 min
+[every attempt] 120/427  0.18 jobs/s  eta 27.8 min
+[every attempt] 130/427  0.19 jobs/s  eta 25.4 min
+[every attempt] 140/427  0.20 jobs/s  eta 23.5 min
+[every attempt] 150/427  0.21 jobs/s  eta 21.9 min
+[every attempt] 160/427  0.22 jobs/s  eta 20.2 min
+[every attempt] 170/427  0.23 jobs/s  eta 18.9 min
+[every attempt] 180/427  0.23 jobs/s  eta 17.6 min
+[every attempt] 190/427  0.24 jobs/s  eta 16.2 min
+[every attempt] 200/427  0.25 jobs/s  eta 15.0 min
+[every attempt] 210/427  0.26 jobs/s  eta 13.7 min
+[every attempt] 220/427  0.27 jobs/s  eta 12.6 min
+[every attempt] 230/427  0.28 jobs/s  eta 11.6 min
+[every attempt] 240/427  0.29 jobs/s  eta 10.7 min
+[every attempt] 250/427  0.30 jobs/s  eta 9.8 min
+[every attempt] 260/427  0.31 jobs/s  eta 9.0 min
+[every attempt] 270/427  0.32 jobs/s  eta 8.2 min
+[every attempt] 280/427  0.33 jobs/s  eta 7.4 min
+[every attempt] 290/427  0.34 jobs/s  eta 6.7 min
+[every attempt] 300/427  0.35 jobs/s  eta 6.1 min
+[every attempt] 310/427  0.36 jobs/s  eta 5.4 min
+[every attempt] 320/427  0.37 jobs/s  eta 4.8 min
+[every attempt] 330/427  0.38 jobs/s  eta 4.3 min
+[every attempt] 340/427  0.39 jobs/s  eta 3.7 min
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 6819: too many ways
+
+[every attempt] 350/427  0.40 jobs/s  eta 3.2 min
+[every attempt] 360/427  0.41 jobs/s  eta 2.7 min
+[every attempt] 370/427  0.42 jobs/s  eta 2.3 min
+[every attempt] 380/427  0.43 jobs/s  eta 1.8 min
+[every attempt] 390/427  0.44 jobs/s  eta 1.4 min
+[every attempt] 400/427  0.45 jobs/s  eta 1.0 min
+[every attempt] 410/427  0.46 jobs/s  eta 0.6 min
+[every attempt] 420/427  0.47 jobs/s  eta 0.2 min
+[every attempt] 427/427  0.47 jobs/s  eta 0.0 min
+{
+ "code": "farm2-1 (2026-12-22)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "93ece8730c580759fd835b4f6da16c47e2ac24b6981000b4bc8a651fb7ad1724",
+ "rain": false,
+ "arrivals": 112,
+ "arrivals done": 112,
+ "different mornings": 80,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "5": 52,
+  "6": 28
+ },
+ "worlds": {
+  "28c64e5d87c3": 21,
+  "bacf1b230992": 59
+ },
+ "problems": {
+  "attempt jobs missing": 3
+ },
+ "job errors": 0,
+ "result": {
+  "top windows": 427,
+  "done": 424,
+  "lines": 6167,
+  "windows": 5435,
+  "Nut came": 5435,
+  "deepest": 5,
+  "new lines per window": {
+   "1": 4583,
+   "2": 803,
+   "3": 49
+  },
+  "lines by misses": {
+   "1": 584,
+   "2": 1443,
+   "3": 1993,
+   "4": 1473,
+   "5": 583,
+   "6": 91
+  }
+ },
+ "seconds": [
+  49,
+  20,
+  899
+ ],
+ "workers": 18,
+ "limit": 0
+}
+FARM2 NOT COMPLETE 969 s
+run_hm64_farm.sh: line 67: 10792 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  [coord 09:39:14] ended
+
+STOP: the run of nohorse-baby-lying-low-sunny-summer10-y2 ended with 3 (jobs missing; what is done stays in /Users/thomwollin/Documents/hm64/runs/farm39/nohorse-baby-lying-low-sunny-summer10-y2/out and is not run again)

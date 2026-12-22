@@ -1,0 +1,82 @@
+
+==> FARM POWER NUT, game file nohorse-baby-lying-low-sunny-summer10-y2 (farm-nohorse-baby-lying-low-sunny-summer10-y2 2026-12-22b, full) on thomass-mac-mini   Tue 09:43
+  game file: /Users/thomwollin/Documents/hm64/sourcefiles/farmnut/Harvest Moon 64 (USA).farmnut-nohorse-married-baby-lying-low-sunny-summer10-y2-native.SaveRAM
+  [coord 09:43:04] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [coord 09:43:14] machine thomass-mac-mini, branch lab-coord, every 30 s (rev 2026-11-25a)
+  this machine takes it
+  18 workers of 14, container hm64-lab:arm64
+zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals - in the merge fingerprint, stage_hash: routes that met at the ranch with an animal in another action state had other futures; states without one unchanged; zigzag-4f3 2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /farm/save.SaveRAM  workers 18
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save save.SaveRAM  sha256 93ece8730c58  summer 10 year 2  weather 1  6:00  rod in hand: False
+[Z0] dog at the house load: farm (map 82) x -106.86 z -42.17 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 18 already done, 0 to run
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 7 already done, 0 to run
+[Z2] fastest farm arrival 412 VIs after the house load; 35 farm states within 8
+stopping after Z2 (--stop-after)
+(no beach report in the farm kit)
+[farm2] 112 farm arrivals (weights 1.0000), latest 30 VIs after the fastest; house routes that failed: 462; 0 s
+[mornings] 112 jobs, 112 already done, 0 to run
+[farm2] 80 different mornings, 428 Power Nuts on them; problems: none; job errors 0; worlds {'28c64e5d87c3': 21, 'bacf1b230992': 59}; 0 s
+[every attempt] 427 jobs, 424 already done, 3 to run
+[every attempt] 3/3  0.02 jobs/s  eta 0.0 min
+{
+ "code": "farm2-2 (2026-12-22b)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "93ece8730c580759fd835b4f6da16c47e2ac24b6981000b4bc8a651fb7ad1724",
+ "rain": false,
+ "arrivals": 112,
+ "arrivals done": 112,
+ "different mornings": 80,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "5": 52,
+  "6": 28
+ },
+ "worlds": {
+  "28c64e5d87c3": 21,
+  "bacf1b230992": 59
+ },
+ "problems": {},
+ "job errors": 0,
+ "result": {
+  "top windows": 427,
+  "done": 427,
+  "lines": 6312,
+  "windows": 5559,
+  "Nut came": 5559,
+  "deepest": 5,
+  "new lines per window": {
+   "1": 4687,
+   "2": 821,
+   "3": 51
+  },
+  "lines by misses": {
+   "1": 590,
+   "2": 1467,
+   "3": 2038,
+   "4": 1517,
+   "5": 605,
+   "6": 95
+  }
+ },
+ "seconds": [
+  0,
+  0,
+  124
+ ],
+ "workers": 18,
+ "limit": 0
+}
+FARM2 COMPLETE 124 s
+
+==> the results of nohorse-baby-lying-low-sunny-summer10-y2 -> one zip, uploaded to lab-data in the background
+run_hm64_farm.sh: line 95: 20062 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  /Users/thomwollin/Documents/hm64/runs/hm64-farm-nohorse-baby-lying-low-sunny-summer10-y2-20261222-094304/hm64-farm-nohorse-baby-lying-low-sunny-summer10-y2@thomass-mac-mini.zip (8112 KB)
+  [coord 09:47:00] ended
