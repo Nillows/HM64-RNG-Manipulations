@@ -1,0 +1,153 @@
+
+==> FARM POWER NUT, game file nohorse-baby-crawling-sunny-summer10-y2 (farm-nohorse-baby-crawling-sunny-summer10-y2 2026-12-22a, full) on scotts-m4   Tue 09:21
+  game file: /Users/thomaswollin/Documents/hm64/sourcefiles/farmnut/Harvest Moon 64 (USA).farmnut-nohorse-married-baby-crawling-sunny-summer10-y2-native.SaveRAM
+  [coord 09:21:20] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [coord 09:21:29] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  this machine takes it
+  13 workers of 10, container hm64-lab:arm64
+zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals - in the merge fingerprint, stage_hash: routes that met at the ranch with an animal in another action state had other futures; states without one unchanged; zigzag-4f3 2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /farm/save.SaveRAM  workers 13
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save save.SaveRAM  sha256 c8a182784cea  summer 10 year 2  weather 1  6:00  rod in hand: False
+[Z0] dog at the house load: farm (map 82) x -106.86 z -42.17 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  3.88 jobs/s  eta 0.0 min
+[Z1 menus] 18/18  4.15 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.08 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 25 farm states within 8
+stopping after Z2 (--stop-after)
+(no beach report in the farm kit)
+[farm2] 80 farm arrivals (weights 1.0000), latest 30 VIs after the fastest; house routes that failed: 1058; 97 s
+[mornings] 80 jobs, 0 already done, 80 to run
+[mornings] 10/80  2.15 jobs/s  eta 0.5 min
+[mornings] 20/80  2.63 jobs/s  eta 0.4 min
+[mornings] 30/80  2.67 jobs/s  eta 0.3 min
+[mornings] 40/80  3.06 jobs/s  eta 0.2 min
+[mornings] 50/80  3.16 jobs/s  eta 0.2 min
+[mornings] 60/80  3.17 jobs/s  eta 0.1 min
+[mornings] 70/80  3.15 jobs/s  eta 0.1 min
+[mornings] 80/80  3.33 jobs/s  eta 0.0 min
+[farm2] 80 different mornings, 468 Power Nuts on them; problems: none; job errors 0; worlds {'bacf1b230992': 60, '28c64e5d87c3': 20}; 121 s
+[every attempt] 425 jobs, 0 already done, 425 to run
+[every attempt] 10/425  0.03 jobs/s  eta 222.5 min
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 7465: too many ways
+
+[every attempt] 20/425  0.04 jobs/s  eta 151.2 min
+[every attempt] 30/425  0.05 jobs/s  eta 136.2 min
+[every attempt] 40/425  0.06 jobs/s  eta 114.2 min
+[every attempt] 50/425  0.06 jobs/s  eta 96.4 min
+[every attempt] 60/425  0.07 jobs/s  eta 81.9 min
+[every attempt] 70/425  0.08 jobs/s  eta 72.8 min
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 7553: too many ways
+
+[every attempt] 80/425  0.09 jobs/s  eta 65.0 min
+[every attempt] 90/425  0.09 jobs/s  eta 61.1 min
+[every attempt] 100/425  0.10 jobs/s  eta 56.0 min
+[every attempt] 110/425  0.10 jobs/s  eta 50.5 min
+[every attempt] 120/425  0.11 jobs/s  eta 46.6 min
+[every attempt] 130/425  0.12 jobs/s  eta 42.7 min
+[every attempt] 140/425  0.12 jobs/s  eta 39.7 min
+[every attempt] 150/425  0.12 jobs/s  eta 36.7 min
+[every attempt] 160/425  0.13 jobs/s  eta 34.0 min
+[every attempt] 170/425  0.14 jobs/s  eta 31.5 min
+[every attempt] 180/425  0.14 jobs/s  eta 29.1 min
+[every attempt] 190/425  0.14 jobs/s  eta 27.1 min
+[every attempt] 200/425  0.15 jobs/s  eta 25.0 min
+[every attempt] 210/425  0.16 jobs/s  eta 23.0 min
+[every attempt] 220/425  0.16 jobs/s  eta 21.2 min
+[every attempt] 230/425  0.17 jobs/s  eta 19.5 min
+[every attempt] 240/425  0.17 jobs/s  eta 17.8 min
+[every attempt] 250/425  0.18 jobs/s  eta 16.3 min
+[every attempt] 260/425  0.18 jobs/s  eta 14.9 min
+[every attempt] 270/425  0.19 jobs/s  eta 13.6 min
+[every attempt] 280/425  0.20 jobs/s  eta 12.4 min
+[every attempt] 290/425  0.20 jobs/s  eta 11.1 min
+[every attempt] 300/425  0.21 jobs/s  eta 10.0 min
+[every attempt] 310/425  0.21 jobs/s  eta 9.0 min
+[every attempt] 320/425  0.22 jobs/s  eta 8.0 min
+[every attempt] 330/425  0.22 jobs/s  eta 7.0 min
+[every attempt] 340/425  0.23 jobs/s  eta 6.1 min
+[every attempt] 350/425  0.24 jobs/s  eta 5.3 min
+[every attempt] 360/425  0.24 jobs/s  eta 4.5 min
+[every attempt] 370/425  0.25 jobs/s  eta 3.7 min
+[every attempt] 380/425  0.25 jobs/s  eta 2.9 min
+[every attempt] 390/425  0.26 jobs/s  eta 2.2 min
+[every attempt] 400/425  0.27 jobs/s  eta 1.6 min
+[every attempt] 410/425  0.27 jobs/s  eta 0.9 min
+[every attempt] 420/425  0.28 jobs/s  eta 0.3 min
+[every attempt] 425/425  0.28 jobs/s  eta 0.0 min
+{
+ "code": "farm2-1 (2026-12-22)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "c8a182784ceaca758ef24c8644eccb3d9cc3f11d64a4e9a8153f540424225696",
+ "rain": false,
+ "arrivals": 80,
+ "arrivals done": 80,
+ "different mornings": 80,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "5": 35,
+  "6": 24,
+  "7": 19,
+  "8": 2
+ },
+ "worlds": {
+  "bacf1b230992": 60,
+  "28c64e5d87c3": 20
+ },
+ "problems": {
+  "attempt jobs missing": 2
+ },
+ "job errors": 0,
+ "result": {
+  "top windows": 425,
+  "done": 423,
+  "lines": 6900,
+  "windows": 5988,
+  "Nut came": 5988,
+  "deepest": 6,
+  "new lines per window": {
+   "1": 4976,
+   "2": 944,
+   "3": 68
+  },
+  "lines by misses": {
+   "1": 579,
+   "2": 1528,
+   "3": 2184,
+   "4": 1721,
+   "5": 751,
+   "6": 132,
+   "7": 5
+  }
+ },
+ "seconds": [
+  97,
+  24,
+  1511
+ ],
+ "workers": 13,
+ "limit": 0
+}
+FARM2 NOT COMPLETE 1633 s
+run_hm64_farm.sh: line 67: 28133 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  [coord 09:50:10] ended
+
+STOP: the run of nohorse-baby-crawling-sunny-summer10-y2 ended with 3 (jobs missing; what is done stays in /Users/thomaswollin/Documents/hm64/runs/farm39/nohorse-baby-crawling-sunny-summer10-y2/out and is not run again)

@@ -37,3 +37,132 @@ stopping after Z2 (--stop-after)
 [mornings] 112/112  4.20 jobs/s  eta 0.0 min
 [farm2] 72 different mornings, 479 Power Nuts on them; problems: none; job errors 0; worlds {'28c64e5d87c3': 24, 'bacf1b230992': 48}; 87 s
 [every attempt] 448 jobs, 0 already done, 448 to run
+[every attempt] 10/448  0.03 jobs/s  eta 213.2 min
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] 20/448  0.05 jobs/s  eta 141.2 min
+[every attempt] 30/448  0.05 jobs/s  eta 147.9 min
+[every attempt] 40/448  0.05 jobs/s  eta 139.6 min
+[every attempt] 50/448  0.05 jobs/s  eta 131.7 min
+[every attempt] 60/448  0.05 jobs/s  eta 118.1 min
+[every attempt] 70/448  0.06 jobs/s  eta 111.9 min
+[every attempt] 80/448  0.06 jobs/s  eta 106.3 min
+[every attempt] 90/448  0.06 jobs/s  eta 95.9 min
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] 100/448  0.06 jobs/s  eta 95.8 min
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] 110/448  0.06 jobs/s  eta 93.0 min
+[every attempt] 120/448  0.06 jobs/s  eta 85.8 min
+[every attempt] 130/448  0.07 jobs/s  eta 79.0 min
+[every attempt] 140/448  0.07 jobs/s  eta 72.3 min
+[every attempt] 150/448  0.08 jobs/s  eta 66.1 min
+[every attempt] 160/448  0.08 jobs/s  eta 60.6 min
+[every attempt] 170/448  0.08 jobs/s  eta 55.6 min
+[every attempt] 180/448  0.09 jobs/s  eta 51.1 min
+[every attempt] 190/448  0.09 jobs/s  eta 47.2 min
+[every attempt] 200/448  0.10 jobs/s  eta 43.5 min
+[every attempt] 210/448  0.10 jobs/s  eta 40.4 min
+[every attempt] 220/448  0.10 jobs/s  eta 37.3 min
+[every attempt] 230/448  0.11 jobs/s  eta 34.5 min
+[every attempt] 240/448  0.11 jobs/s  eta 31.9 min
+[every attempt] 250/448  0.11 jobs/s  eta 29.4 min
+[every attempt] 260/448  0.12 jobs/s  eta 27.0 min
+[every attempt] 270/448  0.12 jobs/s  eta 24.8 min
+[every attempt] 280/448  0.12 jobs/s  eta 22.7 min
+[every attempt] 290/448  0.13 jobs/s  eta 20.7 min
+[every attempt] 300/448  0.13 jobs/s  eta 18.8 min
+[every attempt] 310/448  0.14 jobs/s  eta 17.0 min
+[every attempt] 320/448  0.14 jobs/s  eta 15.3 min
+[every attempt] 330/448  0.14 jobs/s  eta 13.7 min
+[every attempt] 340/448  0.15 jobs/s  eta 12.2 min
+[every attempt] 350/448  0.15 jobs/s  eta 10.8 min
+[every attempt] 360/448  0.16 jobs/s  eta 9.5 min
+[every attempt] 370/448  0.16 jobs/s  eta 8.2 min
+[every attempt] 380/448  0.16 jobs/s  eta 7.0 min
+[every attempt] 390/448  0.17 jobs/s  eta 5.8 min
+[every attempt] 400/448  0.17 jobs/s  eta 4.7 min
+[every attempt] 410/448  0.17 jobs/s  eta 3.6 min
+[every attempt] 420/448  0.18 jobs/s  eta 2.6 min
+[every attempt] 430/448  0.18 jobs/s  eta 1.6 min
+[every attempt] 440/448  0.19 jobs/s  eta 0.7 min
+[every attempt] 448/448  0.19 jobs/s  eta 0.0 min
+{
+ "code": "farm2-1 (2026-12-22)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "f0600a012fcb861f6b87e7899c78cab02996da8463f41dd86175ec389285edb5",
+ "rain": false,
+ "arrivals": 112,
+ "arrivals done": 112,
+ "different mornings": 72,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "6": 29,
+  "7": 39,
+  "8": 4
+ },
+ "worlds": {
+  "28c64e5d87c3": 24,
+  "bacf1b230992": 48
+ },
+ "problems": {
+  "attempt jobs missing": 3
+ },
+ "job errors": 0,
+ "result": {
+  "top windows": 448,
+  "done": 445,
+  "lines": 9949,
+  "windows": 8594,
+  "Nut came": 8594,
+  "deepest": 6,
+  "new lines per window": {
+   "1": 6400,
+   "2": 2034,
+   "3": 160
+  },
+  "lines by misses": {
+   "1": 589,
+   "2": 1821,
+   "3": 3070,
+   "4": 2816,
+   "5": 1349,
+   "6": 290,
+   "7": 14
+  }
+ },
+ "seconds": [
+  60,
+  27,
+  2359
+ ],
+ "workers": 13,
+ "limit": 0
+}
+FARM2 NOT COMPLETE 2446 s
+run_hm64_farm.sh: line 67: 20319 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  [coord 09:14:03] ended
+
+STOP: the run of nohorse-baby-walking-sunny-summer10-y3 ended with 3 (jobs missing; what is done stays in /Users/thomaswollin/Documents/hm64/runs/farm39/nohorse-baby-walking-sunny-summer10-y3/out and is not run again)

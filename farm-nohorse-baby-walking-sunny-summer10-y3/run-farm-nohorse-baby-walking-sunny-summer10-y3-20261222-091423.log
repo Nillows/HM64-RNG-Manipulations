@@ -1,0 +1,109 @@
+
+==> FARM POWER NUT, game file nohorse-baby-walking-sunny-summer10-y3 (farm-nohorse-baby-walking-sunny-summer10-y3 2026-12-22a, full) on scotts-m4   Tue 09:14
+  game file: /Users/thomaswollin/Documents/hm64/sourcefiles/farmnut/Harvest Moon 64 (USA).farmnut-nohorse-married-baby-walking-sunny-summer10-y3-native.SaveRAM
+  [coord 09:14:24] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [coord 09:14:32] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  this machine takes it
+  13 workers of 10, container hm64-lab:arm64
+zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals - in the merge fingerprint, stage_hash: routes that met at the ranch with an animal in another action state had other futures; states without one unchanged; zigzag-4f3 2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /farm/save.SaveRAM  workers 13
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save save.SaveRAM  sha256 f0600a012fcb  summer 10 year 3  weather 1  6:00  rod in hand: False
+[Z0] dog at the house load: farm (map 82) x -106.86 z -42.17 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 18 already done, 0 to run
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 7 already done, 0 to run
+[Z2] fastest farm arrival 412 VIs after the house load; 35 farm states within 8
+stopping after Z2 (--stop-after)
+(no beach report in the farm kit)
+[farm2] 112 farm arrivals (weights 1.0000), latest 30 VIs after the fastest; house routes that failed: 462; 0 s
+[mornings] 112 jobs, 112 already done, 0 to run
+[farm2] 72 different mornings, 479 Power Nuts on them; problems: none; job errors 0; worlds {'28c64e5d87c3': 24, 'bacf1b230992': 48}; 0 s
+[every attempt] 448 jobs, 445 already done, 3 to run
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] job error: , line 215, in line
+    rows, wins = R.follow(Rolls(s[1], FS.drops(emu) or None, wan), first); out["lines"].append(pack([s] + rows, lid, path=path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 150, in follow
+    assert not rolls.open(), "a roll stayed undecided"
+           ^^^^^^^^^^^^^^^^
+AssertionError: a roll stayed undecided
+
+[every attempt] 3/3  0.03 jobs/s  eta 0.0 min
+{
+ "code": "farm2-1 (2026-12-22)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "f0600a012fcb861f6b87e7899c78cab02996da8463f41dd86175ec389285edb5",
+ "rain": false,
+ "arrivals": 112,
+ "arrivals done": 112,
+ "different mornings": 72,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "6": 29,
+  "7": 39,
+  "8": 4
+ },
+ "worlds": {
+  "28c64e5d87c3": 24,
+  "bacf1b230992": 48
+ },
+ "problems": {
+  "attempt jobs missing": 3
+ },
+ "job errors": 0,
+ "result": {
+  "top windows": 448,
+  "done": 445,
+  "lines": 9949,
+  "windows": 8594,
+  "Nut came": 8594,
+  "deepest": 6,
+  "new lines per window": {
+   "1": 6400,
+   "2": 2034,
+   "3": 160
+  },
+  "lines by misses": {
+   "1": 589,
+   "2": 1821,
+   "3": 3070,
+   "4": 2816,
+   "5": 1349,
+   "6": 290,
+   "7": 14
+  }
+ },
+ "seconds": [
+  0,
+  0,
+  102
+ ],
+ "workers": 13,
+ "limit": 0
+}
+FARM2 NOT COMPLETE 102 s
+run_hm64_farm.sh: line 67: 16013 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  [coord 09:17:34] ended
+
+STOP: the run of nohorse-baby-walking-sunny-summer10-y3 ended with 3 (jobs missing; what is done stays in /Users/thomaswollin/Documents/hm64/runs/farm39/nohorse-baby-walking-sunny-summer10-y3/out and is not run again)
