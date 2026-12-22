@@ -1,0 +1,36 @@
+{
+ "name": "farm-nohorse-baby-walking-rainy-summer10-y3",
+ "version": "2026-12-22a",
+ "title": "FARM POWER NUT, game file nohorse-baby-walking-rainy-summer10-y3 (hub: rainy-no-horse-baby-walking): every farm arrival to 5 PM; 8 random days of attempts per morning",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [],
+ "shared": "job board: one bag per game file (list farm-<file>.table on lab-coord); a machine does the whole file",
+ "runner": "run_hm64_farm.sh",
+ "farm": {
+  "tag": "nohorse-baby-walking-rainy-summer10-y3",
+  "file": "Harvest Moon 64 (USA).farmnut-nohorse-married-baby-walking-rainy-summer10-y3-native.SaveRAM",
+  "sha256": "a579939c868238d410c0885d4c202ce2ef0a2c8df7ad8f7527d3c1f029b06612",
+  "mode": "full",
+  "chains": 8,
+  "list": "farm-nohorse-baby-walking-rainy-summer10-y3.table",
+  "hub": [
+   "rainy-no-horse-baby-walking"
+  ],
+  "weather": "rainy"
+ },
+ "jobs": [
+  "zones"
+ ],
+ "board": {
+  "zones": [
+   "farm-nohorse-baby-walking-rainy-summer10-y3.table"
+  ]
+ },
+ "wave": "2026-12-22 the farm Power Nut for every game file of the ocean's tables that can give one (no winter: items.c useHoe); saves by farm/farmgen.py from the two farm seeds"
+}
