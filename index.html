@@ -49,25 +49,9 @@ for one kind of game file: pick the Power Nut, tick what is true of your file, t
  <div><b style="font-size:16px">Which Power Nut are you going for?</b></div>
  <div class="nuts" id="hubNuts">
   <button type="button" data-nut="ocean" aria-pressed="true"><b>The ocean</b><span>Fishing off the end of the pier. Every weather, 42 kinds of game file.</span></button>
-  <button type="button" data-nut="farm" aria-pressed="false"><b>The farm</b><span>Digging your field with the hoe. Test version: a sunny morning in spring of year 1.</span></button>
+  <button type="button" data-nut="farm" aria-pressed="false"><b>The farm</b><span>Digging your field with the hoe. Sunny and rainy mornings, not in winter. 12 kinds of game file.</span></button>
   <button type="button" disabled><b>The mine</b><span>Later.</span></button>
  </div>
-</section>
-
-<section class="box" id="farmHub" hidden>
- <div class="file" style="margin-top:0"><b>The farm · sunny, spring of year 1, horse or no horse</b><span class="badge collecting">Test</span></div>
- <div class="small mut">Every swing that digs soil is one roll, 1 in 480. The page finds your dog, shows its winning frames, and you let go of B on one. If you miss, it shows the new dog lines that miss leads to, and you go again.</div>
- <div class="go">
-  <a data-kind="farm" href="farm-timer_sunny.html"><b>Farm Timer</b><span>Find the dog, hold B, let go on the winning frame.</span></a>
-  <a data-kind="farm-practice" href="farm-timer_sunny.html#practice"><b>Practice</b><span>The same page on a TV that plays a real dog. No console needed.</span></a>
-  <a data-kind="farm-help" href="farm-timer_sunny.html#help"><b>How it works</b><span>An attempt step by step, and what is measured.</span></a>
- </div>
- <details open><summary>Your game file needs</summary><ul class="small">
-  <li>A sunny morning in spring of year 1 that starts with no cutscene, saved in the first diary slot, the hoe in Jack's hand. With or without the horse: both draw the same dogs.</li>
-  <li>The dog left on the farm on the lab's spot: to the right of where the weed stops Jack, between the stones (the page shows the picture).</li>
-  <li>The horse, if you have one, far from the house, off the screen.</li></ul></details>
- <p class="small mut" style="margin:8px 0 0">Checked on the lab's emulator only: nobody has caught this one on a console with the page yet. Winter has no farm Nut (the field cannot be dug).</p>
- <div class="guide"><a class="gbtn" href="settings.html"><b>Settings</b><span>your keys · your start tap, shared by every page</span></a></div>
 </section>
 
 <section class="box" id="hub">
@@ -78,10 +62,11 @@ for one kind of game file: pick the Power Nut, tick what is true of your file, t
  <div class="go" id="hubGo"></div>
  <div class="small mut" id="hubWhy"></div>
  <details id="hubNeeds"><summary>Your game file needs, and how to make it</summary><div id="hubNeedsBody" class="small"></div></details>
+ <p class="small mut" id="farmMore" style="margin:8px 0 0" hidden></p>
  <div class="guide"><a class="gbtn" id="hubGuide" href="guide.html"><b>Guide</b><span>set up your file · the route · the beach</span></a><a class="gbtn nw" id="hubNW" href="not-working.html"><b>Not working?</b><span>what to check, step by step</span></a><a class="gbtn" id="hubSettings" href="settings.html"><b>Settings</b><span>your keys · timing · practice<span id="hubAtt"></span></span></a></div>
 </section>
 <noscript><section class="box"><b>Every page</b><ul class="small">
-  <li><a href="farm-timer_sunny.html">Farm Timer · the farm's Power Nut, sunny (test)</a></li>
+  <li><a href="farm-timer.html">Farm Timer · the farm's Power Nut (test)</a></li>
   <li><a href="lucky-timer_sunny-no-horse.html">Lucky Timer · Sunny, No horse</a></li>
   <li><a href="casting-tables_sunny-no-horse.html">Casting tables · Sunny, No horse</a></li>
   <li><a href="dog-practice_sunny-no-horse.html">Practice · Sunny, No horse</a></li>
@@ -243,10 +228,10 @@ the odds on every page are emulator data, not measured on a console.</footer>
   const nutHash = () => { if (location.hash === '#farm') nut = 'farm'; else if (HUB.sets.some(x => '#' + x.id === location.hash)) nut = 'ocean'; };
   nutHash();
   function showNut() {
-    $('hub').hidden = $('oceanMore').hidden = nut !== 'ocean'; $('farmHub').hidden = nut !== 'farm';
+    $('oceanMore').hidden = $('hubGuide').hidden = $('hubNW').hidden = nut !== 'ocean'; $('farmMore').hidden = nut !== 'farm';
     for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.setAttribute('aria-pressed', String(b.dataset.nut === nut));
   }
-  for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.onclick = () => { nut = b.dataset.nut; try { localStorage.setItem(NKEY, nut); } catch (e) { /* storage off */ } history.replaceState(null, '', nut === 'farm' ? '#farm' : location.pathname + location.search); showNut(); show(); };
+  for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.onclick = () => { nut = b.dataset.nut; try { localStorage.setItem(NKEY, nut); } catch (e) { /* storage off */ } history.replaceState(null, '', nut === 'farm' ? '#farm' : location.pathname + location.search); showNut(); ticks(); show(); };
   try { pick = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { pick = {}; }
   if (pick.weather === undefined && pick.rainy !== undefined) pick.weather = pick.rainy ? 'rainy' : 'sunny';   // v32.46: ticks stored before the weather choice
   for (const t of HUB.traits) if (pick[t.id] === undefined) pick[t.id] = t.type === 'choice' ? (t.default || t.options[0].v) : !!t.default;   // v32.32: boxes added later start at their default
@@ -295,7 +280,7 @@ the odds on every page are emulator data, not measured on a console.</footer>
     return '';
   }
   function ticks() {
-    $('hubTicks').innerHTML = HUB.traits.map(t => {
+    $('hubTicks').innerHTML = HUB.traits.filter(t => nut === 'ocean' || !['horse', 'spring1'].includes(t.id)).map(t => {        // farm: the horse and the season change no number there
       const why = off(t) || '', dis = why ? ' disabled' : '', sub = why ? `<span class="sub">${esc(why)}</span>` : '';
       if (t.type === 'choice' && t.style === 'segments')                         // v32.46: the weather, three buttons
         return `<div class="seg" title="${esc(t.hint || '')}"><span class="seglbl">${esc(t.label)}</span>${t.options.map(o => `<label class="${pick[t.id] === o.v ? 'on' : ''}"${o.hint ? ` title="${esc(o.hint)}"` : ''}><input type="radio" name="hub_${t.id}" data-t="${t.id}" value="${esc(o.v)}"${pick[t.id] === o.v ? ' checked' : ''}${dis}> ${o.icon ? esc(o.icon) + ' ' : ''}${esc(o.label)}</label>`).join('')}</div>`;
@@ -320,7 +305,32 @@ the odds on every page are emulator data, not measured on a console.</footer>
     else if (c.spring1 === false) n += ', after spring of year 1';
     return n;
   }
+  /* the farm (2026-12-22): ten tables, sunny / rainy x what is in the house; a wife without a baby has her own shares of the single man's mornings.
+     A lying baby of affection 50-199 draws nothing; wife left = single. Winter: the hoe does not dig, no Nut (HM64_FARM_CAMPAIGNS_2026-12-22.md) */
+  function farmFile(p) {
+    const w = p.weather || 'sunny'; if (w === 'snowy' || (w === 'sunny' && p.winter)) return null;
+    const wife = !!p.married && !p.left, baby = wife && p.baby && p.baby !== 'none' ? p.baby : '';
+    const o = baby && HUB.traits.find(t => t.id === 'baby').options.find(x => x.v === baby);
+    return { id: w + '-' + (!wife ? 'single' : !baby || baby === 'lying-mid' ? 'married' : baby), name: !wife ? (p.left ? 'Wife left (as single)' : 'Single') : baby ? 'Married, ' + (o ? o.short : baby) : 'Married, no baby', mid: baby === 'lying-mid', caught: w === 'sunny' && !wife };
+  }
+  function showFarm() {
+    const f = farmFile(pick), W = HUB.weathers[pick.weather] || {}, q = f ? 'farm-timer.html?file=' + f.id + '&v=' + HUB.version + '-farm4' : '';
+    $('hubName').textContent = f ? `${W.label} · ${f.name}` : (pick.weather === 'snowy' ? 'Snowy' : 'Sunny') + ' winter';
+    $('hubBadge').className = 'badge ' + (f ? 'collecting' : 'none'); $('hubBadge').textContent = f ? 'Test' : 'No Nut in winter';
+    $('hubSummary').textContent = f ? 'Every swing that digs soil is one roll, 1 in 480. The page finds your dog, shows its winning frames, and you let go of B on one. If you miss, it shows the new dog lines that miss leads to, and you go again.' : 'The farm has no Power Nut in winter: the hoe does not dig the snowy field, and only digging rolls for it. Play a morning in spring, summer or autumn, or go for the ocean.';
+    $('hubGo').innerHTML = [['farm', 'Farm Timer', 'Find the dog, hold B, let go on the winning frame.', q], ['farm-practice', 'Practice', 'The same page on a TV that plays a real dog. No console needed.', q + '#practice'], ['farm-help', 'How it works', 'An attempt step by step, and what is measured.', q + '#help']]
+      .map(([k, n, t, h]) => `<a class="${f ? '' : 'off'}" data-kind="${k}"${f ? ` href="${esc(h)}"` : ' aria-disabled="true"'}><b>${n}</b><span>${t}</span></a>`).join('');
+    $('hubWhy').innerHTML = f ? 'The horse, the season (spring, summer or autumn) and the ranch make no difference on the farm.' + (f.mid ? ' <b>Lying baby, affection 50\u2013199:</b> it draws no random numbers, so your file counts as married with no baby.' : '') : '';
+    $('hubNeeds').hidden = !f;
+    $('hubNeedsBody').innerHTML = f ? `<ul>${[`A ${pick.weather} morning in spring, summer or autumn that starts with no cutscene when you wake up, saved in the first diary slot, the hoe in Jack's hand.`,
+      'The dog put down the day before beside the big rock, on one of two squares. How it works shows them on a picture.',
+      'The big rock and the small rocks around those squares left alone, as every new game starts them. The rest of the field does not matter.',
+      'A weed or a log on two more squares, also on that picture: one stops Jack, one closes the dog\u2019s corner. A new game has weeds there. A winter kills them' + (f.id.endsWith('single') ? '' : ', and Maria as your wife may pull them') + ': then put logs there.',
+      'The horse, if you have one, far from the house, off the screen.'].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    $('farmMore').textContent = !f ? '' : 'Checked in every random number against the lab\u2019s emulator. On a console: ' + (f.caught ? 'the first Power Nut with this page was caught on 21 December 2026, with a sunny file without a baby.' : 'this kind of file has not been tried yet; a sunny file without a baby has given one (21 December 2026).');
+  }
   function show() {
+    if (nut === 'farm') return showFarm();
     const { c, notes } = canon(pick), s = setOf(c), W = HUB.weathers[c.weather], sw = c.weather === 'sunny' && c.winter;
     $('hubName').textContent = `${W ? W.label + (sw ? ' winter' : '') : ''} · ${fileName(c, notes)}`;
     const st = s ? s.status : 'none';
@@ -344,9 +354,9 @@ the odds on every page are emulator data, not measured on a console.</footer>
     if (s && nut === 'ocean' && location.hash !== '#' + s.id) history.replaceState(null, '', '#' + s.id);
     try { const n = JSON.parse(localStorage.getItem('hm64v32_attempts') || 'null'); $('hubAtt').textContent = Number.isFinite(n) ? ` · ${n.toLocaleString()} attempt${n === 1 ? '' : 's'}` : ''; } catch (e) { /* storage off */ }   // v32.16: the one count of every page
   }
-  window.addEventListener('hashchange', () => { nutHash(); fromHash(); ticks(); show(); showNut(); });
-  ticks(); show(); showNut();
-  window.HM64Hub = { show, setOf, now, canon };
+  window.addEventListener('hashchange', () => { nutHash(); fromHash(); showNut(); ticks(); show(); });
+  showNut(); ticks(); show();
+  window.HM64Hub = { show, setOf, now, canon, farmFile };
 })();
 </script>
 </body></html>
