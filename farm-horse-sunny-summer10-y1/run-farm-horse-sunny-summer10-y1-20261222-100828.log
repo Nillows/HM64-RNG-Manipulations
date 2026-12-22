@@ -1,0 +1,93 @@
+
+==> FARM POWER NUT, game file horse-sunny-summer10-y1 (farm-horse-sunny-summer10-y1 2026-12-22b, twin) on scotts-m4   Tue 10:08
+  game file: /Users/thomaswollin/Documents/hm64/sourcefiles/farmnut/Harvest Moon 64 (USA).farmnut-horse-sunny-summer10-y1-native.SaveRAM
+  [coord 10:08:29] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  [coord 10:08:38] machine scotts-m4, branch lab-coord, every 30 s (rev 2026-11-25a)
+  this machine takes it
+  13 workers of 10, container hm64-lab:arm64
+zigzag-4f4 (2026-12-14: the live misc animals - the ranch's animals - in the merge fingerprint, stage_hash: routes that met at the ranch with an animal in another action state had other futures; states without one unchanged; zigzag-4f3 2026-12-08: the weather sprites in the dog-line key, line_hash - their timers as a set, idle ones alike: snow flakes split members with other futures; sunny unchanged; 2026-11-28: merge fingerprint + spawn variants of misc-animal slots 0-4 before the beach, not in rain / winter, + falling rain drops; 2026-11-16: every bite to 90 s after READY; dogwatch menus 0-6 frames late; dog-watch traces (observe), house band house_lo, lineup-sparrow; 2026-11-15: lineup + first cut D 86; dog-spot lab - dog-neutral beach + lines, failure map; zigzag-3 pool/core/scan)  preset dogwatch  save /farm/save.SaveRAM  workers 13
+[core] M64H_CPU=dynarec (set by you)
+[Z0] save save.SaveRAM  sha256 ecd6df7ee40e  summer 10 year 1  weather 1  6:00  rod in hand: False
+[Z0] dog at the house load: farm (map 82) x -104.96 z -39.87 dir 0 flags ['ACTIVE']
+[Z0] dog on screen at the load of: none of the route screens
+[Z0] reference route (mash 10/s, U276 V52 C80 D86 B134): house VI 1036, farm +412, crossroads +350, ranch +236, beach +230; READY 339 VIs after the beach load at x -92.0 z 194.0
+[Z0] repeatable (two cold boots equal): yes
+[Z1 menus] 18 jobs, 0 already done, 18 to run
+[Z1 menus] 10/18  3.30 jobs/s  eta 0.0 min
+[Z1 menus] 18/18  3.76 jobs/s  eta 0.0 min
+[Z1] 16 distinct house arrivals (VI 1036..1074); 7 within 0-12 VIs of the fastest (VI [1036, 1038, 1040, 1042, 1044, 1046, 1048])
+[Z2 house] 7 jobs, 0 already done, 7 to run
+[Z2 house] 7/7  0.12 jobs/s  eta 0.0 min
+[Z2] fastest farm arrival 412 VIs after the house load; 35 farm states within 8
+stopping after Z2 (--stop-after)
+(no beach report in the farm kit)
+[farm2] 126 farm arrivals (weights 1.0000), latest 34 VIs after the fastest; house routes that failed: 462; 65 s
+[mornings] 126 jobs, 0 already done, 126 to run
+[mornings] 10/126  2.21 jobs/s  eta 0.9 min
+[mornings] 20/126  3.37 jobs/s  eta 0.5 min
+[mornings] 30/126  3.76 jobs/s  eta 0.4 min
+[mornings] 40/126  3.92 jobs/s  eta 0.4 min
+[mornings] 50/126  3.97 jobs/s  eta 0.3 min
+[mornings] 60/126  4.21 jobs/s  eta 0.3 min
+[mornings] 70/126  4.44 jobs/s  eta 0.2 min
+[mornings] 80/126  4.37 jobs/s  eta 0.2 min
+[mornings] 90/126  4.62 jobs/s  eta 0.1 min
+[mornings] 100/126  4.86 jobs/s  eta 0.1 min
+[mornings] 110/126  5.14 jobs/s  eta 0.1 min
+[mornings] 120/126  5.23 jobs/s  eta 0.0 min
+[mornings] 126/126  5.26 jobs/s  eta 0.0 min
+[farm2] 60 different mornings, 373 Power Nuts on them; problems: none; job errors 0; worlds {'1bfc22c93e98': 14, 'fc5345757480': 46}; 89 s
+[random days] 60 jobs, 0 already done, 60 to run
+[random days] 10/60  1.03 jobs/s  eta 0.8 min
+[random days] 20/60  1.16 jobs/s  eta 0.6 min
+[random days] 30/60  1.27 jobs/s  eta 0.4 min
+[random days] 40/60  1.48 jobs/s  eta 0.2 min
+[random days] 50/60  1.41 jobs/s  eta 0.1 min
+[random days] 60/60  1.56 jobs/s  eta 0.0 min
+{
+ "code": "farm2-2 (2026-12-22b)",
+ "mode": "twin",
+ "save": "save.SaveRAM",
+ "save_sha256": "ecd6df7ee40eb0ee4466c40cc7f0bbdd2cbff049924a1fdae86bdb4dbc43999e",
+ "rain": false,
+ "arrivals": 126,
+ "arrivals done": 126,
+ "different mornings": 60,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "5": 3,
+  "6": 43,
+  "7": 12,
+  "8": 2
+ },
+ "worlds": {
+  "1bfc22c93e98": 14,
+  "fc5345757480": 46
+ },
+ "problems": {},
+ "job errors": 0,
+ "result": {
+  "days": 60,
+  "done": 60,
+  "releases": 173,
+  "Nuts": 31,
+  "on the frame": 31,
+  "Nut on the frame": 31,
+  "most misses in one day": 5
+ },
+ "seconds": [
+  65,
+  24,
+  39
+ ],
+ "workers": 13,
+ "limit": 0
+}
+FARM2 COMPLETE 127 s
+
+==> the results of horse-sunny-summer10-y1 -> one zip, uploaded to lab-data in the background
+run_hm64_farm.sh: line 95: 34331 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  /Users/thomaswollin/Documents/hm64/runs/hm64-farm-horse-sunny-summer10-y1-20261222-100828/hm64-farm-horse-sunny-summer10-y1@scotts-m4.zip (1972 KB)
+  [coord 10:12:28] ended
