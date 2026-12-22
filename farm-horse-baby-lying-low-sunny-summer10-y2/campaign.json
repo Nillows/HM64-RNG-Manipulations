@@ -1,0 +1,36 @@
+{
+ "name": "farm-horse-baby-lying-low-sunny-summer10-y2",
+ "version": "2026-12-22a",
+ "title": "FARM POWER NUT, game file horse-baby-lying-low-sunny-summer10-y2 (hub: sunny-horse-baby-lying-low): every farm arrival to 5 PM; the same table by another game file: one random day per morning",
+ "image": {
+  "tag": "hm64-lab:arm64",
+  "id": "sha256:9b61e93aed507f7022f55fb1112e4c9cc484049ee8cd5d58837efb18963341cf"
+ },
+ "rom_sha256": "15c570120bfaa97b4580762f5ee5939a56ba054e696925ea81ccfa55a022d2a6",
+ "base_sha256": "",
+ "saves": [],
+ "needs": [],
+ "shared": "job board: one bag per game file (list farm-<file>.table on lab-coord); a machine does the whole file",
+ "runner": "run_hm64_farm.sh",
+ "farm": {
+  "tag": "horse-baby-lying-low-sunny-summer10-y2",
+  "file": "Harvest Moon 64 (USA).farmnut-horse-married-baby-lying-low-sunny-summer10-y2-native.SaveRAM",
+  "sha256": "4f6724b98b4faec6f532b7d022953c8919f45004aa4b51402ba232709efad1a3",
+  "mode": "twin",
+  "chains": 1,
+  "list": "farm-horse-baby-lying-low-sunny-summer10-y2.table",
+  "hub": [
+   "sunny-horse-baby-lying-low"
+  ],
+  "weather": "sunny"
+ },
+ "jobs": [
+  "zones"
+ ],
+ "board": {
+  "zones": [
+   "farm-horse-baby-lying-low-sunny-summer10-y2.table"
+  ]
+ },
+ "wave": "2026-12-22 the farm Power Nut for every game file of the ocean's tables that can give one (no winter: items.c useHoe); saves by farm/farmgen.py from the two farm seeds"
+}
