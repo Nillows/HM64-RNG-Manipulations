@@ -40,3 +40,114 @@ stopping after Z2 (--stop-after)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: step 7465: too many ways
 
+[every attempt] 10/425  0.05 jobs/s  eta 146.2 min
+[every attempt] 20/425  0.06 jobs/s  eta 116.2 min
+[every attempt] 30/425  0.08 jobs/s  eta 84.8 min
+[every attempt] 40/425  0.08 jobs/s  eta 76.5 min
+[every attempt] 50/425  0.09 jobs/s  eta 66.5 min
+[every attempt] 60/425  0.11 jobs/s  eta 55.8 min
+[every attempt] 70/425  0.12 jobs/s  eta 49.4 min
+[every attempt] 80/425  0.13 jobs/s  eta 43.5 min
+[every attempt] job error: , k, lambda: drops_now(self.e)) if first <= q - 54 <= LAST_K)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kit/farm/farm2_jobs.py", line 70, in step
+    if len(H) > 4000: raise RuntimeError(f"step {k}: too many ways")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step 7553: too many ways
+
+[every attempt] 90/425  0.14 jobs/s  eta 40.3 min
+[every attempt] 100/425  0.15 jobs/s  eta 37.2 min
+[every attempt] 110/425  0.15 jobs/s  eta 33.9 min
+[every attempt] 120/425  0.16 jobs/s  eta 31.0 min
+[every attempt] 130/425  0.17 jobs/s  eta 28.5 min
+[every attempt] 140/425  0.18 jobs/s  eta 26.3 min
+[every attempt] 150/425  0.19 jobs/s  eta 24.3 min
+[every attempt] 160/425  0.20 jobs/s  eta 22.6 min
+[every attempt] 170/425  0.20 jobs/s  eta 20.9 min
+[every attempt] 180/425  0.21 jobs/s  eta 19.4 min
+[every attempt] 190/425  0.22 jobs/s  eta 17.9 min
+[every attempt] 200/425  0.23 jobs/s  eta 16.5 min
+[every attempt] 210/425  0.24 jobs/s  eta 15.2 min
+[every attempt] 220/425  0.24 jobs/s  eta 13.9 min
+[every attempt] 230/425  0.25 jobs/s  eta 12.8 min
+[every attempt] 240/425  0.26 jobs/s  eta 11.7 min
+[every attempt] 250/425  0.27 jobs/s  eta 10.7 min
+[every attempt] 260/425  0.28 jobs/s  eta 9.8 min
+[every attempt] 270/425  0.29 jobs/s  eta 8.9 min
+[every attempt] 280/425  0.30 jobs/s  eta 8.1 min
+[every attempt] 290/425  0.31 jobs/s  eta 7.3 min
+[every attempt] 300/425  0.32 jobs/s  eta 6.6 min
+[every attempt] 310/425  0.33 jobs/s  eta 5.9 min
+[every attempt] 320/425  0.33 jobs/s  eta 5.2 min
+[every attempt] 330/425  0.34 jobs/s  eta 4.6 min
+[every attempt] 340/425  0.35 jobs/s  eta 4.0 min
+[every attempt] 350/425  0.36 jobs/s  eta 3.5 min
+[every attempt] 360/425  0.37 jobs/s  eta 2.9 min
+[every attempt] 370/425  0.38 jobs/s  eta 2.4 min
+[every attempt] 380/425  0.39 jobs/s  eta 1.9 min
+[every attempt] 390/425  0.40 jobs/s  eta 1.5 min
+[every attempt] 400/425  0.41 jobs/s  eta 1.0 min
+[every attempt] 410/425  0.42 jobs/s  eta 0.6 min
+[every attempt] 420/425  0.42 jobs/s  eta 0.2 min
+[every attempt] 425/425  0.43 jobs/s  eta 0.0 min
+{
+ "code": "farm2-1 (2026-12-22)",
+ "mode": "full",
+ "save": "save.SaveRAM",
+ "save_sha256": "c8a182784ceaca758ef24c8644eccb3d9cc3f11d64a4e9a8153f540424225696",
+ "rain": false,
+ "arrivals": 80,
+ "arrivals done": 80,
+ "different mornings": 80,
+ "weight done": 1.0,
+ "Power Nuts per morning": {
+  "5": 35,
+  "6": 24,
+  "7": 19,
+  "8": 2
+ },
+ "worlds": {
+  "28c64e5d87c3": 20,
+  "bacf1b230992": 60
+ },
+ "problems": {
+  "attempt jobs missing": 2
+ },
+ "job errors": 0,
+ "result": {
+  "top windows": 425,
+  "done": 423,
+  "lines": 6900,
+  "windows": 5988,
+  "Nut came": 5988,
+  "deepest": 6,
+  "new lines per window": {
+   "1": 4976,
+   "2": 944,
+   "3": 68
+  },
+  "lines by misses": {
+   "1": 579,
+   "2": 1528,
+   "3": 2184,
+   "4": 1719,
+   "5": 753,
+   "6": 132,
+   "7": 5
+  }
+ },
+ "seconds": [
+  90,
+  17,
+  991
+ ],
+ "workers": 18,
+ "limit": 0
+}
+FARM2 NOT COMPLETE 1099 s
+run_hm64_farm.sh: line 67: 89888 Terminated: 15          ( while :; do
+    bag hb > /dev/null 2>&1 || true; sleep 180;
+done ) < /dev/null > /dev/null 2>&1
+  [coord 09:02:11] ended
+
+STOP: the run of nohorse-baby-crawling-sunny-summer10-y2 ended with 3 (jobs missing; what is done stays in /Users/thomwollin/Documents/hm64/runs/farm39/nohorse-baby-crawling-sunny-summer10-y2/out and is not run again)
