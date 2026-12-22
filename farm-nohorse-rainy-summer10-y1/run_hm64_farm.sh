@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_hm64_farm.sh (kit farm39 2026-12-22): ONE game file's farm Power Nut table, whole, on this machine. Started by the lab
+# run_hm64_farm.sh (kit farm39 2026-12-22b): ONE game file's farm Power Nut table, whole, on this machine. Started by the lab
 # pool's job board (hm64_pool.sh work -> run farm-<file>); the machines share the work file by file: whoever is free takes the
 # next one (list farm-<file>.table on branch lab-coord, one bag), does it from the first menu press to 5 PM and uploads it.
 #   what is recorded: farm/farm2_campaign.py (boot + house stages, every farm arrival, every attempt / random days)
@@ -74,7 +74,8 @@ echo "  this machine takes it"
 ( while :; do bag hb >/dev/null 2>&1 || true; sleep 180; done ) </dev/null >/dev/null 2>&1 & HB=$!
 
 mkdir -p "$D/out" "$D/store"; cp "$SAVE" "$D/save.SaveRAM"; chmod -R a+rwX "$D" 2>/dev/null || true
-if [ -f "$D/version" ] && [ "$(cat "$D/version")" != "$CVER $SSHA" ]; then mv "$D/out" "$D/out.before-$STAMP"; mkdir -p "$D/out"; fi
+# 2026-12-22b: what version 2026-12-22a recorded is right and stays (its fault left lines out, it never wrote a wrong one): only what is missing is run
+if [ -f "$D/version" ] && [ "$(cat "$D/version")" != "$CVER $SSHA" ] && [ "$(cat "$D/version")" != "2026-12-22a $SSHA" ]; then mv "$D/out" "$D/out.before-$STAMP"; mkdir -p "$D/out"; fi
 echo "$CVER $SSHA" > "$D/version"
 AS_USER=(); if [ "$(uname -s)" = Linux ]; then AS_USER=(--user "$(id -u):$(id -g)" -e HOME=/tmp); fi
 box() { docker run --rm --platform "$PLATFORM" --shm-size 4g ${AS_USER[@]+"${AS_USER[@]}"} -v "$HERE:/kit:ro" -v "$D:/farm" -v "$(dirname "$ROM"):/rom:ro" -w /tmp \
