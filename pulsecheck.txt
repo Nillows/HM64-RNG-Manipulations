@@ -1,5 +1,5 @@
 HM64 lab pulse. Each machine reports every 10 min; a section older than 30 min means that machine's
-pulse is not running (asleep, off, or never started). This file was put together 2026-12-22 10:12 EST by thomass-mac-mini.
+pulse is not running (asleep, off, or never started). This file was put together 2026-12-22 10:19 EST by scotts-m4.
 
 === desktop-4uutk80    reported 2026-12-22 10:10 EST    (pool script 2026-12-07a)
 lab run going:   YES
@@ -249,11 +249,11 @@ newest log: pool-work2.log   (last written 10:09)
     | [every attempt] 70/448  0.03 jobs/s  eta 194.7 min
     | [every attempt] 80/448  0.03 jobs/s  eta 187.1 min
 
-=== scotts-m4    reported 2026-12-22 10:09 EST    (pool script 2026-12-07a)
+=== scotts-m4    reported 2026-12-22 10:19 EST    (pool script 2026-12-07a)
 lab run going:   YES
 work loop:       running (work; pool script 2026-12-07a)
 role:            job board; LAN hub: hm64-main
-working on:      zones farm-horse-sunny-summer10-y1 12-22 10:08
+working on:      zones farm-horse-married-rainy-summer10-y1 12-22 10:18
 board, as this machine sees it:
     casts-winter-nohorse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
     casts-winter-horse-4f3 (2026-12-08a): dog-watch 1/1 saves; casts 4/4 lists
@@ -325,10 +325,10 @@ board, as this machine sees it:
     farm-nohorse-baby-lying-high-rainy-summer10-y2 (2026-12-22b): zones 1/1 lists
     farm-nohorse-sunny-summer10-y1 (2026-12-22b): zones 1/1 lists
     farm-nohorse-married-sunny-spring9-y1 (2026-12-22b): zones 1/1 lists
-    farm-horse-sunny-summer10-y1 (2026-12-22b): zones 0/1 lists
-    farm-horse-married-sunny-summer10-y1 (2026-12-22b): zones 0/1 lists
-    farm-nohorse-married-rainy-summer10-y1 (2026-12-22b): zones 0/1 lists
-    farm-horse-rainy-summer10-y1 (2026-12-22b): zones 0/1 lists
+    farm-horse-sunny-summer10-y1 (2026-12-22b): zones 1/1 lists
+    farm-horse-married-sunny-summer10-y1 (2026-12-22b): zones 1/1 lists
+    farm-nohorse-married-rainy-summer10-y1 (2026-12-22b): zones 1/1 lists
+    farm-horse-rainy-summer10-y1 (2026-12-22b): zones 1/1 lists
     farm-horse-married-rainy-summer10-y1 (2026-12-22b): zones 0/1 lists
     farm-horse-baby-walking-sunny-summer10-y3 (2026-12-22b): zones 0/1 lists
     farm-horse-baby-crawling-sunny-summer10-y2 (2026-12-22b): zones 0/1 lists
@@ -338,7 +338,7 @@ board, as this machine sees it:
     farm-horse-baby-crawling-rainy-summer10-y2 (2026-12-22b): zones 0/1 lists
     farm-horse-baby-lying-low-rainy-summer10-y2 (2026-12-22b): zones 0/1 lists
     farm-horse-baby-lying-high-rainy-summer10-y2 (2026-12-22b): zones 0/1 lists
-next for this machine: zones farm-horse-married-sunny-summer10-y1
+next for this machine: zones farm-horse-baby-walking-sunny-summer10-y3
 queue, as this machine sees it:
     married-horse (2026-11-27c)    finished here 2026-11-27 17:54
     zones-married-horse (2026-11-27a)    finished here 2026-11-27 21:14
@@ -460,19 +460,22 @@ queue, as this machine sees it:
     farm-horse-baby-lying-low-rainy-summer10-y2 (2026-12-22b)    on the job board
     farm-horse-baby-lying-high-rainy-summer10-y2 (2026-12-22b)    on the job board
 next campaign made before the job board: nothing
+after-run farm-horse-rainy-summer10-y1-20261222-101549: running 12-22 10:18 pid 65090
+after-run farm-horse-sunny-summer10-y1-20261222-100828: uploading 12-22 10:14 pid 64892
 after-run farm-nohorse-baby-crawling-sunny-summer10-y2-20261222-095033: done 12-22 10:08: upload ok, plan none
 after-run farm-nohorse-baby-lying-high-rainy-summer10-y2-20261222-095408: uploading 12-22 10:01 pid 69193
-after-run farm-nohorse-married-sunny-spring9-y1-20261222-100418: running 12-22 10:08 pid 94479
+after-run farm-nohorse-married-rainy-summer10-y1-20261222-101249: uploading 12-22 10:17 pid 15405
+after-run farm-nohorse-married-sunny-spring9-y1-20261222-100418: uploading 12-22 10:10 pid 94479
 after-run farm-nohorse-rainy-summer10-y1-20261222-082749: done 12-22 08:50: upload ok, plan none
 after-run farm-nohorse-sunny-summer10-y1-20261222-100002: uploading 12-22 10:06 pid 26045
-newest log: pool-work2.log   (last written 10:09)
+newest log: pool-work2.log   (last written 10:19)
+    | ==> board: zones of farm-horse-married-rainy-summer10-y1 (2026-12-22b)  (Tue 10:18)
+    | ==> campaign farm-horse-married-rainy-summer10-y1 (any) on Scotts-M4   pool script 2026-12-07a
     | ==> 1/4 the container
     | ==> 2/4 the lab code
     | ==> 3/4 ROM, saves, and what this campaign needs from the main Mac
     | ==> 4/4 the run
-    | ==> FARM POWER NUT, game file horse-sunny-summer10-y1 (farm-horse-sunny-summer10-y1 2026-12-22b, twin) on scotts-m4   Tue 10:08
-    | [Z1 menus] 10/18  3.30 jobs/s  eta 0.0 min
-    | [Z1 menus] 18/18  3.76 jobs/s  eta 0.0 min
+    | ==> FARM POWER NUT, game file horse-married-rainy-summer10-y1 (farm-horse-married-rainy-summer10-y1 2026-12-22b, twin) on scotts-m4   Tue 10:18
 
 === thomass-mac-mini    reported 2026-12-22 10:12 EST    (pool script 2026-12-07a)
 lab run going:   YES
