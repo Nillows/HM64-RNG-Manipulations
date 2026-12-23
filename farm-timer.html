@@ -311,7 +311,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono" id="fmVer">test 10</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
+ <b>HM64 Farm Timer <span class="mono" id="fmVer">test 11</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
  <span style="flex:1"></span><button id="helpBtn">How it works</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
@@ -329,7 +329,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
  <ol><li>Leave the house and hold down-right from the farm's first frame until the weed stops Jack. Press <kbd>Space</kbd> when he stops.</li>
  <li>Key the way the dog faces, and again each time it turns. Animation keys (numpad) find it much faster. When one card stands out (90% or more), press <kbd>Enter</kbd>: that is your dog. It is then LOCKED: nothing you do or leave out changes it any more, until you press <kbd>&#9003;</kbd>.</li>
  <li>After 30 to 40 seconds Jack falls asleep. A tap <b>southeast</b>, into the weed, keeps him awake: as often as you like, it moves nothing and changes no number.</li>
- <li>Step the card with <kbd>[</kbd> and <kbd>]</kbd> until it changes on the same frame as your TV, then <kbd>Enter</kbd> again. This matters most: the winning moment is one game frame (33 ms) wide. <b>Sister lines</b> are the same dog, up to a second apart, so they share a card: “A6 +3” is A6 and three sisters. Under the card you see how many frames each one is away; click one to jump there, or step with <kbd>Shift</kbd> + <kbd>[</kbd> <kbd>]</kbd> (10 frames). <kbd>Enter</kbd> names the sister that fits your timing. On your TV he may stand two or three squares from where the page draws him: only his moves count.</li>
+ <li>Step the card with <kbd>[</kbd> and <kbd>]</kbd> until it changes on the same frame as your TV, then <kbd>Enter</kbd> again: the timing is set, and one more <kbd>Enter</kbd> changes nothing. This matters most: the winning moment is one game frame (33 ms) wide. <b>Sister lines</b> are the same dog, up to a second apart, so they share a card: “A6 +3” is A6 and three sisters. Under the card you see how many frames each one is away; click one to jump there, or step with <kbd>Shift</kbd> + <kbd>[</kbd> <kbd>]</kbd> (10 frames). <kbd>Enter</kbd> names the sister that fits your timing. On your TV he may stand two or three squares from where the page draws him: only his moves count.</li>
  <li>Now tap <b>Right, once and short</b> (under 0.2 s), so he faces his soil, then <b>press and hold B</b>, whenever you like. Holding changes nothing in the game's numbers, and Jack stays awake while you hold. After southeast alone he faces the weed and a swing digs nothing; a second Right tap can walk him off the soil. So southeast first, Right last, then only B for the rest of the morning.</li>
  <li><b>Easy swings: more tries.</b> A swing between the Nuts, let go anywhere in a blue stretch (often a second wide), wins nothing but moves your dog onto another line. The page shows <b>one at a time: the best one ahead</b>, and only when it is of use: it leaves you more tries before 5 PM, or it brings the next Nut sooner and costs no try. More tries come first, even when the extra one only turns up two easy swings later. It stays in the picture until its moment is over. After it, tap <kbd>Space</kbd>: as a rule only one dog line can follow, it stays locked, and the next step is there at once, which can be another easy swing seconds later. Rather go for a Nut? Click its row or its window: the next easy swing only comes up once this one has gone by. Took one without going for it on the page? Click its stretch once it has gone by, while it is still in the picture: that was mine. The button <i>Easy swings</i> turns them off.</li>
  <li><b>Let go</b> on the cue. The brackets mark half a second around the Power Nut: anywhere inside them counts as a try at that window.</li>
@@ -1628,7 +1628,7 @@ function forecast(el, L, k, title) {
     const im = row.querySelector('img'), sr = v ? src(v[4], v[2]) : BLANK; if (im.dataset.s !== sr) { im.dataset.s = sr; im.src = sr; }
     setT(row.querySelector('.a'), v ? `${NAME(v[4])} ${ARROW[v[2]]} ${FAC[v[2]]}` : ''); setT(row.querySelector('.b'), v ? s1(Math.max(0, v[0] - k)) : ''); });
 }
-const slotEls = [...document.querySelectorAll('#lkCompCards .lkdog')], slotOf = {}; let slots = [];
+const slotEls = [...document.querySelectorAll('#lkCompCards .lkdog')], slotOf = {}; let slots = [], shown1 = null;      // shown1 = the dog on the highlighted card
 slotEls.forEach((el, i) => { el.onclick = () => { if (slots[i]) pick(slots[i].i); }; el.querySelector('.lkx').onclick = e => { e.stopPropagation(); if (slots[i]) dropFam(slots[i].f); }; });
 $('fmCard').onclick = () => confirmTune(); for (const el of $('lkCar').querySelectorAll('.carrow')) el.onclick = () => (+el.dataset.o ? nudge(+el.dataset.o * 2) : confirmTune());
 const setT = (el, s) => { if (el.textContent !== s) el.textContent = s; }, setH = (el, s) => { if (el.dataset.h !== s) { el.dataset.h = s; el.innerHTML = s; } };
@@ -1636,7 +1636,7 @@ function cards(t) {
   const fam = families(t), cal = run.pick, k = on() ? kPic(t) : 1;
   $('fmWatch').hidden = !!cal; $('fmTune').hidden = !cal; $('lkDw').classList.toggle('on', on());
   if (!cal) {
-    const ord = order(), nslots = []; fam.slice(0, SLOTS).forEach((x, r) => { nslots[ord[r]] = x; }); slots = nslots;
+    const ord = order(), nslots = []; fam.slice(0, SLOTS).forEach((x, r) => { nslots[ord[r]] = x; }); slots = nslots; shown1 = fam[0] ? fam[0].i : null;
     slotEls.forEach((el, i) => { const x = slots[i], L = x && run.lines[x.i]; el.classList.toggle('none', !x); el.classList.toggle('top', !!x && x === fam[0]); el.querySelector('.lkx').style.visibility = x && fam.length > 1 ? 'visible' : 'hidden';
       setT(el.querySelector('.share'), x ? Math.round(100 * x.p) + '%' : ''); setT(el.querySelector('.nm'), x ? cardName(L) + (x.n > 1 ? ' +' + (x.n - 1) : '') : ''); el.querySelector('.bar i').style.width = x ? (100 * x.p).toFixed(1) + '%' : '0';
       if (x) paint(el, L, k); else { const im = el.querySelector('img'); if (im.dataset.s !== BLANK) { im.dataset.s = BLANK; im.src = BLANK; } setT(el.querySelector('.cardtxt'), ''); setT(el.querySelector('.nx'), ''); } });
@@ -1673,7 +1673,10 @@ function settle() {
   const d = apart(i, b), L = run.lines[b], old = run.lines[i]; run.adj += d; run.pick = Object.assign({}, p, { i: b }); if (run.aimK != null) run.aimK += d;
   if (run.tgt && run.tgt.easy) run.tgt = null; if (run.passed && run.passed.easy) run.passed = null; for (const q of ['tgt', 'passed']) if (run[q] && run[q].L === old) run[q] = Object.assign({}, run[q], { L, K: run[q].K + d }); return d;
 }
-function confirmTune() { if (!run.pick) return; const was = run.lines[run.pick.i].name; run.tuned = !run.tuned; if (run.tuned) settle(); run.clkOk = run.tuned; refresh(); if (run.tuned) { const nm = run.lines[run.pick.i].name; flash('go', 'TIMING SET', (nm !== was ? `your dog is ${nm} · ` : '') , 1200); const c = run.flash.c, nm0 = c.sub; Object.defineProperty(c, 'sub', { get: () => nm0 + (plan.aim ? `${plan.aim.easy ? 'easy swing at' : 'let go at'} ${plan.aim.easy ? s1(plan.aim.cue) : secs(plan.aim.cue)}` : '') }); } }
+/* Enter or a click on the card: the timing is set. Once set it stays so; stepping with [ ] opens it again */
+function confirmTune() {
+  if (!run.pick) return; if (run.tuned) { if (!(run.passed && T() - run.passed.cue < 5 * SEC)) flash('go', 'LOCKED ✓', `${run.lines[run.pick.i].name}, timing set. Step with [ ] if he does not turn with your TV`, 900); return; }
+  const was = run.lines[run.pick.i].name; run.tuned = true; settle(); run.clkOk = true; refresh(); { const nm = run.lines[run.pick.i].name; flash('go', 'TIMING SET', (nm !== was ? `your dog is ${nm} · ` : '') , 1200); const c = run.flash.c, nm0 = c.sub; Object.defineProperty(c, 'sub', { get: () => nm0 + (plan.aim ? `${plan.aim.easy ? 'easy swing at' : 'let go at'} ${plan.aim.easy ? s1(plan.aim.cue) : secs(plan.aim.cue)}` : '') }); } }
 function nudge(d) { run.adj = Math.max(-240, Math.min(240, run.adj + d)); run.tuned = false; run.clkOk = false; refresh(); }
 function dropFam(f) { const x = families(T()).find(q => q.f === f), ids = x ? x.m : []; if (!x) return; if (ids.length === post.filter(p => p > 0).length) return; run.outN.push(ids.length); run.out.push(...ids); refresh(); }
 function undo() {
@@ -1712,7 +1715,8 @@ function lastRows() { const L = run.hist; setH($('lkLast'), L.length ? L.slice(-
 /* a new morning: what was worked out for a line late in the last one starts too late for this one */
 function wipe(L) { L.ez = null; for (const r of L.kc.values()) for (const m of r.list) if (m.L) wipe(m.L); }
 const clear = () => (EZ.wait.clear(), ROOTS.forEach(wipe), 0) || Object.assign(run, { show: null, gone: null, noAuto: 0, round: 1, logs: [], pick: null, adj: 0, out: [], outN: [], aimK: null, optK: null, nudge: 0, tgt: null, passed: null, down: null, tuned: false, clkOk: false, hist: [], back: [], quiet: [], alt: null, done: null, flash: null });
-function start(at) { clear(); run.t0 = at - startTap(); setLines(ROOTS, ROOTS.map(l => l.w)); lastRows(); refresh(); }
+const noFocus = () => { const x = document.activeElement; if (x && x !== document.body && x.blur) x.blur(); };      // the keys belong to the attempt
+function start(at) { noFocus(); clear(); run.t0 = at - startTap(); setLines(ROOTS, ROOTS.map(l => l.w)); lastRows(); refresh(); }
 function stop() { if (on() && run.hist.length && !run.done && !run.prac) logAttempt('none'); clear(); Object.assign(run, { t0: null, prac: null, drill: null }); setLines(ROOTS, ROOTS.map(l => l.w)); $('pmReveal').hidden = true; $('pmBar').hidden = true; lastRows(); refresh(); review(); }
 /* the last Power Nut before stopwatch t: the newest window of the leading dog line whose half second has begun. One that came so close
    behind the window the page counted down to that the page left it out does not take its place (the list has it: "my try?") */
@@ -1812,7 +1816,7 @@ function review() {
 const num = (id, f) => { $(id).onchange = e => { const v = +e.target.value; if (isFinite(v)) f(v); review(); refresh(); }; };
 num('fmBias', v => { S.biasMs = v; saveS(); }); num('fmSd', v => { S.sdMs = Math.max(8, v); saveS(); }); num('fmTv', v => { S.tvMs = v; saveS(); }); num('fmStart', v => TM.setLucky({ startTapMs: v }));
 for (const [id, k] of [['fmBiasA', 'biasAuto'], ['fmSdA', 'sdAuto'], ['fmGlow', 'glow']]) $(id).onchange = e => { S[k] = e.target.checked; saveS(); review(); refresh(); };
-$('fmKeys').onchange = e => { TM.setLucky({ dwKeys: e.target.value }); };
+$('fmKeys').onchange = e => { TM.setLucky({ dwKeys: e.target.value }); e.target.blur(); };
 $('fmForget').onclick = () => { TM.set(KEY.rel, []); review(); refresh(); };
 $('fmDelLast').onclick = () => { const L = TM.get(KEY.log, []) || []; L.pop(); TM.set(KEY.log, L); review(); };
 $('fmExport').onclick = () => { const b = new Blob([JSON.stringify({ attempts: TM.get(KEY.log, []), releases: relLog(), settings: S }, null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hm64-farm-attempts.json'; a.click(); };
@@ -1821,11 +1825,12 @@ function logsRow() { setH($('lkDwLogs'), run.logs.slice(-9).map(x => `<span>${x.
 /* ------------------------------------------------------------ keys and buttons */
 const isStart = e => e.key === TM.lucky().startKey;
 document.addEventListener('keydown', e => {
-  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'checkbox') {
+    if (!on() || !/^(Numpad)?Enter$/.test(e.code)) return; const x = e.target; let typed = false; const f = () => { typed = true; }; x.addEventListener('change', f); x.blur(); x.removeEventListener('change', f); if (typed) return e.preventDefault(); }
   if (document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
   const at = e.timeStamp || now(), c = e.code;
   if (isStart(e) || /^Arrow/.test(c) || c === 'Backspace') e.preventDefault();
-  if (e.repeat && !adjKeys().includes(c)) return;
+  const ent = c === 'Enter' || c === 'NumpadEnter'; if (e.repeat && !adjKeys().includes(c)) { if (ent && on()) e.preventDefault(); return; }
   if (c === 'Escape') return stop();
   if (isStart(e)) { if (e.target.blur) e.target.blur();
     if (run.drill) { if (run.drill.down == null) run.drill.down = at; return; }
@@ -1835,9 +1840,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'h' || e.key === 'H') return won();
   if (e.key === 'm' || e.key === 'M') return tried(T());
   if (!on()) return;
-  if (c === 'Enter' || c === 'NumpadEnter') { e.preventDefault(); const f = families(T())[0]; if (run.pick && run.pick.auto && run.tuned && T() - run.pick.t < 5 * SEC) return flash('go', 'LOCKED ✓', 'this dog line was the only one left, your timing is kept', 900); return run.pick ? confirmTune() : f && pick(f.i); }
+  if (ent) { e.preventDefault(); if (run.pick) return confirmTune(); const F1 = families(T()), f = F1.find(x => x.m.includes(shown1)); return f ? pick(shown1) : F1[0] && pick(F1[0].i); }
   if (c === 'Backspace') return undo();
-  if (c === 'Delete') { const f = families(T())[0]; return run.pick || !f ? undefined : dropFam(f.f); }
+  if (c === 'Delete') { const F1 = families(T()), f = F1.find(x => x.m.includes(shown1)) || F1[0]; return run.pick || !f ? undefined : dropFam(f.f); }
   const aj = adjKeys(); if (aj.includes(c)) return nudge((aj[0] === c ? -2 : 2) * (e.shiftKey ? 10 : 1));
   if (keyDir(c)) return;
   const g = GROUPS.find(x => x.code === c); if (g) { e.preventDefault(); addLog({ t: T(), g: g.g }); }
