@@ -311,7 +311,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono" id="fmVer">test 7</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
+ <b>HM64 Farm Timer <span class="mono" id="fmVer">test 8</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
  <span style="flex:1"></span><button id="helpBtn">How it works</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
@@ -331,10 +331,10 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
  <li>After 30 to 40 seconds Jack falls asleep. A tap <b>southeast</b>, into the weed, keeps him awake: as often as you like, it moves nothing and changes no number.</li>
  <li>Step the card with <kbd>[</kbd> and <kbd>]</kbd> until it changes on the same frame as your TV, then <kbd>Enter</kbd> again. This matters most: the winning moment is one game frame (33 ms) wide. <b>Sister lines</b> are the same dog, up to a second apart, so they share a card: “A6 +3” is A6 and three sisters. Under the card you see how many frames each one is away; click one to jump there, or step with <kbd>Shift</kbd> + <kbd>[</kbd> <kbd>]</kbd> (10 frames). <kbd>Enter</kbd> names the sister that fits your timing. On your TV he may stand two or three squares from where the page draws him: only his moves count.</li>
  <li>Now tap <b>Right, once and short</b> (under 0.2 s), so he faces his soil, then <b>press and hold B</b>, whenever you like. Holding changes nothing in the game's numbers, and Jack stays awake while you hold. After southeast alone he faces the weed and a swing digs nothing; a second Right tap can walk him off the soil. So southeast first, Right last, then only B for the rest of the morning.</li>
- <li><b>Easy swings: more tries.</b> A swing between the Nuts, let go anywhere in a blue stretch (often a second wide), wins nothing but moves your dog onto another line. The list in the middle shows what you can do next: easy swings and Power Nut windows, each with its first Nut, <b>the tries it leaves you before 5 PM</b> if none of them hits, and the chance of a Nut today. The page takes the best one; click another row, or a blue stretch in the picture, to go for that instead. In the sun up to two easy swings a day are planned together. After one, tap <kbd>Space</kbd>: as a rule only one dog line can follow, and the page locks it for you. The button <i>Easy swings</i> turns them off.</li>
+ <li><b>Easy swings: more tries.</b> A swing between the Nuts, let go anywhere in a blue stretch (often a second wide), wins nothing but moves your dog onto another line. The list in the middle shows what you can do next: easy swings and Power Nut windows, each with its first Nut, <b>the tries it leaves you before 5 PM</b> if none of them hits, and the chance of a Nut today. The page takes the best one; click another row, or a blue stretch in the picture, to go for that instead. In the sun up to two easy swings a day are planned together. After one, tap <kbd>Space</kbd>: as a rule only one dog line can follow, and it stays locked. The button <i>Easy swings</i> turns them off.</li>
  <li><b>Let go</b> on the cue. The brackets mark half a second around the Power Nut: anywhere inside them counts as a try at that window.</li>
  <li>A Nut comes out about a second later: press <kbd>H</kbd>. None? Tap <kbd>Space</kbd>. It means: <b>the last Power Nut before this tap was my try</b>. There is no hurry, any time before the next window begins will do. If you did not let go, do not tap: keep holding, and take the next one. Too late, another window has gone by? Click yours in the list of windows ("my try?").</li>
- <li>Your dog then splits into the few dog lines that try can have led to (one to four in the sun, one to six in the rain): watch the cards and click the one that moves like your dog. Keys help here too. Your <kbd>[</kbd> <kbd>]</kbd> timing is kept and holds for the new dog too: only check that it still turns with your TV. If the page says CHECK YOUR DOG, sisters a few frames apart are still possible: step to the one that moves with your TV and press <kbd>Enter</kbd>.</li>
+ <li>If only one dog line can follow, it is locked at once and you go on. Otherwise your dog splits into the few lines that try can have led to (up to four in the sun, six in the rain): watch the cards and click the one that moves like your dog. As soon as only one is left, it is locked. Keys help here too. Your <kbd>[</kbd> <kbd>]</kbd> timing is kept and holds for the new dog too: only check that it still turns with your TV. If the page says CHECK YOUR DOG, sisters a few frames apart are still possible: step to the one that moves with your TV and press <kbd>Enter</kbd>.</li>
  <li>Press and hold B again in the meantime (no more Right: he still stands right) and let go at the next window. You need not go for the next one: click any window, keep holding, and take that one.</li>
  <li>Tapped by mistake? <kbd>&#9003;</kbd> brings the dog and the entries from before back.</li>
  <li>The hoe hit the weed instead of the soil? Then nothing was rolled and the dog line is the same: do not tap <kbd>Space</kbd>, or take it back with <kbd>&#9003;</kbd>.</li></ol>
@@ -1124,7 +1124,7 @@ function HM64Options(wasmBytes, D) {                            // D: { map, dan
 
 </script>
 <script>
-/* HM64 Farm Timer, test 7 (2026-12-22): find the dog, hold B, let go on a Power Nut frame, miss, go again, all day. Ten farm tables, rain too.
+/* HM64 Farm Timer, test 8 (2026-12-22): find the dog, hold B, let go on a Power Nut frame, miss, go again, all day. Ten farm tables, rain too.
    Sister dog lines (the same dog, up to a second apart) share a card; the frame keys find which one it is.
    Lab facts it stands on (claude/HM64_FARM_TREE_2026-12-21.md, HM64_FARM_PAGE_2026-12-21.md):
      - while B is held nothing in the numbers changes and Jack stays awake; the swing, and its roll, come from LETTING GO;
@@ -1343,15 +1343,15 @@ function opAsk(L, t, sd) {
 }
 function opTake(q, o, b) {
   const L = q.L; if (!L.ez || L.ez.key !== q.key) return; const at = new Map(); for (const x of o) { x.K = x.Ka + 2 * ((x.Kb - x.Ka) >> 2); if (!x.easy) at.set(x.Ka, x); } L.ez = { key: q.key, opts: o, bud: b, at: K => { const x = at.get(K); return x ? x.win : null; }, tries: K => { const x = at.get(K); return x ? x.tries : null; } };
-  if (run.tgt && run.tgt.L === L && run.optK == null && run.aimK == null) { const w = plan && plan.aim; if (w && w.cue - T() > 6 * SEC) run.tgt = null; }      // a deeper look may know better, unless the moment is near
+  if (run.tgt && run.tgt.L === L && run.optK == null && run.aimK == null) { const w = plan && plan.aim; const d = w ? w.cue - T() : 0, was = w && o.find(x => x.easy === !!w.easy && x.Ka === (w.easy ? w.Ka : w.K)); if (d > 6 * SEC || d > 2.5 * SEC && was && o.some(x => x.Ka > was.Ka && x.win > was.win + 0.03)) run.tgt = null; }      // a deeper look may know better: near the moment only for something clearly better
   buildPlan(); planBox(); drawTree(true);
 }
 const opEasy = (L, x, base) => ezTimes({ easy: true, dead: false, K: x.K, Ka: x.Ka, Kb: x.Kb, long: (x.Kb - x.Ka) / 2 + 1 >= EZ_LONG, p: 0, day: x.win, tries: x.tries, base: base ? base.win : 0, btries: base ? base.tries : 0 });
 /* what can still be done, and the page's own pick: the most a Nut is worth today; within a point of that a window beats an easy swing, a wide stretch a narrow one, the sooner the later */
 function opPlan(L, t, wins) {
   const O = L.ez && L.ez.opts; if (!O) return null; const lo = Math.max(kRel(t) + (run.round === 1 ? 6 : 2.5) * SEC, L.from + (run.round > 1 ? HAND : 0)), b = biasMs() / VIMS;
-  const nuts = O.filter(x => !x.easy && wins.some(w => w.K === x.Ka && !w.dead && w.cue >= t + AHEAD)), base = nuts.reduce((a, x) => (!a || x.win > a.win + 1e-6 ? x : a), null), ez = O.filter(x => x.easy && x.Ka >= lo), all = nuts.concat(ez); if (!all.length) return { list: [], best: null, base: null };
-  const top = Math.max(...all.map(x => x.win)), close = all.filter(x => x.win >= top - 0.01), rank = x => (x.easy ? (x.Kb - x.Ka) / 2 + 1 >= EZ_LONG ? 1 : 2 : 0), best = base && base.win >= top - OP_MIN ? nuts.find(x => x.win >= base.win - 0.01) : close.reduce((a, x) => (rank(x) < rank(a) || rank(x) === rank(a) && x.Ka < a.Ka ? x : a));
+  const tg = run.tgt && run.tgt.L === L && !(run.tgt.easy && t > ezTimes(run.tgt.easy).end + 0.5 * SEC) ? run.tgt : null, nuts = O.filter(x => !x.easy && wins.some(w => w.K === x.Ka && !w.dead && (w.cue >= t + AHEAD || tg && !tg.easy && tg.K === w.K && w.cue > t - 0.5 * SEC))), base = nuts.reduce((a, x) => (!a || x.win > a.win + 1e-6 ? x : a), null), ez = O.filter(x => x.easy && (x.Ka >= lo || tg && tg.easy && tg.easy.Ka === x.Ka)), all = nuts.concat(ez); if (!all.length) return { list: [], best: null, base: null };
+  const top = Math.max(...all.map(x => x.win)), close = all.filter(x => x.win >= top - 0.01), cur = tg && run.optK == null && run.aimK == null ? all.find(x => x.easy === !!tg.easy && x.Ka === (tg.easy ? tg.easy.Ka : tg.K)) : null, hold = cur && (cur.win >= top - 0.03 || relT(cur.Ka) - t < 2.5 * SEC), rank = x => (x.easy ? (x.Kb - x.Ka) / 2 + 1 >= EZ_LONG ? 1 : 2 : 0), best = hold ? cur : base && base.win >= top - OP_MIN ? nuts.find(x => x.win >= base.win - 0.01) : close.reduce((a, x) => (rank(x) < rank(a) || rank(x) === rank(a) && x.Ka < a.Ka ? x : a));
   /* the list: the pick, up to three other easy swings that are good and apart from each other, then the next windows */
   const list = [best], far = x => list.every(y => !y.easy || Math.abs(y.K - x.K) > 5 * SEC); for (const x of ez.slice().sort((a, c) => c.win - a.win || a.Ka - c.Ka)) { if (list.filter(y => y.easy).length >= 3) break; if (x !== best && far(x) && (!base || x.win >= base.win - 0.03)) list.push(x); }
   for (const x of nuts) { if (list.length >= 5) break; if (!list.includes(x)) list.push(x); } const pin = run.optK != null ? ez.find(x => x.Ka === run.optK) : run.aimK != null ? nuts.find(x => x.Ka === run.aimK) : null; if (pin && !list.includes(pin)) { if (list.length >= 5) list.pop(); list.push(pin); }
@@ -1417,7 +1417,7 @@ function growStep() {                                           // a few ms per 
 /* ------------------------------------------------------------ the lamp */
 const keyName = () => { const k = TM.lucky().startKey; return k === ' ' ? 'Space' : String(k).toUpperCase(); };
 function cue(t) {
-  if (run.flash && run.flash.until > now()) return run.flash.c;
+  const near = on() && !run.done && plan.aim && !(plan.lead.soft && run.round === 1) && plan.aim.cue - t < LEAD && plan.aim.cue > t - 0.35 * SEC; if (run.flash && run.flash.until > now() && !near) return run.flash.c;      // a note never covers a countdown
   if (run.drill) return drillCue();
   if (!on()) return run.prac ? pracIdle() : { kind: 'idle', big: 'READY', sub: `Hold down-right from the farm's first frame. ${keyName()} when the weed stops Jack.` };
   if (run.done) return { kind: 'go', big: 'POWER NUT', sub: 'logged' };
@@ -1503,24 +1503,28 @@ function drawTimeline(t) {
     g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#7fd6ff';
     g.fillText(`${soft ? 'PROBABLY' : 'YOUR DOG'} ${L.name}${run.round > 1 ? ` · after ${lastSwing()}` : ''} — ${a && a.easy ? 'easy swing first: hold B and let go anywhere in the blue stretch' : 'the green frame brings the Power Nut. Hold B and let go when the white line reaches it'}`, 6 * dpr, 12 * dpr);
     g.font = `${10 * dpr}px system-ui`; let lx = 6 * dpr; for (const [c, tx] of [['#5fd38d', 'Power Nut frame'], ['#7fd6ff', 'half a second around it'], ...(RAIN ? [[KID[0], 'miss: a new dog line for each colour']] : [[KID[0], 'miss: new dog line a'], [KID[1], 'b'], [KID[2], 'c']])]) { g.fillStyle = c; g.fillRect(lx, 17 * dpr, 9 * dpr, 6 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(tx, lx + 12 * dpr, 23 * dpr); lx += g.measureText(tx).width + 24 * dpr; }
+    const cnt = soft && run.round === 1 ? null : recent(t), GONE = 0.35, guess = soft && run.round === 1;      // guess: the first dog is not confirmed yet, so nothing here is sure and nothing is counted down to
     for (const w of plan.wins) {
       const xa = X(w.T - HALF_WIN - 1), xb = X(w.T + HALF_WIN + 1); if (xb < 0 || xa > Wd) continue; hitBoxes.push([xa / dpr - 6, xb / dpr + 6, w.K]);
-      const mine = a && a.K === w.K, G = w.dead ? null : winOf(L, w.K); g.globalAlpha = w.cue < t - 0.5 * SEC ? 0.25 : soft ? 0.55 : mine ? 1 : 0.75;
-      g.fillStyle = mine ? '#5fd38d2e' : '#5fd38d16'; g.fillRect(xa, top, xb - xa, bot - top);
+      const mine = a && a.K === w.K, G = w.dead ? null : winOf(L, w.K); const past = w.T + HALF_WIN < t && !(cnt && !cnt.easy && cnt.K === w.K); g.globalAlpha = past ? GONE : guess || w.dead ? 0.55 : 1;
+      g.fillStyle = mine ? '#5fd38d33' : '#5fd38d1a'; g.fillRect(xa, top, xb - xa, bot - top);
       for (let K = w.K - HALF_WIN; K <= w.K + HALF_WIN; K += 2) { const nut = K === w.K, h = nut ? bot - top : (bot - top) * 0.34, x = X(relT(K) - 1); g.fillStyle = nut ? '#5fd38d' : G ? KID[G.of[K] % KID.length] : '#6b7c88'; g.fillRect(x, bot - h, fr, h); }
       g.strokeStyle = '#7fd6ff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(xa, top); g.lineTo(xa, bot + 5 * dpr); g.moveTo(xb, top); g.lineTo(xb, bot + 5 * dpr); g.moveTo(xa, bot + 5 * dpr); g.lineTo(xb, bot + 5 * dpr); g.stroke();
-      drawNut(g, (xa + xb) / 2, top + 9 * dpr, 7 * dpr); g.globalAlpha = 1; g.fillStyle = mine ? '#eafff2' : '#8ea3b2'; g.font = `${mine ? 700 : 400} ${11 * dpr}px system-ui`; g.fillText(w.dead ? 'too early to follow' : pct(w.p), xb + 5 * dpr, top + 13 * dpr); g.font = `${10 * dpr}px system-ui`;
+      drawNut(g, (xa + xb) / 2, top + 9 * dpr, 7 * dpr); g.fillStyle = mine ? '#eafff2' : past ? '#8ea3b2' : '#cfe3ef'; g.font = `${mine ? 700 : 400} ${11 * dpr}px system-ui`; g.fillText(w.dead ? 'too early to follow' : pct(w.p), xb + 5 * dpr, top + 13 * dpr); g.globalAlpha = 1; g.font = `${10 * dpr}px system-ui`;
     }
-    if (plan.op) for (const x of plan.op.list) { if (!x.easy || a && a.easy && a.Ka === x.Ka) continue; const xa = X(relT(x.Ka) - 1), xb = X(relT(x.Kb) + 1); if (xb < X(t) || xa > Wd) continue; hitBoxes.push([xa / dpr, xb / dpr, x.Ka, true]); g.fillStyle = '#6fb7ff14'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff66'; g.lineWidth = dpr; g.strokeRect(xa, top, xb - xa, bot - top); g.fillStyle = '#8fb8d8'; g.font = `${10.5 * dpr}px system-ui`; g.fillText('easy swing', xa + 5 * dpr, bot - 20 * dpr); g.fillText(`${Math.round(x.tries)} tries, ${pct(x.win)}`, xa + 5 * dpr, bot - 7 * dpr); }
+    if (plan.op) for (const x of plan.op.list) { if (!x.easy || a && a.easy && a.Ka === x.Ka) continue; const xa = X(relT(x.Ka) - 1), xb = X(relT(x.Kb) + 1); if (xb < X(t) || xa > Wd) continue; hitBoxes.push([xa / dpr, xb / dpr, x.Ka, true]); g.fillStyle = '#6fb7ff1f'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = dpr; g.strokeRect(xa, top, xb - xa, bot - top); g.fillStyle = '#cfe3ef'; g.font = `${10.5 * dpr}px system-ui`; g.fillText('easy swing', xa + 5 * dpr, bot - 20 * dpr); g.fillText(`${Math.round(x.tries)} tries, ${pct(x.win)}`, xa + 5 * dpr, bot - 7 * dpr); }
+    if (cnt && cnt.easy && !(a && a.easy && a.Ka === cnt.Ka)) {      // gone by, and what Space would count now
+      const xa = X(relT(cnt.Ka) - 1), xb = X(relT(cnt.Kb) + 1); if (xb > 0) { hitBoxes.push([xa / dpr, xb / dpr, cnt.Ka, 'gone']); g.fillStyle = '#6fb7ff3a'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 2 * dpr; g.strokeRect(xa, top, xb - xa, bot - top); g.fillStyle = '#cfe6ff'; g.font = `700 ${12 * dpr}px system-ui`; g.fillText('EASY SWING', Math.max(6 * dpr, xa + 5 * dpr), top + 18 * dpr); }
+    }
     if (a && a.easy) {                                           // the easy stretch, and the first Nut of the line it leads to
-      const xa = X(relT(a.Ka) - 1), xb = X(relT(a.Kb) + 1), l = ezKid(a), nk = l && l.nuts.find(K => K >= a.K + PAUSE), y = bot + 20 * dpr; g.fillStyle = '#6fb7ff3a'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 2 * dpr; g.strokeRect(xa, top, xb - xa, bot - top);
-      g.font = `700 ${12 * dpr}px system-ui`; g.fillStyle = '#cfe6ff'; const tx = 'EASY SWING', tw = Math.max(g.measureText(tx).width, 142 * dpr), px = Math.max(6 * dpr, Math.min((xa + xb - tw) / 2, Wd - tw - 6 * dpr)); g.fillText(tx, px, top + 18 * dpr); g.font = `${10.5 * dpr}px system-ui`; g.fillText(a.long ? 'let go anywhere in here' : 'let go in the middle', px, top + 32 * dpr); g.fillText(`${a.tries != null ? `${Math.round(a.tries)} tries, ` : ''}${pct(a.day)} today`, px, top + 46 * dpr);
-      if (l) { const x0 = X(a.T), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr; g.strokeStyle = '#6fb7ff'; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke(); if (x1 < Wd) drawNut(g, x1, y, 5 * dpr); const q = `→ ${l.name}: ${nk != null ? `next Nut ${s1(relT(nk) - a.T)} later` : 'no Nut left today'}`; g.font = `600 ${10.5 * dpr}px system-ui`; const w = g.measureText(q).width, lx = Math.max(6 * dpr, Math.min(x0 + 8 * dpr, Wd - w - 8 * dpr)); g.fillStyle = '#0d1a14'; g.fillRect(lx - 3 * dpr, y - 6 * dpr, w + 6 * dpr, 12 * dpr); g.fillStyle = '#7fd6ff'; g.fillText(q, lx, y + 4 * dpr); }
-      if (xa > Wd) { g.textAlign = 'right'; g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#6fb7ff'; g.fillText(`EASY SWING ${s1(a.cue)} · in ${Math.ceil((a.cue - t) / SEC)} s →`, Wd - 8 * dpr, 12 * dpr); g.textAlign = 'left'; }
+      const xa = X(relT(a.Ka) - 1), xb = X(relT(a.Kb) + 1), l = ezKid(a), nk = l && l.nuts.find(K => K >= a.K + PAUSE), y = bot + 20 * dpr; g.fillStyle = '#6fb7ff3a'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 2 * dpr; g.strokeRect(xa, top, xb - xa, bot - top); const seen = xa < Wd - 20 * dpr;
+      if (seen) { g.font = `700 ${12 * dpr}px system-ui`; g.fillStyle = '#cfe6ff'; const tx = 'EASY SWING', tw = Math.max(g.measureText(tx).width, 142 * dpr), px = Math.max(6 * dpr, Math.min((xa + xb - tw) / 2, Wd - tw - 6 * dpr)); g.fillText(tx, px, top + 18 * dpr); g.font = `${10.5 * dpr}px system-ui`; g.fillText(a.long ? 'let go anywhere in here' : 'let go in the middle', px, top + 32 * dpr); g.fillText(`${a.tries != null ? `${Math.round(a.tries)} tries, ` : ''}${pct(a.day)} today`, px, top + 46 * dpr); }
+      if (l && seen) { const x0 = X(a.T), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr; g.strokeStyle = '#6fb7ff'; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke(); if (x1 < Wd) drawNut(g, x1, y, 5 * dpr); const q = `→ ${l.name}: ${nk != null ? `next Nut ${s1(relT(nk) - a.T)} later` : 'no Nut left today'}`; g.font = `600 ${10.5 * dpr}px system-ui`; const w = g.measureText(q).width, lx = Math.max(6 * dpr, Math.min(x0 + 8 * dpr, Wd - w - 8 * dpr)); g.fillStyle = '#0d1a14'; g.fillRect(lx - 3 * dpr, y - 6 * dpr, w + 6 * dpr, 12 * dpr); g.fillStyle = '#7fd6ff'; g.fillText(q, lx, y + 4 * dpr); }
+      if (!seen) { g.textAlign = 'right'; g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#6fb7ff'; g.fillText(`EASY SWING ${s1(a.cue)} · in ${Math.ceil((a.cue - t) / SEC)} s →`, Wd - 8 * dpr, 12 * dpr); g.textAlign = 'left'; }
     } else if (a) {                                              // what a miss there leads to: a thread to each new line's next Power Nut
       const G = winOf(L, a.K), ks = kids(G, a.K + REL + off, plan.sd, L).slice(0, 3); g.save(); g.beginPath(); g.rect(0, bot + 6 * dpr, Wd, H - bot - 22 * dpr); g.clip();
-      ks.forEach((q, j) => { const l = kidLine(q.m), c = KID[q.m.i % KID.length], y = bot + (20 + 14 * j) * dpr, x0 = X(a.T), nk = l.nuts.find(K => K >= a.K + AGAIN), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr;
-        g.globalAlpha = soft ? 0.55 : 1; g.strokeStyle = c; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot + 5 * dpr); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke();
+      if (X(a.T) < Wd) ks.forEach((q, j) => { const l = kidLine(q.m), c = KID[q.m.i % KID.length], y = bot + (20 + 14 * j) * dpr, x0 = X(a.T), nk = l.nuts.find(K => K >= a.K + PAUSE), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr;
+        g.globalAlpha = guess ? 0.55 : 1; g.strokeStyle = c; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot + 5 * dpr); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke();
         if (x1 < Wd) drawNut(g, x1, y, 5 * dpr); const tx = `miss → ${l.name} (${Math.round(100 * q.p)}%): ${nk != null ? `next Nut ${s1(relT(nk) - a.T)} later` : 'no Nut left today'}`; g.font = `600 ${10.5 * dpr}px system-ui`; const tw = g.measureText(tx).width, lx = Math.max(6 * dpr, Math.min(x0 + 8 * dpr, Wd - tw - 8 * dpr)); g.fillStyle = '#0d1a14'; g.fillRect(lx - 3 * dpr, y - 6 * dpr, tw + 6 * dpr, 12 * dpr); g.fillStyle = c; g.fillText(tx, lx, y + 4 * dpr); g.globalAlpha = 1; });
       g.restore();
       const c = a.cue, xc = X(c); if (Math.abs(c - a.T) >= 0.5) { g.strokeStyle = '#6fb7ff66'; g.lineWidth = 2 * dpr; g.setLineDash([4 * dpr, 4 * dpr]); g.beginPath(); g.moveTo(X(a.T), top - 4 * dpr); g.lineTo(X(a.T), bot); g.stroke(); g.setLineDash([]); }
@@ -1529,10 +1533,10 @@ function drawTimeline(t) {
     }
     const xe = X(relT(LIM)); if (xe < Wd) { g.fillStyle = '#00000088'; g.fillRect(xe, top, Wd - xe, bot - top); g.fillStyle = '#8ea3b2'; g.fillText('5 PM: the farm stops', xe + 4 * dpr, top + 12 * dpr); }
   }
-  const h = run.hist[run.hist.length - 1]; if (h) { const x = X(h.t); if (x > -80 * dpr) { g.strokeStyle = '#ff7ad9'; g.lineWidth = 2.5 * dpr; g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke(); g.fillStyle = '#ff7ad9'; g.font = `600 ${11 * dpr}px system-ui`; g.fillText('your try', x + 5 * dpr, bot - 32 * dpr); } }
-  g.strokeStyle = '#ffffff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke();
+  const h = run.hist[run.hist.length - 1]; if (h) { const x = X(h.t); if (x > -80 * dpr) { g.strokeStyle = '#ff7ad9'; g.lineWidth = 2.5 * dpr; g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke(); g.fillStyle = '#ff7ad9'; g.font = `600 ${11 * dpr}px system-ui`; g.fillText(h.easy ? 'your easy swing' : 'your try', x + 5 * dpr, bot - 32 * dpr); } }
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(X(t), L ? top - 4 * dpr : 0); g.lineTo(X(t), H); g.stroke();
 }
-$('lkTimeline').onclick = e => { const x = e.clientX - e.target.getBoundingClientRect().left, b = hitBoxes.find(q => x >= q[0] && x <= q[1]); if (b && b[3]) return easyAt(b[2]); const w = b && plan.wins.find(q => q.K === b[2]), t = T(); if (!w) return; if (w.dead || w.T > t - 6) aimAt(w.K); else tried(t, w); };      // a window ahead: go for it; one that has gone by: that was my try
+$('lkTimeline').onclick = e => { const x = e.clientX - e.target.getBoundingClientRect().left, b = hitBoxes.find(q => x >= q[0] && x <= q[1]); if (b && b[3] === 'gone') { const q = recent(T()); return q && q.easy ? tried(T(), q) : undefined; } if (b && b[3]) return easyAt(b[2]); const w = b && plan.wins.find(q => q.K === b[2]), t = T(); if (!w) return; if (w.dead || w.T > t - 6) aimAt(w.K); else tried(t, w); };      // a window ahead: go for it; one that has gone by: that was my try
 
 /* the tree: this dog line, and the lines a miss leads to */
 let treeKey = '';
@@ -1550,7 +1554,7 @@ function drawTree(force) {
   for (const r of rows) {
     const y = Y(r.y), xs = r.up ? X(relT(r.up.K)) : X(t); g.strokeStyle = r.col; g.lineWidth = 1.5 * dpr; if (r.up) { g.beginPath(); g.moveTo(xs, Y(r.up.y) + 5 * dpr); g.lineTo(xs, y); g.stroke(); }
     g.globalAlpha = 0.55; g.beginPath(); g.moveTo(xs, y); g.lineTo(X(relT(LIM)), y); g.stroke(); g.globalAlpha = 1;
-    for (const K of r.L.nuts) { if (r.up ? K < r.up.K + AGAIN : relT(K) < t) continue; const x = X(relT(K)), aim = K === r.K || !r.depth && r.ks.includes(K); g.fillStyle = aim ? '#5fd38d' : '#5fd38d77'; g.fillRect(x - (aim ? 2 : 1) * dpr, y - (aim ? 6 : 4) * dpr, (aim ? 4 : 2) * dpr, (aim ? 12 : 8) * dpr); }
+    for (const K of r.L.nuts) { if (r.up ? K < r.up.K + AGAIN : relT(K) < t) continue; const x = X(relT(K)), aim = K === r.K || !r.depth && r.ks.includes(K); g.fillStyle = '#5fd38d'; g.fillRect(x - (aim ? 2 : 1) * dpr, y - (aim ? 6 : 4) * dpr, (aim ? 4 : 2) * dpr, (aim ? 12 : 8) * dpr); }
     g.fillStyle = r.col; g.font = `600 ${10 * dpr}px system-ui`; g.fillText(r.L.name, 4 * dpr, y + 3 * dpr);
   }
   if (a.easy) return setT($('fmTreeTxt'), `The easy swing at ${s1(a.T)} takes you from ${plan.L.name} to ${ezl ? ezl.name : 'another line'}. Below it: what misses there lead to.`);
@@ -1618,7 +1622,7 @@ function cards(t) {
     $('lkCar').querySelectorAll('.carrow').forEach(el => { const o = +el.dataset.o; paint(el, L, k + 2 * o); setT(el.querySelector('.nm'), o ? `${L.name} · 33 ms ${o < 0 ? 'earlier' : 'later'}` : `${L.name} · ${run.tuned ? 'timing set' : 'tuning'}`); if (!o) el.classList.toggle('exact', run.tuned); });
     const n = Math.round(run.adj / 2); setT($('lkCar').querySelector('.cn b'), sgn(n) || '0'); setT($('lkCar').querySelector('.cn .ms'), sgn(Math.round(run.adj * VIMS)) + ' ms'); $('lkCar').querySelector('.cn').classList.toggle('zero', !n);
     forecast($('fmNextT'), L, k, `${L.name} next`); const up = plan.wins.filter(w => !w.dead && w.cue > t - 0.5 * SEC), a = plan.aim, by = plan.wins.filter(w => !w.dead && w.cue <= t - 0.5 * SEC && w.cue > t - 45 * SEC).slice(-2);
-    setH($('fmAhead'), `<h4>Windows of ${L.name}</h4>` + by.map(w => `<div class="fmrow" data-by="${w.K}" title="Say that this one was your try"><i style="background:#ff7ad9"></i><b>${s1(w.cue)}</b><span class="mut" style="flex:1 1 0">gone by</span><span style="color:#ff7ad9">my try?</span></div>`).join('') + (a && a.easy ? `<div class="fmrow"><i style="background:#6fb7ff"></i><b>${s1(a.cue)}</b><span class="mut" style="flex:1 1 0">easy swing, in ${Math.max(0, Math.ceil((a.cue - t) / SEC))} s</span><span style="color:#7fd6ff">${pct(a.day)}</span></div>` : '') + (up.length ? up.slice(0, 5 - by.length - (a && a.easy ? 1 : 0)).map(w => `<div class="fmrow" data-k="${w.K}"><i${a && a.K === w.K ? '' : ' style="opacity:.45"'}></i><b>${s1(w.cue)}</b><span class="mut" style="flex:1 1 0">${a && a.K === w.K ? 'this one, ' : ''}in ${Math.max(0, Math.ceil((w.cue - t) / SEC))} s</span>${w.day != null ? `<span style="color:${a && a.K === w.K ? '#5fd38d' : '#9fb3c2'}">${pct(w.day * plan.lead.p)}</span>` : ''}</div>`).join('') : '<div class="fmrow gone">none left before 5 PM</div>') + `<div class="fl2 mut" style="margin-top:6px">${a && grownTo(L, MISS) ? 'Click one to go for it. The number: a Nut at some point today if you do' : ''}</div>`);
+    setH($('fmAhead'), `<h4>Windows of ${L.name}</h4>` + by.map(w => `<div class="fmrow" data-by="${w.K}" title="Say that this one was your try"><i style="background:#ff7ad9"></i><b>${s1(w.cue)}</b><span class="mut" style="flex:1 1 0">gone by</span><span style="color:#ff7ad9">my try?</span></div>`).join('') + (a && a.easy ? `<div class="fmrow"><i style="background:#6fb7ff"></i><b>${s1(a.cue)}</b><span class="mut" style="flex:1 1 0">easy swing, in ${Math.max(0, Math.ceil((a.cue - t) / SEC))} s</span><span style="color:#7fd6ff">${pct(a.day)}</span></div>` : '') + (up.length ? up.slice(0, 5 - by.length - (a && a.easy ? 1 : 0)).map(w => `<div class="fmrow" data-k="${w.K}"><i></i><b>${s1(w.cue)}</b><span class="mut" style="flex:1 1 0">${a && a.K === w.K ? 'this one, ' : ''}in ${Math.max(0, Math.ceil((w.cue - t) / SEC))} s</span>${w.day != null ? `<span style="color:${a && a.K === w.K ? '#5fd38d' : '#9fb3c2'}">${pct(w.day * plan.lead.p)}</span>` : ''}</div>`).join('') : '<div class="fmrow gone">none left before 5 PM</div>') + `<div class="fl2 mut" style="margin-top:6px">${a && grownTo(L, MISS) ? 'Click one to go for it. %: a Nut today that way' : ''}</div>`);
   }
   setT($('lkDwSum'), !on() ? '' : cal ? (run.tuned ? (run.round > 1 ? `DOG LINE ${run.lines[cal.i].name} · your timing is kept: check it turns with your TV, [ ] if not` : 'Timing set: this clock is your dog\'s now') : 'Calibrate your dog · [ ] = one frame · Shift = 10 · Enter = set · Backspace = the other dogs') : run.round > 1 ? `After ${lastSwing()}: ${fam.length === 1 ? 'one dog line is' : fam.length + ' dogs are'} possible now. Click the one that moves like yours (keys help)` : fam[0] ? `top dog ${run.lines[fam[0].i].name} ${Math.round(100 * fam[0].p)}% · ${fam.filter(f => f.p >= 0.01).length} dogs ≥ 1%` : '');
   setT($('lkDwState'), on() ? (cal ? `LOCKED: ${run.lines[cal.i].name}` : 'WATCHING') : 'off');
@@ -1627,7 +1631,12 @@ function cards(t) {
   setH($('lkCompTxt'), !cal || run.tuned ? '' : sis.length > 1 ? 'Sister lines, in frames: ' + sis.map(([j, d]) => `<span class="fmsis" data-adj="${cal.adj0 + d}" title="Step the card to where ${run.lines[j].name} would run">${run.lines[j].name} <b>${sgn(Math.round((cal.adj0 + d) / 2)) || '0'}</b></span>`).join('') : 'Three frames of the same dog, 33 ms apart. Enter when the middle one moves with your TV.');
   $('lkDwUndo').disabled = !run.outN.length && !run.logs.length && !cal && !run.back.length; $('lkDwPickClear').disabled = !cal;
 }
-function pick(i) { if (!on() || run.done) return; run.pick = { i, adj0: run.adj, clk0: run.clkOk, t: T(), p: cardNow(i, T()), post }; run.tuned = run.round > 1 && run.clkOk && !timings(i, T()).length; run.nudge = 0; run.tgt = null; refresh(); }
+function pick(i) { if (!on() || run.done) return; run.pick = { i, adj0: run.adj, clk0: run.clkOk, t: T(), p: cardNow(i, T()), post }; run.tuned = run.round > 1 && run.clkOk && !timings(i, T()).length; run.nudge = 0; if (!(run.round > 1 && run.tgt && run.tgt.L === run.lines[i])) run.tgt = null; refresh(); }      // after a try the window it counts down to stays the target
+/* after a try: one dog line left (at once, or as soon as the lines run together, or once you have taken the others out) = it is locked, there is nothing to choose. Round 1 stays yours to confirm */
+function autoLock() {
+  if (!S.autolock || !on() || run.done || run.pick || run.round < 2 || run.noAuto === run.round) return false; const f = families(T()); if (f.length !== 1) return false;
+  pick(f[0].i); run.pick.auto = true; return true;
+}
 function unpick() { const p = run.pick; if (!p) return; run.adj = p.adj0; run.clkOk = p.clk0; run.quiet.push([p.t - 60, T()]); run.pick = null; run.tuned = false; run.tgt = null; }      // the frames stepped for that dog go with it
 /* the frames you stepped tell which of the sisters it is: the one that needs the least timing of its own. Same dog, same moments on your TV;
    his name, the page's clock and 5 PM are then right as well. Returns what was added to the trace time */
@@ -1637,12 +1646,12 @@ function settle() {
   const d = apart(i, b), L = run.lines[b], old = run.lines[i]; run.adj += d; run.pick = Object.assign({}, p, { i: b }); if (run.aimK != null) run.aimK += d;
   if (run.tgt && run.tgt.easy) run.tgt = null; if (run.passed && run.passed.easy) run.passed = null; for (const q of ['tgt', 'passed']) if (run[q] && run[q].L === old) run[q] = Object.assign({}, run[q], { L, K: run[q].K + d }); return d;
 }
-function confirmTune() { if (!run.pick) return; const was = run.lines[run.pick.i].name; run.tuned = !run.tuned; if (run.tuned) settle(); run.clkOk = run.tuned; refresh(); if (run.tuned) { const nm = run.lines[run.pick.i].name; flash('go', 'TIMING SET', (nm !== was ? `your dog is ${nm} · ` : '') + (plan.aim ? `let go at ${secs(plan.aim.cue)}` : ''), 900); } }
+function confirmTune() { if (!run.pick) return; const was = run.lines[run.pick.i].name; run.tuned = !run.tuned; if (run.tuned) settle(); run.clkOk = run.tuned; refresh(); if (run.tuned) { const nm = run.lines[run.pick.i].name; flash('go', 'TIMING SET', (nm !== was ? `your dog is ${nm} · ` : '') , 1200); const c = run.flash.c, nm0 = c.sub; Object.defineProperty(c, 'sub', { get: () => nm0 + (plan.aim ? `${plan.aim.easy ? 'easy swing at' : 'let go at'} ${plan.aim.easy ? s1(plan.aim.cue) : secs(plan.aim.cue)}` : '') }); } }
 function nudge(d) { run.adj = Math.max(-240, Math.min(240, run.adj + d)); run.tuned = false; run.clkOk = false; refresh(); }
 function dropFam(f) { const x = families(T()).find(q => q.f === f), ids = x ? x.m : []; if (!x) return; if (ids.length === post.filter(p => p > 0).length) return; run.outN.push(ids.length); run.out.push(...ids); refresh(); }
 function undo() {
   if (run.back.length && !run.logs.length && !run.outN.length && (!run.pick || run.pick.auto)) { const b = run.back.pop(); run.hist.pop(); run.round = b.round; setLines(b.lines, b.w); Object.assign(run, { logs: b.logs, pick: b.pick, tuned: b.tuned, out: b.out, outN: b.outN, clkOk: b.clkOk, quiet: b.quiet, alt: b.alt, tgt: null, passed: null, aimK: null, optK: null, nudge: 0, flash: null }); lastRows(); flash('info', 'TRY TAKEN BACK', 'the dog and the entries from before it are back', 1100); }
-  else if (run.pick) unpick(); else if (run.outN.length) run.out.splice(-run.outN.pop()); else run.logs.pop();
+  else if (run.pick && !run.pick.auto) unpick(); else if (run.outN.length) run.out.splice(-run.outN.pop()); else run.logs.pop();
   refresh();
 }
 
@@ -1674,7 +1683,7 @@ $('lkMinus').onclick = () => { run.nudge--; refresh(); }; $('lkPlus').onclick = 
 function lastRows() { const L = run.hist; setH($('lkLast'), L.length ? L.slice(-5).reverse().map(h => `<div class="fl1">${h.easy ? '' : h.n + '. '}${h.nut ? '<b style="color:#5fd38d">Power Nut</b>' : h.txt} <span class="mut">${secs(h.t)}${h.off != null ? ` · ${sgn(h.off)} ms` : ''}${h.to ? ` → ${h.to}` : ''}</span></div>`).join('') : '<div class="fl1 mut">no try yet</div>'); }
 
 /* ------------------------------------------------------------ an attempt */
-const clear = () => Object.assign(run, { round: 1, logs: [], pick: null, adj: 0, out: [], outN: [], aimK: null, optK: null, nudge: 0, tgt: null, passed: null, down: null, tuned: false, clkOk: false, hist: [], back: [], quiet: [], alt: null, done: null, flash: null });
+const clear = () => Object.assign(run, { noAuto: 0, round: 1, logs: [], pick: null, adj: 0, out: [], outN: [], aimK: null, optK: null, nudge: 0, tgt: null, passed: null, down: null, tuned: false, clkOk: false, hist: [], back: [], quiet: [], alt: null, done: null, flash: null });
 function start(at) { clear(); run.t0 = at - startTap(); setLines(ROOTS, ROOTS.map(l => l.w)); lastRows(); refresh(); }
 function stop() { if (on() && run.hist.length && !run.done && !run.prac) logAttempt('none'); clear(); Object.assign(run, { t0: null, prac: null, drill: null }); setLines(ROOTS, ROOTS.map(l => l.w)); $('pmReveal').hidden = true; $('pmBar').hidden = true; lastRows(); refresh(); review(); }
 /* the last Power Nut before stopwatch t: the newest window of the leading dog line whose half second has begun. One that came so close
@@ -1707,9 +1716,9 @@ function tried(t, at) {                                         // at: a window 
   run.back.push({ round: run.round, lines: run.lines, w: CANDS.map(c => c.w), logs: run.logs, pick: run.pick, tuned: run.tuned, out: run.out, outN: run.outN, clkOk: run.clkOk, quiet: run.quiet, alt: run.alt });
   run.clkOk = run.clkOk || run.tuned; run.round++; run.alt = all.some(q => q.alt) ? all.map(q => q.alt) : null; const own = all.filter(q => !q.alt), many = own.length; setLines(all.map(q => q.L), all.map(q => q.p)); h.to = many === 1 ? own[0].L.name : `${many} dog lines`;
   Object.assign(run, { logs: [], out: [], outN: [], aimK: null, optK: null, nudge: 0, tgt: null, passed: null, pick: null, tuned: false, quiet: [] });
-  refresh(); const f1 = families(T()), shown = f1.length, auto = S.autolock && shown === 1 && run.clkOk && !timings(f1[0].i, T()).length; h.to = shown === 1 ? own[0].L.name : `${shown} dog lines`;
-  flash('info', `${w.easy ? 'EASY SWING' : 'TRY ' + h.n} NOTED · ${s1(w.T)}`, `${ld.soft ? 'your dog' : L.name} ${shown === 1 ? (auto ? 'goes on as one dog line, locked for you' : 'goes on as one dog line: click it') : `splits into ${shown} dog lines: click the one that moves like your dog`}${run.adj ? `, your ${sgn(Math.round(run.adj / 2))} frame${Math.abs(run.adj) > 2 ? 's' : ''} are kept` : ''}${w.easy ? '' : '. A Nut came out? H'}`, 1800);
-  if (auto) { pick(f1[0].i); run.pick.auto = true; } lastRows(); planBox();
+  refresh(); const shown = families(T()).length, auto = autoLock(); h.to = shown === 1 ? own[0].L.name : `${shown} dog lines`;
+  flash('info', `${w.easy ? 'EASY SWING' : 'TRY ' + h.n} NOTED · ${s1(w.T)}`, `${ld.soft ? 'your dog' : L.name} ${shown === 1 ? (auto ? `goes on as one dog line, locked for you${run.tuned ? '' : ': check its timing'}` : 'goes on as one dog line: click it') : `splits into ${shown} dog lines: click the one that moves like your dog`}${run.adj ? `, your ${sgn(Math.round(run.adj / 2))} frame${Math.abs(run.adj) > 2 ? 's' : ''} are kept` : ''}${w.easy ? '' : '. A Nut came out? H'}`, 1800);
+  lastRows(); planBox();
 }
 /* your pick, and the other lines that fitted your keys when you let go (a sister at another timing is one of them): once you set the timing your
    eye counts for at least 4 in 5 */
@@ -1815,7 +1824,7 @@ $('lkPm').onclick = e => { e.target.blur(); pracStart(); }; $('pmLeave').onclick
 $('lkHit').onclick = e => { e.target.blur(); won(); }; $('lkMiss').onclick = e => { e.target.blur(); tried(T()); };
 $('fmDrill').onclick = e => { e.target.blur(); if (run.drill) stop(); else drillStart(); };
 document.querySelectorAll('[data-nudge]').forEach(b => { b.onclick = e => { e.target.blur(); if (on()) nudge(+b.dataset.nudge); }; });
-$('lkDwAdj0').onclick = () => on() && nudge(-run.adj); $('lkDwUndo').onclick = undo; $('lkDwPickClear').onclick = () => { unpick(); refresh(); }; $('helpBtn').onclick = () => $('helpDlg').showModal();
+$('lkDwAdj0').onclick = () => on() && nudge(-run.adj); $('lkDwUndo').onclick = undo; $('lkDwPickClear').onclick = () => { run.noAuto = run.round; unpick(); refresh(); }; $('helpBtn').onclick = () => $('helpDlg').showModal();
 
 /* ------------------------------------------------------------ loop */
 function refresh() {
@@ -1828,6 +1837,7 @@ function frame() {
   const t = T(), n = now();
   if (on() && !run.done) {
     if (n - lastPost > 400 && run.logs.length && !(plan.aim && plan.aim.cue - t < 2.5 * SEC)) { post = posterior(); lastPost = n; }
+    if (n - lastPlan > 120 && !run.pick && run.round > 1 && autoLock()) { if (run.tuned) flash('go', 'LOCKED ✓', `only ${run.lines[run.pick.i].name} is left, your timing is kept`, 900); }
     if (n - lastPlan > 120) { const sg = () => plan.aim && (plan.aim.easy ? 'e' : '') + plan.aim.K + ':' + plan.L.id + ':' + (plan.best && plan.best.K) + ':' + plan.wins.filter(w => w.cue > t).length + ':' + (plan.op ? plan.op.list.map(x => x.Ka).join() : ''), a = sg(); buildPlan(); if (sg() !== a) planBox(); lastPlan = n; if (!(plan.aim && plan.aim.cue - t < 1.2 * SEC && plan.aim.cue > t)) drawTree(); }
     growStep();
     if (kOf(t) > LIM + 420) stop();
@@ -1850,7 +1860,7 @@ function drawCorner() {
 }
 drawCorner();
 setLines(ROOTS, ROOTS.map(l => l.w)); depthBtns(); lastRows(); refresh(); review(); requestAnimationFrame(frame); if (location.hash === '#practice') pracStart(); else if (location.hash === '#help') $('helpDlg').showModal(); window.addEventListener('resize', () => { drawOff(); drawTree(true); });
-window.HM64Farm = { OP, opAsk, opPlan, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
+window.HM64Farm = { autoLock, OP, opAsk, opPlan, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
 })();
 
 </script>
