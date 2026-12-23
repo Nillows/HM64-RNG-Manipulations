@@ -298,6 +298,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
    <label for="fmSd">Release spread (ms)</label><span><input type="number" id="fmSd" step="1" min="8"> <label><input type="checkbox" id="fmSdA"> learned</label></span>
    <label for="fmStart">Start-tap delay (ms, shared with the other pages)</label><span><input type="number" id="fmStart" step="10"></span>
    <label for="fmTv">TV delay (ms): 0 for a CRT, the TV's own delay for a flat screen</label><span><input type="number" id="fmTv" step="5" min="0"></span>
+   <label for="fmTill"><b>Till animation correction</b><br><span class="mut">release shown 2 frames (67 ms) later, where the hoe is seen to hit</span></label><span><input type="checkbox" id="fmTill"></span>
    <label for="fmKeys">Dog facing keys</label><span><select id="fmKeys"><option value="arrows">arrow keys</option><option value="wasd">W A S D</option></select></span>
    <label for="fmGlow">Glow around the screen edge</label><span><input type="checkbox" id="fmGlow"></span>
   </div>
@@ -311,7 +312,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono" id="fmVer">test 11</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
+ <b>HM64 Farm Timer <span class="mono" id="fmVer">test 12</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
  <span style="flex:1"></span><button id="helpBtn">How it works</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
@@ -337,6 +338,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
  <li>If only one dog line can follow, it is locked at once and you go on. Otherwise your dog splits into the few lines that try can have led to (up to four in the sun, six in the rain): watch the cards and click the one that moves like your dog. As soon as only one is left, it is locked. Keys help here too. Your <kbd>[</kbd> <kbd>]</kbd> timing is kept and holds for the new dog too: only check that it still turns with your TV. If the page says CHECK YOUR DOG, sisters a few frames apart are still possible: step to the one that moves with your TV and press <kbd>Enter</kbd>.</li>
  <li>Press and hold B again in the meantime (no more Right: he still stands right) and let go at the next window. You need not go for the next one: click any window, keep holding, and take that one.</li>
  <li>Tapped by mistake? <kbd>&#9003;</kbd> brings the dog and the entries from before back.</li>
+ <li><b>Do you keep letting go too early?</b> The hoe is only seen in the soil two frames (67 ms) after you let go, so it is easy to aim the <i>hoe</i> at the green frame instead of your thumb. Tick <b>Till animation correction</b> under Setup &amp; review: every suggested release then moves two frames later, to where the hoe is seen to hit. Aim the hoe at the green frame and your thumb is on time. Leave it off if you let go exactly on the cue: it would make you two frames late. Release practice shows which one you are.</li>
  <li>The hoe hit the weed instead of the soil? Then nothing was rolled and the dog line is the same: do not tap <kbd>Space</kbd>, or take it back with <kbd>&#9003;</kbd>.</li></ol>
  <h4>The odds</h4>
  <p>For one window: how likely your dog is the right one, times how likely your release lands on that frame. Release practice measures the second part for you. The number beside each window is the whole day: a Power Nut at some point before 5 PM (about 130 s after Jack stops) if you go for that window next and keep trying on whatever dog line each miss leads to. <b>Tries are what counts.</b> Worked out for a hand of &plusmn;35 ms and a dog known at 25 seconds, with every combination of up to three easy swings in between looked at: going straight for the next Nut every time, a sunny day holds 3.7 to 4.6 tries, the first one after 56 to 67 seconds, and brings a Nut on 80 to 87% of days. With the easy swings the page shows it holds 5.8 to 6 tries, the first one after 45 to 52 seconds, and 93 to 94%. About six is the most a sunny day has. In the rain, where tries come by themselves, easy swings take it from 93 to 97% to 98 to 99%; there the page goes by the chance of a Nut today. If you reset when no try is left, and a reset costs 30 seconds, that is a Nut every 2 minutes on average instead of every 2&frac12;. Every day played on the lab's emulator, 250 sunny ones with up to three easy swings in a row and 252 from an earlier version, went as computed: every random number and every Nut.</p>
@@ -1141,7 +1143,7 @@ function HM64Options(wasmBytes, D) {                            // D: { map, dan
 const F = window.HM64_FARM, W = window.HM64DogWatch, TM = window.HM64Timing, SIM = window.HM64FarmSim, $ = id => document.getElementById(id);
 const VIMS = TM.viMs(), SEC = 1000 / VIMS, now = () => performance.now();
 const KEY = { set: 'hm64v33_farm', rel: 'hm64v33_farm_release', log: 'hm64v33_farm_attempts' };
-const S = Object.assign({ file: 'sunny-single', biasAuto: true, biasMs: 0, sdAuto: true, sdMs: 35, tvMs: 0, startSdMs: 50, glow: true, depth: 1, every: true, easy: true, autolock: true }, TM.get(KEY.set, {}) || {});
+const S = Object.assign({ file: 'sunny-single', biasAuto: true, biasMs: 0, sdAuto: true, sdMs: 35, tvMs: 0, startSdMs: 50, glow: true, till: false, depth: 1, every: true, easy: true, autolock: true }, TM.get(KEY.set, {}) || {});
 const saveS = () => TM.set(KEY.set, S);
 /* the game file: weather and what is in the house. A wife without a baby plays the single man's mornings with other shares (wm) */
 const HOUSE = [['single', 'single', 'none', 'w'], ['married', 'married, no baby', 'none', 'wm'], ['lying-low', 'baby lying, affection under 50', 'lying-low', 'w'], ['lying-high', 'baby lying, affection 200 or more', 'lying-high', 'w'], ['crawling', 'baby crawling', 'crawling', 'w'], ['walking', 'baby walking', 'walking', 'w']];
@@ -1244,7 +1246,8 @@ function setLines(lines, w) {
 
 /* ------------------------------------------------------------ the player's timing */
 const relLog = () => { const a = TM.get(KEY.rel, []); return Array.isArray(a) ? a : []; };
-const relStats = () => TM.castStats(relLog().slice(-60).map(r => r.e));
+const relMine = () => relLog().filter(r => !!r.till === !!S.till), relStats = () => TM.castStats(relMine().slice(-60).map(r => r.e));      // with the till correction you let go by another feel: those releases are kept apart
+const relAdd = (e, src) => { const L = relLog(); L.push(S.till ? { at: Date.now(), e, src, till: 1 } : { at: Date.now(), e, src }); TM.set(KEY.rel, L.slice(-300)); };
 const relReady = () => { const s = relStats(); return s && s.n >= 5 && isFinite(s.sd) ? s : null; };
 const biasMs = () => { const s = S.biasAuto ? relReady() : null; return s ? -Math.round(s.med) : +S.biasMs || 0; };   // moves the cue
 const relSd = () => { const s = S.sdAuto ? relReady() : null; return Math.max(8, s ? s.sd : +S.sdMs || 35); };
@@ -1289,8 +1292,12 @@ function partAt(A, B, k0) {
 }
 
 /* ------------------------------------------------------------ the plan: whose windows, and which one */
-const relT = K => K + REL + F.zero - run.adj - (+S.tvMs || 0) / VIMS;                 // stopwatch VI of the middle of K's winning frame
-const kRel = t => kOf(t) + (+S.tvMs || 0) / VIMS;                                     // trace time of a release at stopwatch t
+/* "Till animation correction" (a setting, off unless ticked). Filmed on the emulator: B read as up in game frame 0, the hoe first seen in the soil in frame 2. Who waits for
+   that picture lets go too early by as much. Ticked, every release is shown those two frames later (plus the TV's own delay), on the frame where the hoe is seen to hit: aim the
+   hoe at it, and B comes up on the frame that wins. The dog, his timing, the odds and what a try leads to do not change */
+const TILL = 4, till = () => (S.till ? TILL + (+S.tvMs || 0) / VIMS : 0), tillMs = () => Math.round(till() * VIMS);
+const relT = K => K + REL + F.zero - run.adj - (+S.tvMs || 0) / VIMS + till();        // stopwatch VI at which K's winning frame is shown (its middle)
+const kRel = t => kOf(t) + (+S.tvMs || 0) / VIMS - till();                                     // trace time of a release at stopwatch t
 const cueOf = K => relT(K) + 2 * run.nudge + biasMs() / VIMS;
 const canMiss = (L, K) => K - HALF_WIN + ROLL - 2 >= L.snaps[0][0];                   // else a sparrow still draws numbers there: a miss could not be followed
 const cardP = (i, t) => { const f = run.pick && run.pick.p; return f != null ? f : cardNow(i, t); }, cardNow = (i, t) => { const k = kPic(t); let p = 0; post.forEach((x, j) => { if (one(i, j, k)) p += x; }); return p; };
@@ -1492,11 +1499,11 @@ function jackShot(tc, held, relAt, won, turned) {               // tc = console 
 function drawTv(t) {
   const cv = $('lkAngler'), g = cv.getContext('2d'), P = run.prac;
   let name, L = null, k = 0, note = '';
-  if (P && P.c0) { const tc = (now() - P.c0) / VIMS; name = jackShot(tc - F.pic, P.held, P.rel, P.won, true); L = P.L; k = tc - F.zero - F.pic; note = 'PRACTICE TV · a real dog from the lab'; }
+  if (P && P.c0) { const tc = (now() - P.c0) / VIMS; name = jackShot(tc - F.pic, P.held, P.rel == null ? null : P.relPic, P.won, true); L = P.L; k = tc - F.zero - F.pic; note = 'PRACTICE TV · a real dog from the lab'; }
   else if (run.drill) { const D = run.drill; name = jackShot(200 + (now() - D.at) / VIMS, D.down != null && D.rel == null ? 200 + (D.down - D.at) / VIMS : null, D.rel != null ? 200 + (D.rel - D.at) / VIMS : null, D.hit, true); note = 'release practice'; }
   else {
     const h = run.hist[run.hist.length - 1], swing = on() && h && t - h.t < 1.6 * SEC, a = plan && plan.aim;
-    name = !on() ? 'stand' : swing || run.done ? jackShot(t, null, h.t, !!run.done, true) : a && !plan.lead.soft ? UP[UP.length - 1] : h ? 'dug' : 'right';
+    name = !on() ? 'stand' : swing || run.done ? jackShot(t, null, h.t - till(), !!run.done, true) : a && !plan.lead.soft ? UP[UP.length - 1] : h ? 'dug' : 'right';
     if (post) { const f = families(t)[0]; L = run.pick ? run.lines[run.pick.i] : f && run.lines[f.i]; k = on() ? kPic(t) : 1; }
     note = !on() ? 'the weed stops Jack here' : run.pick ? `your dog · ${L.name}` : 'the most likely dog';
   }
@@ -1524,8 +1531,8 @@ function drawTimeline(t) {
   else {
     const soft = plan.lead.soft, fr = Math.max(2 * dpr, X(2) - X(0) - dpr), a = plan.aim, off = 2 * run.nudge;
     g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#7fd6ff';
-    g.fillText(`${soft ? 'PROBABLY' : 'YOUR DOG'} ${L.name}${run.round > 1 ? ` · after ${lastSwing()}` : ''} — ${a && a.easy ? 'easy swing first: hold B and let go anywhere in the blue stretch' : 'the green frame brings the Power Nut. Hold B and let go when the white line reaches it'}`, 6 * dpr, 12 * dpr);
-    g.font = `${10 * dpr}px system-ui`; let lx = 6 * dpr; for (const [c, tx] of [['#5fd38d', 'Power Nut frame'], ['#7fd6ff', 'half a second around it'], ...(RAIN ? [[KID[0], 'miss: a new dog line for each colour']] : [[KID[0], 'miss: new dog line a'], [KID[1], 'b'], [KID[2], 'c']])]) { g.fillStyle = c; g.fillRect(lx, 17 * dpr, 9 * dpr, 6 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(tx, lx + 12 * dpr, 23 * dpr); lx += g.measureText(tx).width + 24 * dpr; }
+    g.fillText(`${soft ? 'PROBABLY' : 'YOUR DOG'} ${L.name}${run.round > 1 ? ` · after ${lastSwing()}` : ''} — ${a && a.easy ? 'easy swing first: hold B and let go anywhere in the blue stretch' : S.till ? 'let the hoe hit the soil when the white line reaches the green frame' : 'the green frame brings the Power Nut. Hold B and let go when the white line reaches it'}`, 6 * dpr, 12 * dpr);
+    g.font = `${10 * dpr}px system-ui`; let lx = 6 * dpr; for (const [c, tx] of [['#5fd38d', S.till ? `Power Nut frame, shown ${tillMs()} ms later: till animation correction` : 'Power Nut frame'], ['#7fd6ff', 'half a second around it'], ...(RAIN ? [[KID[0], 'miss: a new dog line for each colour']] : [[KID[0], 'miss: new dog line a'], [KID[1], 'b'], [KID[2], 'c']])]) { g.fillStyle = c; g.fillRect(lx, 17 * dpr, 9 * dpr, 6 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(tx, lx + 12 * dpr, 23 * dpr); lx += g.measureText(tx).width + 24 * dpr; }
     const beside = (xa, xb, w) => { const p = 6 * dpr; return w + 2 * p <= xb - Math.max(0, xa) ? Math.max(0, xa) + p : xb + p + w < Wd ? xb + p : Math.max(p, xa - p - w); };      // a label: inside its zone if it fits, else next to it
     const cnt = soft && run.round === 1 ? null : recent(t), GONE = 0.35, guess = soft && run.round === 1;      // guess: the first dog is not confirmed yet, so nothing here is sure and nothing is counted down to
     for (const w of plan.wins) {
@@ -1762,7 +1769,7 @@ function won() {
   if (!on() || run.done) return; const t = T(); let h = run.hist[run.hist.length - 1]; if (!h || t - h.at > 15 * SEC) { const w = recentNut(t); h = { n: tries() + 1, t: w ? w.T : t, at: t, line: plan.L ? plan.L.name : '', aim: w ? w.cue : null, p: w ? w.p : 0, txt: '', off: null }; run.hist.push(h); }
   h.nut = true; h.to = null; run.done = 'nut'; lastRows(); if (!run.prac) logAttempt('nut'); review(); setTimeout(() => { if (run.done) stop(); }, 3500);
 }
-function logAttempt(r) { const L = TM.get(KEY.log, []) || []; L.push({ at: Date.now(), r, file: FILE.id, adj: Math.round(run.adj * VIMS), tries: run.hist.map(h => ({ line: h.line, at: +(h.t / SEC).toFixed(2), aim: h.aim == null ? null : +(h.aim / SEC).toFixed(2), p: +(h.p || 0).toFixed(3), off: h.off, nut: !!h.nut, ...(h.easy ? { easy: true } : {}) })) }); TM.set(KEY.log, L); TM.addAttempt('farm'); }
+function logAttempt(r) { const L = TM.get(KEY.log, []) || []; L.push({ at: Date.now(), r, file: FILE.id, adj: Math.round(run.adj * VIMS), ...(S.till ? { till: tillMs() } : {}), tries: run.hist.map(h => ({ line: h.line, at: +(h.t / SEC).toFixed(2), aim: h.aim == null ? null : +(h.aim / SEC).toFixed(2), p: +(h.p || 0).toFixed(3), off: h.off, nut: !!h.nut, ...(h.easy ? { easy: true } : {}) })) }); TM.set(KEY.log, L); TM.addAttempt('farm'); }
 
 /* ------------------------------------------------------------ practice: the TV plays a real dog, misses included */
 function pracStart() {
@@ -1773,9 +1780,10 @@ function pracStart() {
 const pracIdle = () => { const d = (now() - run.prac.c0) / VIMS; return d < 0 ? { kind: 'ready', big: 'JACK IS WALKING', sub: `press ${keyName()} the moment he stops at the weed` } : { kind: 'ready', big: 'PRESS ' + keyName().toUpperCase(), sub: 'Jack has stopped' }; };
 function pracRelease(t) {                                       // the TV's Jack swings; the page hears of it only when you tap Space, as on the N64
   const P = run.prac; if (P.won || P.lost || P.rel != null && P.up - P.rel < AGAIN - 4) { P.held = null; return; }
-  const tc = P.up, x = tc - F.zero, K = 2 * Math.ceil((x - 1) / 2) - 1, L = P.L, hit = L.nuts.includes(K); P.held = null; P.rel = tc; P.won = hit;
+  const tc = P.up, x = tc - F.zero, K = 2 * Math.ceil((x - 1) / 2) - 1, L = P.L, hit = L.nuts.includes(K); P.held = null; P.rel = tc; P.relPic = K + F.zero - F.pic; P.won = hit;
+  t += till();      // the clock the page shows its frames on
   const w = plan.L ? plan.wins.reduce((q, k) => (!q || Math.abs(k.T - t) < Math.abs(q.T - t) ? k : q), null) : null, e = w ? Math.round((t - w.cue) * VIMS) : null, off = w ? Math.round((t - w.T) * VIMS) : null, ezw = plan.aim && plan.aim.easy ? plan.aim : run.passed && run.passed.easy ? run.passed : null, inEz = !!ezw && t >= relT(ezw.Ka) - HALF_WIN && t <= relT(ezw.Kb) + HALF_WIN, near = inEz || w && Math.abs(t - w.T) <= HALF_WIN + 1;
-  if (e != null && Math.abs(e) < 400 && !inEz) { const l = relLog(); l.push({ at: Date.now(), e, src: 'practice' }); TM.set(KEY.rel, l.slice(-300)); }
+  if (e != null && Math.abs(e) < 400 && !inEz) { relAdd(e, 'practice'); }
   if (hit) setTimeout(() => { if (run.prac === P) won(); }, 900);
   else { const G = canMiss(L, K + HALF_WIN) ? groups(L, K, K) : null; if (G) { P.L = kidLine(G.list[0]); P.L.truth = 1; } else P.lost = true; }
   const same = plan.L && (plan.L === L || stateSame(plan.L, L, x)); $('pmReveal').hidden = false; clearTimeout(P.tm); P.tm = setTimeout(() => { $('pmReveal').hidden = true; }, 6000);
@@ -1788,17 +1796,17 @@ function stateSame(A, B, x) { const a = A.nuts.filter(K => K > x - 60).slice(0, 
 function drillStart() { stop(); run.drill = { at: now(), n: 0 }; drillNext(900); }
 function drillNext(wait) { const D = run.drill; D.cue = now() + wait + 2600 + 1200 * Math.random(); D.down = null; D.rel = null; D.hit = false; D.txt = ''; D.at = now(); }
 function drillCue() {
-  const D = run.drill, d = (D.cue + biasMs() - now()) / 1000;
+  const D = run.drill, d = (D.cue + biasMs() + (S.till ? TILL * VIMS : 0) - now()) / 1000;
   if (D.rel != null) return { kind: D.hit ? 'go' : 'bad', big: D.txt, sub: '' };
   if (d < -0.5) { drillNext(600); return { kind: 'bad', big: 'NO RELEASE', sub: '' }; }
   if (D.down == null) return { kind: 'ready', big: 'HOLD ' + keyName().toUpperCase(), sub: `as you hold B · let go in ${Math.max(0, d).toFixed(1)} s` };
   return d <= 0 ? { kind: 'cast', big: 'LET GO', sub: '', glow: 1 } : d < 1 ? { kind: 'pulse', big: 'LET GO IN ' + d.toFixed(1), sub: '', bar: 1 - d / 3, glow: 0.35 + 0.5 * (1 - d) } : { kind: 'count', big: 'HOLD · ' + d.toFixed(1), sub: '', bar: 1 - d / 3, glow: 0.2 };
 }
 function drillUp(at) { const D = run.drill; if (D.down == null || D.rel != null) return; const e = Math.round(at - D.cue - biasMs()), off = at - D.cue; D.rel = at; D.hit = Math.abs(off) <= HALF * VIMS; D.txt = D.hit ? 'ON THE FRAME' : `${Math.abs(Math.round(off))} ms ${off > 0 ? 'LATE' : 'EARLY'}`;
-  if (Math.abs(e) < 400) { const L = relLog(); L.push({ at: Date.now(), e, src: 'drill' }); TM.set(KEY.rel, L.slice(-300)); } review(); setTimeout(() => { if (run.drill === D) { drillNext(300); refresh(); } }, 1500); }
-const relTxt = () => { const s = relStats(); if (!s) return 'No releases measured yet.'; const sd = isFinite(s.sd) ? s.sd : null; return `${s.n} release${s.n > 1 ? 's' : ''}: you let go ${Math.abs(Math.round(s.med))} ms ${s.med > 0 ? 'after' : 'before'} the cue${sd ? `, spread ±${Math.round(sd)} ms → ${pct(hitP(0, Math.max(0.5, sd / VIMS)))} land on one frame` : ''}.`; };
+  if (Math.abs(e) < 400) relAdd(e, 'drill'); review(); setTimeout(() => { if (run.drill === D) { drillNext(300); refresh(); } }, 1500); }
+const relTxt = () => { const s = relStats(); if (!s) return 'No releases measured yet.'; const sd = isFinite(s.sd) ? s.sd : null; return `${s.n} release${s.n > 1 ? 's' : ''}: ${S.till ? `the hoe hit ${Math.abs(Math.round(s.med))} ms ${s.med > 0 ? 'after' : 'before'} the cue` : `you let go ${Math.abs(Math.round(s.med))} ms ${s.med > 0 ? 'after' : 'before'} the cue`}${sd ? `, spread ±${Math.round(sd)} ms → ${pct(hitP(0, Math.max(0.5, sd / VIMS)))} land on one frame` : ''}.`; };
 function drawOff() {
-  const [g, w, h, dpr] = fit($('lkOff'), 56), R_ = 120, X = v => w / 2 + Math.max(-R_, Math.min(R_, v)) / R_ * (w / 2 - 14 * dpr), L = relLog().slice(-24), y = 22 * dpr; g.fillStyle = '#0b141c'; g.fillRect(0, 0, w, h);
+  const [g, w, h, dpr] = fit($('lkOff'), 56), R_ = 120, X = v => w / 2 + Math.max(-R_, Math.min(R_, v)) / R_ * (w / 2 - 14 * dpr), L = relMine().slice(-24), y = 22 * dpr; g.fillStyle = '#0b141c'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#5fd38d26'; g.fillRect(X(-HALF * VIMS), 6 * dpr, X(HALF * VIMS) - X(-HALF * VIMS), 32 * dpr); g.strokeStyle = '#2b3b47'; g.lineWidth = dpr; g.beginPath(); g.moveTo(X(-R_), y); g.lineTo(X(R_), y); g.stroke(); g.font = `${9.5 * dpr}px ui-monospace,Menlo,monospace`; g.textAlign = 'center';
   for (const v of [-100, -50, 0, 50, 100]) { g.fillStyle = '#5d7282'; g.fillRect(X(v), y - 5 * dpr, dpr, 10 * dpr); g.fillText(sgn(v) || '0', X(v), h - 5 * dpr); }
   L.forEach((r, i) => { g.globalAlpha = 0.25 + 0.75 * (i + 1) / L.length; g.fillStyle = i === L.length - 1 ? '#ffd28a' : '#7fd6ff'; g.beginPath(); g.arc(X(r.e), y, (i === L.length - 1 ? 4.5 : 3) * dpr, 0, 6.3); g.fill(); }); g.globalAlpha = 1; g.textAlign = 'left';
@@ -1811,11 +1819,11 @@ function review() {
   setH($('fmLog'), n ? '<table id="lkAttTbl"><tr><th>when</th><th>result</th><th>releases (dog · time · against the winning frame)</th></tr>' + L.slice(-12).reverse().map(x => `<tr><td>${new Date(x.at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${x.r === 'nut' ? 'Power Nut' : 'nothing'}</td><td>${x.tries.map(q => `${q.line} · ${q.at} s${q.easy ? ' · easy swing' : ''}${q.off == null ? '' : ' · ' + sgn(q.off) + ' ms'}`).join(' &nbsp;→&nbsp; ')}</td></tr>`).join('') + '</table>' : '');
   setT($('fmRel'), relTxt()); setT($('lkOffTxt'), relTxt()); drawOff();
   $('fmBias').value = biasMs(); $('fmBias').disabled = !!(S.biasAuto && relReady()); $('fmBiasA').checked = S.biasAuto; $('fmSd').value = Math.round(relSd()); $('fmSd').disabled = !!(S.sdAuto && relReady()); $('fmSdA').checked = S.sdAuto;
-  $('fmStart').value = startTap(); $('fmTv').value = S.tvMs; $('fmGlow').checked = S.glow; $('fmKeys').value = TM.lucky().dwKeys === 'wasd' ? 'wasd' : 'arrows';
+  $('fmStart').value = startTap(); $('fmTv').value = S.tvMs; $('fmGlow').checked = S.glow; $('fmTill').checked = !!S.till; $('fmKeys').value = TM.lucky().dwKeys === 'wasd' ? 'wasd' : 'arrows';
 }
 const num = (id, f) => { $(id).onchange = e => { const v = +e.target.value; if (isFinite(v)) f(v); review(); refresh(); }; };
 num('fmBias', v => { S.biasMs = v; saveS(); }); num('fmSd', v => { S.sdMs = Math.max(8, v); saveS(); }); num('fmTv', v => { S.tvMs = v; saveS(); }); num('fmStart', v => TM.setLucky({ startTapMs: v }));
-for (const [id, k] of [['fmBiasA', 'biasAuto'], ['fmSdA', 'sdAuto'], ['fmGlow', 'glow']]) $(id).onchange = e => { S[k] = e.target.checked; saveS(); review(); refresh(); };
+for (const [id, k] of [['fmBiasA', 'biasAuto'], ['fmSdA', 'sdAuto'], ['fmGlow', 'glow'], ['fmTill', 'till']]) $(id).onchange = e => { S[k] = e.target.checked; saveS(); review(); refresh(); };
 $('fmKeys').onchange = e => { TM.setLucky({ dwKeys: e.target.value }); e.target.blur(); };
 $('fmForget').onclick = () => { TM.set(KEY.rel, []); review(); refresh(); };
 $('fmDelLast').onclick = () => { const L = TM.get(KEY.log, []) || []; L.pop(); TM.set(KEY.log, L); review(); };
@@ -1893,7 +1901,7 @@ function drawCorner() {
 }
 drawCorner();
 setLines(ROOTS, ROOTS.map(l => l.w)); depthBtns(); lastRows(); refresh(); review(); requestAnimationFrame(frame); if (location.hash === '#practice') pracStart(); else if (location.hash === '#help') $('helpDlg').showModal(); window.addEventListener('resize', () => { drawOff(); drawTree(true); });
-window.HM64Farm = { autoLock, OP, opAsk, opPlan, opGood, opScore, opWhy, opEnd, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
+window.HM64Farm = { TILL, till, relStats, relMine, autoLock, OP, opAsk, opPlan, opGood, opScore, opWhy, opEnd, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
 })();
 
 </script>
