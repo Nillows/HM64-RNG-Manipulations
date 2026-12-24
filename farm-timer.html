@@ -237,8 +237,8 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 .fmbtns{flex:0 0 28px;height:28px;display:flex;gap:6px;align-items:center;overflow:hidden}.fmbtns button{white-space:nowrap}#lkDwAdj{width:62px;text-align:center}
 .fmlogs{flex:0 0 26px;height:26px;overflow:hidden;margin:4px 0 0;flex-wrap:nowrap;min-height:0}.fmlogs span{white-space:nowrap}
 #lkDwSum{color:#7fd6ff;font-weight:600}#lkComp{margin:0;border:0;padding:0}
-.fmset{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;font-size:12px}.fmset input[type=number]{width:74px;background:#0b141c;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:2px 4px}.fmset select{background:#0b141c;color:var(--ink);border:1px solid var(--line);border-radius:5px}
-.fmset span{white-space:nowrap}#helpBody h4{margin:12px 0 3px;font-size:13px;color:#cfe6ff}#helpBody p{margin:4px 0}#helpBody ol,#helpBody ul{margin:4px 0;padding-left:20px}#helpDlg{max-width:680px}#fmLog{overflow-x:auto}
+.fmset{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;font-size:12px}.fmset input[type=number]{width:74px;background:#0b141c;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:2px 4px}.fmset select{background:#0b141c;color:var(--ink);border:1px solid var(--line);border-radius:5px}
+.fmset>span{white-space:nowrap}.fmset>label{overflow-wrap:anywhere}.lkmoregrid>section{min-width:0}#helpBody h4{margin:12px 0 3px;font-size:13px;color:#cfe6ff}#helpBody p{margin:4px 0}#helpBody ol,#helpBody ul{margin:4px 0;padding-left:20px}#helpDlg{max-width:680px}#fmLog{overflow-x:auto}
 .fmseg{display:inline-flex;gap:3px;align-items:center}.fmseg button{padding:0 7px;font-size:11px;line-height:17px;border-radius:9px}.fmseg button.on{border-color:var(--acc);color:#cfe6ff;background:#16324a}
 .fmfile{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--mut)}.fmfile select{background:#0b141c;color:#cfe6ff;border:1px solid var(--acc);border-radius:5px;padding:2px 6px;font:inherit;max-width:300px}
 #pmReveal{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:55;max-width:760px;background:#1b1630;border:1px solid #6b4fa8;border-radius:8px;padding:8px 12px;box-shadow:0 6px 24px #0009}
@@ -312,7 +312,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono" id="fmVer">test 12</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
+ <b>HM64 Farm Timer <span class="mono" id="fmVer">test 13</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
  <span style="flex:1"></span><button id="helpBtn">How it works</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
