@@ -30,86 +30,105 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
 .nuttabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px;font-size:13.5px}.nuttabs a,.nuttabs b{border:1px solid var(--line);border-radius:7px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--panel);font-weight:400}
 .nuttabs a:hover{border-color:var(--acc)}.nuttabs b{border-color:var(--acc);background:#1d3446;font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}.steps li{counter-increment:s;position:relative;padding:5px 0 5px 38px;margin:0}.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;background:#1d3446;border:1px solid #36546a;color:var(--ink);font:700 13px/24px system-ui;text-align:center}
+.num{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font:800 13px/22px system-ui;text-align:center;margin-right:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;padding:0;margin:8px 0;list-style:none}.legend li{padding-left:32px;position:relative}.legend .num{position:absolute;left:0;top:2px}@media (max-width:700px){.legend{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}td:first-child{white-space:nowrap}@media (max-width:700px){td:first-child{white-space:normal}}
+.picks+.picks{margin-top:6px}.picks .lab{align-self:center;color:var(--mut);font-size:13px;min-width:92px}@media (max-width:700px){.picks .lab{flex-basis:100%}}.go{display:inline-block;background:#1d4f7a;border:1px solid var(--acc);border-radius:7px;color:#fff;text-decoration:none;padding:6px 14px;margin:4px 8px 4px 0}.go:hover{background:#25608f}
+.nw-item figure{margin:8px 0}.js details.set:not(.yours),.js #gdPicks .picks:not(.on),html:not(.js) #gdKind{display:none}.js #gdPicks .lab{font-size:0}.js #gdPicks .lab::after{content:'Your household';font-size:13px}details.lab{margin:10px 0 2px;font-size:13.5px;color:var(--mut)}details.lab>summary{cursor:pointer;color:var(--acc)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
 </head>
 <body>
+
 <nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><span class="nw here">Not working?</span><a data-keep href="how-it-works.html">How it works</a><a href="settings.html">Settings</a><a href="problem.html">The problem</a></nav>
 <div class="wrap">
 <div class="nuttabs"><span class="mut">Power Nut:</span><b>The ocean</b><a href="farm-not-working.html">The farm</a></div>
 <h1>Not working? <span class="mut small">HM64 Power Nut Tool v32.65</span></h1>
-<div class="yourfile">Your game file: <b class="setname"></b> · <a data-keep="setup" href="guide.html">what it needs and how to make it</a> ·
+<div class="yourfile">Your game file: <b class="setname"></b> · <a data-keep="setup" href="guide.html">what it needs</a> · <a data-keep href="guide.html#make">how to make it</a> ·
 another file? tick it on the <a href="index.html">hub</a>.</div>
-<p class="mut">Find what you see; each answer says what it means and what to do.</p>
+<p class="mut">Find what you see. Each answer says what it means and what to do.</p>
+
+<div class="nw-item" id="nw-dog"><h3>The dog is not where it should be when Jack stops</h3>
+<figure><img src="media/sea_ready.png" loading="lazy" alt="The dog at READY on a sunny morning, on a rainy one, and one step too far back"><figcaption>Circled: the dog as Jack stops at the end of the pier.</figcaption></figure>
+<ul>
+<li><b>A little further left:</b> it was put down one or two steps too far back. On a sunny morning play on, the page knows it all the same and only needs more tuning. On a rainy morning about half of these mornings fit no card: do
+the day before again.</li>
+<li><b>Somewhere else, or gone:</b> it wandered off before Jack left the beach. That happens on about 5 evenings in 100. Do the day before again: <a data-keep href="guide.html#make">the guide, 1.2</a>, shows the exact spot in a clip.</li>
+</ul></div>
+
+<div class="nw-item" id="nw-put"><h3>I cannot put the dog down in the corner</h3>
+<p>There is no room for it in the corner itself, so A does nothing. Push the stick gently ↖ for one small step, touch ↘ to face the corner again, and press A. Still nothing? One more small step.</p></div>
 
 <div class="nw-item" id="nw-file"><h3>Am I on the right tables?</h3>
-<p>Each game file has its own: the weather of the morning and the horse both change the random numbers on the way. In the hub, pick
-the <i>Weather</i> of your morning (Sunny with <i>Winter</i> ticked on a sunny winter morning), tick <i>I own the horse</i> if you own
-it (a pony counts), and use the pages it opens. Then check
-<a data-keep="setup" href="guide.html">your file's list</a>: the dog in the far south-west corner of the beach since the day before, not carried on the day
-you play; the rod in Jack's hand; saved in the first diary slot.</p></div>
-
-<div class="nw-item" id="nw-dog"><h3>The dog is not at the lower-left edge when Jack stops</h3>
-<p>Then your dog is somewhere else on the beach, and none of the tables' dog lines apply. Make the file again: the day before, carry
-the dog to the farthest south-west (bottom-left) corner of the beach, put it down, leave it there, and sleep. Which 32-unit tile of the
-beach it stands on matters, so put it right in the corner.</p></div>
+<p>Each kind of game file has its own. On the hub, pick the <i>weather</i> of your morning (with <i>Winter</i> ticked in winter), tick the horse if you own one (a pony counts), and tick your wife and the baby. Then compare your file with
+<a data-keep="setup" href="guide.html">its list</a> and with <a data-keep href="guide.html#needs">what every file needs</a>.</p></div>
 
 <div class="nw-item" id="nw-pier"><h3>Jack does not reach the end of the pier</h3>
-<p>The cut onto the pier has a window of about a third of a second (11 game frames). Cut too early and Jack misses the pier; too late
-and he stops short of it, beside the dog. Either way the attempt is not in the tables: restart. If the first cut was late, fix the
-drift along the back wall straight away (<a data-keep href="guide.html#beach">the guide, section 3</a>).</p></div>
+<figure><img src="media/sea_cuts.png" loading="lazy" alt="The cut onto the pier: too early, right, too late"><figcaption>The second cut has a third of a second.</figcaption></figure>
+<p>Reset: such a morning is not in the tables. If already the first cut was late, fix the drift along the back wall right away (<a data-keep href="guide.html#beach">the guide, section 3</a>).</p></div>
+
+<div class="nw-item" id="nw-b"><h3>B does nothing, or something else</h3>
+<ul>
+<li><b>Another tool, or nothing:</b> the rod is not in his hand. Press Start: it belongs in the green frame at the top.</li>
+<li><b>The line does not go out:</b> he does not face the sea. Tap ↘ once, before the cast.</li>
+<li><b>He lies on the pier:</b> <a href="#nw-awake">asleep</a>.</li>
+</ul></div>
 
 <div class="nw-item" id="nw-sparrows"><h3>Sparrows: tick the box or not?</h3>
-<p>Only two sparrows <b>by the farm door</b> count: tick <i>Sparrows at the door</i> (or <kbd>S</kbd>) before the pier. Nothing by the door:
-leave it off. A wrong box uses the wrong table for the whole attempt. (Sparrows also come on some slower mornings that no table
-covers; if your attempts keep coming out <i>off the tables</i>, <a href="#nw-off">see below</a>.) Sunny mornings outside winter only: the rainy and winter pages
-have no sparrow box (no sparrows come to the farm in the rain or in winter).</p></div>
+<p>Only two sparrows <b>beside the farm door</b> count: tick <i>Sparrows at the door</i> (or <kbd>S</kbd>) before the pier. Nothing by the door: leave it empty. A wrong box is the wrong table for the whole attempt.
+Sparrows also come on some slower mornings that no table covers. If your attempts keep coming out <i>off the tables</i>, <a href="#nw-off">see below</a>. In the rain and in winter there are no sparrows, and those pages have no box.</p></div>
 
 <div class="nw-item" id="nw-nocard"><h3>No dog card matches what my dog does</h3>
 <ul>
-<li>Did you tap Space <b>the moment Jack stopped</b>? The cards count from that tap; a late tap shifts everything.</li>
-<li>Are you on your game file's page (<a href="#nw-file">above</a>) and is the sparrow box right?</li>
-<li>Key the dog's facing whenever it turns. One wrong key does not lose your dog: each key only re-weights the lines
- (a key a line's dog does not show ×0.02), so keep keying and the right card climbs back.</li>
-<li>Still nothing, attempt after attempt? Then the file, the menus or the route differ from the lab's: <a href="#nw-off">next</a>.</li>
+<li><b>Did you tap Space the moment Jack stopped?</b> The cards count from that tap. A late tap shifts all of them.</li>
+<li><b>Did you use the numpad too?</b> With the arrows alone it often takes longer than 25 seconds. Wait for a few changes and key what it does: sits, barks, rolls over.</li>
+<li><b>One wrong key</b> does not lose your dog. Keep going, and the right card climbs back. <kbd>⌫</kbd> takes the last key back.</li>
+<li><b>Two cards stay level</b> and do the same? Nearly always the same dog a few frames apart: take either one and tune it.</li>
+<li><b>Right page, right sparrow box?</b> (<a href="#nw-file">above</a>)</li>
+<li><b>Attempt after attempt?</b> Then the file, the menus or the route differ from the lab's: <a href="#nw-off">next</a>.</li>
 </ul></div>
 
-<div class="nw-item" id="nw-off"><h3>"Off the tables": my bite taps fit no dog line</h3>
-<p>The Lucky Timer's <i>Setup &amp; review → L5 → Is the app working?</i> says so when your taps keep fitting no line. Usual causes, most
-common first: menus slower than 6 frames late (mash Start, then A, from power-on); a hesitation in the house or at the crossroads
-longer than the slack (4 and 3 game frames); a different game file (dog spot, weather, horse, another diary slot). Practise the route
-until it is the same every time; the pictures of <a data-keep href="how-it-works.html">How it works</a> show why a few frames matter.</p></div>
+<div class="nw-item" id="nw-off"><h3>"Off the tables": my bites fit no dog</h3>
+<p><i>Setup &amp; review → L5 → Is the app working?</i> says so when your bite taps keep fitting no line. The usual causes, most common first:</p>
+<ul>
+<li><b>The menus:</b> more than 6 frames behind. Mash Start, then A, right from power-on.</li>
+<li><b>A hesitation</b> in the house or at the crossroads longer than the room there is (4 and 3 game frames).</li>
+<li><b>Another game file</b> than the one you picked: weather, horse, baby, another diary slot, the dog's place.</li>
+</ul>
+<p>Practise the route until it is the same every time. <a data-keep href="how-it-works.html">How it works</a> shows why a few frames matter.</p></div>
 
 <div class="nw-item" id="nw-miss"><h3>The dog matches, but my casts miss the Nut</h3>
 <ul>
-<li><b>Tune the dog</b> with <kbd>[</kbd> <kbd>]</kbd> until it turns at the very moment the card does: one game frame off misses a
- single-frame target. Practice in the Lucky Timer (its <i>Tune the dog</i> drill) trains exactly this, with no console.</li>
-<li><b>Your press.</b> Aim for doubles (two neighbouring Nut frames): a double is worth about 29% with a press spread of ±150 ms and
- about 47% at ±60 ms. Steady hands are worth more than anything else.</li>
-<li><b>Let go on the right bite</b>: green = the 1st bite, gold = hold the 1st and let go on the 2nd.<span data-when="rainy" hidden> On a rainy morning
- many casts need a later bite, each with its own colour: purple = the 3rd, red = the 4th, orange = the 5th, blue = the 6th. Hold B
- through the bites before it and let go on the one whose number is written on the bars. Count the bites as the rod dips.</span></li>
+<li><b>Tune it better.</b> The card must change at the very moment your dog does. One frame off already misses a single bar. The drill <i>Tune the dog</i> in <a data-keep href="guide.html#practice">Practice</a> trains exactly this.</li>
+<li><b>Go for the wide ones,</b> ×2 and more. On a sunny morning the best group of bars is worth about 29% to a hand that scatters by 150 ms, and about 47% at 60 ms. The drill <i>Cast + bite</i> makes your hand steadier.</li>
+<li><b>Ask the dog.</b> After the cast it shows whether you were a frame early or late: <a data-keep href="guide.html#hit">the guide, 5.4</a>.</li>
+</ul></div>
+
+<div class="nw-item" id="nw-fish"><h3>I pulled up a fish, or an empty line</h3>
+<figure><img src="media/sea_bite.png" loading="lazy" alt="A bite in five pictures"><figcaption>A bite: rod up, float down, for a third of a second.</figcaption></figure>
+<ul>
+<li><b>A fish, one bite too early?</b> Green: let go at the 1st bite. Gold: hold through the 1st, let go at the 2nd.<span data-when="rainy snowy" hidden> Purple is the 3rd, red the 4th, orange the 5th, blue the 6th or later.</span> Tap Space as you cast, and the
+page numbers the bites for you.</li>
+<li><b>A fish on the right bite?</b> The cast was a frame or more beside the bar (<a href="#nw-miss">above</a>).</li>
+<li><b>Nothing on the line?</b> You let go while nothing was biting. Hold B until the rod goes up.</li>
 </ul></div>
 
 <div class="nw-item" id="nw-awake"><h3>Jack lay down before I cast</h3>
-<p>He naps after 40 s with no input. Push the stick down-right once when the red WAKE JACK line reaches the white line
-(<a data-keep href="guide.html#awake">the guide, 3.2</a>); it changes nothing else. Never push it after you have cast.</p></div>
+<p>He does after 40 seconds without a button. Push the stick ↘ once when the red WAKE JACK line reaches the white line (<a data-keep href="guide.html#awake">the guide, 3.2</a>). It changes nothing else. Never push it after the cast.</p></div>
 
 <div class="nw-item" id="nw-rain"><h3>It is raining</h3>
-<p>Rain draws many more random numbers on the way (outdoors, every frame), so a rainy morning has its own tables: tick <i>Rainy
-morning</i> on the hub and use the pages it opens. The sunny pages are wrong on a rainy morning and the rainy pages on a sunny one. In
-the rain there are no sparrows and no sparrow box: one table covers menus 0–6 frames late.</p>
-<p><b>Rainy casts where the bite never came.</b> Where Jack stops on the end of the pier no longer matters (one table since
-v32.34; the sunny pages since v32.36): the tables keep only the Power Nuts that come the same wherever he stops, and only
-the bites before the dog leaves the camera's grid. In the rain the dog often walks off: from then on its random numbers
-stop, and what bites depends on your dog's exact spot, so the Lucky Timer says <i>Your dog has left the viewing screen</i>
-and locks in the dog you chose. Along the back wall the dog leaves your TV picture 2–4 s before it leaves the grid. If a cast still misses, check the line first (<a href="#nw-miss">above</a>).</p></div>
+<p>A rainy morning has tables of its own: pick <i>Rainy</i> on the hub and use the pages it opens. The sunny pages are wrong in the rain, and the rainy ones in the sun.</p>
+<p><b>Your dog has left the viewing screen:</b> in the rain it often walks off. From then on what bites depends on your dog's exact spot, so the tables count only the bites before that moment, and the page keeps the dog and the timing you had
+chosen.</p></div>
 
 <div class="nw-item" id="nw-page"><h3>The page is slow, blank, or ignores my keys</h3>
-<p>A Lucky Timer page is 2–24 MB, and as it opens it loads its cast tables from the lab's data sites (a line at the top shows the progress: 1–9 MB on a sunny or rainy file, up to 108 MB on a snowy one), so it needs the internet to start. Use a desktop browser with a keyboard, and click on the page once so
-the keys reach it. A page saved to your computer keeps its own settings, but still loads its tables from the internet.</p></div>
-
-<footer class="small mut">HM64 Power Nut Tool v32.65 · built 2026-12-20 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> ·
-the odds on every page are emulator data, not measured on a console.</footer>
+<ul>
+<li><b>Keys do nothing:</b> click on the page once, so that they reach it.</li>
+<li><b>It takes a while to open:</b> a Lucky Timer page is 2–24 MB and loads its tables from the internet as it opens (a line at the top shows the progress: 1–9 MB on a sunny or rainy file, up to 108 MB on a snowy one).</li>
+<li><b>Use a computer with a keyboard.</b> A page saved to your computer keeps its own settings, but still needs the internet for its tables.</li>
+</ul></div>
+<footer class="small mut">HM64 Power Nut Tool v32.65 · this page written 2026-12-27 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds on every page are emulator data, not measured on a console.</footer>
 </div>
 <script>
 (function () {
@@ -146,5 +165,4 @@ the odds on every page are emulator data, not measured on a console.</footer>
   window.HM64Guide = { set: want, label: me ? me.label : '', keep, sets: SETS };
 })();
 </script>
-
 </body></html>

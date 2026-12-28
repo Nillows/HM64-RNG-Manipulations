@@ -159,8 +159,8 @@ the page is kept. <b>Guide</b> next to it opens the guide on this game file's se
 
 <img src="media/guide.png" width="620" alt="The guide page: your game file's setup, the route, the beach">
 
-<sub><b>The guide page</b> (<code>guide.html</code>, linked from the hub and every tool page) opens on your game file: what it needs
-and how to make it, then the route and the beach. Its top bar leads to the other two help pages.</sub>
+<sub><b>The guide page</b> (<code>guide.html</code>, linked from the hub and every tool page) is the whole way with clips: the day before, the route, the beach,
+finding and tuning the dog, the cast, the bite, and what comes after. Its game file picker opens on yours. Its top bar leads to the other two help pages.</sub>
 
 <img src="media/notworking_page.png" width="620" alt="The Not working? page: your game file, then one answer per problem">
 
@@ -1396,8 +1396,10 @@ tool's dog lines will not match your game.
   day you play. From the end of the pier it sits at the lower-left edge of the screen.
 
 **How to make it:**
-1. The day before: take the dog to the beach, put it down in the farthest south-west (bottom-left) corner, and leave
-   it there.
+1. The day before: carry the dog to the beach, down to the lower edge of the sand and ↘ along that edge into the corner
+   beside the pier. In the corner itself there is no room for the dog: take **one small step back** (push the stick gently
+   ↖), touch ↘ to face the corner again and put it down with A. If nothing happens, take one more small step back. Then go
+   straight home. The [Guide](https://nillows.github.io/HM64-RNG-Manipulations/guide.html#make) shows it in a clip.
 2. Make sure the rod is in Jack's hand and you have no horse.
 3. Go home, go to bed and save in the diary, in the **first diary slot** (the lab's file is there; another slot needs
    extra menu presses, which makes you later than the tables).
@@ -1440,11 +1442,13 @@ morning a file without the horse gets the horse-offer cutscene at the ranch, whi
 being set up. That cutscene needs sun, so in the rain both files set them up alike.) If the morning is sunny instead, the
 same file works with the sunny pages.
 
-**Is my file right?** The dog's exact spot matters: the lab found that what counts is which 32-unit tile of the beach
-the dog stands on, and a different tile shifts every dog line. You can't see tiles, so use the tool's own
-check. After a few attempts in which you tapped Space at a bite (sections 5 and 8), open Setup & review → L5 →
-**"Is the app working?"**. If your bite taps keep fitting "no dog line" (shown as **off the tables**), your file, your
-menu speed or your route does not match the lab's, and the tool's advice will not apply. Within the tile the exact spot
+**Is my file right?** At the end of the pier the dog belongs at the lower left, half under the black edge, beside the pier's
+first post. The tables were made with the dog on that 32-unit tile of the beach. Tried in the emulator on 2026-12-27 with the
+dog one or two tiles further back along the edge: on a sunny morning (no horse) all 28 of 28 random mornings still fitted a dog
+line, at another timing, and all 60 of its winning casts tried still gave the Nut; on a rainy morning only 12 of 24 fitted
+one. The tool checks itself, too: after a few attempts in which you tapped Space at a bite (sections 5 and 8), open Setup &
+review → L5 → **"Is the app working?"**. If your bite taps keep fitting "no dog line" (shown as **off the tables**), your
+file, your menu speed or your route does not match the lab's, and the tool's advice will not apply. Within the tile the exact spot
 matters only now and then: the lab's files (their dogs 2.2 units apart on the same tile) share nearly all their dog lines,
 and on those lines 97–99% of cast moments have the same bites. The rest differ where the dog walks off the screen a moment
 earlier or later (off screen it stops drawing numbers): 99% of those differences on the sunny files and 94% on the rainy
