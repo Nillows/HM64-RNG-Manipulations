@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>How to: the farm's Power Nut · HM64 Farm Timer test 14</title>
+<title>How to: the farm's Power Nut · HM64 Farm Timer test 15</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
@@ -37,16 +37,26 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 .picks+.picks{margin-top:4px}.picks .lab{align-self:center;color:var(--mut);font-size:13px;min-width:46px}.go{display:inline-block;background:#1d4f7a;border:1px solid var(--acc);border-radius:7px;color:#fff;text-decoration:none;padding:6px 14px;margin:4px 8px 4px 0}.go:hover{background:#25608f}
 .nw-item figure{margin:8px 0}.key{white-space:nowrap}
 </style>
+<style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
 </head>
 <body>
-<nav class="top"><a href="index.html#farm">⌂ Hub</a><span class="here">How to</span><a class="nw" data-keep href="farm-not-working.html">Not working?</a><a data-keep href="farm-how-it-works.html">How it works</a><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav>
+<nav class="top"><a href="index.html#farm">⌂ Hub</a><span class="here">How to</span><a class="nw" data-keep href="farm-not-working.html">Not working?</a><a data-keep href="farm-how-it-works.html">How it works</a><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <div class="wrap">
 <div class="nuttabs"><span class="mut">Power Nut:</span><a href="guide.html">The ocean</a><b>The farm</b></div>
-<h1>How to: the farm's Power Nut <span class="mut small">Farm Timer test 14</span></h1>
+<h1>How to: the farm's Power Nut <span class="mut small">Farm Timer test 15</span></h1>
 <div class="mut">Every swing of the hoe that digs soil on the farm can bring up a Power Nut, 1 time in 480. Which moments win is already
 fixed by the morning you are on, and your dog shows which morning that is. This page is the whole way, from the evening before to the Nut.
 Something wrong? <a class="nw" data-keep href="farm-not-working.html">Not working?</a> Why it works: <a data-keep href="farm-how-it-works.html">How it works</a>.</div>
-<div class="toc"><a href="#setup">1 · Your game file</a><a href="#route">2 · The route</a><a href="#weed">3 · At the weed</a><a href="#timer">4 · Find your dog</a><a href="#dig">5 · The swing</a><a href="#miss">6 · After a miss</a><a href="#practice">7 · Practise</a><a href="#keys">Keys</a></div>
+<div class="toc"><a href="#setup">1 · Your game file</a><a href="#route">2 · The route</a><a href="#weed">3 · At the weed</a><a href="#timer">4 · Find your dog</a><a href="#dig">5 · The swing</a><a href="#miss">6 · After a miss</a><a href="#practice">7 · Practise</a><a href="#phone">On a phone</a><a href="#keys">Keys</a></div>
 
 <div class="box"><b>In short</b>
 <ol class="steps">
@@ -146,7 +156,7 @@ After that no stick any more: he goes on standing right for the rest of the morn
 </div>
 
 <h2 id="timer">4 · Find your dog</h2>
-<p>The keyboard is for the page, the controller is for the game. The clips in sections 4 to 6 are one morning, played on the emulator with the page beside it: found,
+<p>The keyboard is for the page, the controller is for the game (<a href="#phone">on a phone</a> the page has touch buttons instead). The clips in sections 4 to 6 are one morning, played on the emulator with the page beside it: found,
 tuned, one easy swing, one miss, and a Power Nut after a minute.</p>
 <figure><img src="media/ft_page.png" loading="lazy" alt="The Farm Timer with numbers"><figcaption>The Farm Timer 13 seconds into a morning, dog found and tuned.</figcaption></figure>
 <ul class="legend">
@@ -218,6 +228,24 @@ scatter. It moves the cue to suit you, and every percentage on the page then cou
 <p>The picture plays a real dog from your game file, and you do everything as on the console: find it, tune it, hold <kbd>Space</kbd> as B, let go, go on after a miss. A short tap is the Space of section 6.
 <a data-keep href="farm-timer.html#practice">Start it now</a>.</p>
 
+<h2 id="phone">On a phone or a tablet</h2>
+<p>There the Farm Timer opens in a touch view: the same dogs and the same timing, one step at a time, with buttons where the text above names keys. Stand the phone where you see it beside your TV. On recent browsers the screen stays on while a morning runs.</p>
+<div class="phones">
+<figure><img src="media/phf_find.png" loading="lazy" alt="Phone view: find your dog"><figcaption><b>Find your dog.</b> The ring is the way it faces, the small dogs beside it are what it does. Then tap its card.</figcaption></figure>
+<figure><img src="media/phf_line.png" loading="lazy" alt="Phone view: line it up"><figcaption><b>Line it up.</b> One frame per tap, or keep a finger on it.</figcaption></figure>
+<figure><img src="media/phf_hold.png" loading="lazy" alt="Phone view: hold B"><figcaption><b>Hold B, let go on the cue.</b> The list shows what is still to come today.</figcaption></figure>
+<figure><img src="media/phf_next.png" loading="lazy" alt="Phone view: the dogs after a miss"><figcaption><b>No Nut?</b> Tap <i>My try, no Nut</i> and pick the dog that moves like yours.</figcaption></figure>
+</div>
+<table><tr><th>Key</th><th>On the touch screen</th></tr>
+<tr><td><kbd>Space</kbd></td><td>The big button when the weed stops Jack. It counts from the moment your finger lands, not from when it lifts. Later: <i>My try, no Nut</i>, or <i>That was my swing</i> after an easy one.</td></tr>
+<tr><td>Arrows, numpad</td><td>The ring of eight dogs, and the small dogs beside it.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td><i>The first card is my dog</i>, then <i>In step with my TV</i>. Any other card: tap it.</td></tr>
+<tr><td><kbd>[</kbd> <kbd>]</kbd></td><td><i>1 frame</i> and <i>10</i>, to the left and to the right.</td></tr>
+<tr><td><kbd>⌫</kbd></td><td><i>Undo</i>, <i>Other dogs</i>.</td></tr>
+<tr><td><kbd>H</kbd></td><td><i>Power Nut!</i></td></tr>
+<tr><td>The rest</td><td>☰ at the top left: easy swings, till animation correction, your timing, and <i>Computer view</i>. On a computer, <i>Phone view</i> sits at the bottom right.</td></tr></table>
+<p class="small">Your timing is learned per device, because phones and keyboards answer at different speeds: do a few minutes of release practice on the phone before you trust its percentages.</p>
+
 <h2 id="keys">Keys</h2>
 <table><tr><th>Key</th><th>What it does</th></tr>
 <tr><td><kbd>Space</kbd></td><td>Jack stops: start. Later: the last Power Nut (or easy swing) was my try.</td></tr>
@@ -230,7 +258,7 @@ scatter. It moves the cue to suit you, and every percentage on the page then cou
 <tr><td><kbd>H</kbd></td><td>A Power Nut came up.</td></tr>
 <tr><td><kbd>P</kbd></td><td>Practice.</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Stop. The next Space starts a new morning.</td></tr></table>
-<footer class="small mut">HM64 Farm Timer test 14 · written 2026-12-27 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
+<footer class="small mut">HM64 Farm Timer test 15 · written 2026-12-28 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
 </div>
 <script>
 (function () {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>HM64 Farm Timer · test 4</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HM64 Farm Timer · test 15</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1720">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--bad:#ef6f6f;--hold:#e7c14a;--foot:30px}
 *{box-sizing:border-box}html{height:100%;scroll-padding-bottom:calc(var(--foot) + 16px)}body{min-height:100%}[hidden]{display:none!important}
@@ -244,7 +244,176 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 #pmReveal{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:55;max-width:760px;background:#1b1630;border:1px solid #6b4fa8;border-radius:8px;padding:8px 12px;box-shadow:0 6px 24px #0009}
 @media (max-width:1239px){.lkfront{flex-wrap:wrap}.lkfront .lkplanbox{flex:1 1 300px}.lkfront .lkdw{flex:1 1 588px}.lkstrip{flex-wrap:wrap}.lkstrip .lkcue{flex:1 1 100%}}
 @media (max-width:640px){.fmleft{display:none}.lkfront .lkprev,.lkfront .lkplanbox,.lkfront .lkdw{flex:1 1 100%}.fmahead{display:none}.lkfront>div.lkprev{height:auto}.lkbtns{flex-wrap:wrap;flex:0 1 auto}}
-</style></head>
+</style><style id="ph-css">
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+
+/* 2026-12-28 (Thomas: the status text was cut off, the "route" link was dark blue on dark): the lamp has a row of its own and its small print two lines; every link in the tool pages has the light blue */
+main a:not(.btnlink),dialog a:not(.btnlink){color:var(--acc)}
+.lkstrip .lkcue-sub{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;max-height:2.4em}
+.lkstrip .lkcue{height:50px;padding-bottom:12px}.lkstrip .lkcue-bar{bottom:4px;height:6px}#lkAutoPlan.on,#fmEasy.on{background:#2a6590}#lkAutoPlan,#fmEasy,.fmseg button{white-space:nowrap}
+#fmPlans.nar .fmopt{grid-template-columns:6px 48px minmax(0,1fr) 48px 32px 34px;gap:6px}.lkplanbox:has(#fmPlans.nar) .fmseg{font-size:11px;white-space:nowrap}.lkplanbox:has(#fmPlans.nar) .fmseg button{padding:1px 4px;font-size:11px}.lkplanbox:has(#fmPlans.nar) .row>b.small{white-space:nowrap}.lkplanbox:has(#fmPlans.nar) #lkAutoPlan,.lkplanbox:has(#fmPlans.nar) #fmEasy{padding:2px 7px;font-size:11.5px}
+/* the phone view (2026-12-28) */
+#ph{display:none}
+html.ph-on,html.ph-on body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.ph-on body{min-height:0;background:#0a131a}html.ph-on #luckyArena,html.ph-on body>footer,html.ph-on #pmTip{display:none!important}
+html.ph-menu #cueGlow{display:none}html.ph-on #settingsDlg,html.ph-on dialog{min-width:0;max-width:calc(100vw - 16px);max-height:calc(100% - 24px)}html.ph-on #ph{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#0d1720;color:var(--ink);font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#ph [hidden]{display:none!important}
+#ph button{font:600 15px/1.15 system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px;min-height:44px;padding:4px 10px;touch-action:none;background:#1b3143;border:1px solid #36546a;color:var(--ink)}
+#ph button.down,#ph button:active{background:#2f6f9f;border-color:#8cc8ff}#ph button:disabled{opacity:.4}
+#ph button.go{background:#17633d;border-color:#5fd38d;color:#eafff2}#ph button.go.down{background:#1f8a54}
+#ph button.warn{background:#3b2a11;border-color:#a87b34;color:#ffdca0}#ph button.quiet{background:#122231;border-color:#2b3f4f;color:#b9cbd8;font-weight:500}
+.ph-top{flex:0 0 40px;display:flex;align-items:center;gap:8px;min-width:0}
+#ph .ph-top button{min-height:40px;min-width:44px;padding:2px 10px;border-radius:10px;font-size:14px;touch-action:manipulation}
+.ph-top .ttl{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.2;color:#b9cbd8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ph-top .clk{flex:0 0 auto;font:700 19px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);min-width:70px;text-align:right}
+.ph-lamp{flex:0 0 auto}
+#ph #lkCue{display:flex;flex-direction:column;justify-content:center;gap:2px;height:86px;min-height:0;margin:0;padding:5px 12px 13px;border-width:2px;border-radius:12px;overflow:hidden;text-align:center;align-items:stretch}
+#ph #lkCueBig{font-size:26px;line-height:1.08;white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:0;text-wrap:balance;flex:0 0 auto}
+#ph #lkCueSub{flex:0 0 auto;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:0;opacity:.95;text-wrap:balance}
+#ph #lkCueSub:empty{display:none}#ph .lkcue-bar{left:12px;right:12px;bottom:5px;height:5px}
+.ph-stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ph-stage>div{min-height:0}.ph-stage{overflow:hidden}.s-rev{overflow:auto;-webkit-overflow-scrolling:touch}
+.ph-pads{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.ph-pads>div{display:flex;flex-direction:column;gap:7px}
+.ph-row{display:flex;gap:7px}.ph-row>button{flex:1 1 0;min-width:0}
+#ph button.big{min-height:104px;font-size:21px;font-weight:800;border-radius:18px;border-width:2px;padding:8px 14px}#ph button.big small{display:block;font:600 13px/1.25 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.9;margin-top:4px}
+#ph button.mid{min-height:62px;font-size:17px;border-radius:14px}#ph button small{display:block;font:500 11.5px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.85;margin-top:2px}
+#ph button.sel{border-color:#ffd28a;color:#ffe2ad;background:#2a2412}
+/* the dog: which way he faces (left), what he does (right), both as pictures */
+.ph-dog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ph-ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;height:236px}
+.ph-anim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;height:236px}
+#ph .ph-ring button,#ph .ph-anim button{min-height:0;padding:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
+#ph .ph-ring img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated;pointer-events:none}#ph .ph-ring b{position:absolute;font:800 17px/1 system-ui,sans-serif;color:#8cc8ff;text-shadow:0 0 3px #0a131a,0 0 3px #0a131a}
+#ph .ph-ring button.now{background:#2a2412;border-color:#ffd28a}#ph .ph-ring button.now b{color:#ffd28a}
+#ph .ph-anim img{width:auto;height:calc(100% - 13px);max-height:34px;aspect-ratio:1;flex:0 1 auto;min-height:0;object-fit:contain;image-rendering:pixelated;pointer-events:none}#ph .ph-anim span{flex:0 0 auto;font:500 10.5px/12px system-ui,sans-serif;color:#cfe0ea;max-width:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ph .ph-ring button.mid0{font-size:13px;color:#b9cbd8;background:#122231}
+/* the dog cards */
+#ph .cards{display:flex;gap:6px;overflow:hidden;padding:0;margin:0;justify-content:center;height:auto}
+#ph .cards .lkdog{flex:1 1 0!important;min-width:0!important;max-width:210px;height:auto!important;padding:5px 5px 6px!important;border-radius:12px;border-width:2px;touch-action:manipulation}
+#ph .cards .lkdog.top{border-color:#8cc8ff}#ph .cards .lkdog .share{font-size:18px!important}#ph .cards .lkdog>.row.between{padding-right:0;flex-wrap:nowrap}
+#ph .cards .lkdog img.big{width:auto!important;height:clamp(44px,11vh,92px)!important;aspect-ratio:1;margin:0 auto;object-fit:contain}
+#ph .cards .cardtxt{font-size:11.5px!important;white-space:nowrap}#ph .cards .nx{font-size:11px!important}
+#ph .lkx{display:none!important}
+#ph .cards.cal{display:none}#ph[data-step=cast] .cards.cal{display:flex;align-items:stretch}#ph[data-step=cast] .cards.cal .lkdog{flex:0 0 112px!important}#ph .cards.cal .lkdog img.big{height:64px!important}#ph .cards.cal .lktally,#ph .cards.cal .lkleftbox{flex:1 1 0;min-width:0}#ph .lktally td{white-space:normal}#ph .lktally>span{display:none}#ph .lktally tr.none{display:none}#ph .lktally td.n,#ph .lktally td.tb{white-space:nowrap}
+#ph .carrow img:not([src]),#ph img.big:not([src]){visibility:hidden}
+/* the tuner: three frames of one dog beside each other */
+#ph .lkcar{width:100%;margin:0!important;border-radius:12px;flex-direction:column;border-width:2px}
+#ph .lkcar .crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 auto}
+#ph .lkcar .carrow{flex-direction:column;gap:1px;padding:5px 2px;border-top:0;border-left:1px solid #1b2a35;text-align:center;opacity:.75;height:auto!important}#ph .lkcar .carrow:first-child{border-left:0}#ph .lkcar .carrow.ctr{opacity:1;box-shadow:inset 0 3px 0 0 var(--acc)}#ph .lkcar .carrow.ctr.exact{box-shadow:inset 0 3px 0 0 #5fd38d}
+#ph .lkcar .carrow img{width:auto!important;height:clamp(48px,14vh,118px)!important;flex:0 0 auto!important;aspect-ratio:1;object-fit:contain}
+#ph .lkcar .ct{align-items:center;width:100%}#ph .lkcar .ct b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ph .lkcar .ct i{max-width:100%;font-size:11px}#ph .lkcar .ct .cw,#ph .lkcar .ct .nm{display:none}#ph .lkcar .co{flex:0 0 auto}
+#ph .lkcar .cn{display:none}
+.ph-count{flex:1.1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 22px/1.05 ui-monospace,Menlo,Consolas,monospace;color:#ffd28a}.ph-count i{font:500 11px/1.2 system-ui,sans-serif;color:#8ea3b2}
+#ph .s-time{flex:0 1 var(--tl,170px);min-height:80px}#ph .s-cards{flex:0 0 auto}#ph .pmrevb button{display:none}#ph #lkTimeline{display:block;height:100%;width:100%;margin:0;border-radius:12px;touch-action:manipulation}html.ph-on .pmhl{outline:0!important}
+#ph .s-tv{flex:0 0 auto;display:flex;justify-content:center;gap:8px}#ph #lkTv,#ph .lktv{position:relative;width:min(100%,calc(var(--tv,34vh)*1.25));flex:0 1 auto}
+#ph.pm .s-tv{--tv:min(22vh,150px)}#ph #pmDog{position:relative;left:auto;bottom:auto;width:auto;flex:0 0 auto;height:var(--tv,22vh);aspect-ratio:1;margin:0}#ph #pmDog img{width:86%;height:86%}#ph[data-step=pmidle] .s-tv,#ph[data-step=drill] .s-tv,#ph[data-step=pmwalk] .s-tv{--tv:32vh}#ph[data-step=pmwalk] #pmDog{display:none}
+/* practice: the TV needs room too, so the rest is smaller */
+#ph.pm #lkCue{height:72px}#ph.pm #lkCueSub{font-size:12px;line-height:1.15}#ph.pm .ph-ring,#ph.pm .ph-anim{height:min(236px,27vh)}#ph.pm .cards .lkdog{padding:3px 4px!important}#ph.pm .cards .lkdog .share{font-size:14px!important}#ph.pm .cards .lkdog img.big{height:clamp(34px,7vh,72px)!important}#ph.pm .cards .nx,#ph.pm .cards .bar{display:none}
+#ph.pm[data-step=cast] .s-cards,#ph.pm[data-step=after] .s-cards,#ph.pm[data-step=after] [data-p=after]{display:none}#ph.pm[data-step=cast] .s-time,#ph.pm[data-step=after] .s-time{--tl:200px}#ph.pm .lkcar .carrow img{height:clamp(40px,9vh,90px)!important}
+#ph #lkWhy{display:none}#ph #lkAngler{width:100%;height:auto;aspect-ratio:5/4;flex:none;border-radius:12px;display:block}
+.ph-note{font-size:13px;line-height:1.35;color:#b9cbd8;text-align:center;padding:0 6px}.ph-note b{color:var(--ink)}
+.ph-chips{display:flex;gap:7px;flex-wrap:wrap}#ph .ph-chips button{flex:1 1 0;min-height:46px;font-size:14px;white-space:nowrap}
+/* the menu */
+.ph-menu{position:absolute;inset:0;z-index:5;background:#0d1720;overflow:auto;-webkit-overflow-scrolling:touch;padding:max(10px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#ph .ph-menu button,#ph .ph-menu a.btn{touch-action:manipulation;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:48px;padding:6px 14px;border-radius:12px;background:#13283a;border:1px solid #2b4254;color:var(--ink);text-decoration:none;font:600 15.5px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}
+#ph .ph-menu .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}#ph .ph-menu .hd b{font-size:18px}#ph .ph-menu h4{margin:10px 2px 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8ea3b2}
+#ph .ph-menu .on em{color:#5fd38d}#ph .ph-menu em{font-style:normal;color:#8ea3b2;font-weight:500;font-size:13.5px;text-align:right}
+.ph-sheet{-webkit-user-select:text;user-select:text;font-size:14px}.ph-sheet #lkMore>summary{display:none}.ph-sheet .hd{position:sticky;top:-10px;z-index:2;background:#0d1720;padding:6px 0}.ph-sheet .lkmoregrid{grid-template-columns:minmax(0,1fr);margin:0}.ph-sheet section.panel{min-width:0;overflow-x:auto}.ph-sheet button{min-height:36px!important}
+/* sideways, and tablets */
+@media (orientation:landscape) and (max-height:620px){
+ html.ph-on #ph{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:10px}
+ .ph-top{grid-column:1;grid-row:1}.ph-lamp{grid-column:1;grid-row:2}.ph-stage{grid-column:1;grid-row:3}.ph-pads{grid-column:2;grid-row:1/4;justify-content:flex-end;min-height:0;overflow:auto}
+ #ph #lkCue{height:66px!important}#ph #lkCueSub{font-size:11.5px;line-height:1.15}#ph button.big{min-height:84px}#ph[data-step=cast] .cards.cal .lkdog,#ph .ph-note{display:none}#ph .lkcar .nx{display:none}#ph .lktally{padding:4px 8px}.ph-ring,.ph-anim{height:min(236px,calc(100vh - 82px))}
+ #ph .cards .lkdog img.big{height:clamp(40px,20vh,92px)!important}#ph .lkcar .carrow img{height:clamp(38px,20vh,96px)!important}#ph[data-step=after] .lkcar .carrow img{height:34px!important}#ph.pm .ph-ring,#ph.pm .ph-anim{height:calc(100vh - 82px);max-height:236px}#ph.pm[data-step=cast] .s-tv,#ph.pm[data-step=after] .s-tv{--tv:78px}#ph.pm[data-step=watch] .s-tv{--tv:80px}}
+@media (max-height:600px) and (orientation:portrait){#ph[data-step=after] .lkcar .carrow img,#ph[data-step=cast] .cards.cal .lkdog img.big{height:44px!important}#ph #lkCue{height:74px}.ph-ring,.ph-anim{height:204px}#ph button.big{min-height:84px}#ph .ph-ring img{width:38px;height:38px}#ph.pm .ph-ring,#ph.pm .ph-anim{height:168px}#ph.pm .cards .cardtxt{display:none}}
+@media (min-width:700px) and (min-height:621px){html.ph-on #ph{padding-left:max(24px,calc(50vw - 400px));padding-right:max(24px,calc(50vw - 400px));gap:12px}.ph-ring,.ph-anim{height:min(360px,36vh)}#ph .ph-ring img{width:72px;height:72px}#ph .ph-anim img{max-height:52px;height:calc(100% - 18px)}#ph .ph-anim span{font-size:13px;line-height:16px}#ph #lkCue{height:112px}#ph #lkCueBig{max-height:66px}#ph #lkCueSub{font-size:16px}#ph button{font-size:18px;min-height:58px}#ph .s-time{--tl:min(300px,30vh)}#ph.pm #lkCue{height:96px}#ph .cards .lkdog{max-width:250px}#ph .cards .lkdog img.big{height:min(130px,13vh)!important}#ph .lktally{font-size:16px}#ph .lktally>b{font-size:16px}#ph button.big{font-size:27px;min-height:130px}#ph .ph-note{font-size:16px}#ph .cards .cardtxt,#ph .cards .nx{font-size:14px!important}}
+
+html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height:36px}
+
+/* the phone view: the farm's own parts */
+#ph .ph-file{display:flex;align-items:center;gap:10px;font-size:14px;color:#b9cbd8}#ph .ph-file span{flex:1 1 0;min-width:0}#ph .ph-file select{width:100%;min-height:46px;font:600 16px system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px;background:#13283a;color:var(--ink);border:1px solid #36546a;padding:4px 10px}
+#ph.farm .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#ph.farm .cards .lkdog{max-width:none;display:block}#ph.farm .cards .lkdog:nth-child(n+4){display:none}#ph.farm.again .cards .lkdog:nth-child(n+4):not(.none){display:block}#ph.farm.again .cards .lkdog img.big{height:clamp(38px,7.5vh,76px)!important}#ph.farm .cards .lkdog.none{visibility:hidden}
+#ph.farm .s-time{--tl:190px;min-height:120px}#ph.farm .s-plan{flex:0 0 auto}
+#ph #fmPlans{height:auto;margin:0;overflow:visible}#ph .fmopt{height:36px;font-size:14px;grid-template-columns:6px 62px minmax(0,1fr) 54px 36px 44px;gap:6px;border-radius:9px;background:#0f1c27;margin-top:3px}#ph .fmopt.head{height:15px;font-size:10.5px;background:none;margin:0}#ph .fmopt.sel{background:#12301f}#ph .fmopt i{height:22px}#ph .fmopt:nth-child(n+5){display:none}
+#ph .zoom{width:auto;height:var(--tv,22vh);aspect-ratio:1;border-radius:12px;border:1px solid #ffffff44;flex:0 0 auto}
+#ph.farm.pm[data-step=go] .s-plan{display:none}#ph.farm.pm[data-step=walk] .s-tv{--tv:34vh}#ph.farm.pm[data-step=go] .s-time{--tl:170px}#ph #pmReveal{position:static;transform:none;max-width:none;box-shadow:none;font-size:13px}#ph.farm.pm button.big{min-height:84px}
+@media (orientation:landscape) and (max-height:620px){#ph.farm.pm.again[data-step=watch] .ph-ring,#ph.farm.pm.again[data-step=watch] .ph-anim{height:calc(100vh - 168px)}#ph.farm.pm button.big{min-height:64px}#ph.farm.again .cards .lkdog .bar,#ph.farm.again .cards .lkdog .nx,#ph.farm.pm.again .cards .cardtxt{display:none}#ph.farm.again .cards .lkdog .share{font-size:13px!important}#ph.farm.again .cards .lkdog{padding:2px 4px!important}#ph.farm.again .cards .lkdog img.big{height:32px!important}#ph.farm.pm .s-tv{--tv:74px}#ph.farm .s-time{min-height:96px}#ph .fmopt{height:27px}#ph .fmopt:nth-child(n+4){display:none}#ph.farm button.big{min-height:72px}}
+@media (max-height:760px) and (orientation:portrait){#ph.farm.pm[data-step=go]:has(#pmReveal:not([hidden])) .s-tv{--tv:15vh}#ph.farm.pm[data-step=go]:has(#pmReveal:not([hidden])) .s-time{--tl:116px;min-height:104px}}
+@media (max-height:730px) and (orientation:portrait){#ph.farm.pm.again[data-step=watch] .s-tv{--tv:15vh}}
+@media (max-height:730px){#ph.farm.again .cards .lkdog .nx{display:none}#ph.farm.again .cards .lkdog img.big{height:clamp(32px,6.6vh,50px)!important}}
+@media (max-height:600px) and (orientation:portrait){#ph .fmopt{height:31px}#ph .fmopt:nth-child(n+4){display:none}#ph.farm .s-time{min-height:104px}#ph.farm.again .ph-ring,#ph.farm.again .ph-anim{height:160px}}
+@media (min-width:700px) and (min-height:621px){#ph .fmopt{height:46px;font-size:18px;grid-template-columns:6px 90px minmax(0,1fr) 90px 70px 80px}#ph .fmopt.head{font-size:13px}#ph.farm .s-time{--tl:min(320px,32vh)}}
+</style>
+<script>
+/* HM64 phone view (2026-12-28, Thomas 15:44 "optimize the app to work for mobile devices too"). The same page, the same tables
+   and the same code: on a phone or a tablet the tool gets a screen of its own, one step at a time, and touch buttons. A touch
+   button makes the very key press the keyboard would make, with the touch's own time stamp, so every number is worked out by the
+   same code. Which view: ?view=phone / ?view=computer, else the choice made in the menu (kept in this browser), else by itself:
+   a device whose main pointer is a finger, or a window under 560 px wide. This part is shared by the Lucky Timer and the Farm
+   Timer; each tool adds its own steps. */
+(function (root) {
+  'use strict';
+  const d = document, KEY = 'hm64_view', h = d.documentElement;
+  const get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } };
+  const put = v => { try { v === 'auto' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* no storage */ } };
+  let asked = null; try { asked = new URLSearchParams(location.search).get('view'); } catch (e) { /* old browser */ }
+  const finger = root.matchMedia ? matchMedia('(pointer: coarse)') : { matches: false }, slim = root.matchMedia ? matchMedia('(max-width: 559px)') : { matches: false };
+  const auto = () => finger.matches || slim.matches;
+  const want = () => { const v = asked === 'phone' || asked === 'computer' ? asked : get(); return v === 'phone' ? true : v === 'computer' ? false : auto(); };
+  const subs = [], P = { on: false, touch: finger.matches };
+  function apply() { const v = want(); if (v === P.on && P.set) return; P.on = v; P.set = true; h.classList.toggle('ph-on', v); for (const f of subs) f(v); }
+  P.change = f => { subs.push(f); };
+  P.view = v => { asked = null; put(v); apply(); };              // 'phone' | 'computer' | 'auto'
+  for (const m of [finger, slim]) if (m.addEventListener) m.addEventListener('change', apply); else if (m.addListener) m.addListener(apply);
+
+  const now = () => performance.now(), stamp = e => (e && e.timeStamp > 0 && Math.abs(e.timeStamp - now()) < 1500 ? e.timeStamp : now());
+  /* the key press a touch stands for, at the touch's time */
+  P.key = (type, code, key, ts, shift) => {
+    const e = new KeyboardEvent(type, { code, key, shiftKey: !!shift, bubbles: true, cancelable: true });
+    try { Object.defineProperty(e, 'timeStamp', { value: ts == null ? now() : ts }); } catch (x) { /* the tool then takes the time of the call */ }
+    d.body.dispatchEvent(e);
+  };
+  P.tap = (code, key, ts, shift) => { P.key('keydown', code, key, ts, shift); P.key('keyup', code, key, ts == null ? now() : ts, shift); };
+  P.buzz = ms => { if (P.buzzOn !== false && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* not allowed */ } };
+  P.canBuzz = typeof navigator.vibrate === 'function';
+  /* a touch button: down(ts) at the first contact, up(ts) when the finger leaves. rep: go on while it is held */
+  P.press = (el, down, up, rep) => {
+    let id = null, t1 = 0, t2 = 0;
+    const end = e => { if (id === null || e.pointerId !== id) return; id = null; clearTimeout(t1); clearInterval(t2); el.classList.remove('down'); if (up) up(stamp(e)); P.unlock(); };
+    el.addEventListener('pointerdown', e => {
+      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
+      el.classList.add('down'); const ts = stamp(e); P.buzz(8); down(ts, e);
+      if (rep) t1 = setTimeout(() => { t2 = setInterval(() => { if (el.disabled || !el.isConnected) { clearInterval(t2); return; } down(now(), null); }, rep); }, 380);
+    });
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+  };
+  /* sound may only start after a finger has left the screen (iPhone, Chrome): the tools hang theirs here */
+  const un = []; P.onUnlock = f => un.push(f); P.unlock = () => { for (const f of un) try { f(); } catch (e) { /* no sound */ } };
+  d.addEventListener('touchend', P.unlock, { passive: true }); d.addEventListener('click', P.unlock);
+  /* the screen stays on while an attempt runs */
+  let lock = null, hold = false;
+  const take = () => { if (!hold || lock || d.visibilityState !== 'visible' || !navigator.wakeLock) return; navigator.wakeLock.request('screen').then(l => { if (!hold) { l.release().catch(() => {}); return; } lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); };
+  P.awake = on => { if (on === hold) { if (on && !lock) take(); return; } hold = on; if (on) take(); else if (lock) { lock.release().catch(() => {}); lock = null; } };
+  d.addEventListener('visibilitychange', take);
+  /* the largest type size at which a line fits its box */
+  P.fit = (el, sizes, wBox, hBox, top) => { for (const s of sizes) { if (top && s > top) continue; el.style.fontSize = s + 'px'; if (el.scrollWidth <= (wBox || el.clientWidth) + 0.5 && el.scrollHeight <= (hBox || el.clientHeight) + 0.5) return s; } return sizes[sizes.length - 1]; };
+  P.el = (html) => { const t = d.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  /* moves parts of the computer page into the phone screen and back to their old places */
+  const homes = new Map();
+  P.borrow = (el, to) => { if (!el || !to) return; if (!homes.has(el)) { const m = d.createComment('home'); el.parentNode.insertBefore(m, el); homes.set(el, m); } if (el.parentNode !== to) to.appendChild(el); };
+  P.giveBack = () => { for (const [el, m] of homes) { m.parentNode.insertBefore(el, m); m.remove(); } homes.clear(); };
+  P.menu = (box, on) => { box.hidden = !on; h.classList.toggle('ph-menu', on); };
+  root.HM64Phone = P; apply();
+  /* the computer page's own way over: a small link in its footer */
+  const foot = () => { const f = d.querySelector('footer'); if (!f || d.getElementById('phGo') || !P.steps) return; const b = P.el('<button type="button" id="phGo" title="The same tool with touch buttons, one step at a time. The phone view\'s menu brings you back">📱 Phone view</button>'); b.onclick = () => P.view('phone'); f.appendChild(b); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', foot); P.foot = foot;
+})(window);
+</script>
+</head>
 <body>
 <main id="luckyArena">
 <div class="lkplay">
@@ -312,7 +481,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
 <div id="cueGlow"></div>
 <footer>
  <span class="arena"><a class="btnlink" href="index.html">⌂ Hub</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener">Settings</a></span>
- <b>HM64 Farm Timer <span class="mono" id="fmVer">test 14</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
+ <b>HM64 Farm Timer <span class="mono" id="fmVer">test 15</span></b><label class="fmfile" title="Your game file: the morning's weather and who is in the house. The horse, the season and the ranch make no difference on the farm">Game file <select id="fmFile"></select></label>
  <span style="flex:1"></span><span class="arena"><a class="btnlink" id="howBtn" href="farm-guide.html" target="_blank" rel="noopener" title="The whole way with pictures and clips, in a new tab">How to</a><a class="btnlink nwbtn" id="nwBtn" href="farm-not-working.html" target="_blank" rel="noopener">Not working?</a></span><button id="helpBtn" title="The same in short, without leaving the page">Short help</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small">
@@ -1446,7 +1615,7 @@ function growStep() {                                           // a few ms per 
 }
 
 /* ------------------------------------------------------------ the lamp */
-const keyName = () => { const k = TM.lucky().startKey; return k === ' ' ? 'Space' : String(k).toUpperCase(); };
+const keyName = () => { const k = TM.lucky().startKey; if (phOn()) return 'the button'; return k === ' ' ? 'Space' : String(k).toUpperCase(); };
 function cue(t) {
   const near = on() && !run.done && plan.aim && !(plan.lead.soft && run.round === 1) && plan.aim.cue - t < LEAD && plan.aim.cue > t - 0.35 * SEC; if (run.flash && run.flash.until > now() && !near) return run.flash.c;      // a note never covers a countdown
   if (run.drill) return drillCue();
@@ -1475,13 +1644,19 @@ function cue(t) {
 const tries = () => run.hist.filter(h => !h.easy).length, lastSwing = () => { const h = run.hist[run.hist.length - 1]; return h && h.easy ? 'the easy swing' : 'try ' + tries(); };
 const L0ez = () => S.easy && run.tuned && !EZ.bad && plan.L && plan.L.ez && !plan.L.ez.cv && !plan.L.ez.opts && !plan.L.ez.none;
 function partTxt(t) { const f = families(t); if (f.length < 2) return 'Enter takes it'; const p = partAt(run.lines[f[0].i], run.lines[f[1].i], kPic(t)); return p ? (p.k - kPic(t) < 6 ? 'they look different now' : `they part in ${s1(p.k - kPic(t))}`) : 'they look the same to the end'; }
-let cueLast = '', glowLast = '';
+let cueLast = '', glowLast = '', lampKey = '';
+/* the lamp's big words are never cut off: the largest size that fits (worked out when the words change, not for every digit) */
+function lampFit() {
+  const el = $('lkCueBig'), box = $('lkCue'), k = (phOn() ? 'p' + $('lkCueSub').offsetHeight + '/' + box.clientHeight + '/' : 'c') + box.clientWidth + '|' + el.textContent.replace(/\d/g, '0'); if (k === lampKey || !box.clientWidth) return; lampKey = k;
+  if (phOn()) { const room = box.clientHeight - 20 - ($('lkCueSub').textContent ? $('lkCueSub').offsetHeight : 0); el.style.maxHeight = 'none'; window.HM64Phone.fit(el, [44, 38, 34, 31, 28, 25.5, 23, 21, 19, 17, 15.5, 14], null, room, box.clientHeight >= 100 ? 0 : 31); return; }
+  el.style.fontSize = ''; const full = box.clientWidth - 26, sub = $('lkCueSub').textContent ? Math.min(260, full * 0.3) : 0; for (const q of [20, 18, 16, 14.5, 13]) { if (el.scrollWidth <= full - sub) break; el.style.fontSize = q + 'px'; }
+}
 function renderCue(t) {
   const c = cue(t) || { kind: 'idle', big: '—' }, k = c.kind + '|' + c.big + '|' + (c.sub || ''); run.cueNow = c;
-  if (k !== cueLast) { $('lkCue').className = 'lkcue k-' + c.kind; $('lkCueBig').textContent = c.big; $('lkCueSub').textContent = c.sub || ''; cueLast = k; }
+  if (k !== cueLast) { $('lkCue').className = 'lkcue k-' + c.kind; $('lkCueBig').textContent = phOn() ? phWords(c.big) : c.big; $('lkCueSub').textContent = phOn() ? phWords(c.sub) : c.sub || ''; cueLast = k; lampFit(); }
   $('lkCueBarBox').hidden = c.bar == null; if (c.bar != null) $('lkCueBar').style.width = (100 * Math.max(0, Math.min(1, c.bar))).toFixed(1) + '%';
   let g = c.glow || 0; if ((on() || run.drill) && c.kind !== 'idle') g = Math.max(g, 0.12);
-  g = S.glow ? g : 0; const col = COL[c.kind] || '#fff', v = g > 0 ? `inset 0 0 0 ${Math.round(16 * g)}px ${col}, inset 0 0 ${Math.round(150 * g)}px ${col}` : 'none';
+  g = S.glow ? g : 0; const col = COL[c.kind] || '#fff', ph = phOn(), v = g > 0 ? `inset 0 0 0 ${Math.round((ph ? 7 : 16) * g)}px ${col}, inset 0 0 ${Math.round((ph ? 60 : 150) * g)}px ${col}` : 'none';
   if (v !== glowLast) { $('cueGlow').style.boxShadow = v; glowLast = v; }
 }
 const flash = (kind, big, sub, ms) => { run.flash = { c: { kind, big, sub, glow: 0.3 }, until: now() + (ms || 900) }; };
@@ -1510,7 +1685,7 @@ function drawTv(t) {
   }
   const im = IMG[name], sh = F.shots[name], sp = L ? show(L, Math.max(0, k)) : null; if (!im || !im.complete || !sh) return;
   g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0);
-  if (sp) { const [x, z] = posAt(L, k), q = proj(x, z, sh.j), di = dogImg(sp.base, sp.dir); if (di.complete && di.naturalWidth) g.drawImage(di, q[0] - F.dog.ox, q[1] - F.dog.oy, F.dog.w, F.dog.h); }
+  if (sp) { const [x, z] = posAt(L, k), q = proj(x, z, sh.j), di = dogImg(sp.base, sp.dir); run.dogXY = q; if (di.complete && di.naturalWidth) g.drawImage(di, q[0] - F.dog.ox, q[1] - F.dog.oy, F.dog.w, F.dog.h); }
   if (RAIN) { g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(140,140,255)'; g.fillRect(0, 0, F.shotW, F.shotH); g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#7f8fff'; g.lineWidth = 2;
     const q = Math.floor(now() / 130); for (let i = 0; i < 4; i++) { const h = Math.imul((q >> 1) * 4 + i + 7, 2654435761) >>> 0, x = h % F.shotW, y = (h >>> 9) % (F.shotH - 90), d = (q & 1) * 22; g.beginPath(); g.moveTo(x + d / 5, y + d); g.lineTo(x + d / 5 + 5, y + d + 24); g.stroke(); } }
   g.fillStyle = '#000a'; g.fillRect(0, F.shotH - 30, F.shotW, 30); g.fillStyle = '#e8f2f8'; g.font = '17px ui-monospace,Menlo,monospace'; g.fillText(note, 10, F.shotH - 9);
@@ -1522,18 +1697,18 @@ function drawNut(g, x, y, r) { const gr = g.createRadialGradient(x - r * 0.3, y 
 const fit = (cv, h) => { const dpr = window.devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), hh = Math.round(h * dpr); if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; } return [cv.getContext('2d'), w, hh, dpr]; };
 let hitBoxes = [];
 function drawTimeline(t) {
-  const [g, Wd, H, dpr] = fit($('lkTimeline'), 230); hitBoxes = []; g.fillStyle = '#0d1a14'; g.fillRect(0, 0, Wd, H);
+  const ph = phOn(); if (ph && !$('lkTimeline').clientWidth) return; const [g, Wd, H, dpr] = fit($('lkTimeline'), ph ? phTl() : 230); hitBoxes = []; g.fillStyle = '#0d1a14'; g.fillRect(0, 0, Wd, H);
   const center = (a, b) => { g.textAlign = 'center'; g.fillStyle = '#7fd6ff'; g.font = `600 ${15 * dpr}px system-ui`; g.fillText(a, Wd / 2, H / 2 - 6 * dpr); g.fillStyle = '#8ea3b2'; g.font = `${11 * dpr}px system-ui`; g.fillText(b, Wd / 2, H / 2 + 14 * dpr); g.textAlign = 'left'; };
   if (!on()) return center('Your dog\'s Power Nuts show here', 'Half-second windows: the green frame in the middle wins, every other frame leads to a new dog line with new Power Nuts');
-  const span = 16 * SEC, v0 = t - 2.5 * SEC, X = v => (v - v0) / span * Wd, top = 30 * dpr, bot = 146 * dpr, L = plan.L;
+  const span = (ph ? 9 : 16) * SEC, v0 = t - (ph ? 1 : 2.5) * SEC, X = v => (v - v0) / span * Wd, top = (ph ? 18 : 30) * dpr, bot = ph ? H - (H < 150 * dpr ? 58 : 74) * dpr : 146 * dpr, L = plan.L;
   g.font = `${10 * dpr}px system-ui`; g.fillStyle = '#8ea3b2';
   for (let s = Math.ceil(v0 / SEC); s * SEC < v0 + span; s++) if (s >= 0) { g.fillRect(X(s * SEC), H - 14 * dpr, dpr, 4 * dpr); g.fillText(s + 's', X(s * SEC) + 2 * dpr, H - 3 * dpr); }
   if (!L) { center(run.round > 1 ? 'WHICH DOG IS IT NOW?' : 'WATCH THE DOG', run.round > 1 ? 'Key it or click its card: its Power Nuts show here' : 'Key what it does, then click its card: its Power Nuts show here'); }
   else {
     const soft = plan.lead.soft, fr = Math.max(2 * dpr, X(2) - X(0) - dpr), a = plan.aim, off = 2 * run.nudge;
     g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#7fd6ff';
-    g.fillText(`${soft ? 'PROBABLY' : 'YOUR DOG'} ${L.name}${run.round > 1 ? ` · after ${lastSwing()}` : ''} — ${a && a.easy ? 'easy swing first: hold B and let go anywhere in the blue stretch' : S.till ? 'let the hoe hit the soil when the white line reaches the green frame' : 'the green frame brings the Power Nut. Hold B and let go when the white line reaches it'}`, 6 * dpr, 12 * dpr);
-    g.font = `${10 * dpr}px system-ui`; let lx = 6 * dpr; for (const [c, tx] of [['#5fd38d', S.till ? `Power Nut frame, shown ${tillMs()} ms later: till animation correction` : 'Power Nut frame'], ['#7fd6ff', 'half a second around it'], ...(RAIN ? [[KID[0], 'miss: a new dog line for each colour']] : [[KID[0], 'miss: new dog line a'], [KID[1], 'b'], [KID[2], 'c']])]) { g.fillStyle = c; g.fillRect(lx, 17 * dpr, 9 * dpr, 6 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(tx, lx + 12 * dpr, 23 * dpr); lx += g.measureText(tx).width + 24 * dpr; }
+    if (!ph) g.fillText(`${soft ? 'PROBABLY' : 'YOUR DOG'} ${L.name}${run.round > 1 ? ` · after ${lastSwing()}` : ''} — ${a && a.easy ? 'easy swing first: hold B and let go anywhere in the blue stretch' : S.till ? 'let the hoe hit the soil when the white line reaches the green frame' : 'the green frame brings the Power Nut. Hold B and let go when the white line reaches it'}`, 6 * dpr, 12 * dpr);
+    g.font = `${10 * dpr}px system-ui`; let lx = 6 * dpr; for (const [c, tx] of ph ? [] : [['#5fd38d', S.till ? `Power Nut frame, shown ${tillMs()} ms later: till animation correction` : 'Power Nut frame'], ['#7fd6ff', 'half a second around it'], ...(RAIN ? [[KID[0], 'miss: a new dog line for each colour']] : [[KID[0], 'miss: new dog line a'], [KID[1], 'b'], [KID[2], 'c']])]) { g.fillStyle = c; g.fillRect(lx, 17 * dpr, 9 * dpr, 6 * dpr); g.fillStyle = '#8ea3b2'; g.fillText(tx, lx + 12 * dpr, 23 * dpr); lx += g.measureText(tx).width + 24 * dpr; }
     const beside = (xa, xb, w) => { const p = 6 * dpr; return w + 2 * p <= xb - Math.max(0, xa) ? Math.max(0, xa) + p : xb + p + w < Wd ? xb + p : Math.max(p, xa - p - w); };      // a label: inside its zone if it fits, else next to it
     const cnt = soft && run.round === 1 ? null : recent(t), GONE = 0.35, guess = soft && run.round === 1;      // guess: the first dog is not confirmed yet, so nothing here is sure and nothing is counted down to
     for (const w of plan.wins) {
@@ -1549,7 +1724,7 @@ function drawTimeline(t) {
       if (cnt && cnt.easy && cnt.Ka === x.Ka || a && a.easy && a.Ka === x.Ka) continue; const xa = X(relT(x.Ka) - 1), xb = X(relT(x.Kb) + 1); if (xb < 0) continue; hitBoxes.push([xa / dpr, xb / dpr, x.Ka, 'gone', x]); g.globalAlpha = xb < X(t) ? GONE : 1; g.fillStyle = '#6fb7ff1f'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = dpr; g.strokeRect(xa, top, xb - xa, bot - top); g.fillStyle = '#cfe3ef'; g.font = `${10.5 * dpr}px system-ui`; g.fillText('easy swing', xa + 5 * dpr, bot - 7 * dpr); g.globalAlpha = 1;
     }
     if (cnt && cnt.easy && !(a && a.easy && a.Ka === cnt.Ka)) {      // gone by, and what Space would count now
-      const xa = X(relT(cnt.Ka) - 1), xb = X(relT(cnt.Kb) + 1); if (xb > 0) { hitBoxes.push([xa / dpr, xb / dpr, cnt.Ka, 'gone']); g.fillStyle = '#6fb7ff28'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 1.5 * dpr; g.setLineDash([5 * dpr, 4 * dpr]); g.strokeRect(xa, top, xb - xa, bot - top); g.setLineDash([]); g.fillStyle = '#ffe9a8'; g.font = `600 ${11 * dpr}px system-ui`; const q = 'let go here?', px = beside(xa, xb, g.measureText(q).width); g.fillText(q, px, top + 18 * dpr); g.fillText(`Tap ${keyName()}`, px, top + 32 * dpr); }
+      const xa = X(relT(cnt.Ka) - 1), xb = X(relT(cnt.Kb) + 1); if (xb > 0) { hitBoxes.push([xa / dpr, xb / dpr, cnt.Ka, 'gone']); g.fillStyle = '#6fb7ff28'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 1.5 * dpr; g.setLineDash([5 * dpr, 4 * dpr]); g.strokeRect(xa, top, xb - xa, bot - top); g.setLineDash([]); g.fillStyle = '#ffe9a8'; g.font = `600 ${11 * dpr}px system-ui`; const q = 'let go here?', px = beside(xa, xb, g.measureText(q).width); g.fillText(q, px, top + 18 * dpr); g.fillText(ph ? 'Tap “My try”' : `Tap ${keyName()}`, px, top + 32 * dpr); }
     }
     if (a && a.easy) {                                           // the easy stretch, and the first Nut of the line it leads to
       const xa = X(relT(a.Ka) - 1), xb = X(relT(a.Kb) + 1), l = ezKid(a), nk = l && l.nuts.find(K => K >= a.K + PAUSE), y = bot + 20 * dpr; g.fillStyle = '#6fb7ff3a'; g.fillRect(xa, top, xb - xa, bot - top); g.strokeStyle = '#6fb7ff'; g.lineWidth = 2 * dpr; g.strokeRect(xa, top, xb - xa, bot - top); const seen = xa < Wd - 20 * dpr;
@@ -1557,7 +1732,7 @@ function drawTimeline(t) {
       if (l && seen) { const x0 = X(a.T), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr; g.strokeStyle = '#6fb7ff'; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke(); if (x1 < Wd) drawNut(g, x1, y, 5 * dpr); const nx = opNext(a, l), q = `→ ${l.name}: ${nx && nx.easy ? `one more easy swing${nx.easy.Ka ? ' ' + s1(relT(nx.easy.K) - a.T) + ' later' : ''}, next Nut ${s1(relT(nx.K) - a.T)} later` : nk != null ? `next Nut ${s1(relT(nk) - a.T)} later` : 'no Nut left today'}`; g.font = `600 ${10.5 * dpr}px system-ui`; const w = g.measureText(q).width, lx = Math.max(6 * dpr, Math.min(x0 + 8 * dpr, Wd - w - 8 * dpr)); g.fillStyle = '#0d1a14'; g.fillRect(lx - 3 * dpr, y - 6 * dpr, w + 6 * dpr, 12 * dpr); g.fillStyle = '#7fd6ff'; g.fillText(q, lx, y + 4 * dpr); }
       if (!seen) { g.textAlign = 'right'; g.font = `600 ${11 * dpr}px system-ui`; g.fillStyle = '#6fb7ff'; g.fillText(`EASY SWING ${s1(a.cue)} · in ${Math.ceil((a.cue - t) / SEC)} s →`, Wd - 8 * dpr, 12 * dpr); g.textAlign = 'left'; }
     } else if (a) {                                              // what a miss there leads to: a thread to each new line's next Power Nut
-      const G = winOf(L, a.K), ks = kids(G, a.K + REL + off, plan.sd, L).slice(0, 3); g.save(); g.beginPath(); g.rect(0, bot + 6 * dpr, Wd, H - bot - 22 * dpr); g.clip();
+      const G = winOf(L, a.K), ks = kids(G, a.K + REL + off, plan.sd, L).slice(0, ph && H < 150 * dpr ? 2 : 3); g.save(); g.beginPath(); g.rect(0, bot + 6 * dpr, Wd, H - bot - 22 * dpr); g.clip();
       if (X(a.T) < Wd) ks.forEach((q, j) => { const l = kidLine(q.m), c = KID[q.m.i % KID.length], y = bot + (20 + 14 * j) * dpr, x0 = X(a.T), nk = l.nuts.find(K => K >= a.K + PAUSE), x1 = nk != null ? X(relT(nk)) : Wd + 9 * dpr;
         g.globalAlpha = guess ? 0.55 : 1; g.strokeStyle = c; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(x0, bot + 5 * dpr); g.lineTo(x0, y); g.lineTo(Math.min(x1, Wd), y); g.stroke();
         if (x1 < Wd) drawNut(g, x1, y, 5 * dpr); const tx = `miss → ${l.name} (${Math.round(100 * q.p)}%): ${nk != null ? `next Nut ${s1(relT(nk) - a.T)} later` : 'no Nut left today'}`; g.font = `600 ${10.5 * dpr}px system-ui`; const tw = g.measureText(tx).width, lx = Math.max(6 * dpr, Math.min(x0 + 8 * dpr, Wd - tw - 8 * dpr)); g.fillStyle = '#0d1a14'; g.fillRect(lx - 3 * dpr, y - 6 * dpr, tw + 6 * dpr, 12 * dpr); g.fillStyle = c; g.fillText(tx, lx, y + 4 * dpr); g.globalAlpha = 1; });
@@ -1617,13 +1792,14 @@ function keyDir(code) {                                         // two keys with
 }
 function addLog(x) { if (!on() || run.done) return; run.logs.push(x); refresh(); }
 const cardName = L => (L.segs && L.segs.length > 1 ? '…' + L.segs[L.segs.length - 1] : L.name);      // a card is narrow: after two misses it names the last one only
-const dogTxt = s => (s ? `${NAME(s.base)} ${ARROW[s.dir]} ${FAC[s.dir]}` : '');
+const nar = () => phOn() || $('fmPlans').clientWidth < 380;      // a narrow plan panel (phone, small window): shorter words
+const CN = b => NAME(b).replace(/standing$/, 'stand').replace(/sitting$/, 'sit'), dogTxt = s => { if (!s) return ''; const n = CN(s.base); return `${n} ${ARROW[s.dir]}${n.length > 9 ? '' : ' ' + FAC[s.dir]}`; };
 function paint(el, L, kk) {
   const s = show(L, Math.max(0, kk)), im = el.querySelector('img'), sr = s ? src(s.base, s.dir) : BLANK; if (im.dataset.s !== sr) { im.dataset.s = sr; im.src = sr; }
-  const tx = dogTxt(s), nx = s && s.next ? `next ${((s.next.k - kk) / SEC).toFixed(1)} s: ${s.next.dir !== s.dir ? ARROW[s.next.dir] + ' ' : ''}${s.next.base !== s.base ? NAME(s.next.base) : ''}` : '';
+  const tx = dogTxt(s), nx = s && s.next ? `next ${((s.next.k - kk) / SEC).toFixed(1)} s: ${s.next.dir !== s.dir ? ARROW[s.next.dir] + ' ' : ''}${s.next.base !== s.base ? CN(s.next.base) : ''}`.replace(/^next (?=.{17})/, '') : '';
   const a = el.querySelector('.cardtxt'), b = el.querySelector('.nx'); if (a.textContent !== tx) a.textContent = tx; if (b && b.textContent !== nx) b.textContent = nx;
 }
-const SLOTS = 5, order = () => { const f = TM.lucky().dwFill || 'rtl'; return f === 'ltr' ? [0, 1, 2, 3, 4] : f === 'mid' ? [2, 1, 3, 0, 4] : [4, 3, 2, 1, 0]; };       // rank -> slot, as set in the fishing tool
+const SLOTS = 5, order = () => { const f = phOn() ? 'ltr' : TM.lucky().dwFill || 'rtl'; return f === 'ltr' ? [0, 1, 2, 3, 4] : f === 'mid' ? [2, 1, 3, 0, 4] : [4, 3, 2, 1, 0]; };       // rank -> slot, as set in the fishing tool
 $('lkCompCards').innerHTML = Array.from({ length: SLOTS }, (_, i) => `<div class="card lkdog none" data-slot="${i}"><span class="lkx" title="Not my dog (Del takes the top card out, Backspace puts it back)">×</span><div class="row between"><span class="share"></span><span class="small mut nm"></span></div><img class="big" alt=" " src="${BLANK}"><div class="small mono cardtxt"></div><div class="bar"><i></i></div><div class="small mut nx"></div></div>`).join('');
 $('lkCar').innerHTML = '<div class="crs">' + [-1, 0, 1].map(o => `<div class="carrow${o ? '' : ' ctr'}" data-o="${o}"><span class="co">${o ? sgn(o) : '●'}</span><img alt=" " src="${BLANK}"><span class="ct"><b class="cardtxt"></b><i class="nm"></i><i class="nx"></i></span></div>`).join('') + '</div><div class="cn"><b></b><i>frames</i><i class="ms"></i><i>timing</i></div>';
 const NEXT = 5, nextHtml = n => `<div class="fmnx">${Array.from({ length: n }, () => `<div class="fmnr"><img alt=" " src="${BLANK}"><span class="a"></span><span class="b mono"></span></div>`).join('')}</div>`;
@@ -1698,14 +1874,14 @@ function aimAt(K) { run.aimK = K; run.optK = null; run.nudge = 0; run.tgt = null
 function easyAt() { run.optK = null; run.aimK = null; run.nudge = 0; run.tgt = null; refresh(); }
 function planBox() {
   const a = plan.aim, t = T(), up = plan.wins.filter(b => !b.dead && b.cue > t);
-  setT($('fmHead'), `Farm plan · try ${tries() + 1}${plan.L ? ' · dog ' + plan.L.name : ''}`);
+  $('fmPlans').classList.toggle('nar', !phOn() && nar()); setT($('fmHead'), `${nar() ? 'Try' : 'Farm plan · try'} ${tries() + 1}${plan.L ? ' · dog ' + plan.L.name : ''}`);
   const ez = a && a.easy ? a : null, op = plan.op, one_ = plan.lead ? plan.lead.p : 1; $('fmEasy').classList.toggle('on', S.easy); setT($('fmEasy'), S.easy ? 'Easy swings ✓' : 'Easy swings off');
   /* one row each: when, what, the first Nut that way, the tries it leaves today, the chance of a Nut today */
-  const row = (sel, best, attr, col, when, what, nut, tr, day, tip) => `<div class="fmopt${sel ? ' sel' : ''}" ${attr} title="${tip}"><i style="background:${col}"></i><b>${when}</b><span>${what}${best ? ' <u>best</u>' : ''}</span><span>${nut}</span><b>${tr}</b><b style="color:${sel ? '#5fd38d' : 'inherit'}">${day}</b></div>`;
-  const nutRow = (b, best) => row(a && !a.easy && a.K === b.K, best, `data-k="${b.K}"`, '#5fd38d', s1(b.cue), 'Power Nut', 'this one', b.tries != null ? Math.round(b.tries) : '', b.day != null ? pct(b.day * one_) : '', 'Go for this window');
-  const ezRow = (e, best) => { const l = ezKid(e), nk = l && l.nuts.find(K => K >= e.K + PAUSE); return row(ez && ez.Ka === e.Ka, best, `data-e="${e.Ka}"`, '#6fb7ff', s1(e.cue), `easy, ${s1(2 * ((e.Kb - e.Ka) / 2 + 1))} wide`, l && opNext(e, l) ? s1(relT(opNext(e, l).K)) : nk != null ? s1(relT(nk)) : '—', e.tries != null ? Math.round(e.tries) : '', pct(e.day), `Go for this easy swing: let go anywhere in the stretch. No Nut here, but ${e.tries != null ? opWhy(e) : 'more to come on the dog line it leads to'}`); };
+  const row = (sel, best, attr, col, when, what, nut, tr, day, tip) => `<div class="fmopt${sel ? ' sel' : ''}" ${attr} title="${tip}"><i style="background:${col}"></i><b>${when}</b><span>${what}${best && !nar() ? ' <u>best</u>' : ''}</span><span>${nut}</span><b>${tr}</b><b style="color:${sel ? '#5fd38d' : 'inherit'}">${day}</b></div>`;
+  const nutRow = (b, best) => row(a && !a.easy && a.K === b.K, best, `data-k="${b.K}"`, '#5fd38d', s1(b.cue), 'Power Nut', nar() ? '' : 'this one', b.tries != null ? Math.round(b.tries) : '', b.day != null ? pct(b.day * one_) : '', 'Go for this window');
+  const ezRow = (e, best) => { const l = ezKid(e), nk = l && l.nuts.find(K => K >= e.K + PAUSE); return row(ez && ez.Ka === e.Ka, best, `data-e="${e.Ka}"`, '#6fb7ff', s1(e.cue), nar() ? 'easy swing' : `easy, ${s1(2 * ((e.Kb - e.Ka) / 2 + 1))} wide`, l && opNext(e, l) ? s1(relT(opNext(e, l).K)) : nk != null ? s1(relT(nk)) : '—', e.tries != null ? Math.round(e.tries) : '', pct(e.day), `Go for this easy swing: let go anywhere in the stretch. No Nut here, but ${e.tries != null ? opWhy(e) : 'more to come on the dog line it leads to'}`); };
   let rows = []; if (op && op.list.length) rows = op.list.map(x => { if (x.easy) return ezRow(ez && ez.Ka === x.Ka ? ez : opEasy(plan.L, x, op.base), x === op.best); const w = up.find(q => q.K === x.Ka); return w ? nutRow(w, x === op.best) : ''; }); else rows = (ez ? [ezRow(ez, true)] : []).concat(up.slice(0, ez ? 4 : 5).map(w => nutRow(w, false)));
-  setH($('fmPlans'), rows.length ? `<div class="fmopt head"><i></i><span>let go at</span><span></span><span>next Nut</span><span>tries today</span><span>Nut today</span></div>` + rows.join('') : `<span class="small mut">${on() && plan.L ? 'No window left before 5 PM.' : 'Your dog\'s Power Nuts, and the easy swing that brings you more of them, once you know the dog.'}</span>`);
+  setH($('fmPlans'), rows.length ? `<div class="fmopt head"><i></i><span>let go at</span><span></span><span>next Nut</span><span>${nar() ? 'tries' : 'tries today'}</span><span>${nar() ? 'Nut' : 'Nut today'}</span></div>` + rows.join('') : `<span class="small mut">${on() && plan.L ? 'No window left before 5 PM.' : 'Your dog\'s Power Nuts, and the easy swing that brings you more of them, once you know the dog.'}</span>`);
   $('fmPlans').querySelectorAll('[data-k]').forEach(el => { el.onclick = () => aimAt(+el.dataset.k); }); $('fmPlans').querySelectorAll('[data-e]').forEach(el => { el.onclick = () => easyAt(+el.dataset.e); });
   setT($('lkT'), !a ? '—' : ez && ez.long ? `${(ez.cue / SEC).toFixed(1)} to ${s1(ez.end)}` : secs(a.cue)); setT($('lkP'), ez ? 'easy swing' : a ? pct(a.p) : '');
   const bk = plan.best && a && plan.best.K !== a.K && plan.best.day > a.day + 0.02 ? plan.best : null, z = !RAIN && a && !a.easy && grownTo(plan.L, MISS) ? sizeFrom(plan.L, a.K) : null;
@@ -1788,7 +1964,7 @@ function pracRelease(t) {                                       // the TV's Jack
   if (hit) setTimeout(() => { if (run.prac === P) won(); }, 900);
   else { const G = canMiss(L, K + HALF_WIN) ? groups(L, K, K) : null; if (G) { P.L = kidLine(G.list[0]); P.L.truth = 1; } else P.lost = true; }
   const same = plan.L && (plan.L === L || stateSame(plan.L, L, x)); $('pmReveal').hidden = false; clearTimeout(P.tm); P.tm = setTimeout(() => { $('pmReveal').hidden = true; }, 6000);
-  $('pmReveal').innerHTML = `<b class="${hit ? 'prok' : 'prbad'}">${hit ? 'POWER NUT' : 'No Nut'}</b> · ${same ? 'you had the right dog' : 'the TV\'s dog was another one: Esc, or Backspace and pick again'} · ${inEz ? `easy swing${t >= relT(ezw.Ka) - 1 && t <= relT(ezw.Kb) + 1 ? ', in the stretch' : ', just outside the stretch'}` : near ? `${Math.abs(off)} ms ${off > 0 ? 'after' : 'before'} the middle of the winning frame by your card` : 'outside every half-second window: the page cannot follow this one, Esc'}${hit ? '' : P.lost ? ' · too early to go on: P for a new dog' : near ? ` · now tap ${keyName()}: that was my try` : ''}`; review();
+  $('pmReveal').innerHTML = `<b class="${hit ? 'prok' : 'prbad'}">${hit ? 'POWER NUT' : 'No Nut'}</b> · ${same ? 'you had the right dog' : 'the TV\'s dog was another one: ' + (phOn() ? 'Undo and pick again, or Stop' : 'Esc, or Backspace and pick again')} · ${inEz ? `easy swing${t >= relT(ezw.Ka) - 1 && t <= relT(ezw.Kb) + 1 ? ', in the stretch' : ', just outside the stretch'}` : near ? `${Math.abs(off)} ms ${off > 0 ? 'after' : 'before'} the middle of the winning frame by your card` : 'outside every half-second window: the page cannot follow this one, ' + (phOn() ? 'Stop' : 'Esc')}${hit ? '' : P.lost ? (phOn() ? ' · too early to go on: Stop, then Practice for a new dog' : ' · too early to go on: P for a new dog') : near ? (phOn() ? ' · now “' + (inEz ? 'That was my swing' : 'My try, no Nut') + '”' : ` · now tap ${keyName()}: that was my try`) : ''}`; review();
 }
 /* are two lines the same dog around trace time x, up to the player's tuning? */
 function stateSame(A, B, x) { const a = A.nuts.filter(K => K > x - 60).slice(0, 3), b = B.nuts.filter(K => K > x - 60).slice(0, 3); return a.length === b.length && a.every((K, i) => Math.abs((K - a[0]) - (b[i] - b[0])) < 1 && Math.abs(K - b[i]) < 60); }
@@ -1884,9 +2060,90 @@ function frame() {
     growStep();
     if (kOf(t) > LIM + 420) stop();
   }
-  renderCue(t); drawTimeline(t); drawTv(t); cards(t); status(t); setT($('lkClock'), (on() ? t / SEC : 0).toFixed(2) + ' s');
+  renderCue(t); drawTimeline(t); drawTv(t); cards(t); status(t); if (phOn()) phTick(t); setT($('lkClock'), (on() ? t / SEC : 0).toFixed(2) + ' s');
   requestAnimationFrame(frame);
 }
+/* ------------------------------------------------------------ the phone view (2026-12-28, Thomas 15:44): one step at a time, touch buttons.
+   Like the Lucky Timer's: every button is one of this page's own keys, with the touch's time stamp; the lamp, the histogram, the cards, the tuning
+   frames and the plan's rows are the page's own, in another place. Nothing is worked out here. */
+const PH_S = 'data:image/gif;base64,R0lGODlhIAAgAIcAAOjYkMjAgLioeKCYaKCIGJh4EIhwEHBoSPBAMMA4IIgoGHhgEGhQCFBAGDAQCP8A/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAAPACwAAAAAIAAgAEAI/wAfCBxIsKDBgwgLMliwwECBhxANGGDAIKHCBQ0aNBzAsaPHAQcwLrBosAGDAyhTpmxAkqQDBQkSwESAIGbLgg0XOiTAsyeBAgYYjrz54MAAAQECAAAg4OjSpE2JEkTJIOPAjCcPSLVoYGvCqjCFMoypwOsDBkEdFvD5EyhDogxNNpzowMBPBg4aLlg4tKVRpEmXCobatKJUoxwFHHDA+EBTjmYzSmZ5FmtVs5gzd81s0TBnggpoykwgOgHmhRQlqg7KQAFlqRolPvT5MOjerRIbzqbtdnNLvmgdUlxbIDXrvl/3OtBpoEFdoIyFUkSOsOJfwEmzEx5AkejfwIIHByaIejhx0sWMB0AFaRZlx6qI2WM+UPX1A8met9aXLHCyyc8ABkhQQAA7';                                    // the dog standing, facing the screen (this page's own data has no such picture)
+const PHF = { step: '', ui: null, q: null, B: null, kind: '' };
+function phOn() { const p = window.HM64Phone; return !!(p && p.on && p.steps); }
+const phTl = () => Math.max(110, $('lkTimeline').clientHeight || 170);
+/* the lamp's words name the phone's buttons */
+const phWords = s => !s ? '' : String(s).replace(/Enter takes the top card \((\d+%)\), then tune it with \[ \]/, 'take the first card ($1), then line it up').replace(/\[ \] until it turns with your TV, then Enter/, 'step it until it turns with your TV').replace(/ Esc, reset\./g, ' Stop, reset.').replace(/Step with \[ \] if he does not turn with your TV/, 'Step it if he does not turn with your TV')
+  .replace(/ the button when the weed stops Jack/, ' Tap the button when the weed stops Jack').replace(/keep keying its turns and animations/, 'every turn, and what it does').replace(/key which way it faces/, 'tap how it faces on your TV, again at every turn').replace(/Enter takes it/, 'tap its card').replace(/click/g, 'tap').replace(/WATCH THE DOG/, 'FIND YOUR DOG').replace(/^TUNE YOUR DOG/, 'LINE IT UP').replace(/: the button when/, ': tap when').replace(/HOLD THE BUTTON/g, 'HOLD B').replace(/TAP THE BUTTON/, 'TAP “MY TRY”').replace(/Tap THE BUTTON/, 'Tap “My try”').replace(/THE BUTTON/g, 'B').replace(/, your [+−]?\d+ frames? (is|are) kept/, '').replace(/the button = the last one was my try/, 'Tap “My try” after one').replace(/Esc ends it/, 'Stop ends it').replace(/A Nut came out\? H$/, 'A Nut came out? Tap “Power Nut!”');
+function phStep() {
+  if (run.drill) return 'drill'; if (!on()) return run.prac ? 'walk' : 'idle'; if (run.done) return 'won';
+  return run.pick ? (run.tuned ? 'go' : 'tune') : 'watch';
+}
+(function phInit() {
+  const K = window.HM64Phone; if (!K || !$('lkDeck')) return; K.steps = true;
+  const kk = c => (/^Key[A-Z]$/.test(c) ? c[3].toLowerCase() : c === 'BracketLeft' ? '[' : c === 'BracketRight' ? ']' : /^(Numpad|Digit)\d$/.test(c) ? c.slice(-1) : c), tap = (c, ts, sh) => K.tap(c, kk(c), ts, sh);
+  const sk = () => TM.lucky().startKey, start_ = (ty, ts) => K.key(ty, sk() === ' ' ? 'Space' : kk(sk()), sk(), ts), my = ts => { start_('keydown', ts); start_('keyup', ts); };
+  const DK = () => (TM.lucky().dwKeys === 'wasd' ? { u: 'KeyW', d: 'KeyS', l: 'KeyA', r: 'KeyD' } : { u: 'ArrowUp', d: 'ArrowDown', l: 'ArrowLeft', r: 'ArrowRight' }), FK = ['d', 'dl', 'l', 'ul', 'u', 'ur', 'r', 'dr'];
+  const face = (f, ts) => { const m = DK(), cs = [...FK[f]].map(x => m[x]); for (const c of cs) K.key('keydown', c, kk(c), ts); for (const c of cs) K.key('keyup', c, kk(c), ts); };
+  function build() {
+    const u = K.el(`<div id="ph" class="farm"><div class="ph-top"><button type="button" class="quiet" data-b="menu" aria-label="Menu">☰</button><div class="ttl"></div><div class="clk"></div><button type="button" class="quiet" data-b="stop">Stop</button></div>
+<div class="ph-lamp"></div>
+<div class="ph-stage"><div class="s-tv"><canvas class="zoom" width="240" height="240"></canvas></div><div class="s-time"></div><div class="s-plan"></div><div class="s-cards"></div><div class="s-rev"></div><div class="s-note ph-note"></div></div>
+<div class="ph-pads">
+ <div data-p="idle"><label class="ph-file">Game file <span></span></label><div class="ph-chips"><button type="button" data-b="prac">Practice<small>no console needed</small></button><button type="button" data-b="drill">Release practice<small>hold, let go on the cue</small></button></div></div>
+ <div data-p="watch"><div class="ph-dog"><div class="ph-ring"></div><div class="ph-anim"></div></div><div class="ph-row"><button type="button" class="quiet" data-b="undo">↶ Undo</button><button type="button" class="go" data-b="top" style="flex:2 1 0"></button></div></div>
+ <div data-p="tune"><div class="ph-row"><button type="button" class="mid" data-b="less">‹ 1 frame<small>the card turns first</small></button><div class="ph-count"><span></span><i>frames</i></div><button type="button" class="mid" data-b="more">1 frame ›<small>your TV turns first</small></button></div>
+  <div class="ph-row"><button type="button" class="quiet" data-b="less10">‹‹ 10</button><button type="button" class="quiet" data-b="undo">Other dogs</button><button type="button" class="quiet" data-b="more10">10 ››</button></div><button type="button" class="go mid" data-b="ok">In step with my TV ✓</button></div>
+ <div data-p="go"><div class="ph-row"><button type="button" class="quiet" data-b="less">‹ 1 frame</button><button type="button" class="quiet" data-b="undo">↶ Undo</button><button type="button" class="quiet" data-b="more">1 frame ›</button></div><div class="ph-row"><button type="button" class="go mid" data-b="nut">Power Nut!</button><button type="button" class="mid" data-b="mytry">My try, no Nut<small>any time before the next one</small></button></div></div>
+ <button type="button" class="big" data-b="big"></button>
+</div><div class="ph-menu" hidden></div></div>`);
+    const q = s => u.querySelector(s), B = {}; u.querySelectorAll('[data-b]').forEach(b => (B[b.dataset.b] = B[b.dataset.b] || []).push(b)); const on_ = (n, d, up, rep) => { for (const b of B[n] || []) K.press(b, d, up, rep); };
+    const ring = q('.ph-ring'), PO = { 3: 'left:5px;top:4px', 4: 'top:3px', 5: 'right:5px;top:4px', 2: 'left:4px', 6: 'right:4px', 1: 'left:5px;bottom:4px', 0: 'bottom:3px', 7: 'right:5px;bottom:4px' };
+    for (const f of [3, 4, 5, 2, -1, 6, 1, 0, 7]) { const b = f < 0 ? K.el('<button type="button" class="mid0" tabindex="-1" disabled>faces</button>') : K.el(`<button type="button" data-f="${f}" aria-label="faces ${FAC[f]}"><img alt="" src="${F.sprites[([32, 0, 40, 8, 152, 144].find(b => F.sprites[b + '_' + f]) || 0) + '_' + f] || (f === 0 ? PH_S : BLANK)}"><b style="${PO[f]}">${ARROW[f]}</b></button>`); ring.appendChild(b); if (f >= 0) K.press(b, ts => face(f, ts)); }
+    PHF.anim = []; for (const g of GROUPS) { const nm = [...new Set(g.bases.map(b => NAME(b).replace(/^(shoulder|sniff)-.*/, '$1')))].join('/'), b = K.el(`<button type="button" aria-label="${nm}"><img alt=""><span>${nm}</span></button>`); q('.ph-anim').appendChild(b); PHF.anim.push({ b, im: b.firstChild, base: g.bases }); K.press(b, ts => tap(g.code, ts)); }
+    K.press(q('[data-b=big]'), ts => { start_('keydown', ts); }, ts => { start_('keyup', ts); });
+    on_('stop', () => stop()); on_('undo', ts => tap('Backspace', ts)); on_('top', ts => tap('Enter', ts)); on_('ok', ts => tap('Enter', ts)); on_('nut', () => won()); on_('mytry', ts => my(ts)); on_('prac', () => pracStart()); on_('drill', () => drillStart()); on_('menu', () => menu(true));
+    const aj = (i, ts, sh) => tap(adjKeys()[i], ts, sh); on_('less', ts => aj(0, ts), null, 110); on_('more', ts => aj(1, ts), null, 110); on_('less10', ts => aj(0, ts, true)); on_('more10', ts => aj(1, ts, true));
+    q('.ttl').textContent = 'Farm · ' + fileName(FILE); document.body.appendChild(u); PHF.ui = u; PHF.q = q; PHF.B = B;
+  }
+  function menu(show_) {
+    const m = PHF.q('.ph-menu'); if (!show_) { K.menu(m, false); return; }
+    const sw = (id, n, v, s) => `<button type="button" data-m="${id}" class="${v ? 'on' : ''}">${n}<em>${s || (v ? 'on' : 'off')}</em></button>`, a = (h, n, s) => `<a class="btn" href="${h}">${n}<em>${s || ''}</em></a>`;
+    m.innerHTML = `<div class="hd"><b>Farm Timer</b><button type="button" data-m="x">Close</button></div><div class="ph-note" style="text-align:left;padding:0 2px">Game file: <b>${fileName(FILE)}</b></div>` + a('index.html', 'Hub', 'ocean, another file') + a(`farm-guide.html?file=${FILE.id}`, 'How to', 'with clips') + a(`farm-not-working.html?file=${FILE.id}`, 'Not working?') + a('farm-how-it-works.html', 'How it works') + '<h4>This page</h4>' +
+      sw('easy', 'Easy swings', S.easy) + sw('till', 'Till animation correction', S.till) + (K.canBuzz ? sw('buzz', 'Vibrate on the cues', K.buzzOn !== false) : '') + sw('glow', 'Glow around the screen', S.glow) + '<button type="button" data-m="more">Your timing and attempts</button><button type="button" data-m="help">Short help</button><button type="button" data-m="view">Computer view<em>keyboard</em></button>';
+    m.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const id = b.dataset.m;
+      if (id === 'x') return menu(false); if (id === 'view') { menu(false); K.view('computer'); return; } if (id === 'help') { menu(false); if (!$('phHelp')) $('helpBody').prepend(K.el('<p id="phHelp" style="border:1px solid #36546a;border-radius:8px;padding:8px 10px;margin:0 0 10px"><b>On this screen the keys below are buttons:</b> Space is the big button, Enter is “The first card is my dog” and then “In step with my TV”, [ ] is “1 frame”, ⌫ is “Undo”. With pictures: <a href="farm-guide.html#phone">How to, on a phone</a>.</p>')); $('helpDlg').showModal(); return; }
+      if (id === 'more') { m.onclick = null; m.innerHTML = ''; const s = K.el('<div class="ph-sheet"><div class="hd"><b>Your timing and attempts</b><button type="button">Close</button></div><div></div></div>'); m.appendChild(s); K.borrow($('lkMore'), s.lastElementChild); $('lkMore').open = true; review(); s.querySelector('.hd button').onclick = () => { $('luckyArena').appendChild($('lkMore')); K.menu(m, false); }; m.scrollTop = 0; return; }
+      if (id === 'easy') { S.easy = !S.easy; saveS(); run.tgt = null; run.optK = null; run.show = run.gone = null; } else if (id === 'till') { S.till = !S.till; saveS(); review(); } else if (id === 'glow') { S.glow = !S.glow; saveS(); } else if (id === 'buzz') { K.buzzOn = K.buzzOn === false; try { localStorage.setItem('hm64_buzz', K.buzzOn ? '1' : '0'); } catch (x) { /* no storage */ } }
+      refresh(); menu(true); };
+    m.scrollTop = 0; K.menu(m, true);
+  }
+  try { if (localStorage.getItem('hm64_buzz') === '0') K.buzzOn = false; } catch (e) { /* no storage */ }
+  function show_(on2) {
+    if (on2) { build(); PHF.step = ''; const q = PHF.q; K.borrow($('lkCue'), q('.ph-lamp')); const tv = document.querySelector('#lkPrev .lktv'), z = q('.zoom'); K.borrow(tv, q('.s-tv')); q('.s-tv').appendChild(z); K.borrow($('lkTimeline'), q('.s-time')); K.borrow($('fmPlans'), q('.s-plan')); K.borrow($('lkCompCards'), q('.s-cards')); K.borrow($('lkCar'), q('.s-cards')); K.borrow($('pmReveal'), q('.s-rev')); K.borrow($('fmFile'), q('.ph-file span')); }
+    else if (PHF.ui) { K.giveBack(); PHF.ui.remove(); PHF.ui = null; K.awake(false); $('lkCueBig').style.fontSize = ''; $('lkCueBig').style.maxHeight = ''; }
+    cueLast = ''; refresh();
+    if (on2) { PHF.ui.querySelectorAll('.ph-pads>*').forEach(e => { e.hidden = true; }); try { phTick(T()); } catch (e) { /* the next frame does it */ } }
+  }
+  K.change(show_); setTimeout(() => { K.foot(); if (K.on && !PHF.ui) show_(true); }, 0);
+})();
+function phTick(t) {
+  const K = window.HM64Phone, u = PHF.ui; if (!u) return; const s = phStep(), q = PHF.q, B = PHF.B, html = (el, x) => { if (el.dataset.h !== x) { el.dataset.h = x; el.innerHTML = x; } }, prac = !!run.prac;
+  if (s !== PHF.step) { PHF.step = s; u.dataset.step = s; u.querySelectorAll('.ph-pads>[data-p]').forEach(p => { p.hidden = p.dataset.p !== s; });
+    q('.s-tv').hidden = !(s === 'idle' || s === 'drill' || s === 'won' || prac); q('.s-time').hidden = s !== 'go'; q('.s-plan').hidden = s !== 'go'; q('.s-cards').hidden = !(s === 'watch' || s === 'tune'); B.stop[0].hidden = s === 'idle'; K.awake(s !== 'idle'); }
+  u.classList.toggle('pm', prac); q('.s-rev').hidden = !prac; q('.zoom').hidden = !(prac && on()); $('lkCompCards').hidden = s !== 'watch'; $('lkCar').hidden = s !== 'tune'; u.classList.toggle('again', run.round > 1);
+  const big = B.big[0], k = plan && plan.lead && !plan.lead.soft || run.round > 1, x = s === 'idle' ? ['Tap when the weed stops Jack', 'hold down-right from the farm’s first frame', 'go'] : s === 'walk' ? ['Tap when Jack stops', '', 'go'] : s === 'drill' ? ['Hold: this is your B', 'let go on the cue', 'warn'] : prac && (s === 'go' || s === 'tune' && run.round > 1 || s === 'watch' && run.round > 1) ? [run.prac.held != null ? 'Holding: let go on the cue' : 'Hold: this is your B', '', 'warn'] : null;
+  big.hidden = !x; if (x) { html(big, x[0] + (x[1] ? `<small>${x[1]}</small>` : '')); if (big.dataset.c !== x[2]) { big.dataset.c = x[2]; big.classList.remove('go', 'warn'); big.classList.add(x[2]); } }
+  if (s === 'go') { const rc = recent(t), mt = B.mytry[0]; html(mt, rc && rc.easy ? 'That was my swing<small>the easy one</small>' : 'My try, no Nut<small>any time before the next one</small>'); mt.disabled = !rc; mt.classList.toggle('warn', !!run.cueNow && /^LET GO\?/.test(run.cueNow.big)); }
+  B.nut[0].hidden = prac; const c1 = on() ? (t / SEC).toFixed(1) : ''; if (q('.clk').textContent !== c1) q('.clk').textContent = c1;
+  if (s === 'watch') { const lg = run.logs.slice().reverse().find(l => l.f != null), f0 = lg ? lg.f : null, f = f0 == null ? 1 : f0; u.querySelectorAll('.ph-ring [data-f]').forEach(b => b.classList.toggle('now', f0 === +b.dataset.f));
+    for (const a of PHF.anim) { const sr = F.sprites[a.base[0] + '_' + f] || F.sprites[a.base[0] + '_1'] || src(a.base[0], 0); if (a.im.dataset.s !== sr) { a.im.dataset.s = sr; a.im.src = sr; } }
+    setT(B.top[0], shown1 != null && run.lines[shown1] ? `The first card is my dog (${cardName(run.lines[shown1]).replace(/-/g, '\u2011')})` : 'The first card is my dog'); B.top[0].disabled = shown1 == null; }
+  for (const b of B.undo) b.disabled = !run.outN.length && !run.logs.length && !run.pick && !run.back.length;
+  if (s === 'tune') { const n = Math.round(run.adj / 2); u.querySelectorAll('.ph-count span').forEach(e => setT(e, sgn(n) || '0')); }
+  const nt = s === 'idle' ? 'Stand the phone where you see it beside your TV.' : s === 'tune' && !prac ? 'Wait for a turn of the dog and compare: card and TV must turn together.' : s === 'walk' ? 'The picture is your TV: it plays a real dog from the lab.' : s === 'drill' ? relTxt() : ''; setT(q('.s-note'), nt); q('.s-note').hidden = !nt;
+  if (prac && on() && run.dogXY) { const z = q('.zoom'), g = z.getContext('2d'), w = 110; g.imageSmoothingEnabled = false; g.drawImage($('lkAngler'), Math.max(0, Math.min(400 - w, run.dogXY[0] - w / 2)), Math.max(0, Math.min(290 - w, run.dogXY[1] - w * 0.62)), w, w, 0, 0, 240, 240); }
+  const c = run.cueNow; if (c) { const kd = c.kind + c.big.slice(0, 5); if (kd !== PHF.kind) { const was = PHF.kind; PHF.kind = kd; if (s !== 'idle') { if (c.kind === 'cast') K.buzz(140); else if (c.kind === 'pulse' && !was.startsWith('pulse')) K.buzz(35); } } }
+}
+
 {
   const sel = $('fmFile'); sel.innerHTML = ['sunny', 'rainy'].map(w => `<optgroup label="${w === 'sunny' ? 'Sunny morning' : 'Rainy morning'}">${FILES.filter(f => f.weather === w).map(f => `<option value="${f.id}"${f === FILE ? ' selected' : ''}>${fileName(f)}</option>`).join('')}</optgroup>`).join('');
   sel.onchange = () => { const q = new URLSearchParams(location.search); q.set('file', sel.value); location.href = location.pathname + '?' + q; };
@@ -1902,7 +2159,7 @@ function drawCorner() {
 }
 drawCorner();
 setLines(ROOTS, ROOTS.map(l => l.w)); depthBtns(); lastRows(); refresh(); review(); requestAnimationFrame(frame); if (location.hash === '#practice') pracStart(); else if (location.hash === '#help') $('helpDlg').showModal(); window.addEventListener('resize', () => { drawOff(); drawTree(true); });
-window.HM64Farm = { TILL, till, relStats, relMine, autoLock, OP, opAsk, opPlan, opGood, opScore, opWhy, opEnd, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
+window.HM64Farm = { PHF, phOn, phWords, animKeys, TILL, till, relStats, relMine, autoLock, OP, opAsk, opPlan, opGood, opScore, opWhy, opEnd, easyAt, EZ, easyAim, ezAsk, ezKid, recentNut, get SIB() { return SIB; }, one, apart, fits, timings, settle, confirmTune, link, posterior, run, F, FILE, FILES, TAB, around, MISS, grownTo, stateKey, follow, ROOTS, WORLD, T, get plan() { return plan; }, get post() { return post; }, get dayOdds() { return plan && plan.aim ? plan.aim.day : null; }, get lines() { return run.lines; }, relT, kRel, show, families, kPic, kOf, posAt, tried, recent, shares, winOf, kids, kidLine, groups, grow, size, day, worth, missOf, hitP, partAt, dogAt, VIMS, SEC, REL, HALF, start, stop, pick, nudge, refresh, S };
 })();
 
 </script>

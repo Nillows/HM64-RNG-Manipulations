@@ -38,6 +38,15 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 .nw-item figure{margin:8px 0}.js details.set:not(.yours),.js #gdPicks .picks:not(.on),html:not(.js) #gdKind{display:none}.js #gdPicks .lab{font-size:0}.js #gdPicks .lab::after{content:'Your household';font-size:13px}details.lab{margin:10px 0 2px;font-size:13.5px;color:var(--mut)}details.lab>summary{cursor:pointer;color:var(--acc)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
+<style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
 </head>
 <body>
 <script>
@@ -50,14 +59,15 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
   else if (h === '#how-it-works') location.replace('how-it-works.html' + q);
 })();
 </script>
-<nav class="top"><a href="index.html">⌂ Hub</a><span class="here">Guide</span><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><a href="settings.html">Settings</a><a href="problem.html">The problem</a></nav>
+<nav class="top"><a href="index.html">⌂ Hub</a><span class="here">Guide</span><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><a href="settings.html">Settings</a><a href="problem.html">The problem</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <div class="wrap">
 <div class="nuttabs"><span class="mut">Power Nut:</span><b>The ocean</b><a href="farm-guide.html">The farm</a></div>
 <h1>Guide: the ocean's Power Nut <span class="mut small">HM64 Power Nut Tool v32.65</span></h1>
 <div class="mut">A fish pulled out of the ocean can be a Power Nut instead, 1 time in 51. Which casts bring one up is already fixed by the morning
 you are on, and your dog shows which morning that is. This page is the whole way, from the day before to the Nut.
 Something wrong? <a class="nw" data-keep href="not-working.html">Not working?</a> Why it works: <a data-keep href="how-it-works.html">How it works</a>.</div>
-<div class="toc"><a href="#setup">1 · Your game file</a><a href="#route">2 · The route</a><a href="#beach">3 · The beach</a><a href="#dog">4 · Find your dog</a><a href="#cast">5 · The cast</a><a href="#after">6 · Afterwards</a><a href="#practice">7 · Practise</a><a href="#blind">8 · Without the live page</a><a href="#keys">Keys</a></div>
+<div class="toc"><a href="#setup">1 · Your game file</a><a href="#route">2 · The route</a><a href="#beach">3 · The beach</a><a href="#dog">4 · Find your dog</a><a href="#cast">5 · The cast</a><a href="#after">6 · Afterwards</a><a href="#practice">7 · Practise</a><a href="#blind">8 · Without the live page</a><a href="#phone">On a phone</a><a href="#keys">Keys</a></div>
 
 <div class="box"><b>In short</b>
 <ol class="steps">
@@ -416,7 +426,7 @@ cover up to half a second of that.</li>
 
 <h3 id="space">3.1 Space when he stops</h3>
 <p><b>Tap <kbd>Space</kbd> once, the moment Jack stops at the water.</b> That starts the page's clock, and everything after it counts from that tap. It allows for your reaction time, and the
-tuning takes care of the rest. From here the hands are split: the <b>controller</b> fishes, the <b>keyboard</b> is for the page.</p>
+tuning takes care of the rest. From here the hands are split: the <b>controller</b> fishes, the <b>keyboard</b> is for the page. (<a href="#phone">On a phone</a> the page has touch buttons instead.)</p>
 
 <h3 id="awake">3.2 Stay awake</h3>
 <p>Jack lies down after <b>40 seconds</b> without a button. A red <b>WAKE JACK</b> line comes along 33 seconds after READY, and again every 33 seconds. When it reaches the white line, push the
@@ -518,6 +528,24 @@ the <a href="settings.html">Settings</a> page.</p>
 <p>The <a data-page="casting-tables_*.html" href="casting-tables_sunny-no-horse.html">Casting tables</a> need no tapping along: a stopwatch, and a look at what the dog does in its first 10 seconds. They tell you when to cast and on
 which bite to let go. The odds are lower than with a tuned dog, and still better than 1 in 51.</p>
 <p>The Lucky Timer can do it, too: with <b>Freestyle</b> off (<kbd>Ctrl</kbd>) it calls the best cast for any dog this route can give.</p>
+
+<h2 id="phone">On a phone or a tablet</h2>
+<p>There the Lucky Timer opens in a touch view: the same tables and the same timing, one step at a time, with buttons where the text above names keys. Stand the phone where you see it beside your TV. On recent browsers the screen stays on while an attempt runs.</p>
+<div class="phones">
+<figure><img src="media/ph_find.png" loading="lazy" alt="Phone view: find your dog"><figcaption><b>Find your dog.</b> The ring is the way it faces, the small dogs beside it are what it does. Then tap its card.</figcaption></figure>
+<figure><img src="media/ph_line.png" loading="lazy" alt="Phone view: line it up"><figcaption><b>Line it up.</b> One frame per tap, or keep a finger on it.</figcaption></figure>
+<figure><img src="media/ph_cast.png" loading="lazy" alt="Phone view: the cast"><figcaption><b>Cast.</b> Press B on the controller and tap the big button together.</figcaption></figure>
+<figure><img src="media/ph_hold.png" loading="lazy" alt="Phone view: hold and let go"><figcaption><b>Hold, and let go</b> when the lamp says so. Then tell it what came up.</figcaption></figure>
+</div>
+<table><tr><th>Key</th><th>On the touch screen</th></tr>
+<tr><td><kbd>Space</kbd></td><td>The big button at the bottom. It counts from the moment your finger lands, not from when it lifts.</td></tr>
+<tr><td>Arrows, numpad</td><td>The ring of eight dogs, and the small dogs beside it.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td><i>The first card is my dog</i>, then <i>In step with my TV</i>. Any other card: tap it.</td></tr>
+<tr><td><kbd>[</kbd> <kbd>]</kbd></td><td><i>1 frame</i> and <i>10</i>, to the left and to the right.</td></tr>
+<tr><td><kbd>⌫</kbd></td><td><i>Undo</i>, <i>Other dogs</i>, <i>That was not my cast</i>.</td></tr>
+<tr><td><kbd>H</kbd> <kbd>M</kbd> <kbd>E</kbd></td><td><i>Power Nut!</i>, <i>A fish</i>, <i>Nothing</i>.</td></tr>
+<tr><td>The rest</td><td>☰ at the top left: sparrows, freestyle, sound, your timing, and <i>Computer view</i>. On a computer, <i>Phone view</i> sits at the bottom right.</td></tr></table>
+<p class="small">Your timing is learned per device, because phones and keyboards answer at different speeds: do a few minutes of practice on the phone before you trust its odds. The Casting tables fit a phone too, with a big Start button.</p>
 
 <h2 id="keys">Keys</h2>
 <table><tr><th>Key</th><th>What it does</th></tr>

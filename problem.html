@@ -12,9 +12,19 @@ img{max-width:100%;height:auto;border-radius:8px;margin:12px 0}
 .go{display:inline-block;text-decoration:none;color:#fff;border:1px solid #36546a;background:#1d3446;border-radius:8px;padding:9px 14px;margin:6px 8px 0 0}
 .go:hover{border-color:var(--acc)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
-</style></head>
+</style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
+</head>
 <body><div class="wrap">
-<nav class="top"><a href="index.html">⌂ Hub</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a></nav>
+<nav class="top"><a href="index.html">⌂ Hub</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <h1>The problem it solves: top-decking one card</h1>
 <p>Catching the Power Nut is like drawing one card you picked beforehand — the ace of spades, say — from a shuffled deck of 51.
 But you cannot draw whenever you like. You draw by casting: the game frame you press B on (1/30 s) picks the cast, and with it
@@ -27,7 +37,7 @@ hundred at best (the Power Nut is the 1st bite on 1.8% of the cast frames of the
 chance per catch).</p>
 <p>The tool is a way around that: by watching the dog it works out which deck you are holding and how far it has shuffled, counts you
 down to the frame to press B on, and tells you which bite to let go at — for the Power Nut, or a big fish, whenever you need it.</p>
-<img src="media/problem_deck.svg" alt="The problem: the frame you press B on picks the cast; each bite gives 0.33 s to let go; one cast per attempt">
+<div class="wpic"><img src="media/problem_deck.svg" alt="The problem: the frame you press B on picks the cast; each bite gives 0.33 s to let go; one cast per attempt"></div>
 <p><a class="go" href="deck.html"><b>Try it with a deck of cards →</b></a><a class="go" href="index.html">Open the tool (hub)</a></p>
 <p class="small mut">The deck page runs at the game's own speed on real casts from the lab's tables: Start when Jack stops, press and
 hold to cast, and watch the big card: it is your bobber, glowing at every bite while one face-down card lights up with it; let go

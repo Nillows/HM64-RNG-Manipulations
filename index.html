@@ -14,7 +14,7 @@ a{color:var(--acc)}.mut{color:var(--mut)}.small{font-size:12.5px}
 .ticks label:hover{border-color:var(--acc)}.ticks input{width:17px;height:17px;margin:0;accent-color:#6fb7ff}
 .ticks label.later{cursor:default;opacity:.55;border-style:dashed}.ticks label.later:hover{border-color:var(--line)}
 .ticks .sub{font-size:11px;color:var(--mut);margin-left:auto}
-.ticks label.off{cursor:default;opacity:.5}.ticks label.off:hover{border-color:var(--line)}
+.ticks label.off{cursor:default;opacity:.78}.ticks label.off:hover{border-color:var(--line)}
 .ticks label.choice{grid-column:span 2;flex-wrap:wrap}
 .ticks .seg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ticks .seg .seglbl{font-size:12.5px;color:var(--mut);margin-right:2px}
 .ticks .seg label{flex:1 1 110px;justify-content:center}.ticks .seg label.on{border-color:var(--acc);background:#1d3446;color:#fff}.ticks select{background:#0c1822;color:var(--ink);border:1px solid #36546a;border-radius:6px;padding:2px 4px;font-size:13px}
@@ -36,7 +36,16 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}
 .nuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.nuts button{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:74px}
 .nuts button b{font-size:15px;color:#fff}.nuts button span{font-size:12px;color:var(--mut)}.nuts button:hover:not(:disabled){border-color:var(--acc)}.nuts button[aria-pressed=true]{border-color:var(--ok);background:#16324a;box-shadow:0 0 0 1px var(--ok) inset}
 .nuts button:disabled{opacity:.45;cursor:default;border-style:dashed}[hidden]{display:none!important}@media (max-width:640px){.nuts{grid-template-columns:1fr}}
-</style></head>
+</style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
+</head>
 <body><div class="wrap">
 <h1>HM64 Power Nut Tool <span class="mut small">v32.65</span></h1>
 <div>Catch a <b>Power Nut</b> in <b>Harvest Moon 64</b> (USA, NTSC) on a real N64: from the ocean pier, or from your own field.</div>
@@ -200,7 +209,7 @@ for one kind of game file: pick the Power Nut, tick what is true of your file, t
 
 <div id="oceanMore">
 <h2>Before you start</h2>
-<p class="small mut" style="margin:0 0 6px">Each fishing page is for one game file and loads that file's cast tables from the lab's data sites as it opens (1–9 MB on a sunny or rainy file, 36–108 MB on a snowy one), so it needs the internet to start.</p>
+<p class="small mut" style="margin:0 0 6px">Each fishing page is for one game file and loads that file's cast tables from the lab's data sites as it opens (1–9 MB on a sunny or rainy file, 36–108 MB on a snowy one: better on Wi-Fi), so it needs the internet to start.</p>
 <ul class="small">
  <li><b>Match your file.</b> Check <i>Your game file needs</i> above. A file that differs (another weather, a horse, the dog
   somewhere else) puts the dog on paths the tables do not have.</li>
@@ -211,7 +220,7 @@ for one kind of game file: pick the Power Nut, tick what is true of your file, t
  <li><b>Is my file right?</b> After a few Lucky Timer attempts with a Space tap at a bite, open <i>Setup &amp; review → L5 →
   Is the app working?</i>: bite taps that keep fitting no dog path (<i>off the tables</i>) mean the file, the menus or the
   route do not match the lab's.</li>
- <li>A desktop browser with a keyboard. Cast and reel on the controller; the keyboard is only for the tool.</li>
+ <li><b>A computer or a phone.</b> On a computer the tool listens to the keyboard. On a phone or a tablet it opens with big touch buttons, one step at a time (<a href="guide.html#phone">how that looks</a>). Cast and reel on the controller either way.</li>
 </ul>
 </div>
 

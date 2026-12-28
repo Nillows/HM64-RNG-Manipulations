@@ -3,7 +3,7 @@
 <title>The deck · HM64 Power Nut Tool v32.65</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a;--red:#d8483f}
+:root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a;--red:#c0332b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:1060px;margin:0 auto;padding:12px 16px 60px}
 nav.top{display:flex;gap:14px;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line)}nav.top a{color:var(--acc);text-decoration:none}
@@ -38,9 +38,19 @@ button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
 .stat b{font-size:17px}.log{font:12.5px ui-monospace,monospace;max-height:170px;overflow:auto;white-space:pre-wrap;color:var(--mut)}
 .seed{font:12.5px ui-monospace,monospace;color:var(--mut);word-break:break-all}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
-</style></head>
+</style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
+</head>
 <body><div class="wrap">
-<nav class="top"><a href="index.html">⌂ Hub</a><a href="problem.html">The problem</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a></nav>
+<nav class="top"><a href="index.html">⌂ Hub</a><a href="problem.html">The problem</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <h1>Top-decking the Power Nut</h1>
 <div class="mut">Catching the Power Nut is like drawing one chosen card from a deck of 51 — except that you cannot draw whenever
 you like. You cast, you wait, and each bite lights up one face-down card for a third of a second: let go while your card is lit.</div>

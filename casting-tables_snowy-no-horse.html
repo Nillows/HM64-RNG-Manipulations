@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>HM64 Casting tables · Snowy, no horse · v32.65</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1720">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--bad:#ef6f6f;--hold:#e7c14a;--foot:30px}
 *{box-sizing:border-box}html{height:100%;scroll-padding-bottom:calc(var(--foot) + 16px)}body{min-height:100%}[hidden]{display:none!important}
@@ -200,7 +200,110 @@ a.btnlink:hover{border-color:var(--acc)}footer .chip.set{color:var(--ink);border
 /* v32.16: timing, keys and practice live on the Settings page; their old places stay in the page for the code, hidden */
 .v32moved{display:none!important}.v32set{border:1px solid #36546a;border-radius:8px;padding:6px 10px;margin:4px 0 8px;background:#10202c}.v32set a{color:var(--acc)}
 a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-color:#f0b35a}#nwDlg a{color:var(--acc,#6fb7ff)}#nwDlg::backdrop{background:rgba(0,0,0,.45)}
-</style></head>
+</style><style id="ph-css">
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+
+/* 2026-12-28 (Thomas: the status text was cut off, the "route" link was dark blue on dark): the lamp has a row of its own and its small print two lines; every link in the tool pages has the light blue */
+main a:not(.btnlink),dialog a:not(.btnlink){color:var(--acc)}
+.lkstrip .lkcue-sub{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;max-height:2.4em}
+
+.rfset,.rfset label,.rfset select{min-width:0}#refArena{overflow-x:clip}.rfset label.rfspar{justify-content:flex-start}#rfSetBtn{display:none}
+@media (max-width:760px){
+ main{padding:6px 6px 58px}#refArena{min-width:0}#refArena .panel{padding:8px 10px}
+ #refArena .rfhead{display:contents}
+ .rftimer{position:sticky;top:0;z-index:20;min-width:0;padding:8px 10px;margin:0 0 8px;box-shadow:0 8px 16px #0a131a}
+ .rfclockrow{align-items:center;gap:8px;touch-action:manipulation}#rfClock{font-size:44px;min-width:3.05ch}.rfunit{display:none}
+ #rfStart,#rfReset{min-height:58px;font:700 17px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none}#rfStart{flex:1 1 120px;background:#17633d;border-color:#5fd38d;color:#eafff2}#rfReset{flex:0 0 72px;font-size:15px}.rfclockrow>span[style]{display:none}
+ #rfTarget{font-size:15px;line-height:1.3}#rfHint{font-size:12.5px}
+ #rfSetBtn{display:block;width:100%;min-height:44px;margin:0 0 8px;text-align:left;border-radius:10px;font:600 14px system-ui,-apple-system,Segoe UI,sans-serif;padding:4px 12px}#rfSetBtn:after{content:"\25BE";float:right}.rfset.open #rfSetBtn:after{content:"\25B4"}
+ .rfset{border:1px solid var(--line);border-radius:10px;background:var(--panel,#13222e);padding:8px 10px;margin-bottom:8px;gap:8px;font-size:14px}.rfset #rfSetBtn{margin:0}.rfset:not(.open)>*:not(#rfSetBtn){display:none!important}.rfset select{min-height:40px;font-size:16px;max-width:66%;min-width:0}.rfset input[type=checkbox]{width:22px;height:22px}.rfset button{min-height:44px}.rfset kbd{display:none}
+ .rftabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0}.rftabs button{border-radius:10px;min-height:44px;border:1px solid var(--line);font-size:14px;padding:4px 6px}
+ #rfBody{font-size:14.5px}
+ .rftab,.rftab tbody{display:block}.rftab tr{display:grid;gap:3px 10px;align-items:center;padding:9px 4px;border-bottom:1px solid #22384a}.rftab tr:has(>th){display:none}.rftab td{display:block;padding:0;border:0;min-width:0}.rftab td:empty{display:none}
+ .rftab tr.on{outline:2px solid var(--acc);outline-offset:-1px;border-radius:8px}.rftab tr.on td{outline:0}.rftab tr.sure{background:#12301f55}.rftab tr.sure td,.rftab tr.sub td{background:none}.rftab tr.sub{background:#0b141c;padding-left:14px}
+ .rftab td.num{font-size:13px}.rfcast{min-height:44px;min-width:76px;font-size:17px;padding:4px 10px;border-radius:10px}.rfbest,.rfquick{white-space:normal}.rftag{min-width:0;margin-right:4px}
+ .rfcast.lite{min-height:40px}
+ .rfblind tr{grid-template-columns:52px minmax(0,1fr) 128px}.rfblind td:nth-child(1){grid-area:1/1/3/2}.rfblind td:nth-child(2){grid-area:1/2/2/3}.rfblind td:nth-child(3){grid-area:2/2/3/3;color:var(--mut)}.rfblind td:nth-child(4){grid-area:1/3/3/4;text-align:center}.rfblind td:nth-child(4) .rfcast{display:block;width:100%}.rfblind td:nth-child(5){grid-area:3/1/4/4}.rfblind td:nth-child(6){grid-area:4/1/5/3}.rfblind td:nth-child(7){grid-area:4/3/5/4;text-align:right}.rfblind .rfthumb{width:100%!important;height:auto}.rfblind td.num{white-space:normal}
+ .rfstop tr{grid-template-columns:52px minmax(0,1fr) auto}.rfstop tr:not(.sub) td:nth-child(1){grid-area:1/1/3/2}.rfstop tr:not(.sub) td:nth-child(4){grid-area:2/2/3/4}.rfstop td:nth-child(5){grid-column:1/-1}.rfstop tr.sub{grid-template-columns:minmax(0,1fr)}.rfstop tr.sub td{grid-column:1/-1}.rfstop tr.sub td:nth-child(3){display:none}
+ .rfharb tr{grid-template-columns:52px minmax(0,1fr) auto auto}.rfharb td:nth-child(1){grid-area:1/1/3/2}.rfharb td:nth-child(2){grid-area:1/2/2/4}.rfharb td:nth-child(5){grid-area:1/4/2/5;text-align:right}.rfharb td:nth-child(3){grid-area:2/2/3/3}.rfharb td:nth-child(4){grid-area:2/3/3/4;color:var(--mut)}.rfharb td:nth-child(6){grid-area:2/4/3/5;text-align:right}.rfharb td:nth-child(3):before{content:"at "}.rfharb td:nth-child(4):before{content:"seen "}.rfharb td:nth-child(6):before{content:"sure "}.rfharb td:nth-child(7){grid-column:1/-1}
+ .rflines tr{grid-template-columns:auto 1fr}.rflines td:nth-child(2){color:var(--mut)}.rflines td:nth-child(n+3){grid-column:1/-1}
+ .rfwide tr{grid-template-columns:auto minmax(0,1fr) auto}.rfwide td:nth-child(2){grid-column:2/-1;color:var(--mut)}.rfwide td:nth-child(3){grid-column:1/-1}.rfwide td:nth-child(4){grid-column:1/3}.rfwide td:nth-child(5){grid-column:3/4}.rfwide td:nth-child(5) .rfcast{width:100%}.rfwide td:nth-child(6){grid-column:1/3}.rfwide td:nth-child(7){grid-column:3/4;text-align:right}.rfwide .rfclock{max-width:130px}.rfwide td.num:nth-child(7) .mut{display:block}
+ .rfcast{white-space:nowrap}
+ #rfBody .mut{line-height:1.4}
+ footer{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px max(6px,env(safe-area-inset-bottom));gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}footer .arena{display:flex;gap:6px;flex:0 0 auto}footer .btnlink,footer button{min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto;border-radius:10px;padding:2px 12px}footer b,footer .chip,footer>span[style]{display:none}
+ dialog,#rfChartDlg{max-width:calc(100vw - 16px)!important;width:calc(100vw - 16px)!important}#rfChartDlg{padding:10px}#rfChartDlg .rfcvw{overflow-x:auto;-webkit-overflow-scrolling:touch}#rfChartDlg .rfcvw canvas{max-width:none}#rfChartDlg .rflg{gap:6px 12px}#rfChartDlg button{min-height:40px}#rfChartDlg #rfcClose{min-width:44px;position:sticky;top:0}#rfcRead{height:auto;min-height:32px}#rfcLines{height:auto;max-height:none;overflow-x:auto}#rfcTry label{padding:4px 0}#rfcTry input[type=range]{width:min(210px,52vw);height:30px}#rfcChips{max-height:130px;gap:6px}#rfcChips label{padding:5px 8px}
+}
+@media (max-width:760px) and (max-height:480px),(max-height:480px) and (pointer:coarse){.rftimer{position:static}}
+</style>
+<script>
+/* HM64 phone view (2026-12-28, Thomas 15:44 "optimize the app to work for mobile devices too"). The same page, the same tables
+   and the same code: on a phone or a tablet the tool gets a screen of its own, one step at a time, and touch buttons. A touch
+   button makes the very key press the keyboard would make, with the touch's own time stamp, so every number is worked out by the
+   same code. Which view: ?view=phone / ?view=computer, else the choice made in the menu (kept in this browser), else by itself:
+   a device whose main pointer is a finger, or a window under 560 px wide. This part is shared by the Lucky Timer and the Farm
+   Timer; each tool adds its own steps. */
+(function (root) {
+  'use strict';
+  const d = document, KEY = 'hm64_view', h = d.documentElement;
+  const get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } };
+  const put = v => { try { v === 'auto' ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* no storage */ } };
+  let asked = null; try { asked = new URLSearchParams(location.search).get('view'); } catch (e) { /* old browser */ }
+  const finger = root.matchMedia ? matchMedia('(pointer: coarse)') : { matches: false }, slim = root.matchMedia ? matchMedia('(max-width: 559px)') : { matches: false };
+  const auto = () => finger.matches || slim.matches;
+  const want = () => { const v = asked === 'phone' || asked === 'computer' ? asked : get(); return v === 'phone' ? true : v === 'computer' ? false : auto(); };
+  const subs = [], P = { on: false, touch: finger.matches };
+  function apply() { const v = want(); if (v === P.on && P.set) return; P.on = v; P.set = true; h.classList.toggle('ph-on', v); for (const f of subs) f(v); }
+  P.change = f => { subs.push(f); };
+  P.view = v => { asked = null; put(v); apply(); };              // 'phone' | 'computer' | 'auto'
+  for (const m of [finger, slim]) if (m.addEventListener) m.addEventListener('change', apply); else if (m.addListener) m.addListener(apply);
+
+  const now = () => performance.now(), stamp = e => (e && e.timeStamp > 0 && Math.abs(e.timeStamp - now()) < 1500 ? e.timeStamp : now());
+  /* the key press a touch stands for, at the touch's time */
+  P.key = (type, code, key, ts, shift) => {
+    const e = new KeyboardEvent(type, { code, key, shiftKey: !!shift, bubbles: true, cancelable: true });
+    try { Object.defineProperty(e, 'timeStamp', { value: ts == null ? now() : ts }); } catch (x) { /* the tool then takes the time of the call */ }
+    d.body.dispatchEvent(e);
+  };
+  P.tap = (code, key, ts, shift) => { P.key('keydown', code, key, ts, shift); P.key('keyup', code, key, ts == null ? now() : ts, shift); };
+  P.buzz = ms => { if (P.buzzOn !== false && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* not allowed */ } };
+  P.canBuzz = typeof navigator.vibrate === 'function';
+  /* a touch button: down(ts) at the first contact, up(ts) when the finger leaves. rep: go on while it is held */
+  P.press = (el, down, up, rep) => {
+    let id = null, t1 = 0, t2 = 0;
+    const end = e => { if (id === null || e.pointerId !== id) return; id = null; clearTimeout(t1); clearInterval(t2); el.classList.remove('down'); if (up) up(stamp(e)); P.unlock(); };
+    el.addEventListener('pointerdown', e => {
+      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
+      el.classList.add('down'); const ts = stamp(e); P.buzz(8); down(ts, e);
+      if (rep) t1 = setTimeout(() => { t2 = setInterval(() => { if (el.disabled || !el.isConnected) { clearInterval(t2); return; } down(now(), null); }, rep); }, 380);
+    });
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+  };
+  /* sound may only start after a finger has left the screen (iPhone, Chrome): the tools hang theirs here */
+  const un = []; P.onUnlock = f => un.push(f); P.unlock = () => { for (const f of un) try { f(); } catch (e) { /* no sound */ } };
+  d.addEventListener('touchend', P.unlock, { passive: true }); d.addEventListener('click', P.unlock);
+  /* the screen stays on while an attempt runs */
+  let lock = null, hold = false;
+  const take = () => { if (!hold || lock || d.visibilityState !== 'visible' || !navigator.wakeLock) return; navigator.wakeLock.request('screen').then(l => { if (!hold) { l.release().catch(() => {}); return; } lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); };
+  P.awake = on => { if (on === hold) { if (on && !lock) take(); return; } hold = on; if (on) take(); else if (lock) { lock.release().catch(() => {}); lock = null; } };
+  d.addEventListener('visibilitychange', take);
+  /* the largest type size at which a line fits its box */
+  P.fit = (el, sizes, wBox, hBox, top) => { for (const s of sizes) { if (top && s > top) continue; el.style.fontSize = s + 'px'; if (el.scrollWidth <= (wBox || el.clientWidth) + 0.5 && el.scrollHeight <= (hBox || el.clientHeight) + 0.5) return s; } return sizes[sizes.length - 1]; };
+  P.el = (html) => { const t = d.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  /* moves parts of the computer page into the phone screen and back to their old places */
+  const homes = new Map();
+  P.borrow = (el, to) => { if (!el || !to) return; if (!homes.has(el)) { const m = d.createComment('home'); el.parentNode.insertBefore(m, el); homes.set(el, m); } if (el.parentNode !== to) to.appendChild(el); };
+  P.giveBack = () => { for (const [el, m] of homes) { m.parentNode.insertBefore(el, m); m.remove(); } homes.clear(); };
+  P.menu = (box, on) => { box.hidden = !on; h.classList.toggle('ph-menu', on); };
+  root.HM64Phone = P; apply();
+  /* the computer page's own way over: a small link in its footer */
+  const foot = () => { const f = d.querySelector('footer'); if (!f || d.getElementById('phGo') || !P.steps) return; const b = P.el('<button type="button" id="phGo" title="The same tool with touch buttons, one step at a time. The phone view\'s menu brings you back">📱 Phone view</button>'); b.onclick = () => P.view('phone'); f.appendChild(b); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', foot); P.foot = foot;
+})(window);
+</script>
+</head>
 <body>
 <main id="refArena">
  <section class="panel rfhead">
@@ -212,6 +315,7 @@ a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-
    <div id="rfHint" class="small mut"></div>
   </div>
   <div class="rfset small">
+   <button type="button" id="rfSetBtn" aria-expanded="false">Table, sparrows, what to aim for</button>
    <div class="head"><h2>Dog reference · the manual method</h2></div>
    <div class="mut">What the dog is doing when you reach the end of the pier tells you the dog line, and the line tells you how long to wait before you cast. No keys to log; one stopwatch.</div>
    <label>Table <select id="rfRoute"></select></label>
@@ -2064,7 +2168,7 @@ if (typeof document === 'undefined') return;
   const pages = `<p><b>Pages.</b> This page is the <i>${KIND[P.kind] || P.kind}</i> for
     <i>${esc(P.set_label)}</i>: it holds only that game file's tables. The ${link(P.hub, 'hub')} lists every game-file
     circumstance and its pages${others.length ? '; for this one, ' + others.join('; ') : ''}.
-    Each page is one file: save it and it works offline. Your settings stay with the file in your browser.</p>
+    The pages load their cast tables from the internet as they open. Your settings stay in your browser.</p>
     <p><b>Settings (v32.16).</b> Your keys (start key, dog facing, animations, card timing), your timing (start-tap delay,
     B-press correction, timing spread), the cast tap, sound, the console frame period, cast practice, bite practice and the
     one attempt count of every page are on the <a href="settings.html" target="_blank" rel="noopener">Settings</a> page:
@@ -3093,6 +3197,8 @@ if (typeof document === 'undefined') return;
     if (hv != null && hv >= 0 && hv < m && hv !== sel) { g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(X(hv), Y1, pf, yy - Y1); }
     return { L0, pf, m, W, H, rows, view: vw, filt, group };
   }
+  const TOUCH = !!(root.HM64Phone && root.HM64Phone.on), touchTxt = x => x.replace(/Press <kbd>Space<\/kbd> the moment/g, 'Tap <b>Start</b> the moment').replace(/<kbd>Space<\/kbd> when Jack stops starts/, '<b>Start</b> when Jack stops starts').replace(/<kbd>Esc<\/kbd> stops/, '<b>Stop</b> stops it').replace('the moment you press Space and', 'the moment you tap Start and')
+    .replace('(press S if the pair sits at the door)', '(if the pair sits at the door: tick it under “Table, sparrows”)').replace(', or <kbd>Esc</kbd>, to clear; <kbd>←</kbd> <kbd>→</kbd> step one game frame', ' to clear').replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap').replace(/\bclicked\b/g, 'tapped');
   function ensureStyle() {
     if ($('rfChartCss')) return;
     const st = document.createElement('style'); st.id = 'rfChartCss';
@@ -3157,6 +3263,7 @@ if (typeof document === 'undefined') return;
         : `<div class="rfcsel"><b>${esc(l.name)}</b> (${pct(l.share)} of these arrivals): its part of every candle is drawn white. Click it again to clear.</div>`;
     } else head = `<div class="rfcsel mut">Click a candle to see which dog lines have a Nut there; click a line (here or its label on the left) to see its part of every candle.</div>`;
     const grp = g => `<span class="grp${gcl(ch.pol)}">${g.i0 === g.i1 ? fsx(g.i0) : fsx(g.i0) + '–' + fsx(g.i1)} s${g.i1 > g.i0 ? ' ×' + (g.i1 - g.i0 + 1) : ''}${g.max < 0.995 ? ' · ' + pct(g.max) : ''}</span>`;
+    if (TOUCH) head = touchTxt(head);
     $('rfcLines').innerHTML = head + (rows.length ? `<table><tr><th>line</th><th title="this line's share of the row's arrivals">share</th><th title="how many points of the window's ${pct(ch.p)} come from this line">adds to ${pct(ch.p)}</th><th title="the window's odds if you are on this line (timing unknown)">on it</th><th title="game frames of your window where some of this line's timings have a Nut">Nut frames</th>${sel != null ? `<th title="this line's chance in the clicked frame">at ${fsx(sel)} s</th>` : ''}<th title="runs of neighbouring frames with a Nut for some of this line's timings; % = the most of its timings in one frame">runs</th></tr>` +
       rows.map(r => `<tr class="ln${sel != null && !r.hit ? ' dim' : ''}${r.hit ? ' hit' : ''}${x.focus === r.k ? ' foc' : ''}" data-k="${r.k}"><td><b>${esc(r.l.name)}</b></td><td class="num">${pct(r.l.share)}</td><td class="num">${(100 * r.add).toFixed(1)} pts</td><td class="num">${pct(r.mean)}</td><td class="num">${r.cnt} of ${nW}</td>` +
         (sel != null ? `<td class="num">${ruleOf(ch, r.l)[sel] > 0 ? pct(ruleOf(ch, r.l)[sel]) : '—'}${r.l[other][sel] > 0 ? ` <span style="color:${nOf(ch.pol) === 1 ? COL2 : COL1}">(${nOf(ch.pol) === 1 ? 'bite 2' : 'bite 1'} ${pct(r.l[other][sel])})</span>` : ''}</td>` : '') +
@@ -3209,7 +3316,7 @@ if (typeof document === 'undefined') return;
   }
   function renderTry() {
     const x = dlgCur, tr = x.tr, box = $('rfcTry'), btn = $('rfcTryBtn');
-    btn.classList.toggle('on', tr.on); btn.textContent = tr.on ? 'Try it ▾ (back to the row: click again)' : 'Try it: change the inputs ▸';
+    btn.classList.toggle('on', tr.on); btn.textContent = tr.on ? TOUCH ? 'Try it ▾ (back to the row: tap again)' : 'Try it ▾ (back to the row: click again)' : 'Try it: change the inputs ▸';
     box.hidden = !tr.on; if (!tr.on) return;
     const ch0 = x.ch0, c = x.ch, m = ch0.s1.length, fs2 = i => fx(fsec(ch0.a + i), 2);
     for (const r of box.querySelectorAll('input[name=rfcMode]')) r.checked = r.value === tr.mode;
@@ -3258,7 +3365,7 @@ if (typeof document === 'undefined') return;
         `<div class="rflg"><span><i style="background:${COL1}"></i>Nut on bite 1 — let go at the 1st bite</span><span><i style="background:repeating-linear-gradient(135deg,${COL2} 0 2px,rgba(231,193,74,.35) 2px 5px)"></i>Nut on bite 2 — hold the 1st, let go at the 2nd</span>` +
         (NB > 2 ? `<span id="rfcLgN"></span>` : '') +
         `<span><i style="background:rgba(111,183,255,.25);border:1px solid ${COLW}"></i>your 1-s window (white line: its odds)</span><span><i style="border-top:2px dashed #8ea3b2;height:0;width:14px;vertical-align:3px"></i>1 in 51</span>` +
-        `<label style="margin-left:auto;cursor:pointer" title="Off: a clicked candle, line or timing shows only its own candles (as freestyle once it knows the dog). On: every candle stays and the other dog lines dim."><input type="checkbox" id="rfcKeep"> keep every candle when I click (dim the other lines)</label>` +
+        `<label style="margin-left:auto;cursor:pointer" title="Off: a clicked candle, line or timing shows only its own candles (as freestyle once it knows the dog). On: every candle stays and the other dog lines dim."><input type="checkbox" id="rfcKeep"> keep every candle when I ${TOUCH ? 'tap' : 'click'} (dim the other lines)</label>` +
         `<button id="rfcTryBtn" title="Change the inputs behind the odds - your press, the release rule, which dog lines count - and watch the candles and the odds follow">Try it: change the inputs ▸</button></div>` +
         `<div id="rfcTry" hidden><div class="tr"><b>Your press</b><label><input type="radio" name="rfcMode" value="win"> anywhere in a window</label><label><input type="radio" name="rfcMode" value="aim"> aimed, with a spread</label>` +
         `<span id="rfcWinCtl">width <input type="range" id="rfcWn" min="1" max="60" step="1"> <span id="rfcWnTxt" class="mono"></span></span>` +
@@ -3267,7 +3374,7 @@ if (typeof document === 'undefined') return;
         `<div class="tr"><b>Let go at</b><label><input type="radio" name="rfcPol" value="bite1"> the 1st bite (green)</label><label><input type="radio" name="rfcPol" value="hold"> the 2nd, holding the 1st (gold)</label>` + POLS.slice(2).map(p => `<label><input type="radio" name="rfcPol" value="${p}"> the ${ORDN(nOf(p))} (${cname(nOf(p))})</label>`).join('') +
         `<span style="flex:1"></span><button id="rfcTryReset">back to the row's inputs</button></div>` +
         `<div class="tr"><b>Dog lines that count</b><button data-q="all">all</button><button data-q="none">none</button><button data-q="nut" title="Only the lines with a Nut frame where your press can land">only those with a Nut where I press</button></div><div id="rfcChips"></div><div id="rfcTryOut"></div></div>` +
-        '<canvas id="rfcCanvas"></canvas><div id="rfcRead" class="mut"></div><div id="rfcLines"></div><div id="rfcNote" class="mut small"></div>';
+        '<div class="rfcvw"><canvas id="rfcCanvas"></canvas></div><div id="rfcRead" class="mut"></div><div id="rfcLines"></div><div id="rfcNote" class="mut small"></div>';
       document.body.appendChild(d);
       $('rfcClose').onclick = () => d.close();
       $('rfcKeep').onchange = e => { S.keepAll = !!e.target.checked; save(); if (dlgCur) { dlgCur.keepAll = S.keepAll; redraw(); readout(dlgCur.sel); } e.target.blur(); };
@@ -3333,6 +3440,7 @@ if (typeof document === 'undefined') return;
     readout(null);
     retry(); redraw(); renderTry();
     if (!d.open) d.showModal();
+    { const v = d.querySelector(".rfcvw"); if (v.scrollWidth > v.clientWidth + 4) v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2; }
   }
   const thumb = id => (CH.has(id) ? `<canvas class="rfthumb" data-ch="${id}" title="What you cast into: click for the close-up"></canvas>` : '');
 
@@ -3387,7 +3495,7 @@ if (typeof document === 'undefined') return;
     const whyLine = `<div class="mut small rfwhy1">ⓘ <i>how often</i> = the share of the lab's ${plays} plays of the route (weighted, every choice in its window alike) that arrive like that; a cast's % = the share of those arrivals that land the Power Nut with your B press spread around it (±${o.sigMs} ms, a bell curve). <a href="${GUIDE}" target="_blank" rel="noopener">More</a>.</div>`;
     h = `<h3>What is the dog doing as you stop at the pier end?</h3>
       <div class="mut">Look at the dog half a second after Jack stops. ${pct(sure)} of arrivals show something that names the line by itself (bold line number).</div>${whyLine}
-      <table class="rftab"><tr><th></th><th>the dog</th><th>how often</th><th>your line</th><th>cast, counted from the moment Jack stops</th></tr>` +
+      <table class="rftab rfstop"><tr><th></th><th>the dog</th><th>how often</th><th>your line</th><th>cast, counted from the moment Jack stops</th></tr>` +
       A.map((r, i) => `<tr class="${r.lines[0].p >= 0.9 ? 'sure' : ''}"><td>${dog(r.base, r.dir)}</td><td>${what(r.base, r.dir)}</td><td class="num">${pct(r.share)}</td><td>${linesCell(r.lines)}</td><td>${castCell(r.cast, 'a' + i)}</td></tr>` +
         r.split.map((s, j) => `<tr class="sub"><td></td><td colspan="2">↳ if it is <b>${s.name}</b> <span class="mut">(${pct(s.p)})</span>` +
           (s.next ? `, ${s.only ? 'only it then does' : 'next (the others too)'}: ${dog(s.next.base, s.next.dir, 26)} ${what(s.next.base, s.next.dir)} at <b>${fx(Math.max(0, s.next.t) * VI() / 1000, 1)} s</b>` : '') + `</td><td>${s.name}</td><td>${castCell(s.cast, 'a' + i + 's' + j)}</td></tr>`).join('')).join('') +
@@ -3395,13 +3503,13 @@ if (typeof document === 'undefined') return;
     const pArrive = h;
     h = `<h3>Harbingers: one thing the dog does that names the line</h3>
       <div class="mut">In the first 10 s after you stop. "Sure" = the share of arrivals showing this, then, that are on that line. Lines already named by what the dog does as you stop (the “As you stop” tab) are left out.</div>${whyLine}` +
-      (o.harb.length ? `<table class="rftab"><tr><th></th><th>the dog starts to</th><th>about when</th><th>how often</th><th>line</th><th>sure</th><th>cast, counted from the moment Jack stops</th></tr>` +
+      (o.harb.length ? `<table class="rftab rfharb"><tr><th></th><th>the dog starts to</th><th>about when</th><th>how often</th><th>line</th><th>sure</th><th>cast, counted from the moment Jack stops</th></tr>` +
         o.harb.map((r, i) => `<tr><td>${dog(r.base, r.dir)}</td><td>${what(r.base, r.dir)}</td><td class="num">${fx(r.t * VI() / 1000, 1)} s</td><td class="num">${pct(r.share)}</td><td><b class="rfline">${r.line}</b></td><td class="num">${pct(r.pure)}</td><td>${castCell(r.cast, 'h' + i)}</td></tr>`).join('') + `</table>`
         : `<div class="mut">None beyond the first table.</div>`);
     const pHarb = h;
     h = `<h3>What each line's dog does in the first 10 seconds after you stop, and its cast</h3>
       <div class="mut">Most common line first. Find the row whose dog does what yours does; the times are seconds on the stopwatch.</div>${whyLine}
-      <table class="rftab"><tr><th>line</th><th>how often</th><th>the dog, from the moment you stop (seconds)</th><th>cast when you know the line</th></tr>` +
+      <table class="rftab rflines"><tr><th>line</th><th>how often</th><th>the dog, from the moment you stop (seconds)</th><th>cast when you know the line</th></tr>` +
       o.lines.map((r, i) => `<tr><td><b class="rfline">${r.name}</b></td><td class="num">${pct(r.share)}</td><td class="rfseq">${r.seq.map(q => `<span>${dog(q.base, q.dir, 30)}<i>${fx(q.t * VI() / 1000, 1)}</i> ${esc(nameOf(q.base))} ${ARROW[q.dir]}</span>`).join('')}</td><td>${castCell(r.cast, 'l' + i)}</td></tr>`).join('') + `</table>
       <div class="mut">${o.lines.length} of this table's ${o.nLines} dog lines are listed (0.4% of arrivals or more, with a cast table).</div>`;
     const pLines = h;
@@ -3445,8 +3553,8 @@ if (typeof document === 'undefined') return;
     }
     const P = { blind: pBlind, lines: h, arrive: pArrive, harb: pHarb, wide: pWide };
     if (!TABS.some(t => t[0] === S.tab)) S.tab = 'lines';
-    el.innerHTML = head + `<div class="rftabs">` + TABS.map(([id, txt]) => `<button data-tab="${id}" class="${id === S.tab ? 'on' : ''}">${txt}</button>`).join('') + `</div>` +
-      TABS.map(([id]) => `<div class="rfpane" data-pane="${id}"${id === S.tab ? '' : ' hidden'}>${P[id]}</div>`).join('');
+    const tx = x => (TOUCH ? touchTxt(x) : x); el.innerHTML = tx(head) + `<div class="rftabs">` + TABS.map(([id, txt]) => `<button data-tab="${id}" class="${id === S.tab ? 'on' : ''}">${txt}</button>`).join('') + `</div>` +
+      TABS.map(([id]) => `<div class="rfpane" data-pane="${id}"${id === S.tab ? '' : ' hidden'}>${tx(P[id])}</div>`).join('');
     for (const b of el.querySelectorAll('.rftabs button')) b.onclick = () => {
       S.tab = b.dataset.tab; save();
       for (const x of el.querySelectorAll('.rftabs button')) x.classList.toggle('on', x === b);
@@ -3475,6 +3583,9 @@ if (typeof document === 'undefined') return;
   }
   function start(at) { T.t0 = at - delayNow(); tick(); }
   function reset() { T.t0 = null; tick(); }
+  /* touch: words without keys, and the watch starts when the finger lands */
+  const K0 = root.HM64Phone; let touched = false, went = false;
+  const tw = x => (TOUCH ? x.replace(/^Click a cast time/, 'Tap a cast time').replace('Press Space the moment', 'Tap Start the moment').replace('Space = start again · Esc = stop', 'Start again: tap Start once more') : x);
   function tick() {
     const el = $('rfClock'); if (!el) return;
     const run = T.t0 !== null, s = run ? (performance.now() - T.t0) / 1000 : 0;
@@ -3484,7 +3595,7 @@ if (typeof document === 'undefined') return;
     box.classList.toggle('run', run);
     box.classList.toggle('soon', run && left !== null && left <= 3 && left > 0);
     box.classList.toggle('go', run && left !== null && left <= 0 && left > -0.6);
-    $('rfTarget').innerHTML = tg === null ? 'Click a cast time in the tables to show it here.'
+    $('rfTarget').innerHTML = tg === null ? tw('Click a cast time in the tables to show it here.')
       : `Cast at <b>${fx(tg, 1)} s</b>` + (T.label ? ` <span class="mut">(${esc(T.label)})</span>` : '') +
         (run ? (left > 0 ? ` — in <b>${left.toFixed(1)} s</b>` : left > -0.6 ? ' — <b>CAST</b>' : ` — ${(-left).toFixed(1)} s ago`) : '') +
         (T.zones.length ? `<br>1st bite at ${T.zones.map(w => `${fx(secs(w[0]), 1)}–${fx(secs(w[1]), 1)} s`).join(' or ')}: let go. Any other time: hold for the 2nd.` : '');
@@ -3494,7 +3605,8 @@ if (typeof document === 'undefined') return;
         : `<br><span class="mut">Push the stick ↘ ${three ? `at about ${WAKE_S.toFixed(0)}, ${WAKE2_S.toFixed(0)} and ${WAKE3_S.toFixed(0)} s` : two ? `at about ${WAKE_S.toFixed(0)} s and again at about ${WAKE2_S.toFixed(0)} s` : `once at about ${WAKE_S.toFixed(0)} s`}, or Jack lies down.</span>`;
     }
     $('rfBar').style.width = tg && run ? Math.max(0, Math.min(100, 100 * s / tg)) + '%' : '0%';
-    $('rfHint').textContent = run ? 'Space = start again · Esc = stop' : 'Press Space the moment Jack stops at the end of the pier.';
+    $('rfHint').textContent = tw(run ? 'Space = start again · Esc = stop' : 'Press Space the moment Jack stops at the end of the pier.');
+    const go = run && left !== null && left <= 0 && left > -0.6; if (go && !went && K0) K0.buzz(140); went = go; if (K0) K0.awake(run);
   }
   function loop() { if (root.HM64Arena !== 'lucky' && T.t0 !== null) tick(); }
   document.addEventListener('keydown', e => {
@@ -3520,7 +3632,10 @@ if (typeof document === 'undefined') return;
     if ($('rfAim')) { $('rfAim').value = S.aim === 'quick' ? 'quick' : 'odds'; $('rfAim').onchange = e => { S.aim = e.target.value === 'quick' ? 'quick' : 'odds'; save(); e.target.blur(); T.target = null; T.zones = []; T.label = ''; if (shown) draw(shown, 1); tick(); }; }
     if ($('rfQuick')) { if (![5, 8, 10, 12, 15].includes(+S.quick)) S.quick = 10; $('rfQuick').value = String(S.quick); $('rfQuick').onchange = e => { S.quick = +e.target.value || 10; save(); e.target.blur(); refresh(); }; }
     $('rfDelay').onchange = e => { S.delay = Math.max(0, Math.min(600, +e.target.value || 0)); save(); };
-    $('rfStart').onclick = e => { start(performance.now()); e.target.blur(); };
+    $('rfStart').onclick = e => { if (touched) { touched = false; return; } start(performance.now()); e.target.blur(); };
+    $('rfStart').addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; if (touched) start(e.timeStamp > 0 && Math.abs(e.timeStamp - performance.now()) < 1500 ? e.timeStamp : performance.now()); });
+    if (TOUCH) { $('rfStart').textContent = 'Start'; $('rfReset').textContent = 'Stop'; }
+    $('rfSetBtn').onclick = () => { const o = $('rfSetBtn').parentNode.classList.toggle('open'); $('rfSetBtn').setAttribute('aria-expanded', String(o)); };
     $('rfReset').onclick = e => { reset(); e.target.blur(); };
     $('rfPrint').onclick = () => root.print();
   }
@@ -3569,7 +3684,7 @@ if (typeof document === 'undefined') return;
     const mine2 = NB > 2 ? mine.replace('Casts reach 75 s after Jack stops (the Power Nut ends there); a cast after 40 s needs one push of the stick ↘ at about 33 s (a cast after 73 s a second one at about 67 s), or Jack lies down.',
       `Casts reach ${Math.round(END_S - 1)} s after Jack stops (the end of the lab's cast data for this game file); a cast after 40 s needs one push of the stick ↘ at about 33 s (a cast after 73 s a second one at about 67 s, a cast after 106 s a third at about 100 s), or Jack lies down.`)
       .replace('A cast comes with its rule — let go at the 1st bite, or hold it and let go at the 2nd —', `A cast comes with its rule — let go at the 1st bite, or hold B through the bites before it and let go at a later one (up to the ${ORDN(NB)}: count Jack's bites; each cast says when that bite comes, and min/Nut counts the wait to it) —`) : mine;
-    $('helpBody').innerHTML = parts[0] + mine2 + parts.slice(1).join('');
+    $('helpBody').innerHTML = parts[0] + (TOUCH ? touchTxt(mine2) : mine2) + parts.slice(1).join('');
   };
   if (root.HM64Arena !== 'lucky') show();
 })(typeof window !== 'undefined' ? window : globalThis);

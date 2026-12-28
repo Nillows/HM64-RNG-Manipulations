@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>How it works: the farm's Power Nut · HM64 Farm Timer test 14</title>
+<title>How it works: the farm's Power Nut · HM64 Farm Timer test 15</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
@@ -37,17 +37,27 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 .picks+.picks{margin-top:4px}.picks .lab{align-self:center;color:var(--mut);font-size:13px;min-width:46px}.go{display:inline-block;background:#1d4f7a;border:1px solid var(--acc);border-radius:7px;color:#fff;text-decoration:none;padding:6px 14px;margin:4px 8px 4px 0}.go:hover{background:#25608f}
 .nw-item figure{margin:8px 0}.key{white-space:nowrap}
 </style>
+<style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
 </head>
 <body>
-<nav class="top"><a href="index.html#farm">⌂ Hub</a><a data-keep href="farm-guide.html">How to</a><a class="nw" data-keep href="farm-not-working.html">Not working?</a><span class="here">How it works</span><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav>
+<nav class="top"><a href="index.html#farm">⌂ Hub</a><a data-keep href="farm-guide.html">How to</a><a class="nw" data-keep href="farm-not-working.html">Not working?</a><span class="here">How it works</span><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <div class="wrap">
 <div class="nuttabs"><span class="mut">Power Nut:</span><a href="how-it-works.html">The ocean</a><b>The farm</b></div>
-<h1>How it works: the farm <span class="mut small">Farm Timer test 14</span></h1>
+<h1>How it works: the farm <span class="mut small">Farm Timer test 15</span></h1>
 <p>The page has to name one moment, 33 milliseconds wide, in a morning it cannot see. These pictures show how it does that. They are drawn from the game's own numbers, taken from the emulator.</p>
 
 <h2 id="number">1 · One list of numbers</h2>
 <p>Everything random in the game comes from one long list of numbers, read in order. When you dig, the game takes the next ones and makes a number from 0 to 479. Only 0 is the Power Nut. A little earlier or later the list is at another place, so another number comes up.</p>
-<figure><img src="media/farm_1_numbers.svg" loading="lazy" alt="Every frame holds another number"><figcaption>Two winning frames next to each other did not occur once among 41,521 recorded ones. That is why the farm asks for one exact frame, where the ocean sometimes gives you three.</figcaption></figure>
+<figure><div class="wpic"><img src="media/farm_1_numbers.svg" loading="lazy" alt="Every frame holds another number"></div><figcaption>Two winning frames next to each other did not occur once among 41,521 recorded ones. That is why the farm asks for one exact frame, where the ocean sometimes gives you three.</figcaption></figure>
 
 <h2 id="release">2 · It is your thumb, not the hoe</h2>
 <p>How long you hold B does not matter, and neither does when you pressed it. The swing starts when B comes <b>up</b>, and the game rolls exactly 26 frames later.</p>
@@ -55,7 +65,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 
 <h2 id="dogs">3 · The dog gives the morning away</h2>
 <p>You cannot see where in the list your morning is. But the dog reads from the same list: every time it decides to sit, bark or turn, it takes numbers. So what it does says where you are. The lab played every way out of the house and wrote down each dog, 503 in ten kinds of game file.</p>
-<figure><img src="media/farm_2_dogs.svg" loading="lazy" alt="Eight dogs in their first ten seconds"><figcaption>Each row is one morning. An empty box is a change too short to draw.</figcaption></figure>
+<figure><div class="wpic"><img src="media/farm_2_dogs.svg" loading="lazy" alt="Eight dogs in their first ten seconds"></div><figcaption>Each row is one morning. An empty box is a change too short to draw.</figcaption></figure>
 <p>The keys you press are compared with all of them, and tuning moves the page's clock to your console's, to the frame.</p>
 
 <h2 id="counts">4 · What changes the morning, and what does not</h2>
@@ -69,15 +79,15 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 
 <h2 id="missed">5 · What a miss does</h2>
 <p>A swing that digs uses up numbers. After it the list is further on, the dog reads other numbers, and does other things. But many swings end in the same place:</p>
-<figure><img src="media/farm_4_miss.svg" loading="lazy" alt="What a miss leads to"><figcaption>So it does not matter much how far off you were. Over all sunny windows looked at, more than half lead to a single new dog line, whatever frame you hit.</figcaption></figure>
+<figure><div class="wpic"><img src="media/farm_4_miss.svg" loading="lazy" alt="What a miss leads to"></div><figcaption>So it does not matter much how far off you were. Over all sunny windows looked at, more than half lead to a single new dog line, whatever frame you hit.</figcaption></figure>
 <p>The page plays the game's own rules forward from there, dog, rain and all, and shows you the lines that are possible.</p>
 
 <h2 id="easyswing">6 · Easy swings</h2>
 <p>If a miss can move you to another line, you can also do it on purpose. Between the Nuts there are stretches, often a second wide, in which every frame leads to the same new line. The page searches up to three of them in a row and shows the next one, if the day gets better with it.</p>
-<figure><img src="media/farm_3_day.svg" loading="lazy" alt="One morning, three dog lines"><figcaption>The morning of the clips in the how-to. The easy swing at 17 seconds bought a try at 41 seconds that the old line did not have.</figcaption></figure>
+<figure><div class="wpic"><img src="media/farm_3_day.svg" loading="lazy" alt="One morning, three dog lines"></div><figcaption>The morning of the clips in the how-to. The easy swing at 17 seconds bought a try at 41 seconds that the old line did not have.</figcaption></figure>
 
 <h2 id="tries">7 · Why tries count</h2>
-<figure><img src="media/farm_5_tries.svg" loading="lazy" alt="The chance of a Nut by number of tries"><figcaption>A steadier hand helps, and so does one more try. Release practice measures yours.</figcaption></figure>
+<figure><div class="wpic"><img src="media/farm_5_tries.svg" loading="lazy" alt="The chance of a Nut by number of tries"></div><figcaption>A steadier hand helps, and so does one more try. Release practice measures yours.</figcaption></figure>
 <table><tr><th>A hand of ±35 ms, dog known at 25 s</th><th>Straight for the next Nut</th><th>With easy swings</th></tr>
 <tr><td style="white-space:normal">Sunny: tries in a morning</td><td>3.7 to 4.6</td><td>5.8 to 6</td></tr>
 <tr><td style="white-space:normal">Sunny: first try after</td><td>56 to 67 s</td><td>45 to 52 s</td></tr>
@@ -91,7 +101,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 <li><b>On a console:</b> the first Power Nut with this page was caught on 21 December 2026, with a sunny file without a baby. The rainy files and the files with a baby have not been tried on a console yet.</li>
 <li><b>The odds</b> on every page are worked out, not counted on a console.</li></ul>
 <p>The evening before, the route and the swing, step by step: <a data-keep href="farm-guide.html">How to</a>. The ocean's story, with the forest of numbers: <a href="how-it-works.html">How it works, the ocean</a>.</p>
-<footer class="small mut">HM64 Farm Timer test 14 · written 2026-12-27 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
+<footer class="small mut">HM64 Farm Timer test 15 · written 2026-12-28 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
 </div>
 <script>
 (function () {

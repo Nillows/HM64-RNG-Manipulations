@@ -41,6 +41,7 @@ button{background:#1d3446;color:var(--ink);border:1px solid #36546a;border-radiu
 button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}button.small{font-size:12.5px;padding:3px 8px}
 .keybtn{min-width:64px;font-family:ui-monospace,monospace}.keybtn.cap,#stStartKey.cap{border-color:var(--gold);color:var(--gold)}
 .drill{display:grid;grid-template-columns:400px 1fr;gap:14px;align-items:start}@media (max-width:820px){.drill{grid-template-columns:1fr}}
+[hidden]{display:none!important}table button{white-space:nowrap}
 #stTv{width:400px;height:300px;max-width:100%;border-radius:8px;border:1px solid var(--line);background:#0a131a;touch-action:none;cursor:pointer;display:block}
 .lamp{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#0a131a;min-height:58px;display:flex;flex-direction:column;justify-content:center}
 .lamp b{font:700 22px ui-monospace,monospace;letter-spacing:.5px}.lamp span{font-size:12.5px;color:var(--mut)}
@@ -48,9 +49,19 @@ button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
 #stLine{width:100%;height:26px;display:block;margin:6px 0}
 canvas.hist{width:100%;height:64px;display:block;margin-top:4px}
 #stCompass{display:block;width:100%;height:300px}
-</style></head>
+</style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
+</head>
 <body>
-<nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><span class="here">Settings</span><a href="problem.html">The problem</a></nav>
+<nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><span class="here">Settings</span><a href="problem.html">The problem</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <div class="wrap">
 <h1>Settings <span class="mut small">HM64 Power Nut Tool v32.65</span></h1>
 <div class="mut">Your keys, your timing and your practice, in one place for every page of the tool: the Lucky Timer, the Casting
@@ -807,8 +818,8 @@ root.HM64DogWatch = DogWatch;
     g.fillStyle = '#0b141c'; g.fillRect(padL, padT, Wc - padL - padR, H - padT - padB);
     g.fillStyle = '#5fd38d14'; g.fillRect(Xp(-50), Yp(0), Xp(50) - Xp(-50), Yp(60) - Yp(0));
     g.lineWidth = 1; g.font = '10px system-ui, sans-serif';
-    for (const ms of [-300, -200, -100, 0, 100, 200, 300]) { g.beginPath(); g.moveTo(Xp(ms), padT); g.lineTo(Xp(ms), H - padB); g.strokeStyle = ms ? '#1f2d38' : '#5b7385'; g.stroke(); g.textAlign = 'center'; g.fillStyle = '#8ea3b2'; g.fillText((ms > 0 ? '+' : '') + ms, Xp(ms), H - padB + 11); }
-    for (const sd of [0, 40, 80, 120, 160]) { g.beginPath(); g.moveTo(padL, Yp(sd)); g.lineTo(Wc - padR, Yp(sd)); g.strokeStyle = sd === 80 ? '#5b7385' : '#1f2d38'; g.stroke(); g.textAlign = 'right'; g.fillStyle = '#8ea3b2'; g.fillText('±' + sd, padL - 3, Yp(sd) + 3); }
+    for (const ms of [-300, -200, -100, 0, 100, 200, 300]) { g.beginPath(); g.moveTo(Xp(ms), padT); g.lineTo(Xp(ms), H - padB); g.strokeStyle = ms ? '#1f2d38' : '#5b7385'; g.stroke(); g.textAlign = 'center'; g.fillStyle = '#8ea3b2'; g.fillText((ms > 0 ? '+' : '') + ms, Math.max(padL + 6, Math.min(Wc - 13, Xp(ms))), H - padB + 11); }
+    for (const sd of [0, 40, 80, 120, 160]) { g.beginPath(); g.moveTo(padL, Yp(sd)); g.lineTo(Wc - padR, Yp(sd)); g.strokeStyle = sd === 80 ? '#5b7385' : '#1f2d38'; g.stroke(); g.textAlign = 'right'; g.fillStyle = '#8ea3b2'; g.fillText('±' + sd, padL - 3, Math.min(H - padB, Yp(sd) + 3)); }
     g.textAlign = 'left'; g.fillStyle = '#6fb7ff'; g.fillText('EARLY · steady', padL + 4, padT + 11); g.fillText('EARLY · loose', padL + 4, H - padB - 5);
     g.textAlign = 'right'; g.fillStyle = '#ff9d7a'; g.fillText('LATE · steady', Wc - padR - 4, padT + 11); g.fillText('LATE · loose', Wc - padR - 4, H - padB - 5);
     g.textAlign = 'center'; g.fillStyle = '#8ea3b2'; g.fillText('ms from where the app expects it', (padL + Wc - padR) / 2, H - 1);
@@ -1125,7 +1136,7 @@ root.HM64DogWatch = DogWatch;
     if (s) { g.strokeStyle = '#ff9a50'; g.setLineDash([3 * dpr, 3 * dpr]); g.beginPath(); g.moveTo(Xh(s.med), top); g.lineTo(Xh(s.med), base); g.stroke(); g.setLineDash([]); }
     g.fillStyle = '#8ea3b2'; g.font = `${9 * dpr}px ui-monospace,monospace`;
     for (let ms = -R; ms <= R; ms += 100) { const tx = (ms > 0 ? '+' : '') + ms, w = g.measureText(tx).width; g.fillText(tx, Math.max(0, Math.min(W - w, Xh(ms) - w / 2)), H - 2 * dpr); }
-    g.fillText('blue: practice · yellow: real casts · white: the CAST cue · orange: your median', 2 * dpr, 9 * dpr);
+    { const q = 'blue: practice · yellow: real casts · white: the CAST cue · orange: your median'; g.fillText(q, 2 * dpr, 9 * dpr); if (g.measureText(q).width > W - 4 * dpr) { g.clearRect(0, 0, W, 11 * dpr); g.fillText('blue practice · yellow casts · white cue · orange median', 2 * dpr, 9 * dpr, W - 4 * dpr); } }
   }
   function drawBiteHist(st, mode) {
     const cv = $('stBpHist'); if (!cv || !cv.clientWidth) return;
@@ -1140,7 +1151,7 @@ root.HM64DogWatch = DogWatch;
     if (st.s) { g.strokeStyle = '#ff9a50'; g.setLineDash([3 * dpr, 3 * dpr]); g.beginPath(); g.moveTo(Xh(st.s.med), top); g.lineTo(Xh(st.s.med), base); g.stroke(); g.setLineDash([]); }
     g.fillStyle = '#8ea3b2'; g.font = `${9 * dpr}px ui-monospace,monospace`;
     for (let ms = 0; ms <= hi; ms += 100) { const tx = ms + (ms + 100 > hi ? ' ms' : ''), w = g.measureText(tx).width; g.fillText(tx, Math.max(0, Math.min(W - w, Xh(ms) - w / 2)), H - 2 * dpr); }
-    g.fillText('green caught · red late · white end of the bite window · orange median', 2 * dpr, 9 * dpr);
+    { const q = 'green caught · red late · white end of the bite window · orange median'; g.fillText(q, 2 * dpr, 9 * dpr); if (g.measureText(q).width > W - 4 * dpr) { g.clearRect(0, 0, W, 11 * dpr); g.fillText('green caught · red late · white: window ends · orange median', 2 * dpr, 9 * dpr, W - 4 * dpr); } }
   }
   const MODE_TXT = (L, m) => (L.audio ? { line: 'moving line + beeps', beeps: 'beeps only' } : { line: 'moving line + pulses', beeps: 'pulses only' })[m];
   function renderPractice() {
@@ -1151,7 +1162,7 @@ root.HM64DogWatch = DogWatch;
     $('stBpMode').checked = L.bpMode === 'tap'; $('stBpUse').checked = L.bpUse !== false;
     const want = L.audio ? 'a' : 'v', miss = T.castLog().filter(r => r.m === mode && r.e === null && T.cueKind(r) === want).length;
     const parts = [];
-    if (!s) parts.push(`No presses yet in <b>${MODE_TXT(L, mode)}</b> mode${L.audio ? '' : ' (presses made with sound are kept apart)'}. Start the drill and press ${esc(keyName())} on CAST.`);
+    if (!s) parts.push(`No presses yet in <b>${MODE_TXT(L, mode)}</b> mode${L.audio ? '' : ' (presses made with sound are kept apart)'}; the drill <i>Cast + bite</i> in the Lucky Timer's practice fills this.`);
     else {
       parts.push(`<b>${MODE_TXT(L, mode)}</b>: ${s.n} press${s.n === 1 ? '' : 'es'}${miss ? ` (+${miss} missed)` : ''} · you press <b>${msTxt(s.med)}</b> vs CAST (median) · spread <b>${isFinite(s.sd) ? Math.round(s.sd) + ' ms' : '—'}</b>${s.out ? ` (${s.out} far off left out)` : ''}`);
       parts.push(`on the right game frame: ${Math.round(100 * s.raw1)}% as you press now, ${Math.round(100 * s.cor1)}% once the cue is shifted by ${msTxt(-s.med)} (within ±1 frame: ${Math.round(100 * s.cor2)}%)`);

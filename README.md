@@ -138,8 +138,8 @@ out](#how-the-odds-are-worked-out).** **Your keys, timing and practice? [Setting
 ---
 
 ## 1. Quick start
-1. Open the hub in a **desktop browser with a keyboard** (Chrome recommended for now), pick the weather, tick what is true of your file
-   (nothing ticked = Sunny → No horse) and press **Lucky Timer**. A page is 24–50 MB and takes a few seconds to load.
+1. Open the hub on a computer (or on a phone or a tablet: the tool then has [touch buttons](#on-a-phone-or-a-tablet-2026-12-28)), pick the weather, tick what is true of your file
+   (nothing ticked = Sunny → No horse) and press **Lucky Timer**. It loads 1–9 MB (36–108 MB on a snowy file) and takes a few seconds.
 2. Make the game file described in section 2 (or get a copy of one).
 3. Nothing to set up: the page opens ready (section 4).
 4. Play: walk the route (section 3) and **tap Space once the moment Jack stops at the end of the pier**. Click the dog
@@ -1349,7 +1349,7 @@ page. A whole attempt adds one to the shared attempt count; your tap when Jack s
 start-tap delay, your release at a bite as a bite reaction and your presses in Cast + bite as cast presses (the same
 records as before). Your practice results (last 30 of each) stay in your browser. While practice is on, the Lucky Timer
 uses the start at the end of the pier (the TV starts there); the start you chose comes back when you leave practice.
-Practice is played on the keyboard: a controller's B is the console's, not the page's.
+Practice is played on the keyboard, or on the touch buttons of the phone view: a controller's B is the console's, not the page's.
 
 <img src="media/practice_walk.png" width="760" alt="Practice: Jack walks to the end of the pier, the first callout points at the TV">
 
@@ -1542,8 +1542,8 @@ and learns your personal delay from your bite taps over time.
 
 <sub><b>READY</b>: Jack has stopped at the water, facing the sea: tap Space now. The dog (circled) sits at the lower-left edge of the screen, half under the black border. If yours is somewhere else, your file is not set up like the lab's (section 2).</sub>
 
-From here the hands are split: the **controller** casts (B) and reels; the **keyboard** is for the tool (Space taps,
-the dog keys).
+From here the hands are split: the **controller** casts (B) and reels; the **keyboard** (on a phone: the touch buttons) is for the tool
+(Space taps, the dog keys).
 
 ### 3.6 Stay awake
 Jack lies down after **40 s** with no input. A red **WAKE JACK** line crosses the histogram 33.4 s after READY (and
@@ -1989,6 +1989,20 @@ browser even when they do nothing (Firefox's *search for text when you start typ
 bar keeps every key until you click the page); and a dog key in the first half second after Space at the pier end counts
 (it was dropped). When the keyboard is somewhere else (another window, the browser's find bar or address bar) during an
 attempt, the lamp says **CLICK THE PAGE**.
+
+### On a phone or a tablet (2026-12-28)
+The Lucky Timer and the Farm Timer have a **touch view**: a screen of its own that shows one step at a time (find the dog, line it
+up, cast or swing, what came up) with big buttons. It is the same page with the same tables and the same code: a touch button
+makes the very key press the keyboard would make, stamped with the moment the finger lands, so odds, bars and cues are the
+same numbers. It opens by itself on a device whose main pointer is a finger, and in a window under 560 pixels. To switch by
+hand: **Phone view** at the bottom right of the computer page, **Computer view** in the phone's ☰ menu, or `?view=phone` /
+`?view=computer` in the address. The choice stays in that browser. On recent browsers the screen stays on during an attempt, and
+Android phones can buzz on the cues (iPhones have no vibration in the browser). The Casting tables, the guides and the other
+pages fit a phone too. Your timing is learned per device: practise on the phone before you trust its odds.
+
+Checked on 2026-12-28: the same attempts played by keyboard and by touch gave the same dog, odds, bars, cast and result (ocean:
+14 dog lines on 2 game files; farm: 12 mornings of 4 tries on 4 game files), and again in Chrome, Firefox and WebKit, the engine
+of Safari (ocean, 3 game files). Not measured yet: a real phone beside a real console.
 
 ### Feedback that helps
 Your browser and system; what you did; what you expected; what happened. **Copy report** from the attempt list

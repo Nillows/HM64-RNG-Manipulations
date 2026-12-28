@@ -38,10 +38,20 @@ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{bord
 .nw-item figure{margin:8px 0}.js details.set:not(.yours),.js #gdPicks .picks:not(.on),html:not(.js) #gdKind{display:none}.js #gdPicks .lab{font-size:0}.js #gdPicks .lab::after{content:'Your household';font-size:13px}details.lab{margin:10px 0 2px;font-size:13.5px;color:var(--mut)}details.lab>summary{cursor:pointer;color:var(--acc)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 </style>
+<style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
+.wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
+
+select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
+option{background:#13222e;color:#dce6ec}
+</style>
 </head>
 <body>
 
-<nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><span class="nw here">Not working?</span><a data-keep href="how-it-works.html">How it works</a><a href="settings.html">Settings</a><a href="problem.html">The problem</a></nav>
+<nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><span class="nw here">Not working?</span><a data-keep href="how-it-works.html">How it works</a><a href="settings.html">Settings</a><a href="problem.html">The problem</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+
 <div class="wrap">
 <div class="nuttabs"><span class="mut">Power Nut:</span><b>The ocean</b><a href="farm-not-working.html">The farm</a></div>
 <h1>Not working? <span class="mut small">HM64 Power Nut Tool v32.65</span></h1>
@@ -126,7 +136,8 @@ chosen.</p></div>
 <ul>
 <li><b>Keys do nothing:</b> click on the page once, so that they reach it.</li>
 <li><b>It takes a while to open:</b> a Lucky Timer page is 2–24 MB and loads its tables from the internet as it opens (a line at the top shows the progress: 1–9 MB on a sunny or rainy file, up to 108 MB on a snowy one).</li>
-<li><b>Use a computer with a keyboard.</b> A page saved to your computer keeps its own settings, but still needs the internet for its tables.</li>
+<li><b>Computer or phone.</b> On a phone the Lucky Timer opens with <a data-keep href="guide.html#phone">touch buttons</a>. If you see the wrong view, switch it: <i>Phone view</i> at the bottom right of the computer page, <i>Computer view</i> in the phone’s ☰ menu.</li>
+<li>A page saved to your computer keeps its own settings, but still needs the internet for its tables.</li>
 </ul></div>
 <footer class="small mut">HM64 Power Nut Tool v32.65 · this page written 2026-12-27 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds on every page are emulator data, not measured on a console.</footer>
 </div>
