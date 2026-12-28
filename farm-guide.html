@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How to: the farm's Power Nut · HM64 Farm Timer test 14</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
+*{box-sizing:border-box}html{scroll-padding-top:56px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:23px;margin:10px 0 2px}h2{font-size:19px;margin:34px 0 8px;padding-top:6px;border-top:1px solid var(--line)}h3{font-size:16px;margin:22px 0 6px}
+a{color:var(--acc)}.mut{color:var(--mut)}.small{font-size:13px}kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12.5px ui-monospace,monospace;background:var(--panel)}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(13,23,32,.96);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 16px;font-size:13.5px}
+nav.top a{text-decoration:none}nav.top a:hover{text-decoration:underline}nav.top .nw{color:var(--warn);font-weight:600}
+nav.top .here{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acc)}nav.top .nw.here{color:var(--warn);border-bottom-color:var(--warn)}
+.toc{font-size:13.5px;margin:8px 0 0}.toc a{margin-right:12px}
+.yourfile{background:#0f1c27;border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:12px 0;font-size:14px}
+.box{background:#0f1c27;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.picks button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.picks button.on{border-color:var(--acc);background:#1d3446}.picks button:hover{border-color:var(--acc)}
+details.set{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0f1c27}details.set>summary{cursor:pointer;padding:9px 14px;font-weight:600}
+details.set[open]>summary{border-bottom:1px solid var(--line)}details.set .in{padding:4px 16px 12px}details.set.yours{border-color:var(--acc)}
+.badge{font-size:11.5px;font-weight:normal;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:8px;color:var(--mut)}
+.badge.ready{border-color:var(--ok);color:var(--ok)}.badge.collecting{border-color:var(--warn);color:var(--warn)}.yours-tag{display:none;color:var(--acc);font-weight:normal;font-size:12.5px;margin-left:8px}details.set.yours .yours-tag{display:inline}
+.pages a{display:inline-block;margin:2px 8px 2px 0}
+figure{margin:12px 0}figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0a131a}
+figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.two{grid-template-columns:1fr}}
+.nw-item{border-left:3px solid var(--warn);padding:2px 0 2px 12px;margin:14px 0}.nw-item h3{margin:0 0 4px}
+.nw-item:target{background:#1a2a1a;border-left-color:var(--ok)}
+ul,ol{padding-left:22px}li{margin:3px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+.nuttabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px;font-size:13.5px}.nuttabs a,.nuttabs b{border:1px solid var(--line);border-radius:7px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--panel);font-weight:400}
+.nuttabs a:hover{border-color:var(--acc)}.nuttabs b{border-color:var(--acc);background:#1d3446;font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}.steps li{counter-increment:s;position:relative;padding:5px 0 5px 38px;margin:0}.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;background:#1d3446;border:1px solid #36546a;color:var(--ink);font:700 13px/24px system-ui;text-align:center}
+.num{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font:800 13px/22px system-ui;text-align:center;margin-right:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;padding:0;margin:8px 0;list-style:none}.legend li{padding-left:32px;position:relative}.legend .num{position:absolute;left:0;top:2px}@media (max-width:700px){.legend{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}td:first-child{white-space:nowrap}
+.picks+.picks{margin-top:4px}.picks .lab{align-self:center;color:var(--mut);font-size:13px;min-width:46px}.go{display:inline-block;background:#1d4f7a;border:1px solid var(--acc);border-radius:7px;color:#fff;text-decoration:none;padding:6px 14px;margin:4px 8px 4px 0}.go:hover{background:#25608f}
+.nw-item figure{margin:8px 0}.key{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html#farm">⌂ Hub</a><span class="here">How to</span><a class="nw" data-keep href="farm-not-working.html">Not working?</a><a data-keep href="farm-how-it-works.html">How it works</a><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav>
+<div class="wrap">
+<div class="nuttabs"><span class="mut">Power Nut:</span><a href="guide.html">The ocean</a><b>The farm</b></div>
+<h1>How to: the farm's Power Nut <span class="mut small">Farm Timer test 14</span></h1>
+<div class="mut">Every swing of the hoe that digs soil on the farm can bring up a Power Nut, 1 time in 480. Which moments win is already
+fixed by the morning you are on, and your dog shows which morning that is. This page is the whole way, from the evening before to the Nut.
+Something wrong? <a class="nw" data-keep href="farm-not-working.html">Not working?</a> Why it works: <a data-keep href="farm-how-it-works.html">How it works</a>.</div>
+<div class="toc"><a href="#setup">1 · Your game file</a><a href="#route">2 · The route</a><a href="#weed">3 · At the weed</a><a href="#timer">4 · Find your dog</a><a href="#dig">5 · The swing</a><a href="#miss">6 · After a miss</a><a href="#practice">7 · Practise</a><a href="#keys">Keys</a></div>
+
+<div class="box"><b>In short</b>
+<ol class="steps">
+<li><b>The day before:</b> the hoe on B. Stand in the gap between the small rock and the big boulder, <b>face south</b> and put the dog down. Go in, write in the diary, sleep.</li>
+<li><b>Power on,</b> mash through the menus, leave the house, hold ↘ until the weed stops Jack. Tap <kbd>Space</kbd>.</li>
+<li><b>Key what the dog does</b> until one card stands out. <kbd>Enter</kbd>. Line the card up with your TV (<kbd>[</kbd> <kbd>]</kbd>). <kbd>Enter</kbd>.</li>
+<li><b>Tap Right once, short. Hold B.</b> Holding costs nothing.</li>
+<li><b>Let go of B on the cue.</b> A Power Nut comes up a second later.</li>
+<li><b>None?</b> Tap <kbd>Space</kbd>, hold B again, go for the next one. About six tries fit into one morning.</li>
+</ol></div>
+<figure><img src="media/farm_try.gif" width="400" loading="lazy" alt="From READY to a Power Nut"><figcaption>A whole attempt at full speed, on a morning that has a Nut five seconds in: stay awake, face the soil, hold B, let go, Power Nut. Usually you wait longer, because you find your dog first.</figcaption></figure>
+
+<h2 id="setup">1 · Your game file</h2>
+<p>Two things decide which mornings the page has to know: the weather, and who is in the house. Pick yours:</p>
+<div class="picks"><span class="lab">Sunny</span><button type="button" data-file="sunny-single">Single</button><button type="button" data-file="sunny-married">Married, no baby</button><button type="button" data-file="sunny-lying-low">Lying baby, affection under 50</button><button type="button" data-file="sunny-lying-high">Lying baby, affection 200 +</button><button type="button" data-file="sunny-crawling">Crawling baby</button><button type="button" data-file="sunny-walking">Walking baby</button></div><div class="picks"><span class="lab">Rainy</span><button type="button" data-file="rainy-single">Single</button><button type="button" data-file="rainy-married">Married, no baby</button><button type="button" data-file="rainy-lying-low">Lying baby, affection under 50</button><button type="button" data-file="rainy-lying-high">Lying baby, affection 200 +</button><button type="button" data-file="rainy-crawling">Crawling baby</button><button type="button" data-file="rainy-walking">Walking baby</button></div>
+<div class="yourfile">Your game file: <b class="setname"></b><br><a class="go" data-keep href="farm-timer.html">Open the Farm Timer</a><a data-keep href="farm-timer.html#practice">Practice, no console needed</a>
+<div class="small mut" style="margin-top:4px"><span data-when="caught">Used on a console: the first Power Nut with this page was caught on 21 December 2026, with a sunny file without a baby.</span><span data-when="new" hidden>Checked against the emulator in every random number, but not known to have been tried on a console yet.</span></div></div>
+<p class="small mut">The horse, the season (spring, summer or autumn) and the ranch make no difference here. A lying baby of affection 50 to 199 counts as
+<i>married, no baby</i>. If your wife has left, you count as <i>single</i>. In <b>winter</b> the farm has no Power Nut: the hoe does not dig the snowy field.</p>
+
+<h3 id="needs">1.1 What the file needs</h3>
+<figure><img src="media/farm_field.png" width="720" loading="lazy" alt="Where the dog and the weeds or logs belong"><figcaption>The corner of the field just below the house. In the morning Jack always stops on the same spot, beside the first weed. The day before he stands on the <b>blue</b> square, facing south, and puts the dog down in front of him (<a href="#make">1.3</a>).</figcaption></figure>
+<ul>
+<li><b>The dog</b> on one of the two <b style="color:#5fd38d">green</b> squares since the day before. The first one is just below the gap between the small rock and the big boulder. Where on the square does not matter. On any other square, also the blue one <i>in</i> the gap, the page's numbers do not hold.</li>
+<li><b>Something standing on both <span style="color:#ffd34d">yellow</span> squares:</b> a weed or a log. The first one stops Jack, the second closes the dog's corner. A new game has a weed on both.</li>
+<li><b>The big rock and the small rocks</b> beside them left alone. They keep the dog on your screen.</li>
+<li><b>The hoe on B:</b> in Jack's hand, not in the rucksack.</li>
+<li><b>Saved in the first diary slot.</b> Another slot costs extra presses in the menu, and the page does not know those mornings.</li>
+<li><b>A morning that starts without a cutscene,</b> with the weather you picked.</li>
+<li><b>The horse,</b> if you have one, far away from the house, so that it is not on the screen.</li>
+</ul>
+<p class="small mut">The rest of the field does not matter, and neither do new weeds elsewhere.</p>
+
+<h3 id="logs">1.2 After a winter: two logs</h3>
+<p>The first winter kills every weed on the field, so from spring of year 2 on both yellow squares are empty.<span data-when="wife"> Maria, as your wife, may also pull
+them in the morning.</span> Jack then stops too soon, on another spot. A <b>log</b> on each square repairs it for good:</p>
+<ol><li>Take a log out of the wood store on the farm: hands empty, <b>A</b>. (A stump you chop adds six to it.)</li>
+<li>Stand in front of the yellow square and put the log down. Do the same for the second one.</li></ol>
+<figure><img src="media/farm_logs.png" loading="lazy" alt="The corner without weeds, and with two logs"><figcaption>Left: no weeds, and Jack stops on the wrong spot. Right: a log on both squares, and everything is where it should be. A broken log still does the job.</figcaption></figure>
+
+<h3 id="make">1.3 The day before, step by step</h3>
+<ol class="steps">
+<li><b>Look at the corner.</b> Rocks there, and a weed or a log on both yellow squares?</li>
+<li><b>Put the hoe on B.</b> Press <b>Start</b>: the hoe belongs in the green frame at the top. That is the tool in Jack's hand, the one B swings. Lead the horse away from the house, if you have one.</li>
+<li><b>Fetch the dog, last of all.</b> Pick it up with <b>A</b> and carry it to the corner: from the house ↘ until the weed stops Jack, then hold → until he stops again. He now stands <b>in the gap between the small rock and the big boulder</b>.</li>
+<li><b>Face south.</b> Tap <b>↓</b>, so that Jack looks toward you, and put the dog down with <b>A</b>. It lands right in front of him, just below the gap. Nothing happens? Then he faces a rock: tap ↓ again.</li>
+<li><b>Wait 3 seconds and look.</b> Still there? Go straight into the house. Has it run off, pick it up and do it again: the game keeps the square the dog stands on when you leave the farm.</li>
+<li><b>Sleep.</b> At the diary beside the bed: <b>A</b>, <i>A Diary</i>, <i>Write in diary</i>, in the <b>first</b> slot. Jack goes to bed and the game saves.</li>
+<li><b>Look at the next morning.</b> Not the weather you wanted, or a cutscene? Load the day before and sleep again, or pick the other weather above.</li>
+</ol>
+<figure><img src="media/eve_south.png" loading="lazy" alt="Jack in the gap facing south with the dog, and the dog put down"><figcaption>How it should look. Left: in the gap, facing south, the dog in his arms. Right: the dog is down, and stays here for the night.</figcaption></figure>
+<div class="two">
+<figure><img src="media/eve_dog.gif" width="400" loading="lazy" alt="Carrying the dog into the gap and putting it down"><figcaption><b>The dog:</b> ↘ to the weed, → into the gap, ↓ to face south, A.</figcaption></figure>
+<figure><img src="media/eve_bed.gif" width="400" loading="lazy" alt="Into the house, the diary, sleep"><figcaption><b>Home and to bed:</b> into the house, the diary, <i>Write in diary</i>. From now on you start from power-on.</figcaption></figure>
+</div>
+<figure><img src="media/eve_hoe.png" width="460" loading="lazy" alt="The hoe in the green frame of the rucksack screen"><figcaption>Start: the hoe in the green frame.</figcaption></figure>
+<p class="small mut">Tried in the emulator: however long you hold →, the dog lands on the same spot. When Jack went in at once, it had run off its square on 4 evenings in 100 by the time he was in the house; when he waited 3 seconds or more, on 1 in 100.
+Three evenings were played through to the next day like this, and all six winning frames tried gave their Power Nut.</p>
+
+<h2 id="route">2 · The route</h2>
+<p>Everything from power-on until you leave the house decides which morning you get, so play it <b>as fast as you can</b> and the same way every
+time. It need not be perfect: the page knows every way out of the house the lab tested, up to <b>17 game frames (0.57 s)</b> behind the fastest one.</p>
+
+<h3 id="menus">2.1 Power-on and house</h3>
+<ul><li><b>Menus:</b> mash <b>Start</b> through the logos and the title, then <b>A</b> through the diary.</li>
+<li><b>House:</b> hold <b>up-left</b> while it fades in, <b>down-left</b> around the table, then <b>down</b> out of the door.</li></ul>
+<div class="two">
+<figure><img src="media/menus.gif" width="400" loading="lazy" alt="Power-on to the house"><figcaption><b>Power-on:</b> Start, then A.</figcaption></figure>
+<figure><img src="media/house.gif" width="400" loading="lazy" alt="The way out of the house"><figcaption><b>House:</b> ↖ while it fades in (Jack cannot move for the first few seconds), ↙ around the table, ↓ out of the door.</figcaption></figure>
+</div>
+
+<h3 id="farm">2.2 The farm: one direction</h3>
+<p>Go over to <b>down-right</b> while the screen is black, and hold it until the weed stops Jack. There is nothing to aim and nothing to time.</p>
+<figure><img src="media/farm_run.gif" width="400" loading="lazy" alt="From the door to the weed"><figcaption>Out of the door, ↘, and the weed (or the log) stops him by himself.</figcaption></figure>
+<p><b>From here on nothing you do changes the morning, until the hoe digs.</b> Started late on the farm? No harm done, sunny or rainy: tested up to
+4 seconds late, and every winning moment stayed where it was. Only the timer then starts late, and you tune that out (<a href="#tune">4.2</a>). Up to
+half a second is easy to tune; much later than that and the cards can point to the wrong dog.</p>
+<p class="small mut">Sparrows by the door do not matter here. The page knows those mornings too, so there is no box to tick.</p>
+
+<h2 id="weed">3 · At the weed</h2>
+<h3 id="space">3.1 Space when he stops</h3>
+<p><b>Tap <kbd>Space</kbd> once, the moment Jack stops.</b> That starts the page's clock. It allows for your reaction time (150 ms unless you change it), and
+the tuning takes care of the rest.</p>
+<figure><img src="media/farm_ready.png" loading="lazy" alt="READY in the sun and in the rain"><figcaption><b>READY:</b> Jack stands beside the weed, the dog is in its corner between the rocks. In the rain everything is darker, the spot is the same.</figcaption></figure>
+
+<h3 id="awake">3.2 Stay awake</h3>
+<p>Jack lies down after 40 seconds without a button. While you are still watching the dog, tap <b>↘</b> now and then, every half a minute is enough: he only
+nudges the weed. It moves nothing and changes no number, as often as you like. Once you hold B he stays awake by himself.</p>
+
+<h3 id="right">3.3 Right, once and short</h3>
+<p>After ↘ he faces the weed, and a swing at the weed digs nothing. Before you press B, tap <b>Right, one time, under 0.2 seconds</b>. He turns to his soil.
+After that no stick any more: he goes on standing right for the rest of the morning.</p>
+<figure><img src="media/farm_facing.png" loading="lazy" alt="Which way Jack faces"><figcaption>Left: facing the weed. Right: facing his soil, ready to dig.</figcaption></figure>
+<div class="two">
+<figure><img src="media/farm_weed.gif" width="400" loading="lazy" alt="Swinging at the weed"><figcaption><b>Wrong:</b> no Right tap. The hoe hits the weed, nothing is dug and nothing is lost. Tap Right and carry on.</figcaption></figure>
+<figure><img src="media/farm_far.gif" width="400" loading="lazy" alt="Right held too long"><figcaption><b>Wrong:</b> Right held too long. He has walked off, and the hoe finds no soil. How to get out of this: <a data-keep href="farm-not-working.html#nw-dig">Not working?</a></figcaption></figure>
+</div>
+
+<h2 id="timer">4 · Find your dog</h2>
+<p>The keyboard is for the page, the controller is for the game. The clips in sections 4 to 6 are one morning, played on the emulator with the page beside it: found,
+tuned, one easy swing, one miss, and a Power Nut after a minute.</p>
+<figure><img src="media/ft_page.png" loading="lazy" alt="The Farm Timer with numbers"><figcaption>The Farm Timer 13 seconds into a morning, dog found and tuned.</figcaption></figure>
+<ul class="legend">
+<li><span class="num">1</span><b>The next seconds.</b> The white line is now. Blue: easy swing. Green frame: Power Nut, with half a second marked around it.</li>
+<li><span class="num">2</span><b>The lamp.</b> What to do now, and the countdown.</li>
+<li><span class="num">3</span><b>The picture.</b> Your corner, with the dog the page believes you have.</li>
+<li><span class="num">4</span><b>Farm plan.</b> What to go for, how many tries you get that way, and the chance of a Nut today.</li>
+<li><span class="num">5</span><b>If you miss.</b> The dog lines a miss would lead to, and their Nuts.</li>
+<li><span class="num">6</span><b>Your dog's card.</b> It should move with the dog on your TV.</li>
+<li><span class="num">7</span><b>The tuner.</b> One frame earlier, now, one frame later.</li>
+<li><span class="num">8</span><b>All windows of your dog.</b> Click one to go for it.</li>
+<li><span class="num">9</span><b>Your game file.</b></li>
+</ul>
+
+<h3 id="find">4.1 Key what it does</h3>
+<p>Press the <b>arrow keys</b> for the way the dog faces, two at once for a diagonal, and the <b>numpad</b> (or a letter) for what it is doing. Do it again each time
+something changes. Do not rush: what you see counts, not how fast you press.</p>
+<figure><img src="media/ft_find.gif" loading="lazy" alt="Finding the dog"><figcaption>Six keys and seven seconds, and one card has 98%. Not every dog is that quick. In simulated sunny mornings, 9 in 10 were found within 15 seconds with both kinds of keys; with the arrows alone it took about a minute.</figcaption></figure>
+<figure><img src="media/ft_keys.png" loading="lazy" alt="Dog animations and their keys"><figcaption>What the keys mean. Arrows alone are enough, these make it much faster.</figcaption></figure>
+<p>When a card reaches <b>90% or more</b>, press <kbd>Enter</kbd> or click it. From then on it is <b>locked</b>: nothing changes it any more until you press <kbd>⌫</kbd>.
+A card named “A2 +1” is A2 and a <b>sister</b>: the same dog, a few frames apart. Tuning sorts out which one it is.</p>
+
+<h3 id="tune">4.2 Tune it</h3>
+<p><b>This matters most.</b> A winning moment is one game frame wide, 33 milliseconds. Watch the dog on your TV and the card, and wait until the dog changes.
+Card first? Press <kbd>[</kbd>. Card last? Press <kbd>]</kbd>. When both change together, press <kbd>Enter</kbd>.</p>
+<figure><img src="media/ft_tune.gif" loading="lazy" alt="Tuning the card to the TV"><figcaption>The tap at READY was early, so the card runs six frames ahead. Three changes of the dog are enough to bring them together.</figcaption></figure>
+<p>Take the first quiet stretch for this. The tuning stays for the whole morning, also after a miss.</p>
+
+<h2 id="dig">5 · The swing</h2>
+<h3 id="hold">5.1 Hold B, let go on the cue</h3>
+<p>Tap Right (3.3), then <b>press and hold B</b>, whenever you like. Jack lifts the hoe and waits. Pressing and holding change nothing: the game rolls for the Nut
+because of the moment you <b>let go</b>.</p>
+<figure><img src="media/ft_nut.gif" loading="lazy" alt="Letting go on the cue"><figcaption>The white line runs into the brackets, the lamp says LET GO, and the Nut comes up a second later. Press <kbd>H</kbd> to note it.</figcaption></figure>
+<h3 id="look">5.2 What you see, and when</h3>
+<p>The hoe is in the soil two frames after you let go, so it feels instant. The Nut is decided much later: 26 frames after your thumb.</p>
+<figure><img src="media/farm_dig.png" loading="lazy" alt="The dig in five pictures"><figcaption>The five moments of a winning swing.</figcaption></figure>
+<figure><img src="media/farm_slow.gif" width="400" loading="lazy" alt="The dig in slow motion"><figcaption>The same swing slowed down. A swing one frame earlier or later looks exactly the same, up to the last picture.</figcaption></figure>
+<h3 id="till">5.3 Do you keep letting go too early?</h3>
+<p>Then you are probably aiming the <i>hoe</i> at the green frame, not your thumb. Open <b>Setup &amp; review</b> and tick <b>Till animation correction</b>. The page then shows
+every release two frames later, where the hoe is seen to hit. Aim the hoe at the green frame, and your thumb is on time. Leave it off if you let go exactly on
+the cue: it would make you two frames late.</p>
+<figure><img src="media/ft_settings.png" width="400" loading="lazy" alt="The settings of the Farm Timer"><figcaption>Under the page: Setup &amp; review, your timing. On a flat screen, enter its delay under <i>TV delay</i> if you know it.</figcaption></figure>
+
+<h3 id="easy">5.4 Easy swings: more tries</h3>
+<p>A swing that digs moves your dog onto another line, with other winning moments. Some of those lines are better than yours. When there is one worth it, the page
+shows a <b>blue stretch</b>: let go anywhere inside, it is often a second wide. It wins nothing by itself, but afterwards you have more tries before 5 PM, or the next Nut comes sooner.
+Then tap <kbd>Space</kbd>.</p>
+<figure><img src="media/ft_easy.gif" loading="lazy" alt="An easy swing"><figcaption>One easy swing at 17 seconds: six tries instead of five, and the next Nut at 41 seconds instead of 61.</figcaption></figure>
+<p>The page shows one at a time, the best one ahead, and none when none is of use. You would rather go straight for a Nut? Click its row in the plan. The button
+<i>Easy swings</i> turns them off.</p>
+
+<h2 id="miss">6 · After a miss</h2>
+<p>Only dug soil? Tap <kbd>Space</kbd>. It tells the page: <b>the last Power Nut before this tap was my try.</b> There is no hurry, any time before the next window will do.
+Did you <i>not</i> let go? Then do not tap, keep holding, and take the next one.</p>
+<figure><img src="media/ft_miss.gif" loading="lazy" alt="A miss, and Space"><figcaption>One frame too early, and nothing comes up. Space, and the page works out where this miss leads.</figcaption></figure>
+<p>A miss is not the end of the morning. It leads to only a few new dog lines (up to four in the sun, six in the rain), each with its own Nuts. If only one is possible, the page
+locks it for you. Otherwise pick the one that moves like your dog:</p>
+<figure><img src="media/ft_split.gif" loading="lazy" alt="Choosing the new dog line"><figcaption>Three dogs are possible after this miss. A few seconds show which one it is: click it, or <kbd>Enter</kbd> for the top card. The tuning is kept.</figcaption></figure>
+<p>Meanwhile <b>press and hold B again</b>. No Right tap this time, he still faces his soil. Then let go at the next window, and so on. In the clips the second try, at 60 seconds, brought the Nut.</p>
+<p>At <b>5 PM</b>, about 130 seconds after Jack stopped, the shipper comes and the morning is over. No try left? Reset right away, that is faster than waiting.</p>
+<figure><img src="media/farm_ends.png" loading="lazy" alt="Jack asleep, and the shipper at 5 PM"><figcaption>The two things that stop you: sleep, and 5 PM.</figcaption></figure>
+
+<h2 id="practice">7 · Practise without a console</h2>
+<h3 id="release">7.1 Release practice</h3>
+<p>The button is under the picture. Hold <kbd>Space</kbd> as if it were B and let go on the cue. After five releases the page knows whether you tend to be early or late and how much you
+scatter. It moves the cue to suit you, and every percentage on the page then counts with your own hand.</p>
+<figure><img src="media/ft_release.gif" loading="lazy" alt="Release practice"><figcaption>A few minutes of this are worth more than anything else: a hand that scatters by 35 ms wins about 1 window in 3, one that scatters by 20 ms wins more than half.</figcaption></figure>
+<h3 id="prac">7.2 Practice (P)</h3>
+<p>The picture plays a real dog from your game file, and you do everything as on the console: find it, tune it, hold <kbd>Space</kbd> as B, let go, go on after a miss. A short tap is the Space of section 6.
+<a data-keep href="farm-timer.html#practice">Start it now</a>.</p>
+
+<h2 id="keys">Keys</h2>
+<table><tr><th>Key</th><th>What it does</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Jack stops: start. Later: the last Power Nut (or easy swing) was my try.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></td><td>The way the dog faces. Two at once for a diagonal. (W A S D: see the settings.)</td></tr>
+<tr><td><kbd>0</kbd>–<kbd>9</kbd> on the numpad</td><td>What the dog is doing.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Take the top card. Again: the timing is set.</td></tr>
+<tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>The card one frame back or on. With <kbd>Shift</kbd>: ten frames.</td></tr>
+<tr><td><kbd>⌫</kbd></td><td>Take back the last step, also a try you tapped by mistake.</td></tr>
+<tr><td><kbd>Del</kbd></td><td>Not this dog: takes the top card out.</td></tr>
+<tr><td><kbd>H</kbd></td><td>A Power Nut came up.</td></tr>
+<tr><td><kbd>P</kbd></td><td>Practice.</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Stop. The next Space starts a new morning.</td></tr></table>
+<footer class="small mut">HM64 Farm Timer test 14 · written 2026-12-27 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  const FILES = [{"id":"sunny-single","w":"sunny","n":"Single"},{"id":"sunny-married","w":"sunny","n":"Married, no baby"},{"id":"sunny-lying-low","w":"sunny","n":"Lying baby, affection under 50"},{"id":"sunny-lying-high","w":"sunny","n":"Lying baby, affection 200 +"},{"id":"sunny-crawling","w":"sunny","n":"Crawling baby"},{"id":"sunny-walking","w":"sunny","n":"Walking baby"},{"id":"rainy-single","w":"rainy","n":"Single"},{"id":"rainy-married","w":"rainy","n":"Married, no baby"},{"id":"rainy-lying-low","w":"rainy","n":"Lying baby, affection under 50"},{"id":"rainy-lying-high","w":"rainy","n":"Lying baby, affection 200 +"},{"id":"rainy-crawling","w":"rainy","n":"Crawling baby"},{"id":"rainy-walking","w":"rainy","n":"Walking baby"}];
+  const q = new URLSearchParams(location.search); let saved = null; try { saved = (JSON.parse(localStorage.getItem('hm64v33_farm') || '{}') || {}).file; } catch (e) {}
+  let id = [q.get('file'), saved, 'sunny-single'].find(x => FILES.some(f => f.id === x));
+  function show() {
+    const f = FILES.find(x => x.id === id), rainy = f.w === 'rainy', kid = !/single|married/.test(id), name = (rainy ? 'Rainy' : 'Sunny') + ' \u00b7 ' + f.n;
+    document.querySelectorAll('.setname').forEach(e => { e.textContent = name; });
+    document.querySelectorAll('[data-file]').forEach(b => b.classList.toggle('on', b.dataset.file === id));
+    document.querySelectorAll('[data-when]').forEach(e => { e.hidden = !e.dataset.when.split(' ').some(w => w === f.w || (w === 'wife' && !/single/.test(id)) || (w === 'caught' && !rainy && !kid) || (w === 'new' && (rainy || kid))); });
+    document.querySelectorAll('a[data-keep]').forEach(a => { const h = a.dataset.h || (a.dataset.h = a.getAttribute('href')), i = h.indexOf('#'); a.setAttribute('href', (i < 0 ? h : h.slice(0, i)) + '?file=' + id + (i < 0 ? '' : h.slice(i))); });
+  }
+  document.querySelectorAll('[data-file]').forEach(b => { b.onclick = () => { id = b.dataset.file; const u = new URL(location.href); u.searchParams.set('file', id); try { history.replaceState(null, '', u); } catch (e) {} show(); }; });
+  show();
+})();
+</script>
+</body></html>

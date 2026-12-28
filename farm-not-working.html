@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Not working? The farm · HM64 Farm Timer test 14</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0d1720;--panel:#13222f;--line:#2b3f4f;--ink:#dce6ec;--mut:#8ea3b2;--acc:#6fb7ff;--ok:#5fd38d;--warn:#f0b35a;--gold:#e7c14a}
+*{box-sizing:border-box}html{scroll-padding-top:56px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:23px;margin:10px 0 2px}h2{font-size:19px;margin:34px 0 8px;padding-top:6px;border-top:1px solid var(--line)}h3{font-size:16px;margin:22px 0 6px}
+a{color:var(--acc)}.mut{color:var(--mut)}.small{font-size:13px}kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12.5px ui-monospace,monospace;background:var(--panel)}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(13,23,32,.96);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 16px;font-size:13.5px}
+nav.top a{text-decoration:none}nav.top a:hover{text-decoration:underline}nav.top .nw{color:var(--warn);font-weight:600}
+nav.top .here{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acc)}nav.top .nw.here{color:var(--warn);border-bottom-color:var(--warn)}
+.toc{font-size:13.5px;margin:8px 0 0}.toc a{margin-right:12px}
+.yourfile{background:#0f1c27;border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:12px 0;font-size:14px}
+.box{background:#0f1c27;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.picks button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.picks button.on{border-color:var(--acc);background:#1d3446}.picks button:hover{border-color:var(--acc)}
+details.set{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0f1c27}details.set>summary{cursor:pointer;padding:9px 14px;font-weight:600}
+details.set[open]>summary{border-bottom:1px solid var(--line)}details.set .in{padding:4px 16px 12px}details.set.yours{border-color:var(--acc)}
+.badge{font-size:11.5px;font-weight:normal;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:8px;color:var(--mut)}
+.badge.ready{border-color:var(--ok);color:var(--ok)}.badge.collecting{border-color:var(--warn);color:var(--warn)}.yours-tag{display:none;color:var(--acc);font-weight:normal;font-size:12.5px;margin-left:8px}details.set.yours .yours-tag{display:inline}
+.pages a{display:inline-block;margin:2px 8px 2px 0}
+figure{margin:12px 0}figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0a131a}
+figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.two{grid-template-columns:1fr}}
+.nw-item{border-left:3px solid var(--warn);padding:2px 0 2px 12px;margin:14px 0}.nw-item h3{margin:0 0 4px}
+.nw-item:target{background:#1a2a1a;border-left-color:var(--ok)}
+ul,ol{padding-left:22px}li{margin:3px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+.nuttabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px;font-size:13.5px}.nuttabs a,.nuttabs b{border:1px solid var(--line);border-radius:7px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--panel);font-weight:400}
+.nuttabs a:hover{border-color:var(--acc)}.nuttabs b{border-color:var(--acc);background:#1d3446;font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}.steps li{counter-increment:s;position:relative;padding:5px 0 5px 38px;margin:0}.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;background:#1d3446;border:1px solid #36546a;color:var(--ink);font:700 13px/24px system-ui;text-align:center}
+.num{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font:800 13px/22px system-ui;text-align:center;margin-right:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;padding:0;margin:8px 0;list-style:none}.legend li{padding-left:32px;position:relative}.legend .num{position:absolute;left:0;top:2px}@media (max-width:700px){.legend{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}td:first-child{white-space:nowrap}
+.picks+.picks{margin-top:4px}.picks .lab{align-self:center;color:var(--mut);font-size:13px;min-width:46px}.go{display:inline-block;background:#1d4f7a;border:1px solid var(--acc);border-radius:7px;color:#fff;text-decoration:none;padding:6px 14px;margin:4px 8px 4px 0}.go:hover{background:#25608f}
+.nw-item figure{margin:8px 0}.key{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html#farm">⌂ Hub</a><a data-keep href="farm-guide.html">How to</a><span class="nw here">Not working?</span><a data-keep href="farm-how-it-works.html">How it works</a><a data-keep href="farm-timer.html">Farm Timer</a><a href="settings.html">Settings</a></nav>
+<div class="wrap">
+<div class="nuttabs"><span class="mut">Power Nut:</span><a href="not-working.html">The ocean</a><b>The farm</b></div>
+<h1>Not working? <span class="mut small">The farm's Power Nut · Farm Timer test 14</span></h1>
+<div class="yourfile">Your game file: <b class="setname"></b> · <a data-keep href="farm-guide.html#setup">what it needs, and how to make it</a></div>
+<p class="mut">Find what you see. Each answer says what it means and what to do.</p>
+<div class="toc"><b>Before the swing:</b> <a href="#nw-file">wrong file?</a><a href="#nw-weed">stops in the wrong place</a><a href="#nw-nocard">no card fits</a><a href="#nw-asleep">asleep</a><br>
+<b>The swing:</b> <a href="#nw-tool">B does not swing the hoe</a><a href="#nw-dig">nothing is dug</a><a href="#nw-miss">on the cue, and still no Nut</a><a href="#nw-drift">card and TV drift apart</a><br>
+<b>After it:</b> <a href="#nw-space">Space at the wrong moment</a><a href="#nw-split">none of the new dogs fits</a><a href="#nw-easy">easy swings</a><a href="#nw-five">5 PM</a><br>
+<b>Else:</b> <a href="#nw-rain">rain</a><a href="#nw-winter">winter</a><a href="#nw-page">the page</a></div>
+
+<div class="nw-item" id="nw-file"><h3>Am I on the right game file?</h3>
+<p>The line at the bottom of the Farm Timer says which file it plays. Check two things against it: the weather <b>this</b> morning, and who is in the house.
+A lying baby of affection 50 to 199 counts as <i>married, no baby</i>; if your wife has left, take <i>single</i>. Horse, season and ranch do not matter here.</p></div>
+<div class="nw-item" id="nw-weed"><h3>Jack does not stop where the pictures show</h3>
+<p>He should stop beside the first weed, right below the grass. If he stops earlier, that weed is gone: the first winter kills them all, and Maria as your wife may
+pull them. Then no dog of the page can fit. Put a <b>log</b> on both yellow squares and make the file again (<a data-keep href="farm-guide.html#logs">the guide, 1.2</a>).</p>
+<figure><img src="media/farm_logs.png" loading="lazy" alt="The corner without weeds, and with two logs"><figcaption>Left: without the weeds, wrong spot. Right: with two logs, right again.</figcaption></figure></div>
+<div class="nw-item" id="nw-nocard"><h3>No card matches what my dog does</h3>
+<ul>
+<li><b>Is the dog in its corner?</b> It has to come out of the night on one of the two green squares (<a data-keep href="farm-guide.html#needs">the picture</a>). It may have run off before you went into the house. On any other square the page has the wrong numbers from the first second. Do the evening again: in the gap, facing south, dog down, wait 3 seconds, look, then go in (<a data-keep href="farm-guide.html#make">1.3</a>).</li>
+<li><b>Are both weeds (or logs) there?</b> Without the second one the dog's corner is open.</li>
+<li><b>Right file, right weather?</b> See <a href="#nw-file">above</a>.</li>
+<li><b>Saved in the first diary slot?</b> And the menus mashed without a break? More than about half a second behind the fastest way out of the house, and the page does not know the morning.</li>
+<li><b>One wrong key</b> does not lose your dog. Keep keying, the right card climbs back. <kbd>⌫</kbd> takes the last key back.</li>
+<li><b>Did you start much later than the fastest route on the farm?</b> The dog is still right, but the page's clock is behind. Press <kbd>Space</kbd> as Jack stops, and pick the card that shows the same moves a little earlier or later. Then tune.</li>
+<li>The page may draw the dog two or three squares away from where yours stands. That is fine: only what it does counts.</li>
+</ul></div>
+<div class="nw-item" id="nw-asleep"><h3>Jack has lain down</h3>
+<p>Forty seconds without a button. Nothing is lost: tap <b>↘</b>, wait two seconds until he stands, then <b>Right</b>, once and short, and hold B. The winning moments stay where they were. A Right tap or B
+pressed while he is still getting up does nothing.</p></div>
+<div class="nw-item" id="nw-tool"><h3>B does something else, or nothing</h3>
+<p>Then the hoe is not in Jack's hand. Press <b>Start</b>: it belongs in the green frame at the top (<a data-keep href="farm-guide.html#make">the guide, 1.3</a>). Do that the day before and save, so that no menu costs you time in the morning.</p></div>
+<div class="nw-item" id="nw-dig"><h3>The hoe swings, but nothing is dug</h3>
+<p>Then nothing was rolled. The morning is unchanged and <b>it was not a try: do not tap Space</b> (tapped already? <kbd>⌫</kbd>). Look which way he faces:</p>
+<div class="two">
+<figure><img src="media/farm_weed.gif" width="400" loading="lazy" alt="Swinging at the weed"><figcaption><b>He faces the weed.</b> You nudged ↘ and did not tap Right after it. Tap Right, once and short, and go on.</figcaption></figure>
+<figure><img src="media/farm_far.gif" width="400" loading="lazy" alt="Right held too long"><figcaption><b>He has walked off.</b> Right was held longer than 0.2 s, or tapped twice.</figcaption></figure>
+</div>
+<p>Has he walked off, turn him to any bare soil beside him with short taps, and swing there. The square does not matter, only the moment: in the emulator the same release brought the same Nut out of another square, 9 times out of 9.
+Rocks, weeds and grass do not count as soil. Too fiddly? Reset.</p></div>
+<div class="nw-item" id="nw-miss"><h3>I let go on the cue, and still no Nut</h3>
+<p>That is normal more often than not: the winning frame is 33 ms wide, and a hand that scatters by 35 ms hits it about one time in three. If it <i>never</i> works:</p>
+<ul>
+<li><b>Tune again.</b> One frame off, and you miss every time, however well you let go. Watch two or three changes of the dog before <kbd>Enter</kbd> (<a data-keep href="farm-guide.html#tune">4.2</a>).</li>
+<li><b>Hoe or thumb?</b> The hoe is in the soil two frames after you let go. If you aim the hoe at the green frame, you are early every time. Tick <b>Till animation correction</b> (<a data-keep href="farm-guide.html#till">5.3</a>), or aim with your thumb. Not both.</li>
+<li><b>Do ten in Release practice.</b> It shows whether you are early, late or scattered, and moves the cue to suit you.</li>
+<li><b>Flat screen?</b> Its picture comes late. Enter its delay under <i>Setup &amp; review → TV delay</i>, or use a game mode.</li>
+<li><b>Lamp or line?</b> Both say the same moment. Go by the one you react to more evenly; release practice shows it for the lamp.</li>
+</ul></div>
+<div class="nw-item" id="nw-drift"><h3>The card was in step, and now it is not</h3>
+<p>If the dog on your TV falls behind the card more and more, the console is probably dropping frames where the emulator does not. Tune again shortly before the window, and please note it: a console has been tried only a little so far.
+If the dog suddenly does something else altogether, you are on another dog line: either a swing you did not tell the page about, or the wrong card at the start.</p></div>
+<div class="nw-item" id="nw-space"><h3>I tapped Space at the wrong moment</h3>
+<ul>
+<li><b>By mistake, or without having let go:</b> <kbd>⌫</kbd> brings the dog, the keys and the tuning from before back.</li>
+<li><b>Forgotten, and another window has gone by:</b> click yours in the list of windows, it says <i>my try?</i></li>
+<li><b>Did you let go, or not?</b> If dirt flew, you did. If he still holds the hoe up, you did not: no Space.</li>
+<li><b>Before Jack stopped:</b> <kbd>Esc</kbd>, then Space as he stops. A little early or late does not matter, tuning takes care of it.</li></ul></div>
+<div class="nw-item" id="nw-split"><h3>After a miss, none of the new dogs fits</h3>
+<p>Then you let go outside the marked half second, or it was another window than the page thinks. Press <kbd>⌫</kbd> to take the try back, click the right window in the list, or say with a click on an easy swing that you took that one.
+If it still does not fit, start over: a reset costs about half a minute.</p>
+<p>The page says CHECK YOUR DOG? Then two sisters a few frames apart are still possible. Step to the one that moves with your TV and press <kbd>Enter</kbd>.</p></div>
+<div class="nw-item" id="nw-easy"><h3>Easy swings: none, or one I do not want</h3>
+<ul>
+<li><b>None is shown</b> when none would help: no extra try before 5 PM, and no earlier Nut.</li>
+<li><b>Rather go for a Nut?</b> Click its row or its window. The next easy swing only comes up once this one has gone by.</li>
+<li><b>Took one without choosing it on the page?</b> Click its blue stretch once it has gone by, while it is still in the picture: that was mine.</li>
+<li><b>Never want them?</b> The button <i>Easy swings</i> turns them off.</li></ul></div>
+<div class="nw-item" id="nw-five"><h3>5 PM came before the Nut</h3>
+<p>The shipper ends the morning about 130 seconds after Jack stopped. When the plan shows no more tries, reset. The faster you find and tune the dog, the more tries you get: practise with <kbd>P</kbd>.</p></div>
+<div class="nw-item" id="nw-rain"><h3>It is raining</h3>
+<p>Pick a <b>Rainy</b> file at the bottom of the page. The drops use random numbers too, so a rainy morning has other dogs, more Nuts, and a miss can lead to up to six lines. Route, corner and swing are the same.
+The sunny file is wrong on a rainy morning, and the other way round.</p></div>
+<div class="nw-item" id="nw-winter"><h3>Winter</h3>
+<p>No Power Nut on the farm: the hoe does not dig the snowy field, and only digging rolls for one. In winter go for <a href="guide.html">the ocean</a>.</p></div>
+<div class="nw-item" id="nw-page"><h3>The page is slow, blank, or ignores my keys</h3>
+<p>Use a desktop browser with a keyboard and click on the page once, so that the keys reach it. No numpad? The arrows are enough, it only takes longer. Everything is inside the one file (2.6 MB): once it is open it needs no internet.
+It has been tested in Chrome; Firefox has not been tested systematically. The keys can be changed in the <a href="settings.html">Settings</a>.</p></div>
+
+<footer class="small mut">HM64 Farm Timer test 14 · written 2026-12-27 · <a href="index.html#farm">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source and files</a> · pictures and clips from the emulator, played from the author's own copy of the game; the odds are worked out, not measured on a console.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  const FILES = [{"id":"sunny-single","w":"sunny","n":"Single"},{"id":"sunny-married","w":"sunny","n":"Married, no baby"},{"id":"sunny-lying-low","w":"sunny","n":"Lying baby, affection under 50"},{"id":"sunny-lying-high","w":"sunny","n":"Lying baby, affection 200 +"},{"id":"sunny-crawling","w":"sunny","n":"Crawling baby"},{"id":"sunny-walking","w":"sunny","n":"Walking baby"},{"id":"rainy-single","w":"rainy","n":"Single"},{"id":"rainy-married","w":"rainy","n":"Married, no baby"},{"id":"rainy-lying-low","w":"rainy","n":"Lying baby, affection under 50"},{"id":"rainy-lying-high","w":"rainy","n":"Lying baby, affection 200 +"},{"id":"rainy-crawling","w":"rainy","n":"Crawling baby"},{"id":"rainy-walking","w":"rainy","n":"Walking baby"}];
+  const q = new URLSearchParams(location.search); let saved = null; try { saved = (JSON.parse(localStorage.getItem('hm64v33_farm') || '{}') || {}).file; } catch (e) {}
+  let id = [q.get('file'), saved, 'sunny-single'].find(x => FILES.some(f => f.id === x));
+  function show() {
+    const f = FILES.find(x => x.id === id), rainy = f.w === 'rainy', kid = !/single|married/.test(id), name = (rainy ? 'Rainy' : 'Sunny') + ' \u00b7 ' + f.n;
+    document.querySelectorAll('.setname').forEach(e => { e.textContent = name; });
+    document.querySelectorAll('[data-file]').forEach(b => b.classList.toggle('on', b.dataset.file === id));
+    document.querySelectorAll('[data-when]').forEach(e => { e.hidden = !e.dataset.when.split(' ').some(w => w === f.w || (w === 'wife' && !/single/.test(id)) || (w === 'caught' && !rainy && !kid) || (w === 'new' && (rainy || kid))); });
+    document.querySelectorAll('a[data-keep]').forEach(a => { const h = a.dataset.h || (a.dataset.h = a.getAttribute('href')), i = h.indexOf('#'); a.setAttribute('href', (i < 0 ? h : h.slice(0, i)) + '?file=' + id + (i < 0 ? '' : h.slice(i))); });
+  }
+  document.querySelectorAll('[data-file]').forEach(b => { b.onclick = () => { id = b.dataset.file; const u = new URL(location.href); u.searchParams.set('file', id); try { history.replaceState(null, '', u); } catch (e) {} show(); }; });
+  show();
+})();
+</script>
+</body></html>

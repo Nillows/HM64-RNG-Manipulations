@@ -63,10 +63,13 @@ for one kind of game file: pick the Power Nut, tick what is true of your file, t
  <div class="small mut" id="hubWhy"></div>
  <details id="hubNeeds"><summary>Your game file needs, and how to make it</summary><div id="hubNeedsBody" class="small"></div></details>
  <p class="small mut" id="farmMore" style="margin:8px 0 0" hidden></p>
- <div class="guide"><a class="gbtn" id="hubGuide" href="guide.html"><b>Guide</b><span>set up your file · the route · the beach</span></a><a class="gbtn nw" id="hubNW" href="not-working.html"><b>Not working?</b><span>what to check, step by step</span></a><a class="gbtn" id="hubSettings" href="settings.html"><b>Settings</b><span>your keys · timing · practice<span id="hubAtt"></span></span></a></div>
+ <div class="guide"><a class="gbtn" id="hubGuide" href="guide.html"><b>Guide</b><span>set up your file · the route · the beach</span></a><a class="gbtn nw" id="hubNW" href="not-working.html"><b>Not working?</b><span>what to check, step by step</span></a><a class="gbtn" id="farmGuide" href="farm-guide.html" hidden><b>How to</b><span>your file · the route · the swing, with clips</span></a><a class="gbtn nw" id="farmNW" href="farm-not-working.html" hidden><b>Not working?</b><span>find what you see</span></a><a class="gbtn" id="hubSettings" href="settings.html"><b>Settings</b><span>your keys · timing · practice<span id="hubAtt"></span></span></a></div>
 </section>
 <noscript><section class="box"><b>Every page</b><ul class="small">
   <li><a href="farm-timer.html">Farm Timer · the farm's Power Nut (test)</a></li>
+  <li><a href="farm-guide.html">How to: the farm's Power Nut</a></li>
+  <li><a href="farm-not-working.html">Not working? The farm</a></li>
+  <li><a href="farm-how-it-works.html">How it works: the farm</a></li>
   <li><a href="lucky-timer_sunny-no-horse.html">Lucky Timer · Sunny, No horse</a></li>
   <li><a href="casting-tables_sunny-no-horse.html">Casting tables · Sunny, No horse</a></li>
   <li><a href="dog-practice_sunny-no-horse.html">Practice · Sunny, No horse</a></li>
@@ -228,7 +231,7 @@ the odds on every page are emulator data, not measured on a console.</footer>
   const nutHash = () => { if (location.hash === '#farm') nut = 'farm'; else if (HUB.sets.some(x => '#' + x.id === location.hash)) nut = 'ocean'; };
   nutHash();
   function showNut() {
-    $('oceanMore').hidden = $('hubGuide').hidden = $('hubNW').hidden = nut !== 'ocean'; $('farmMore').hidden = nut !== 'farm';
+    $('oceanMore').hidden = $('hubGuide').hidden = $('hubNW').hidden = nut !== 'ocean'; $('farmMore').hidden = $('farmGuide').hidden = $('farmNW').hidden = nut !== 'farm';
     for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.setAttribute('aria-pressed', String(b.dataset.nut === nut));
   }
   for (const b of document.querySelectorAll('#hubNuts [data-nut]')) b.onclick = () => { nut = b.dataset.nut; try { localStorage.setItem(NKEY, nut); } catch (e) { /* storage off */ } history.replaceState(null, '', nut === 'farm' ? '#farm' : location.pathname + location.search); showNut(); ticks(); show(); };
@@ -314,18 +317,19 @@ the odds on every page are emulator data, not measured on a console.</footer>
     return { id: w + '-' + (!wife ? 'single' : !baby || baby === 'lying-mid' ? 'married' : baby), name: !wife ? (p.left ? 'Wife left (as single)' : 'Single') : baby ? 'Married, ' + (o ? o.short : baby) : 'Married, no baby', mid: baby === 'lying-mid', caught: w === 'sunny' && !wife };
   }
   function showFarm() {
-    const f = farmFile(pick), W = HUB.weathers[pick.weather] || {}, q = f ? 'farm-timer.html?file=' + f.id + '&v=' + HUB.version + '-farm4' : '';
+    const f = farmFile(pick), W = HUB.weathers[pick.weather] || {}, q = f ? 'farm-timer.html?file=' + f.id + '&v=' + HUB.version + '-farm14b' : '';
     $('hubName').textContent = f ? `${W.label} · ${f.name}` : (pick.weather === 'snowy' ? 'Snowy' : 'Sunny') + ' winter';
     $('hubBadge').className = 'badge ' + (f ? 'collecting' : 'none'); $('hubBadge').textContent = f ? 'Test' : 'No Nut in winter';
     $('hubSummary').textContent = f ? 'Every swing that digs soil is one roll, 1 in 480. The page finds your dog, shows its winning frames, and you let go of B on one. If you miss, it shows the new dog lines that miss leads to, and you go again.' : 'The farm has no Power Nut in winter: the hoe does not dig the snowy field, and only digging rolls for it. Play a morning in spring, summer or autumn, or go for the ocean.';
-    $('hubGo').innerHTML = [['farm', 'Farm Timer', 'Find the dog, hold B, let go on the winning frame.', q], ['farm-practice', 'Practice', 'The same page on a TV that plays a real dog. No console needed.', q + '#practice'], ['farm-help', 'How it works', 'An attempt step by step, and what is measured.', q + '#help']]
+    $('hubGo').innerHTML = [['farm', 'Farm Timer', 'Find the dog, hold B, let go on the winning frame.', q], ['farm-practice', 'Practice', 'The same page on a TV that plays a real dog. No console needed.', q + '#practice'], ['farm-help', 'How it works', 'Why one frame, what the dog tells, what is measured.', q && q.replace('farm-timer', 'farm-how-it-works')]]
       .map(([k, n, t, h]) => `<a class="${f ? '' : 'off'}" data-kind="${k}"${f ? ` href="${esc(h)}"` : ' aria-disabled="true"'}><b>${n}</b><span>${t}</span></a>`).join('');
     $('hubWhy').innerHTML = f ? 'The horse, the season (spring, summer or autumn) and the ranch make no difference on the farm.' + (f.mid ? ' <b>Lying baby, affection 50\u2013199:</b> it draws no random numbers, so your file counts as married with no baby.' : '') : '';
     $('hubNeeds').hidden = !f;
+    $('farmGuide').href = 'farm-guide.html' + (f ? '?file=' + f.id : ''); $('farmNW').href = 'farm-not-working.html' + (f ? '?file=' + f.id : '#nw-winter');
     $('hubNeedsBody').innerHTML = f ? `<ul>${[`A ${pick.weather} morning in spring, summer or autumn that starts with no cutscene when you wake up, saved in the first diary slot, the hoe in Jack's hand.`,
-      'The dog put down the day before beside the big rock, on one of two squares. How it works shows them on a picture.',
+      'The dog put down the day before: Jack in the gap between the small rock and the big boulder, facing south. The how-to shows it in a clip.',
       'The big rock and the small rocks around those squares left alone, as every new game starts them. The rest of the field does not matter.',
-      'A weed or a log on two more squares, also on that picture: one stops Jack, one closes the dog\u2019s corner. A new game has weeds there. A winter kills them' + (f.id.endsWith('single') ? '' : ', and Maria as your wife may pull them') + ': then put logs there.',
+      'A weed or a log on two more squares, marked on a picture in the how-to: one stops Jack, one closes the dog\u2019s corner. A new game has weeds there. A winter kills them' + (f.id.endsWith('single') ? '' : ', and Maria as your wife may pull them') + ': then put logs there.',
       'The horse, if you have one, far from the house, off the screen.'].map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     $('farmMore').textContent = !f ? '' : 'Checked in every random number against the lab\u2019s emulator. On a console: ' + (f.caught ? 'the first Power Nut with this page was caught on 21 December 2026, with a sunny file without a baby.' : 'this kind of file has not been tried yet; a sunny file without a baby has given one (21 December 2026).');
   }
