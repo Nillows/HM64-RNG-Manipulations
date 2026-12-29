@@ -200,7 +200,13 @@ a.btnlink:hover{border-color:var(--acc)}footer .chip.set{color:var(--ink);border
 /* v32.16: timing, keys and practice live on the Settings page; their old places stay in the page for the code, hidden */
 .v32moved{display:none!important}.v32set{border:1px solid #36546a;border-radius:8px;padding:6px 10px;margin:4px 0 8px;background:#10202c}.v32set a{color:var(--acc)}
 a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-color:#f0b35a}#nwDlg a{color:var(--acc,#6fb7ff)}#nwDlg::backdrop{background:rgba(0,0,0,.45)}
-</style><style id="ph-css">
+</style><style id="dt-css">
+/* the casting tables on a computer: what to do beside the stopwatch, the choices folded away */
+.rfdo{margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:#cfe0ea}.rfdo li{margin:1px 0}.rfdo li::marker{color:#8cc8ff;font-weight:700}
+.rfmore>summary{cursor:pointer;color:#a9bbc8;font-size:12.5px}.rfmore{border-top:1px solid #22384a;padding-top:5px}.rfmore>label{margin-top:5px}.rfmore>button{margin-top:6px}
+.rfset>label.rfspar{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+@media (max-width:760px){.rfmore>summary,.rfdo{display:none}.rfmore{border:0;padding:0}}footer .btnlink.here{background:#2a6590;color:#fff;border-color:#8cc8ff}</style>
+<style id="ph-css">
 select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
 option{background:#13222e;color:#dce6ec}
 
@@ -273,13 +279,62 @@ main a:not(.btnlink),dialog a:not(.btnlink){color:var(--acc)}
     let id = null, t1 = 0, t2 = 0;
     const end = e => { if (id === null || e.pointerId !== id) return; id = null; clearTimeout(t1); clearInterval(t2); el.classList.remove('down'); if (up) up(stamp(e)); P.unlock(); };
     el.addEventListener('pointerdown', e => {
-      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
+      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); P.flush(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
       el.classList.add('down'); const ts = stamp(e); P.buzz(8); down(ts, e);
       if (rep) t1 = setTimeout(() => { t2 = setInterval(() => { if (el.disabled || !el.isConnected) { clearInterval(t2); return; } down(now(), null); }, rep); }, 380);
     });
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
     el.addEventListener('contextmenu', e => e.preventDefault());
-    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { P.flush(); down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+  };
+  /* the 8-way switch in the middle of the dogs (2026-12-28, Thomas 19:33 "put an 8 way toggle switch in the center of the faces
+     section, so the person can just flip the digital switch, which then highlights the dog selected"). Put a finger on it and push:
+     the dog on that side lights up at once and the lever stays there. It counts when the finger leaves, or when it has stayed on one
+     side for a moment (passing over a neighbour counts nothing), and always with the time at which the finger got there. The finger
+     may stay on it and follow the dog. A tap beside the lever's middle = that side. pick(f, time); f = 0..7 as in the game's tables
+     (0 = down, then clockwise: down-left, left, up-left, up, up-right, right, down-right) */
+  const flushes = []; P.flush = () => { for (const f of flushes) f(); };
+  P.stick = (ring, pick) => {
+    const el = P.el('<div class="stick" role="img" aria-label="8-way switch: push it the way your dog faces"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="pl" r="47"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path class="nt" data-n="${i}" transform="rotate(${i * 45})" d="M-7 33L0 43L7 33Z"/>`).join('') + '<circle class="wl" r="25"/></svg><i></i></div>');
+    const kn = el.querySelector('i'), OUT = 10, IN = 6, FAR = 30, STAY = 130;
+    let id = null, ox = 0, oy = 0, cur = -1, t0 = 0, done = -1, tm = 0, seen = -2, own = -1;
+    const lean = f => { if (f === seen) return; seen = f; const a = (f - 6) * Math.PI / 4, r = f < 0 ? 0 : 50; kn.style.transform = `translate(${(Math.cos(a) * r).toFixed(1)}%,${(Math.sin(a) * r).toFixed(1)}%)`; el.querySelectorAll('.nt').forEach(n => n.classList.toggle('on', +n.dataset.n === f)); };
+    const mark = f => ring.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('aim', +b.dataset.f === f));
+    const give = () => { clearTimeout(tm); if (cur >= 0 && cur !== done) { done = cur; own = cur; P.buzz(14); pick(cur, t0); } };
+    const move = e => {
+      if (e.pointerId !== id) return; let dx = e.clientX - ox, dy = e.clientY - oy; const n = Math.hypot(dx, dy);
+      if (n > FAR) { ox = e.clientX - dx / n * FAR; oy = e.clientY - dy / n * FAR; }                      // the middle comes along, so a change of direction is always a short way
+      if (n < (cur < 0 ? OUT : IN)) { if (cur >= 0) { give(); cur = -1; done = -1; } return; }
+      const a = Math.atan2(dy, dx) / (Math.PI / 4) + 6; if (cur >= 0) { let q = a - cur; q -= 8 * Math.round(q / 8); if (Math.abs(q) < 0.64) return; }      // a little past the line before it changes sides
+      cur = ((Math.round(a) % 8) + 8) % 8; t0 = stamp(e); P.buzz(6); lean(cur); mark(cur); clearTimeout(tm); tm = setTimeout(give, STAY);
+    };
+    const end = (e, ok) => {
+      if (id === null || e.pointerId !== id) return; const r = el.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2; id = null; el.classList.remove('down');
+      if (ok && cur < 0 && done < 0 && !el.moved && Math.hypot(dx, dy) > r.width * 0.24) { cur = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 14) % 8); lean(cur); }
+      if (ok) give(); else clearTimeout(tm); cur = done = -1; mark(-1); if (!ok) lean(own); P.unlock();
+    };
+    el.addEventListener('pointerdown', e => { if (id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); P.flush(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ } ox = e.clientX; oy = e.clientY; cur = done = -1; t0 = stamp(e); el.moved = false; el.classList.add('down'); });
+    el.addEventListener('pointermove', e => { move(e); if (cur >= 0) el.moved = true; }); el.addEventListener('pointerup', e => { move(e); end(e, true); }); el.addEventListener('pointercancel', e => end(e, false)); el.addEventListener('lostpointercapture', e => end(e, true)); el.addEventListener('contextmenu', e => e.preventDefault());
+    flushes.push(() => { if (id !== null) give(); });
+    return { el, set: f => { f = f == null ? -1 : f; if (id !== null) return; own = f; lean(f); } };                       // what the page has written down last: the lever stands there
+  };
+  /* the dog's keys as pictures, for the computer view: the ring with the switch, and the animations where their keys are on the number
+     pad. o = { face(f, time), tap(code, time), src(base, f), arrow[f], name[f], arrows (words), items: [{ code, key, name, title, bases }] } */
+  P.pad = o => {
+    const el = P.el('<div class="dp"><div class="dp-a"><div class="dp-t"><b>Which way it faces</b><span></span></div><div class="dp-ring"></div></div><div class="dp-b"><div class="dp-t"><b>What it is doing</b><span></span></div><div class="dp-keys"></div></div></div>');
+    const ring = el.querySelector('.dp-ring'), keys = el.querySelector('.dp-keys'), t = el.querySelectorAll('.dp-t span'), stick = P.stick(ring, o.face), ims = [], digit = g => { const m = /^Numpad(\d)$/.exec(g.code); return m ? +m[1] : null; };
+    for (const f of [3, 4, 5, 2, -1, 6, 1, 0, 7]) { if (f < 0) { ring.appendChild(stick.el); continue; } const b = P.el(`<button type="button" tabindex="-1" data-f="${f}" title="${o.arrow[f]} ${o.name[f]}" aria-label="faces ${o.name[f]}"><img alt=""><b>${o.arrow[f]}</b></button>`); b.firstChild.src = o.still(f); ring.appendChild(b); P.press(b, ts => o.face(f, ts)); }
+    const three = o.items.some(g => digit(g) === 3), nums = o.items.some(g => digit(g) != null); let k = 0;
+    for (const g of o.items) { const n = digit(g), b = P.el(`<button type="button" tabindex="-1" aria-label="${g.title}" title="${g.title}: key ${g.key}"><kbd>${n != null ? n : g.key}</kbd><img alt=""><span>${g.name}</span></button>`);
+      if (n != null) { b.style.gridArea = n ? `${3 - Math.floor((n - 1) / 3)}/${(n - 1) % 3 + 1}` : three ? '4/1/5/3' : '3/3'; } else { b.style.gridArea = `${Math.floor(k / 2) + 1}/${k % 2 + (nums ? 5 : 1)}`; k++; }
+      keys.appendChild(b); ims.push({ b, im: b.querySelector('img'), g }); P.press(b, ts => o.tap(g.code, ts)); }
+    keys.classList.toggle('nonum', !nums); let last = '';
+    return { el, tick(face, g, live) {
+      const key = face + '|' + g + '|' + live + '|' + o.arrows(); if (key === last) return; last = key; const f = face == null ? 1 : face; el.classList.toggle('off', !live); stick.set(face);
+      t[0].textContent = o.arrows(); t[1].textContent = nums ? 'number pad, letters' : 'your own keys';
+      ring.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('now', face === +b.dataset.f));
+      for (const a of ims) { const src = o.src(a.g.bases[0], f); if (a.im.dataset.s !== src) { a.im.dataset.s = src; if (src) a.im.src = src; } a.b.classList.toggle('now', g != null && g === a.g.id); }
+    } };
   };
   /* sound may only start after a finger has left the screen (iPhone, Chrome): the tools hang theirs here */
   const un = []; P.onUnlock = f => un.push(f); P.unlock = () => { for (const f of un) try { f(); } catch (e) { /* no sound */ } };
@@ -316,26 +371,27 @@ main a:not(.btnlink),dialog a:not(.btnlink){color:var(--acc)}
   </div>
   <div class="rfset small">
    <button type="button" id="rfSetBtn" aria-expanded="false">Table, sparrows, what to aim for</button>
-   <div class="head"><h2>Dog reference · the manual method</h2></div>
-   <div class="mut">What the dog is doing when you reach the end of the pier tells you the dog line, and the line tells you how long to wait before you cast. No keys to log; one stopwatch.</div>
-   <label>Table <select id="rfRoute"></select></label>
+   <div class="head"><h2>The simple way: a stopwatch and a table</h2></div>
+   <ol class="rfdo"><li><kbd>Space</kbd> the moment Jack stops at the end of the pier.</li><li>Watch the dog for 10 seconds. Which row below does it match? Click it.</li><li>The stopwatch counts down to that row’s cast: press <kbd>B</kbd> at zero, and hold.</li><li>Let go of <kbd>B</kbd> at the bite the row names.</li></ol>
    <label class="rfspar" title="The pair of sparrows right at the door as you leave the house = the menus were 5–6 frames late: another table of dog lines. Key S."><input type="checkbox" id="rfSpar"> Sparrows at the door <kbd>S</kbd></label>
+   <details class="rfmore"><summary>What to aim for, your timing, print</summary>
+   <label>Table <select id="rfRoute"></select></label>
    <label class="v32moved">How exact is your cast? <select id="rfSig"><option value="100">±100 ms (sharp)</option><option value="150">±150 ms</option><option value="200">±200 ms</option><option value="300">±300 ms (by eye)</option></select></label>
    <label title="Which of the two casts of every row is the main one: it is shown first, a click on the row puts it on the stopwatch, and the stopwatch starts on it for “cannot tell the dog”.">Aim for <select id="rfAim"><option value="odds">best odds</option><option value="quick">the first cast worth…</option></select></label>
    <label title="The quick cast of every row: the first moment after you look at the dog at which a cast is worth at least this much.">quick cast: at least <select id="rfQuick"><option value="5">5%</option><option value="8">8%</option><option value="10">10%</option><option value="12">12%</option><option value="15">15%</option></select></label>
    <label class="v32moved" title="The stopwatch starts this much before your key press: the time you need to see Jack stop and press.">Your reaction when Jack stops (ms) <input type="number" id="rfDelay" step="10" min="0" max="600" style="width:70px"></label>
    <span class="small" id="rfTimTxt"></span>
-   <button id="rfPrint" title="Print the tables (the stopwatch and the footer are left out)">Print the tables</button>
+   <button id="rfPrint" title="Print the tables (the stopwatch and the footer are left out)">Print the tables</button></details>
   </div>
  </section>
  <section class="panel" id="rfBody"></section>
 </main>
 <footer>
- <span class="arena"><a class="btnlink" href="index.html" title="Every game-file circumstance and its pages">⌂ Hub</a><a class="btnlink" href="lucky-timer_rainy-no-horse.html" title="The live tool for this game file">Lucky Timer</a><a class="btnlink" href="lucky-timer_rainy-no-horse.html#practice" title="Learn the tool: the Lucky Timer's practice, the real tool on a TV that plays a real dog from the lab">Practice</a><a class="btnlink" href="guide.html?set=rainy-no-horse#setup-rainy-no-horse" target="_blank" rel="noopener" title="The guide: set up your game file, the route, the beach">Guide</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener" title="Your keys, your timing (start tap, B press, spread), practice drills and your attempt count: one place for every page of the tool">Settings</a><a class="btnlink nwbtn" id="nwBtn" href="not-working.html?set=rainy-no-horse" target="_blank" rel="noopener" title="What to check when it does not work">Not working?</a></span>
+ <span class="arena"><a class="btnlink" href="index.html" title="Choose the Power Nut and your game file">⌂ Hub</a><a class="btnlink" href="lucky-timer_rainy-no-horse.html" title="The live tool for this game file">Lucky Timer</a><a class="btnlink" href="lucky-timer_rainy-no-horse.html#practice" title="The Lucky Timer on a TV that plays a real dog from the lab: no console needed">Practice</a><a class="btnlink here" aria-current="page">Casting tables</a><a class="btnlink" href="guide.html?set=rainy-no-horse#setup-rainy-no-horse" target="_blank" rel="noopener" title="From the evening before to the Nut, with clips">Guide</a><a class="btnlink nwbtn" id="nwBtn" href="not-working.html?set=rainy-no-horse" target="_blank" rel="noopener" title="What to check when it does not work">Not working?</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener" title="Your keys, your timing, sound, export: one place for every page">Settings</a></span>
  <b>HM64 Casting tables <span class="mono">v32.65</span></b>
  <span class="chip set" title="The game file these tables are for">Rainy · No horse</span>
  <span style="flex:1"></span>
- <button id="helpBtn">How it works</button>
+ <button id="helpBtn">Help</button>
 </footer>
 <dialog id="helpDlg"><div id="helpBody" class="small"></div><form method="dialog"><button class="primary">Close</button></form></dialog>
 <script>const HM64_PAGE={"kind":"casting","set":"rainy-no-horse","set_label":"Rainy \u00b7 No horse","file":"casting-tables_rainy-no-horse.html","title":"HM64 Casting tables \u00b7 Rainy, no horse \u00b7 v32.65","hub":"index.html","lucky":"lucky-timer_rainy-no-horse.html","casting":"casting-tables_rainy-no-horse.html","practice":"lucky-timer_rainy-no-horse.html#practice","guide":"guide.html","notworking":"not-working.html","settings":"settings.html","needs":["A rainy morning: it is raining when Jack walks out of the house. Outdoors the rain draws random numbers every frame, so these are other dog lines than on a sunny morning. No sparrows come to the farm in the rain: one table covers menus 0\u20136 frames late, and the rainy pages have no sparrow box.","No horse yet. Anything that moves on the route and is not in the lab's file (a horse, farm animals) can draw random numbers before the beach and send you down another path.","The fishing rod in Jack's hand (equipped), not in the rucksack.","The dog left on the beach the day before, in the far south-west corner (bottom-left on screen), and not carried anywhere on the day you play. From the end of the pier it sits at the lower-left edge of the screen.","Saved in bed in the first diary slot (another slot means extra menu presses: later than the tables).","Where Jack stops on the end of the pier does not matter. It moves the camera, and a dog that walks off the camera's grid stops changing the random numbers. The tables count a Power Nut only where it comes on the same bite at the same moment wherever Jack stops, and only if it bites before the dog leaves the grid (after that it depends on your dog's exact spot); everything else shows as a fish. Since v32.61 every cast frame with a recorded Power Nut is checked by the lab's simulator from all three camera grids of the rainy pier end (north, middle, south): of the 16,553 cast frames with a recorded Power Nut, 3,066 show as fish because from some spot the dog leaves (or comes back to) the grid before the Nut, 28 because the dog came too close to Jack for the check, and 418 because the Nut bites after the dog has left the grid on either of the two dog spots the lab recorded (the single file's and the married file's). That leaves 13,041 Power Nut cast frames of 356,103. When the dog leaves the grid, the Lucky Timer says so beside its card and locks in the dog you chose and its timing for the rest of the attempt.","How these tables were made (v32.61, the lab's standard for every game file): all 99 dog lines of the file, and every cast frame from 0.1 to 120 s after READY cast on its own dog line by the lab's simulator (356,103 casts), with 1 cast in 25 cast again on the emulator and no difference found. A cast in the first 40 s is followed to 90 s after READY, a cast at 40\u201380 s to 140 s, a cast at 80\u2013120 s to 180 s. The dog lines key the falling rain drops' timers (zigzag-4f3, 2026-12-13: two mornings are one dog line only if every drop is at the same point of its animation). The dog after the cast loads line by line as the Lucky Timer needs it."],"rainy":true,"nosparrows":true,"snow":{"base":"https://nillows.github.io/hm64-data-1/rainy-no-horse/","bites":{"file":"bites.bin.gz","bytes":3116976,"sha256":"71c10715b98617464bad357261838642d03f5ab4f2f6b8be7271ec13b075caff","raw":9328622}},"castBites":6,"castEnd":121.0};</script>
@@ -2117,7 +2173,7 @@ if (typeof document === 'undefined') return;
      everything through a file: export it from the website's Settings page and import it here, or the other way round. */
   function settingsFile() {
     const TM = root.HM64Timing, link = document.querySelector('footer a[href="settings.html"]');
-    if (!TM || !link || typeof document.createElement('dialog').showModal !== 'function') return;
+    if (!TM || !link || location.protocol !== 'file:' || typeof document.createElement('dialog').showModal !== 'function') return;
     const btn = document.createElement('a');
     btn.className = 'btnlink'; btn.href = '#'; btn.id = 'sfBtn'; btn.textContent = '⇅ Settings file';
     btn.title = 'Export everything this page keeps (keys, timing, practice, attempts) to a file, or import such a file: for a page opened from a folder on your computer';
@@ -2176,7 +2232,7 @@ if (typeof document === 'undefined') return;
     release line, display). Where an older paragraph below says <i>L5 · Your timing</i>, <i>Settings → Lucky Timer</i> for
     keys, the cast tap or sound, or the practice buttons, read: the Settings page; for anything else in <i>Settings →</i>, read
     <i>⚙ Options</i>. A page opened from a folder keeps its own
-    copy: the footer's <i>⇅ Settings file</i> moves them through a file.</p>`;
+    copy; there the footer has a button <i>⇅ Settings file</i> that moves them through a file.</p>`;
   if (P.kind === 'lucky') {
     /* v32.1 (Thomas 2026-11-23): the Spring 9 dog-carry and dog-beach routes are retired; the hub pages hold beach-lineup2
        and its permutations (weather, horse, ...), so their paragraphs go too and one Route paragraph for this page comes in */
@@ -3635,6 +3691,7 @@ if (typeof document === 'undefined') return;
     $('rfStart').onclick = e => { if (touched) { touched = false; return; } start(performance.now()); e.target.blur(); };
     $('rfStart').addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; if (touched) start(e.timeStamp > 0 && Math.abs(e.timeStamp - performance.now()) < 1500 ? e.timeStamp : performance.now()); });
     if (TOUCH) { $('rfStart').textContent = 'Start'; $('rfReset').textContent = 'Stop'; }
+    { const m = document.querySelector('.rfmore'), nw = matchMedia('(max-width:760px)'), f = () => { if (nw.matches) m.open = true; }; f(); if (nw.addEventListener) nw.addEventListener('change', f); }
     $('rfSetBtn').onclick = () => { const o = $('rfSetBtn').parentNode.classList.toggle('open'); $('rfSetBtn').setAttribute('aria-expanded', String(o)); };
     $('rfReset').onclick = e => { reset(); e.target.blur(); };
     $('rfPrint').onclick = () => root.print();
@@ -3684,7 +3741,7 @@ if (typeof document === 'undefined') return;
     const mine2 = NB > 2 ? mine.replace('Casts reach 75 s after Jack stops (the Power Nut ends there); a cast after 40 s needs one push of the stick ↘ at about 33 s (a cast after 73 s a second one at about 67 s), or Jack lies down.',
       `Casts reach ${Math.round(END_S - 1)} s after Jack stops (the end of the lab's cast data for this game file); a cast after 40 s needs one push of the stick ↘ at about 33 s (a cast after 73 s a second one at about 67 s, a cast after 106 s a third at about 100 s), or Jack lies down.`)
       .replace('A cast comes with its rule — let go at the 1st bite, or hold it and let go at the 2nd —', `A cast comes with its rule — let go at the 1st bite, or hold B through the bites before it and let go at a later one (up to the ${ORDN(NB)}: count Jack's bites; each cast says when that bite comes, and min/Nut counts the wait to it) —`) : mine;
-    $('helpBody').innerHTML = parts[0] + (TOUCH ? touchTxt(mine2) : mine2) + parts.slice(1).join('');
+    $('helpBody').innerHTML = parts[0] + (TOUCH ? touchTxt(mine2) : mine2) + '<details class="lkfold" style="margin-top:10px"><summary>Every detail, for the curious (some paragraphs still use the names of older versions)</summary>' + parts.slice(1).join('') + '</details>';
   };
   if (root.HM64Arena !== 'lucky') show();
 })(typeof window !== 'undefined' ? window : globalThis);

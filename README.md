@@ -23,9 +23,9 @@ v32.33). Your keys,
 timing, practice drills and attempt count live on the **Settings** page (`settings.html`); see
 [Settings](#settings-your-keys-timing-and-practice-in-one-place).
 
-<img src="media/hub.png" width="620" alt="The hub: tick boxes for the game file, then three buttons for its pages">
+<img src="media/hub.png" width="620" alt="The hub in three steps: which Power Nut, your game file, start">
 
-<sub><b>The hub (v32.46).</b> Under the intro, one small link: <i>What problem does this solve?</i> (its own page,
+<sub><b>The hub (28 December 2026)</b> has three steps: which Power Nut, your game file, start. The game file is asked in plain questions (the weather, the horse, who is at home, the season), and a question that changes nothing for your file is not asked. The answers open the same pages as the tick boxes did; where this text says <i>tick</i> or <i>untick</i>, choose that answer: <i>Spring of year 1</i> unticked is <i>Later, not winter</i>.<br><b>How it grew.</b> Under the intro, one small link: <i>What problem does this solve?</i> (its own page,
 <code>problem.html</code>, which ends at the deck page, below). Since v32.38 the deck and the fingerprints are not in any
 page's header: they are found where they are explained (the problem page, and How it works). As it opens (Sunny, only <i>Spring of year 1</i> ticked) = Sunny → No horse. Ready today: <b>Sunny → No horse</b>, <b>Sunny → Horse</b>
 (tick <i>I own the horse</i>), <b>Rainy → No horse</b> and <b>Rainy → Horse</b> (pick <i>Rainy</i> as the weather; v32.18), each with
@@ -138,8 +138,8 @@ out](#how-the-odds-are-worked-out).** **Your keys, timing and practice? [Setting
 ---
 
 ## 1. Quick start
-1. Open the hub on a computer (or on a phone or a tablet: the tool then has [touch buttons](#on-a-phone-or-a-tablet-2026-12-28)), pick the weather, tick what is true of your file
-   (nothing ticked = Sunny → No horse) and press **Lucky Timer**. It loads 1–9 MB (36–108 MB on a snowy file) and takes a few seconds.
+1. Open the hub on a computer (or on a phone or a tablet: the tool then has [touch buttons](#on-a-phone-or-a-tablet-2026-12-28)), answer its questions about your game file
+   (as it opens: Sunny → No horse) and press **Lucky Timer**. It loads 1–9 MB (36–108 MB on a snowy file) and takes a few seconds.
 2. Make the game file described in section 2 (or get a copy of one).
 3. Nothing to set up: the page opens ready (section 4).
 4. Play: walk the route (section 3) and **tap Space once the moment Jack stops at the end of the pier**. Click the dog
@@ -178,6 +178,9 @@ everything about **you** that the pages use, so it is set once and shared: the L
 Casting tables all read it and all add what they measure to it (the same records the Lucky Timer has always kept, so nothing
 of yours is lost).
 
+Since 28 December 2026 the page shows one part at a time (Keys · Your timing · Sound and taps · Practice · Console · Your data); the
+count of attempts stands at the top.
+
 - **Your attempts:** one count for every page. Each Lucky Timer attempt started at the end of the pier (logged or not) and
   each whole attempt in Practice adds one; the count starts from the attempts already on record. The hub shows it on
   its Settings button.
@@ -201,7 +204,7 @@ of yours is lost).
 **On the website** every page shares one store, and a change on the Settings page reaches an open Lucky Timer tab at
 once. **A page opened from a folder on your computer** keeps its own store (the browser keeps each file
 apart), so move your settings with a file: export on the Settings page, then on the local page click *⇅ Settings file* in
-its footer and import it (or the other way round).
+its footer (only a page opened from a folder shows it) and import it (or the other way round).
 
 <img src="media/settings.png" width="760" alt="The Settings page: the attempt count, the timing picture and the four numbers">
 
@@ -667,11 +670,10 @@ the horse it is a grown horse (a pony grows up after 20 days, and the game moves
 sunny file, the casts reach 80 s after Jack stops, and a Power Nut that bites after the dog has walked off the camera's grid
 would show as a fish (on these two files none does).
 
-<img src="media/hub_winter.png" width="620" alt="The hub on a sunny winter morning with the horse: Sunny picked, Winter and I own the horse ticked, the pages ready">
+<img src="media/hub_winter.png" width="620" alt="The hub on a sunny winter morning with the horse">
 
-<sub><b>The hub on a sunny winter morning with the horse (v32.46).</b> Sunny picked, <i>Winter</i> and <i>I own the horse</i>
-ticked; <i>Spring of year 1</i> greys out (not in winter). On <i>Snowy</i> the Winter box is ticked and greyed (snow is
-always winter), and the three buttons are greyed with <i>Being collected</i> until the lab's tables are in.</sub>
+<sub><b>The hub on a sunny winter morning with the horse.</b> With the horse, the season only asks whether it is winter. On a
+rainy or a snowy morning it is not asked: it never rains in winter, and snow is always winter.</sub>
 
 | ☀ winter file | dog lines | cast frames 0.1–80 s | Power Nut cast frames (bites 1–6) | after the dog left | Lucky Timer: Any (best cast after Jack stops) |
 |---|---:|---:|---:|---:|---|
@@ -1276,7 +1278,7 @@ Picture a pachinko machine: each turn you take a frame early or late is a pin, t
 a line's weight is how full its cup gets. On Sunny → No horse there are 84 dog lines; the most common holds 14% of the plays,
 6 lines hold half of them, 19 hold 90%, and a line comes in about 10 timings.
 - The weights are not measured on real players. If you always mash at the same speed, some lines come up more for you
-  than for "a good player"; the Lucky Timer learns that from your bite taps (L5 → *Your dog lines*).
+  than for "a good player"; the Lucky Timer learns that from your bite taps (Setup & review → *Your dog lines*).
 - Plays slower than these windows are not in the tables at all; the tool calls such attempts **off the tables**. The
   sparrow mornings (menus 5–6 frames late, section 3.2) are a separate set of plays with their own table on a sunny
   morning; the rainy tables hold menus 0–6 frames late in one (no sparrows in the rain).
@@ -1340,9 +1342,9 @@ nothing from it about your attempts.
 - **Cast + bite** and **Bite.** The CAST countdown drill and the bite reaction drill (on the Settings page from v32.16 to
   v32.51), now on the same TV.
 
-**Tips.** As an attempt goes, a callout points at the part of the screen the next step uses: READY, the dog, the cards,
+**Tips.** As an attempt goes, a purple line in the practice bar explains the next step, and a purple frame marks the part of the page it uses: READY, the dog, the cards,
 the tuning, the bars, the wide windows, the cast, the numbered bites, letting go. Switch them off with **Tips** in the
-practice bar (or *Tips off* on a callout) when you know the way.
+practice bar (or press *Tips off*) when you know the way.
 
 **Your keys and records.** Practice uses the keys set on the [Settings](#settings-your-keys-timing-and-practice-in-one-place)
 page. A whole attempt adds one to the shared attempt count; your tap when Jack stops is kept as a measure of your
@@ -1351,15 +1353,15 @@ records as before). Your practice results (last 30 of each) stay in your browser
 uses the start at the end of the pier (the TV starts there); the start you chose comes back when you leave practice.
 Practice is played on the keyboard, or on the touch buttons of the phone view: a controller's B is the console's, not the page's.
 
-<img src="media/practice_walk.png" width="760" alt="Practice: Jack walks to the end of the pier, the first callout points at the TV">
+<img src="media/practice_walk.png" width="760" alt="Practice: Jack walks to the end of the pier, the first tip in the practice bar">
 
 <sub><b>Practice, a whole attempt</b> (Sunny → No horse): the practice bar with its drills, the TV with Jack walking to the
-end of the pier, and the first callout: tap Space the moment he stops.</sub>
+end of the pier, and the first tip: tap Space the moment he stops.</sub>
 
 <img src="media/practice_bars.png" width="760" alt="Practice: the dog picked and tuned, its Nut bars and the wide windows still ahead">
 
 <sub>The TV dog read and its card tuned: the histogram is that dog's Nut frames, the table beside the large dog the wide
-windows still ahead, and the callout explains the bars.</sub>
+windows still ahead, and the tip explains the bars.</sub>
 
 <img src="media/practice_hold.png" width="760" alt="Practice: cast held, the numbered bites and the countdown">
 
@@ -1447,7 +1449,7 @@ first post. The tables were made with the dog on that 32-unit tile of the beach.
 dog one or two tiles further back along the edge: on a sunny morning (no horse) all 28 of 28 random mornings still fitted a dog
 line, at another timing, and all 60 of its winning casts tried still gave the Nut; on a rainy morning only 12 of 24 fitted
 one. The tool checks itself, too: after a few attempts in which you tapped Space at a bite (sections 5 and 8), open Setup &
-review → L5 → **"Is the app working?"**. If your bite taps keep fitting "no dog line" (shown as **off the tables**), your
+review → **"Is the app working?"**. If your bite taps keep fitting "no dog line" (shown as **off the tables**), your
 file, your menu speed or your route does not match the lab's, and the tool's advice will not apply. Within the tile the exact spot
 matters only now and then: the lab's files (their dogs 2.2 units apart on the same tile) share nearly all their dog lines,
 and on those lines 97–99% of cast moments have the same bites. The rest differ where the dog walks off the screen a moment
@@ -1555,21 +1557,23 @@ push the stick after you have cast; fishing keeps him awake.
 
 ## 4. What the app starts with
 
-![The Lucky Timer front page with numbered areas](media/app_front.png)
+![The Lucky Timer with numbered areas](media/app_front.png)
 
-<sub><b>A fresh browser, nothing changed</b> (pictured before v32.52: <b>Practice</b> now stands where ▶ Preview was). ① the histogram (section 5) · ② the lamp with its countdown, the stopwatch, Start and ▶ Preview · ③ the result keys H / M / E · ④ the Sparrows and Freestyle boxes, Freestyle's target menu · ⑤ the picture of Jack, the practice drills and your timing compass (both on the Settings page since v32.16) and the key list · ⑥ the Lucky plan (presets and the cast time) · ⑦ the dog-watch (section 6) · ⑧ the footer: How it works and ⚙ Settings (⚙ Options since v32.16; from v32 the footer's left end links to the ⌂ Hub and the Casting tables; the picture shows v31's two tabs there). Panels ⑤ ⑥ ⑦ can be dragged into any order by their •••• grip.</sub>
+<sub><b>The Lucky Timer in an attempt</b> (28 December 2026). ① the histogram (section 5), before you know your dog a line on what will stand there · ② the lamp: what to do now, and the countdown · ③ the clock and the <b>six steps</b> of an attempt with their keys; the one you are at is lit; Start / Stop is in the first · ④ what came up: H / M / E · ⑤ the picture of Jack (in Practice: your TV) · ⑥ what you set before an attempt: Sparrows at the door, Freestyle, and the Practice button; under it the last attempt, <i>Your timing</i> and <i>Every key</i> · ⑦ the wide windows still ahead · ⑧ your dog's card, with its three tuning frames beside it while you line it up. The panels can be dragged into another order by their •••• grip.</sub>
+
+<sub><b>Arranged anew on 28 December 2026.</b> While you look for your dog, the dog-watch shows its keys as pictures: which way it faces on the left, what it is doing where the keys are on the number pad. They light up as you press, and work with the mouse too; in the middle of the eight dogs stands an <b>8-way switch</b> to push. With Freestyle on, the panel <i>Lucky plan</i> (the app's own cast, section 5) is put away; switch Freestyle off to have it back. A low window gets a flatter histogram and one-line steps, so an attempt fits a laptop screen. The parts of <i>Setup &amp; review</i> have names in place of L1, L2, L4 and L5, which are also names of dog lines. Pictures further down that were made before still show the older arrangement; what they explain is unchanged.</sub>
 
 A fresh browser opens the Lucky Timer ready:
 - Route **Beach-lineup2 · dog on the beach** (the file in section 2), **Sparrows at the door** off.
 - Start: **one Space tap when Jack stops at the end of the pier**. With this start the app offers no taps on the way in
-  and hides **Pier only**; both come back only if you choose the fade-in start in Setup & review → L2.
+  and hides **Pier only**; both come back only if you choose the fade-in start in Setup & review → The start tap.
 - **Dog-watch on**, **5 dog cards**, the most likely dog **on the right**.
 - **Freestyle on**: you choose the cast from your dog's bars (section 7). Switch it off (**Ctrl** or the box) for the
   app's own cast suggestion (section 5). Since v32.51 **Ctrl** in an attempt switches that attempt only: the next one
   starts in Freestyle again, unless you untick the box between attempts.
 - Dog-watch animation keys: numpad **0** idle · **1** sit · **2** stand · **4** walk · **5** run · **6** sleep · **7** sniff ·
   **8** bark · **9** shoulder, plus **R** rollover · **F** flapper · **G** good-boy · **O** mess · **B** wiggle-bum.
-- Front panels: picture of Jack · Lucky plan · dog-watch (drag the •••• grips to reorder).
+- Front panels: picture of Jack · dog-watch, and with Freestyle off the Lucky plan between them (drag the •••• grips to reorder).
 
 Everything can be changed, and the browser remembers your changes. If you opened an earlier build on the same site, its
 stored settings win over these defaults; change them by hand, or clear the site's data in the browser to start fresh.
@@ -1589,9 +1593,9 @@ reference, a printable manual method; its first tab is [Optimal Blind Casting](#
 This is the app's own cast suggestion: the best cast for "any dog this route can produce". It shows while
 **Freestyle is off** (it is on by default: press **Ctrl** or untick the box).
 
-**The front page, top to bottom:** the histogram; a slim lamp strip (stopwatch, Start / Stop, result keys, the
-Sparrows / Pier only / Freestyle boxes); three panels you can drag into any order by their •••• grip: dog-watch,
-Lucky plan, and the picture of Jack with the key list.
+**The page, top to bottom:** the histogram; the lamp; the clock and the six steps with Start / Stop and the result keys; the
+panels, which you can drag into any order by their •••• grip: the picture of Jack with the Sparrows / Pier only /
+Freestyle boxes under it, the Lucky plan (with Freestyle off), and the dog-watch.
 
 **The histogram** scrolls from right to left like a rhythm game:
 - The **white line** is *now*.
@@ -1792,7 +1796,7 @@ left between you and the Nut is how close to the bar your press lands. In other 
 - **H** = caught the Power Nut · **M** = caught a fish / missed · **E** = empty line · **Esc** = stop without logging.
 - **Bite taps** (Space at a bite while holding B) are what the tool learns from: your reaction, your clock, which dog
   lines you really land on. They are stored even when you press Esc.
-- Setup & review → **L4 · Attempts**: every attempt has a **Report** (the cast moment close up: target, where your press
+- Setup & review → **Your attempts**: every attempt has a **Report** (the cast moment close up: target, where your press
   landed, the dog line, the locked frame) and **Copy report** for sharing. **Remove** takes a bad attempt out of
   everything the tool learned (**Undo** puts it back). **Export** / **Clear** for the whole log.
 
@@ -1838,16 +1842,17 @@ ran there).
 | Control | What it does |
 |---|---|
 | **Start / Stop**, **Practice** (P) | Start / stop by mouse (Space starts, Esc stops). Practice: the real tool on a TV that plays a real dog from the lab, with drills (v32.52, [Practice](#practice-try-it-without-a-console)); Preview is gone. |
-| **Power Nut (H) · Fish / missed (M) · Empty line (E)** | Log the result (the same as the keys). |
+| **Power Nut (H) · A fish (M) · Nothing (E)** | Log the result (the same as the keys). |
 | **Sparrows at the door** (S) | Use the table for mornings with two sparrows at the house door (section 3.2). |
 | **Pier only** (X) | Only shown with the fade-in start: a one-attempt override that makes the next (or last) Space the end-of-pier tap. Hidden (and X does nothing) with the default one-tap start, which already is that tap. |
-| **Freestyle** box, **key** button, target menu | Freestyle mode on / off (on by default; the box is the setting for every attempt, Ctrl in an attempt switches that attempt only, v32.51), change its key (default Ctrl), target Power Nut / large / medium / small fish. |
+| **Freestyle** box | Freestyle mode on / off (on by default; the box is the setting for every attempt, Ctrl in an attempt switches that attempt only, v32.51). Its key (default Ctrl) and its target (Power Nut / large / medium / small fish) are in ⚙ Options. |
+| **Dog pictures** with the 8-way switch | The dog's keys, while you look for it: click a dog, or push the switch the way yours faces. The same as the arrow keys and the number pad. |
 | **Dog-watch** panel: [ earlier · later ] · zero · Clear my pick · Undo × | Tune the dog cards by a frame, back to zero, drop your chosen dog, undo removed cards. |
 | **Dog-watch options** → Dogs on screen 3 / 5 / 7 | How many cards (default 5). |
 | → most likely dog on the left / in the middle / on the right | Where the top card (and the chosen, large dog) sits (default right). |
 | → **Mouseover forecast** (off) | Hover a card to list that dog's next moves with countdowns. |
 | → **No missed turns once I start** + late arrows allowed up to … ms | Strict arrow logging: once you start keying, every turn must be keyed (late entries allowed up to the limit). Lines that don't show your sequence drop out. |
-| **Lucky plan** panel | See section 5 (presets, Cast at … − + best, Auto ✓ / Back to best, the last attempt in a few lines). |
+| **Lucky plan** panel (with Freestyle off) | See section 5 (presets, Cast at … − + best, Auto ✓ / Back to best, the last attempt in a few lines). |
 | **Cast + bite practice**, **Bite practice** | In Practice since v32.52 (section 9); their records on the Settings page. |
 
 <table>
@@ -1858,7 +1863,7 @@ ran there).
 </table>
 
 ### Setup & review (the fold at the bottom)
-**L1 · Plan details**
+**The app's own cast** (used with Freestyle off; until 28 December 2026 "L1 · Plan details")
 | Setting | What it does |
 |---|---|
 | **After the cast:** Auto / Smart zones / 1st bite / 2nd bite / 2nd bite + tap | The release rule the plan uses. Auto picks the best. Smart zones: let go of the 1st bite only inside a release window, otherwise hold and tap it. 1st bite / 2nd bite: fixed rules. 2nd bite + tap: always hold through bite 1 and tap it, so the tool can forecast bite 2 or call DUD. |
@@ -1869,21 +1874,21 @@ ran there).
 
 ![The After the cast and Aim for settings and what they do to the plan](media/app_policy.gif)
 
-<sub><b>L1, cause and effect.</b> Auto (= Smart zones here): <b>20.07 s · 11.0 %</b>. 1st bite: the plan changes completely (cast at <b>0.48 s</b>, <b>6.5 %</b>, only green bars). 2nd bite (and 2nd bite + tap): <b>36.92 s · 8.4 %</b>. Aim for fastest Nut: nothing moves while dog-watch is on, as the panel says (the cast stays on best odds).</sub>
+<sub><b>The app's own cast, cause and effect.</b> Auto (= Smart zones here): <b>20.07 s · 11.0 %</b>. 1st bite: the plan changes completely (cast at <b>0.48 s</b>, <b>6.5 %</b>, only green bars). 2nd bite (and 2nd bite + tap): <b>36.92 s · 8.4 %</b>. Aim for fastest Nut: nothing moves while dog-watch is on, as the panel says (the cast stays on best odds).</sub>
 
-**L2 · Start & taps**
+**The start tap** (was "L2 · Start & taps")
 | Setting | What it does |
 |---|---|
 | **Start the stopwatch** | **"when Jack stops at the dock end (READY)"** (default): one Space tap, nothing on the way in. The other option, "when the beach starts to fade in", is a multi-tap start for experienced runners with slightly higher odds (11.6 % vs 11.0 %); choosing it brings back the tap strategies and **Pier only**. |
 | **Start key** | Space by default; set on the Settings page. |
 
-![The two start options in L2](media/app_start.png)
+![The two start options](media/app_start.png)
 
-<sub><b>L2, the two starts.</b> Left, the default: one tap at READY, nothing on the way in. Right, the fade-in start: the <b>Pier only</b> box comes back in the lamp row, and L2 gains the tap strategy, the beach cue and the clock-tap settings.</sub>
+<sub><b>The two starts.</b> Left, the default: one tap at READY, nothing on the way in. Right, the fade-in start: the <b>Pier only</b> box comes back in the lamp row, and this part gains the tap strategy, the beach cue and the clock-tap settings.</sub>
 
-**L4 · Attempts**: section 8.
+**Your attempts** (was "L4 · Attempts"): section 8.
 
-**L5 · What your attempts teach** (until v32.16 "Your timing": the timing picture, *Set by hand* and the practice folds are on the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page now; L5 starts with one line of the timing in use and a link there)
+**What your attempts teach** (was "L5"; until v32.16 "Your timing": the timing picture, *Set by hand* and the practice folds are on the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page now; it starts with one line of the timing in use and a link there)
 | Fold | What it does |
 |---|---|
 | **Is the app working?** | Your bite taps vs the tables (do they fit a dog line, or are they "off the tables"?), Nuts expected vs caught, where your casts land. |
@@ -1896,7 +1901,7 @@ ran there).
 
 <sub><b>L5 after one attempt</b> (v31; the timing picture and the table are on the Settings page since v32.16). The timing picture (each dot is something measured about you), the table of what has been learned so far, and the open folds below it.</sub>
 
-### ⚙ Options → Lucky Timer tab
+### ⚙ Options
 The Lucky Timer's own **⚙ Options** button (called **⚙ Settings** until v32.16, when the [Settings](#settings-your-keys-timing-and-practice-in-one-place) page took that name for your keys, timing and practice).
 | Setting | What it does |
 |---|---|
@@ -1918,7 +1923,8 @@ The Lucky Timer's own **⚙ Options** button (called **⚙ Settings** until v32.
 <sub><b>⚙ Options → Lucky Timer</b> (the picture is from before v32.16, when it was ⚙ Settings: the key table, the cast tap and sound are on the Settings page now). The route, dog-watch, the key table (every animation with its share of the wait and its key), the release line, cast tap, glow, sound and the picture of Jack.</sub>
 
 ### ⚙ Options → Console & shared timing / Calibration & data tabs
-Mostly settings of the older "Dog Oracle" page, which this build no longer shows. The two that matter are on the Settings page since v32.16:
+Mostly settings of the older "Dog Oracle" page, which this build no longer shows; the two tabs open from the link
+*Settings of the old Dog Oracle* at the bottom of ⚙ Options. The two that matter are on the Settings page since v32.16:
 - **Console game update (ms; NTSC N64 = 33.430)**: **leave it at 33.430.** If it is changed, the front page shows a red
   warning with a one-click fix.
 - **Your tap delay, mean (ms)**: the tool's first guess for your bite-tap delay, until it has learned yours.
@@ -1992,7 +1998,10 @@ attempt, the lamp says **CLICK THE PAGE**.
 
 ### On a phone or a tablet (2026-12-28)
 The Lucky Timer and the Farm Timer have a **touch view**: a screen of its own that shows one step at a time (find the dog, line it
-up, cast or swing, what came up) with big buttons. It is the same page with the same tables and the same code: a touch button
+up, cast or swing, what came up) with big buttons. Which way your dog faces is set with an **8-way switch**: put a finger on it
+and push it that way. The dog on that side lights up and the lever stays there. It counts with the moment your finger got there; passing
+over a neighbour counts nothing. Leave the finger on it and follow the dog, or flick it once for each turn; tapping one of the eight
+dogs around it does the same. It is the same page with the same tables and the same code: a touch button
 makes the very key press the keyboard would make, stamped with the moment the finger lands, so odds, bars and cues are the
 same numbers. It opens by itself on a device whose main pointer is a finger, and in a window under 560 pixels. To switch by
 hand: **Phone view** at the bottom right of the computer page, **Computer view** in the phone's ☰ menu, or `?view=phone` /
@@ -2006,5 +2015,5 @@ of Safari (ocean, 3 game files). Not measured yet: a real phone beside a real co
 
 ### Feedback that helps
 Your browser and system; what you did; what you expected; what happened. **Copy report** from the attempt list
-(Setup & review → L4) gives a text block worth pasting, and "Is the app working?" (L5) tells whether your runs fit the
+(Setup & review → Your attempts) gives a text block worth pasting, and "Is the app working?" there tells whether your runs fit the
 tables at all.

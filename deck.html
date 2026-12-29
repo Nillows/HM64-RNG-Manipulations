@@ -39,7 +39,7 @@ button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
 .seed{font:12.5px ui-monospace,monospace;color:var(--mut);word-break:break-all}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
 </style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
-@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:-16px;margin-left:-16px;padding-left:16px;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
 .toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
 .wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
 .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
@@ -49,7 +49,7 @@ option{background:#13222e;color:#dce6ec}
 </style>
 </head>
 <body><div class="wrap">
-<nav class="top"><a href="index.html">⌂ Hub</a><a href="problem.html">The problem</a><a href="guide.html">Guide</a><a href="how-it-works.html">How it works</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+<nav class="top"><a href="index.html">⌂ Hub</a><a id="navTool" data-k="ocean" href="index.html">Lucky Timer</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html" style="color:var(--ink);font-weight:700">How it works</a><a href="settings.html">Settings</a></nav><script>(function(n){var t=n&&n.querySelector("#navTool");if(t&&t.dataset.k=="ocean")try{var q=new URLSearchParams(location.search).get("set"),l=JSON.parse(localStorage.getItem("hm64v32_last_lucky")||"null");if(/^[\w-]+$/.test(q||""))t.href="lucky-timer_"+q+".html";else if(l&&l.file)t.href=l.file}catch(e){}var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
 
 <h1>Top-decking the Power Nut</h1>
 <div class="mut">Catching the Power Nut is like drawing one chosen card from a deck of 51 — except that you cannot draw whenever

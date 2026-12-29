@@ -200,7 +200,65 @@ a.btnlink:hover{border-color:var(--acc)}footer .chip.set{color:var(--ink);border
 /* v32.16: timing, keys and practice live on the Settings page; their old places stay in the page for the code, hidden */
 .v32moved{display:none!important}.v32set{border:1px solid #36546a;border-radius:8px;padding:6px 10px;margin:4px 0 8px;background:#10202c}.v32set a{color:var(--acc)}
 a.btnlink.nwbtn{color:#f0b35a;border-color:#6a5530}a.btnlink.nwbtn:hover{border-color:#f0b35a}#nwDlg a{color:var(--acc,#6fb7ff)}#nwDlg::backdrop{background:rgba(0,0,0,.45)}
-</style><style id="ph-css">
+</style><style id="dt-css">
+/* the computer view in steps (2026-12-28, Thomas 19:33 "more intuitive for people to use by reorganizing and simplifying the pages where appropriate") */
+.dtrow{flex:1 1 100%;display:flex;gap:6px;align-items:stretch;min-width:0}
+.lkstrip .dtrow .lkclock{flex:0 0 86px;align-self:center;font-size:19px;white-space:nowrap}
+.dtst{flex:1 1 0;min-width:0;border:1px solid #22313c;border-top:3px solid #22313c;border-radius:9px;background:#0e171f;padding:4px 9px 5px;color:#a9bbc8;font-size:11.5px;line-height:1.35}
+.dtst>b{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.35;color:#cfe0ea;white-space:nowrap}.dtst>b>i{flex:0 0 auto;font:700 10.5px/16px system-ui,-apple-system,Segoe UI,sans-serif;width:16px;height:16px;border-radius:50%;background:#26394a;color:#cfe0ea;text-align:center}
+.dtst[data-s=res]{flex:0 0 auto}.dtst[data-s=watch]{flex-grow:1.12}.pm-on .dtst[data-s=res]{display:none}.pm-on .dtst[data-s=idle]{flex-grow:0;flex-basis:auto}.pm-on .dtst[data-s=idle] .h{display:none}.dtst .h{display:block}.dtst kbd{font-size:10.5px}
+.dtst .dtb{display:flex;gap:4px;margin-top:2px}.dtst[data-s=idle]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-content:start}.dtst[data-s=idle]>b{grid-area:1/1}.dtst[data-s=idle]>.h{grid-area:2/1}.dtst[data-s=idle]>.dtb{grid-area:1/2/3/3;align-items:center;margin:0}.lkstrip .dtst[data-s=idle] .dtb button{padding:7px 9px;width:auto}.lkstrip .dtst .dtb button{flex:1 1 auto;padding:2px 6px;font-size:12px;white-space:nowrap}
+.dtst.cur{border-color:#8cc8ff;background:#13283a;color:#e2edf4}.dtst.cur>b{color:#fff}.dtst.cur>b>i{background:#8cc8ff;color:#0a131a}
+.dtst.done>b>i{background:#17633d;color:#bff0d3}.dtst.done{color:#7f94a3}.dtst.done>b{color:#a9bbc8}
+.lkstrip .dtst.wait button{background:#14232f;color:#a3b6c4;border-color:#2b3f4f}
+/* the dog's keys as pictures */
+.dp{display:flex;gap:16px;min-width:0;touch-action:manipulation}.dp-a{flex:0 0 226px;min-width:0}.dp-b{flex:1 1 0;min-width:0;max-width:640px}
+.dp-t{font-size:11.5px;line-height:1.3;color:#8ea3b2;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dp-t b{color:#dce6ec;font-size:12.5px;margin-right:6px}
+.dp-ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:4px;height:216px}
+.dp-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 6px repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;height:216px}.dp-keys.nonum{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dp button{position:relative;min-width:0;min-height:0;padding:0;border-radius:9px;background:#16293a;border:1px solid #2b4254;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-user-select:none;user-select:none}
+.dp button:hover{border-color:#8cc8ff;background:#1b3448}.dp button.down{background:#2f6f9f;border-color:#8cc8ff}.dp button.now,.dp-ring button.aim{background:#2a2412;border-color:#ffd28a}
+.dp img{image-rendering:pixelated;object-fit:contain;pointer-events:none}.dp-ring img{width:46px;height:46px}.dp-keys img{height:calc(100% - 18px);max-height:46px;aspect-ratio:1}
+.dp-ring button b{position:absolute;font:800 15px/1 system-ui,sans-serif;color:#8cc8ff;text-shadow:0 0 3px #0a131a,0 0 3px #0a131a}.dp-ring button.now b{color:#ffd28a}
+.dp-ring [data-f="3"] b,.dp-ring [data-f="2"] b{left:4px;top:4px}.dp-ring [data-f="5"] b,.dp-ring [data-f="6"] b{right:4px;top:4px}.dp-ring [data-f="4"] b{top:3px;left:8px}.dp-ring [data-f="1"] b{left:4px;bottom:4px}.dp-ring [data-f="0"] b{bottom:3px;left:8px}.dp-ring [data-f="7"] b{right:4px;bottom:4px}
+.dp-keys span{font-size:11px;line-height:14px;color:#cfe0ea;max-width:100%;padding:0 1px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-keys kbd{position:absolute;left:4px;top:4px;z-index:1;font:700 11px/15px ui-monospace,Menlo,Consolas,monospace;min-width:15px;padding:0 3px;text-align:center;border-radius:4px;background:#214a6e;border:1px solid #6fb7ff;color:#fff}
+.dp.off .dp-keys,.dp.off .dp-ring{opacity:.76}
+.stick i{pointer-events:none}
+/* two lines under the picture, always: the boxes below do not jump when the text gets longer */
+.lkprev>#lkStatus{min-height:30px}
+/* practice */
+.dttl{position:relative}.dttl #lkTimeline{display:block}.dttl #pmReveal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,96%);padding:9px 14px;font-size:13.5px;box-shadow:0 6px 24px #0009;z-index:2}
+.pmbar{padding:6px 10px 7px;gap:5px 12px}.pmbar .pmtitle{font-size:14px}.pmbar select{max-width:170px}.pmbar #pmTip{position:static;flex:1 1 100%;max-width:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:5px 10px;font-size:13.5px;line-height:1.4;min-height:49px}.pmbar #pmTip[hidden]{display:none}.pmbar #pmTip::before{display:none}.pmbar #pmTipTxt{flex:1 1 auto}.pmbar #pmTip .pmtipb{flex:0 0 auto;margin:0}.pmbar .pmhow{min-height:49px;display:flex;align-items:center;font-size:12.5px}.pmbar .pmhow>span{display:block}#pmTip:not([hidden])+.pmhow{display:none}
+#luckyArena.pm-on .lkprev{flex:0 1 clamp(300px,26vw,380px);min-width:300px}#luckyArena.pm-on .pmdog{width:32%}
+/* the panels */
+#lkTimeline{height:230px}footer .btnlink.here{background:#2a6590;color:#fff;border-color:#8cc8ff}.hks{border-collapse:collapse}.hks th{width:22px;vertical-align:top;text-align:left;color:#8cc8ff;font-size:15px;padding:4px 6px 4px 0}.hks td{padding:4px 0;vertical-align:top}#helpDlg p,#helpDlg td{line-height:1.5}
+.lkgrip{opacity:.75}.lkfront>div:hover .lkgrip,.lkgrip:hover{opacity:1}
+.dt-fs #lkPlanBox{display:none}.dt-idle .dtnud{display:none}
+.dtpre{display:flex;flex-direction:column;gap:5px}.dtpre .lkboxes{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}.dtpre .lkspar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 4px;font-size:12.5px;padding:4px 8px;white-space:normal}.dtpre .lkspar[hidden]{display:none}.dtpre .lkspar small{grid-column:2/-1;font-weight:400;font-size:11px;color:#a9bbc8}.dtpre #lkPm{padding:5px 8px;text-align:left}
+.lkfold.dtf{margin:0}.lkfold.dtf>summary{font-size:12px}
+#lkDw .dtdw{display:contents}
+#lkDwSum:empty{display:none}
+#lkDw.wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:16px;grid-template-rows:auto auto auto 1fr auto;align-content:start}#lkDw.wide #lkDwManual{grid-row:5;margin-top:6px}
+#lkDw.wide>*{grid-column:1/-1}#lkDw.wide #dtPad{grid-column:1;grid-row:3/5}#lkDw.wide #lkComp{grid-column:2;grid-row:3;border-top:0;margin-top:0;padding-top:0}#lkDw.wide .dtnud{grid-column:2;grid-row:4;align-self:start}
+#lkDw.wide.cal #lkComp{grid-column:1/-1}#lkDw.wide.cal .dtnud{grid-column:1/-1}#lkDw.wide.cal #dtPad{display:none}
+#lkDw.wide.cal #lkComp{display:grid;grid-template-columns:minmax(0,1fr) 312px 312px;column-gap:10px;grid-template-rows:auto minmax(254px,auto) auto}#lkDw.wide.cal #lkComp>*{grid-column:1/-1}#lkDw.wide.cal #lkCompCards{display:contents}
+/* every part has its own place, so nothing moves when the three frames come or go: wide windows, three frames, your dog */
+#lkDw.wide.cal #lkCompCards>.lkdog{grid-area:2/3;margin:4px 0}#lkDw.wide.cal #lkCar{grid-area:2/2;margin:4px 0!important;border-radius:8px;align-self:start}#lkDw.wide.cal #lkCompCards>.lktally,#lkDw.wide.cal #lkCompCards>.lkleftbox{grid-area:2/1;margin:4px 0;max-width:none}#lkDw.wide.cal .lkleftsp{display:none}
+#lkDw.wide.cal:has(#lkCompCards:not(.rtl)) #lkComp{grid-template-columns:312px 312px minmax(0,1fr)}#lkDw.wide.cal #lkCompCards:not(.rtl)>.lkdog{grid-area:2/1}#lkDw.wide.cal #lkCompCards:not(.rtl)>.lktally,#lkDw.wide.cal #lkCompCards:not(.rtl)>.lkleftbox{grid-area:2/3}
+.lkstrip .lkaim{flex:0 0 auto}
+@media (max-width:1150px){.dtrow{flex-wrap:wrap}.dtst,.dtst[data-s=res]{flex:1 1 28%}}
+@media (max-width:860px){.dtst,.dtst[data-s=res]{flex:1 1 40%}.dtst[data-s=idle]{flex:1 1 36%}.dp{flex-wrap:wrap}.dp-b{flex:1 1 100%}}
+@media (max-width:760px){.lkfront .lkprev{flex:1 1 100%;display:grid;grid-template-columns:300px minmax(0,1fr);gap:4px 10px;align-content:start}.lkprev .lktv{grid-row:1/6;grid-column:1}.lkprev>:not(.lktv){grid-column:2}}
+/* a low window (most laptops): a flatter histogram, and the steps are one line each; the lamp says the same as their small print */
+@media (max-height:879px){#lkTimeline{height:200px}.dtst{display:flex;align-items:center;gap:6px;padding:2px 8px;min-height:31px}.dtst .h{display:none}.dtst .dtb{margin:0;flex:1 1 auto}.dtst[data-s=idle]{display:flex}.lkstrip .dtst[data-s=idle] .dtb button{padding:2px 8px}.dtst,.dtst[data-s=res],.dtst[data-s=idle]{flex:1 1 auto}.dtst[data-s=res],.dtst[data-s=idle]{flex-grow:0}.dtst .lkaim{display:none}}
+@media (max-height:699px){#lkTimeline{height:180px}}
+@media (max-height:879px){#luckyArena.pm-on .dttl #lkTimeline{height:170px}.pmbar #pmTip,.pmbar .pmhow{min-height:40px}.pmbar{padding:4px 10px 5px}}
+@media (max-height:699px){#luckyArena.pm-on .dttl #lkTimeline{height:160px}#lkDw.wide .dp-ring,#lkDw.wide .dp-keys{height:192px}#lkDw.wide.cal #lkComp{grid-template-rows:auto minmax(190px,auto) auto}#lkDw.wide.cal .lkcar .carrow{height:60px}#lkDw.wide.cal .lkcar .carrow img{height:56px;width:56px;flex-basis:56px}#lkDw.wide.cal .cards.cal .lkdog{min-height:0;height:182px}#lkDw.wide.cal .cards.cal .lkdog img.big{width:100px;height:100px}.dttl #pmReveal{font-size:12.5px;padding:6px 12px}}
+#settingsDlg:not(.old) .tabs{display:none}#lkMore .lkmoregrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media (max-width:900px){#lkMore .lkmoregrid{grid-template-columns:minmax(0,1fr)}}
+#lkDw.wide .cards:not(.cal) .lkdog>.row.between{flex-wrap:nowrap}#lkDw.wide .cards.n5 .lkdog .share{font-size:15.5px}#lkDw.wide .cards.n7 .lkdog .share{font-size:12px}
+</style>
+<style id="ph-css">
 select{-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;padding-top:2px;padding-bottom:2px;background-color:#0b141c;color:var(--ink,#dce6ec);border:1px solid var(--line,#2b3f4f);border-radius:6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb3c1' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important;padding-right:24px!important}
 option{background:#13222e;color:#dce6ec}
 
@@ -238,13 +296,18 @@ html.ph-menu #cueGlow{display:none}html.ph-on #settingsDlg,html.ph-on dialog{min
 #ph button.sel{border-color:#ffd28a;color:#ffe2ad;background:#2a2412}
 /* the dog: which way he faces (left), what he does (right), both as pictures */
 .ph-dog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.ph-ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;height:236px}
+.ph-ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:5px;height:236px}
 .ph-anim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;height:236px}
 #ph .ph-ring button,#ph .ph-anim button{min-height:0;padding:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
 #ph .ph-ring img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated;pointer-events:none}#ph .ph-ring b{position:absolute;font:800 17px/1 system-ui,sans-serif;color:#8cc8ff;text-shadow:0 0 3px #0a131a,0 0 3px #0a131a}
 #ph .ph-ring button.now{background:#2a2412;border-color:#ffd28a}#ph .ph-ring button.now b{color:#ffd28a}
 #ph .ph-anim img{width:auto;height:calc(100% - 13px);max-height:34px;aspect-ratio:1;flex:0 1 auto;min-height:0;object-fit:contain;image-rendering:pixelated;pointer-events:none}#ph .ph-anim span{flex:0 0 auto;font:500 10.5px/12px system-ui,sans-serif;color:#cfe0ea;max-width:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ph .ph-ring button.mid0{font-size:13px;color:#b9cbd8;background:#122231}
+#ph .ph-ring button.aim{background:#2a2412;border-color:#ffd28a}
+/* the 8-way switch */
+.stick{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;container-type:size}
+.stick svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.stick .pl{fill:#0b141c;stroke:#36546a;stroke-width:2}.stick .wl{fill:#060b10;stroke:#1b2a35;stroke-width:2}.stick .nt{fill:#36546a}.stick .nt.on{fill:#ffd28a}
+.stick i{position:relative;width:46%;aspect-ratio:1;width:46cqmin;border-radius:50%;background:radial-gradient(circle at 36% 30%,#a9c6da,#4d7390 45%,#24435a 100%);border:2px solid #0a131a;box-shadow:0 0 0 1px #6f97b5,0 3px 7px rgba(0,0,0,.6);transition:transform .07s ease-out;pointer-events:none}
+.stick.down{cursor:grabbing}.stick.down i{box-shadow:0 0 0 2px #ffd28a,0 1px 3px rgba(0,0,0,.6)}
 /* the dog cards */
 #ph .cards{display:flex;gap:6px;overflow:hidden;padding:0;margin:0;justify-content:center;height:auto}
 #ph .cards .lkdog{flex:1 1 0!important;min-width:0!important;max-width:210px;height:auto!important;padding:5px 5px 6px!important;border-radius:12px;border-width:2px;touch-action:manipulation}
@@ -325,13 +388,62 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
     let id = null, t1 = 0, t2 = 0;
     const end = e => { if (id === null || e.pointerId !== id) return; id = null; clearTimeout(t1); clearInterval(t2); el.classList.remove('down'); if (up) up(stamp(e)); P.unlock(); };
     el.addEventListener('pointerdown', e => {
-      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
+      if (el.disabled || id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); P.flush(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ }
       el.classList.add('down'); const ts = stamp(e); P.buzz(8); down(ts, e);
       if (rep) t1 = setTimeout(() => { t2 = setInterval(() => { if (el.disabled || !el.isConnected) { clearInterval(t2); return; } down(now(), null); }, rep); }, 380);
     });
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
     el.addEventListener('contextmenu', e => e.preventDefault());
-    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+    el.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) { P.flush(); down(stamp(e), e); if (up) up(now()); } });      // a screen reader or a keyboard "clicks"
+  };
+  /* the 8-way switch in the middle of the dogs (2026-12-28, Thomas 19:33 "put an 8 way toggle switch in the center of the faces
+     section, so the person can just flip the digital switch, which then highlights the dog selected"). Put a finger on it and push:
+     the dog on that side lights up at once and the lever stays there. It counts when the finger leaves, or when it has stayed on one
+     side for a moment (passing over a neighbour counts nothing), and always with the time at which the finger got there. The finger
+     may stay on it and follow the dog. A tap beside the lever's middle = that side. pick(f, time); f = 0..7 as in the game's tables
+     (0 = down, then clockwise: down-left, left, up-left, up, up-right, right, down-right) */
+  const flushes = []; P.flush = () => { for (const f of flushes) f(); };
+  P.stick = (ring, pick) => {
+    const el = P.el('<div class="stick" role="img" aria-label="8-way switch: push it the way your dog faces"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="pl" r="47"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path class="nt" data-n="${i}" transform="rotate(${i * 45})" d="M-7 33L0 43L7 33Z"/>`).join('') + '<circle class="wl" r="25"/></svg><i></i></div>');
+    const kn = el.querySelector('i'), OUT = 10, IN = 6, FAR = 30, STAY = 130;
+    let id = null, ox = 0, oy = 0, cur = -1, t0 = 0, done = -1, tm = 0, seen = -2, own = -1;
+    const lean = f => { if (f === seen) return; seen = f; const a = (f - 6) * Math.PI / 4, r = f < 0 ? 0 : 50; kn.style.transform = `translate(${(Math.cos(a) * r).toFixed(1)}%,${(Math.sin(a) * r).toFixed(1)}%)`; el.querySelectorAll('.nt').forEach(n => n.classList.toggle('on', +n.dataset.n === f)); };
+    const mark = f => ring.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('aim', +b.dataset.f === f));
+    const give = () => { clearTimeout(tm); if (cur >= 0 && cur !== done) { done = cur; own = cur; P.buzz(14); pick(cur, t0); } };
+    const move = e => {
+      if (e.pointerId !== id) return; let dx = e.clientX - ox, dy = e.clientY - oy; const n = Math.hypot(dx, dy);
+      if (n > FAR) { ox = e.clientX - dx / n * FAR; oy = e.clientY - dy / n * FAR; }                      // the middle comes along, so a change of direction is always a short way
+      if (n < (cur < 0 ? OUT : IN)) { if (cur >= 0) { give(); cur = -1; done = -1; } return; }
+      const a = Math.atan2(dy, dx) / (Math.PI / 4) + 6; if (cur >= 0) { let q = a - cur; q -= 8 * Math.round(q / 8); if (Math.abs(q) < 0.64) return; }      // a little past the line before it changes sides
+      cur = ((Math.round(a) % 8) + 8) % 8; t0 = stamp(e); P.buzz(6); lean(cur); mark(cur); clearTimeout(tm); tm = setTimeout(give, STAY);
+    };
+    const end = (e, ok) => {
+      if (id === null || e.pointerId !== id) return; const r = el.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2; id = null; el.classList.remove('down');
+      if (ok && cur < 0 && done < 0 && !el.moved && Math.hypot(dx, dy) > r.width * 0.24) { cur = ((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 14) % 8); lean(cur); }
+      if (ok) give(); else clearTimeout(tm); cur = done = -1; mark(-1); if (!ok) lean(own); P.unlock();
+    };
+    el.addEventListener('pointerdown', e => { if (id !== null || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); P.flush(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* gone already */ } ox = e.clientX; oy = e.clientY; cur = done = -1; t0 = stamp(e); el.moved = false; el.classList.add('down'); });
+    el.addEventListener('pointermove', e => { move(e); if (cur >= 0) el.moved = true; }); el.addEventListener('pointerup', e => { move(e); end(e, true); }); el.addEventListener('pointercancel', e => end(e, false)); el.addEventListener('lostpointercapture', e => end(e, true)); el.addEventListener('contextmenu', e => e.preventDefault());
+    flushes.push(() => { if (id !== null) give(); });
+    return { el, set: f => { f = f == null ? -1 : f; if (id !== null) return; own = f; lean(f); } };                       // what the page has written down last: the lever stands there
+  };
+  /* the dog's keys as pictures, for the computer view: the ring with the switch, and the animations where their keys are on the number
+     pad. o = { face(f, time), tap(code, time), src(base, f), arrow[f], name[f], arrows (words), items: [{ code, key, name, title, bases }] } */
+  P.pad = o => {
+    const el = P.el('<div class="dp"><div class="dp-a"><div class="dp-t"><b>Which way it faces</b><span></span></div><div class="dp-ring"></div></div><div class="dp-b"><div class="dp-t"><b>What it is doing</b><span></span></div><div class="dp-keys"></div></div></div>');
+    const ring = el.querySelector('.dp-ring'), keys = el.querySelector('.dp-keys'), t = el.querySelectorAll('.dp-t span'), stick = P.stick(ring, o.face), ims = [], digit = g => { const m = /^Numpad(\d)$/.exec(g.code); return m ? +m[1] : null; };
+    for (const f of [3, 4, 5, 2, -1, 6, 1, 0, 7]) { if (f < 0) { ring.appendChild(stick.el); continue; } const b = P.el(`<button type="button" tabindex="-1" data-f="${f}" title="${o.arrow[f]} ${o.name[f]}" aria-label="faces ${o.name[f]}"><img alt=""><b>${o.arrow[f]}</b></button>`); b.firstChild.src = o.still(f); ring.appendChild(b); P.press(b, ts => o.face(f, ts)); }
+    const three = o.items.some(g => digit(g) === 3), nums = o.items.some(g => digit(g) != null); let k = 0;
+    for (const g of o.items) { const n = digit(g), b = P.el(`<button type="button" tabindex="-1" aria-label="${g.title}" title="${g.title}: key ${g.key}"><kbd>${n != null ? n : g.key}</kbd><img alt=""><span>${g.name}</span></button>`);
+      if (n != null) { b.style.gridArea = n ? `${3 - Math.floor((n - 1) / 3)}/${(n - 1) % 3 + 1}` : three ? '4/1/5/3' : '3/3'; } else { b.style.gridArea = `${Math.floor(k / 2) + 1}/${k % 2 + (nums ? 5 : 1)}`; k++; }
+      keys.appendChild(b); ims.push({ b, im: b.querySelector('img'), g }); P.press(b, ts => o.tap(g.code, ts)); }
+    keys.classList.toggle('nonum', !nums); let last = '';
+    return { el, tick(face, g, live) {
+      const key = face + '|' + g + '|' + live + '|' + o.arrows(); if (key === last) return; last = key; const f = face == null ? 1 : face; el.classList.toggle('off', !live); stick.set(face);
+      t[0].textContent = o.arrows(); t[1].textContent = nums ? 'number pad, letters' : 'your own keys';
+      ring.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('now', face === +b.dataset.f));
+      for (const a of ims) { const src = o.src(a.g.bases[0], f); if (a.im.dataset.s !== src) { a.im.dataset.s = src; if (src) a.im.src = src; } a.b.classList.toggle('now', g != null && g === a.g.id); }
+    } };
   };
   /* sound may only start after a finger has left the screen (iPhone, Chrome): the tools hang theirs here */
   const un = []; P.onUnlock = f => un.push(f); P.unlock = () => { for (const f of un) try { f(); } catch (e) { /* no sound */ } };
@@ -411,37 +523,40 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
        glow around the whole screen), dog-watch, the compact plan, preview & keys. Everything else is in "Setup & review"
        below (closed) and the long texts are in "How it works". -->
   <!-- v32.52 (Thomas 2026-12-07): practice - "a 'how to use this tool' screen ... using the fake tv and a random dog line" -->
-  <div class="pmbar" id="pmBar" hidden><b class="pmtitle">PRACTICE · how to use this tool</b>
+  <div class="pmbar" id="pmBar" hidden><b class="pmtitle">Practice</b>
    <span class="pmdrills" id="pmDrills"><button type="button" data-pm="whole" title="The real tool, start to finish, on a lab dog">Whole attempt</button><button type="button" data-pm="read" title="Key the dog, pick its card">Read the dog</button><button type="button" data-pm="tune" title="Step the right dog's card until it turns with the TV dog">Tune the dog</button><button type="button" data-pm="cast" title="Press on CAST, let go at the bite">Cast + bite</button><button type="button" data-pm="bite" title="Let go the instant the rod dips">Bite</button></span>
-   <label class="small">Dog <select id="pmLine" title="Which dog the TV plays"></select></label><label class="small" title="Callouts that point at each part of the screen as the attempt goes"><input type="checkbox" id="pmTips"> Tips</label>
+   <label class="small">Dog <select id="pmLine" title="Which dog the TV plays. Any dog: each as often as this route brings it"></select></label><label class="small" title="One tip at a time, for the step you are at"><input type="checkbox" id="pmTips"> Tips</label>
    <span class="small mut" id="pmStats"></span><span style="flex:1"></span><button type="button" id="pmLeave">✕ Leave practice</button>
+   <div class="pmtip" id="pmTip" hidden><div id="pmTipTxt"></div><div class="pmtipb"><button type="button" id="pmTipOk">Got it</button><button type="button" id="pmTipOff">Tips off</button></div></div>
    <div class="pmhow small" id="pmHow"></div></div>
-  <canvas id="lkTimeline" height="230"></canvas>
+  <div class="dttl"><canvas id="lkTimeline" height="230"></canvas><div class="pmreveal small" id="pmReveal" hidden></div></div>
   <div class="lkstrip">
    <div class="lkcue k-idle" id="lkCue"><div class="lkcue-big" id="lkCueBig">—</div><div class="lkcue-sub" id="lkCueSub"></div><div class="lkcue-bar" id="lkCueBarBox" hidden><i id="lkCueBar"></i><b></b></div></div>
-   <span class="lkclock mono" id="lkClock">0.00 s</span>
+   <div class="dtrow" id="dtSteps"><span class="lkclock mono" id="lkClock">0.00 s</span>
+    <div class="dtst" data-s="idle"><b><i>1</i>Start</b><span class="h"></span><span class="dtb"><button class="primary" id="lkStart"></button></span></div>
+    <div class="dtst" data-s="watch"><b><i>2</i>Find your dog</b><span class="h"></span></div>
+    <div class="dtst" data-s="tune"><b><i>3</i>Line it up</b><span class="h"></span></div>
+    <div class="dtst" data-s="cast"><b><i>4</i>Cast</b><span class="h"></span><span class="lkaim" id="lkAim" hidden title="The bite this cast most likely catches the Power Nut on"></span></div>
+    <div class="dtst" data-s="after"><b><i>5</i>Let go</b><span class="h"></span></div>
+    <div class="dtst" data-s="res"><b><i>6</i>What came up?</b><span class="dtb"><button class="primary" id="lkHit">Power Nut (H)</button><button id="lkMiss" title="A fish, or a bite you missed">A fish (M)</button><button id="lkEmpty" title="The line came back with nothing: B went up outside the bite window">Nothing (E)</button></span></div>
+   </div>
    <span class="lkaim" id="lkTbWarn" hidden style="color:#ef6f6f;border-color:#ef6f6f;cursor:pointer" title="The console frame period in Settings is not the North American NTSC N64 value. Click to set 33.430 ms."></span>
-   <span class="lkaim" id="lkAim" hidden title="The bite this cast most likely catches the Power Nut on"></span>
-   <span class="lkbtns"><button class="primary" id="lkStart"></button><button id="lkPm" title="Learn the tool: the real Lucky Timer on a TV that plays a real dog from the lab (P)">Practice (P)</button></span>
-   <span class="lkbtns"><button class="primary" id="lkHit">Power Nut (H)</button><button id="lkMiss">Fish / missed (M)</button><button id="lkEmpty" title="The line came back with nothing: B went up outside the bite window">Empty line (E)</button></span>
-   <span class="lkboxes"><span class="lkspar" id="lkSparLbl"><input type="checkbox" id="lkSparrows" aria-label="Sparrows at the door" tabindex="-1"> Sparrows at the door <kbd>S</kbd></span>
-   <span class="lkspar" id="lkPierLbl"><input type="checkbox" id="lkPierOnly" tabindex="-1"> Pier only <kbd>X</kbd></span>
-   <span class="lkspar" id="lkFreeLbl"><input type="checkbox" id="lkFree" aria-label="Freestyle" tabindex="-1"> Freestyle <kbd id="lkFreeKbd">Ctrl</kbd> <button type="button" class="lkfkey" id="lkFreeKey" tabindex="-1" title="Change the Freestyle key">key</button> <select id="lkFreeTgt" tabindex="-1" title="What the Freestyle bars stand for" style="font-size:11px;padding:0 2px;max-width:104px"><option value="N">Power Nut</option><option value="l">large fish</option><option value="m">medium fish</option><option value="s">small fish</option></select></span></span>
   </div>
   <div class="lkfront">
    <div class="lkdw" id="lkDw" hidden>
     <span class="lkgrip" data-grip title="Hold and drag left or right to move this panel · double-click: back to the standard order">••••</span>
-    <div class="row between"><b>Dog-watch <span class="small mut">(v30, experimental)</span></b><span class="small mono" id="lkDwState"></span></div>
+    <div class="row between"><b>Dog-watch</b><span class="small mono" id="lkDwState"></span></div>
     <div class="small" id="lkDwSum"></div>
    <div class="lkcomp" id="lkComp">
-    <div class="row between"><b class="small" id="lkCompHead">Competing lines</b><span class="small mono" id="lkCompState"></span></div>
+    <div class="row between"><b class="small" id="lkCompHead">The most likely dogs</b><span class="small mono" id="lkCompState"></span></div>
     <div class="cards" id="lkCompCards"></div>
     <div class="small mut" id="lkCompTxt"></div>
    </div>
-    <div class="row small" style="gap:6px;align-items:center;flex-wrap:wrap"><button data-dwnudge="-2">[ earlier</button><button data-dwnudge="2">later ]</button><span class="mono" id="lkDwAdj"></span><button id="lkDwAdj0">zero</button><button id="lkDwPickClear">Clear my pick</button><button id="lkDwOutUndo" disabled title="Puts back the dog line you last removed with a card's ×">Undo ×</button></div>
-    <div class="lkdwlogs mono" id="lkDwLogs"></div>
+    <div id="dtPad"></div>
+    <div class="dtnud"><div class="row small" style="gap:6px;align-items:center;flex-wrap:wrap"><button data-dwnudge="-2">[ earlier</button><button data-dwnudge="2">later ]</button><span class="mono" id="lkDwAdj"></span><button id="lkDwAdj0">zero</button><button id="lkDwPickClear">Clear my pick</button><button id="lkDwOutUndo" disabled title="Puts back the dog line you last removed with a card's ×">Undo ×</button></div>
+    <div class="lkdwlogs mono" id="lkDwLogs"></div></div>
     <div class="small mut" id="lkDwKeys" hidden></div>
-    <details class="lkfold" id="lkDwManual"><summary>Dog-watch options</summary>
+    <details class="lkfold" id="lkDwManual"><summary>Dog-watch options</summary><div class="small mut" id="lkDwCal" style="margin:3px 0"></div>
     <div class="row small" style="gap:8px;margin:4px 0 2px;flex-wrap:wrap;align-items:center"><span>Dogs on screen <select id="lkDwCards" aria-label="How many dog cards"><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></span>
      <span>most likely dog <select id="lkDwFill" aria-label="Where the top dog card stands"><option value="ltr">on the left</option><option value="mid">in the middle</option><option value="rtl">on the right</option></select></span>
      <span class="lkspar" id="lkDwPeekLbl" title="Hover a dog card to list what its dog does next, with countdowns"><input type="checkbox" id="lkDwPeekOn" aria-label="Peek" tabindex="-1"> Mouseover forecast</span></div>
@@ -458,28 +573,31 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
     <div class="lkplans" id="lkPlans"></div>
     <div class="row between" style="margin-top:3px"><div><span class="small mut">Cast at</span> <b class="mono" id="lkT"></b> <span class="small mut" id="lkTAfter">after READY →</span> <b id="lkP"></b></div><div class="row"><button id="lkMinus" title="1 game frame earlier ( [ )">−</button><button id="lkPlus" title="1 game frame later ( ] )">+</button><button id="lkBest">best</button></div></div>
     <div class="small" id="lkBiteSplit" style="margin-top:3px"></div>
-    <div class="lklast"><b class="small mut">Last attempt</b> <span id="lkLast" class="small"></span></div>
    </div>
    <div class="lkprev" id="lkPrev">
     <span class="lkgrip" data-grip title="Hold and drag left or right to move this panel · double-click: back to the standard order">••••</span>
     <div class="lktv" id="lkTv"><canvas id="lkAngler"></canvas><div class="pmdog" id="pmDog" hidden><img id="pmDogImg" alt=""><span id="pmDogNote"></span></div></div>
-    <div class="pmreveal small" id="pmReveal" hidden></div>
     <div class="lkstatus" id="lkStatus"></div>
+    <div class="dtpre"><span class="lkboxes"><span class="lkspar" id="lkSparLbl"><input type="checkbox" id="lkSparrows" aria-label="Sparrows at the door" tabindex="-1"><span>Sparrows at the door</span><kbd>S</kbd></span>
+     <span class="lkspar" id="lkPierLbl"><input type="checkbox" id="lkPierOnly" aria-label="Pier only" tabindex="-1"><span>Pier only</span><kbd>X</kbd></span>
+     <span class="lkspar" id="lkFreeLbl"><input type="checkbox" id="lkFree" aria-label="Freestyle" tabindex="-1"><span>Freestyle<span id="lkFreeWhat"></span></span><kbd id="lkFreeKbd">Ctrl</kbd><small id="lkFreeSub"></small></span></span>
+     <button id="lkPm" title="Learn the tool: the real Lucky Timer on a TV that plays a real dog from the lab (P)">Practice (P)</button></div>
+    <div class="lklast"><span id="lkLast" class="small"></span></div>
     <div class="lkbite v32moved"><button id="lkCombo" title="The whole motion, as on the N64: press the start key on the CAST cue and HOLD it, watch Jack cast, let go the instant the rod dips. Your press teaches the cast cue, your release teaches the bite reaction.">Cast + bite practice</button><button id="lkBite" title="Hold the start key to cast; Jack's bite animation comes at a random moment; let go the instant the rod dips. Tells you caught or late, and measures your reaction.">Bite practice</button><span class="small mut" id="lkBiteSum"></span></div>
-    <div class="lkoff"><div class="lkoffsel" id="lkOffSel"></div><canvas id="lkOff" style="width:100%;display:block"></canvas><div class="small" id="lkOffTxt"></div></div>
-    <div class="lkkeys small"><span class="lkkey"><kbd>Space</kbd> every tap: start, clock cues, dock end, bites</span><span class="lkkey"><kbd>B</kbd> (controller) cast on CAST and hold; let go at the bite</span><span class="lkkey" id="lkKeyPier"><kbd>X</kbd> pier only</span><span class="lkkey"><kbd>← ↑ → ↓</kbd> dog facing (two keys = diagonal)</span><span class="lkkey" id="lkKeyAnim"><kbd>Num 0–9</kbd> dog animation</span><span class="lkkey" id="lkKeyAdj"><kbd>[ ]</kbd> dog cards earlier / later · idle: cast ±1 frame</span><span class="lkkey"><kbd>⌫</kbd> undo a dog log / bite tap</span><span class="lkkey"><kbd>H</kbd> Nut</span><span class="lkkey"><kbd>M</kbd> fish</span><span class="lkkey"><kbd>E</kbd> empty line</span><span class="lkkey"><kbd>Esc</kbd> stop</span><span class="lkkey"><kbd>P</kbd> practice</span></div>
+    <details class="lkfold dtf" id="dtTime"><summary>Your timing</summary><div class="lkoff"><div class="lkoffsel" id="lkOffSel"></div><canvas id="lkOff" style="width:100%;display:block"></canvas><div class="small" id="lkOffTxt"></div></div></details>
+    <details class="lkfold dtf"><summary>Every key</summary><div class="lkkeys small"><span class="lkkey"><kbd>Space</kbd> every tap: start, clock cues, dock end, bites</span><span class="lkkey"><kbd>B</kbd> (controller) cast on CAST and hold; let go at the bite</span><span class="lkkey" id="lkKeyPier"><kbd>X</kbd> pier only</span><span class="lkkey"><kbd>← ↑ → ↓</kbd> dog facing (two keys = diagonal)</span><span class="lkkey" id="lkKeyAnim"><kbd>Num 0–9</kbd> dog animation</span><span class="lkkey" id="lkKeyAdj"><kbd>[ ]</kbd> dog cards earlier / later · idle: cast ±1 frame</span><span class="lkkey"><kbd>⌫</kbd> undo a dog log / bite tap</span><span class="lkkey"><kbd>H</kbd> Nut</span><span class="lkkey"><kbd>M</kbd> fish</span><span class="lkkey"><kbd>E</kbd> empty line</span><span class="lkkey"><kbd>Esc</kbd> stop</span><span class="lkkey"><kbd>P</kbd> practice</span></div></details>
    </div>
   </div>
  </section>
 </div>
-<details class="lkmore" id="lkMore"><summary>Setup &amp; review — plan details · start &amp; taps · attempts · your timing</summary>
+<details class="lkmore" id="lkMore"><summary>Setup &amp; review: your attempts · what they teach · the app’s own cast</summary>
 <div class="lkmoregrid">
-<div class="col">
+<div class="col" style="order:2">
  <section class="panel">
-  <div class="head"><h2>L1 · Plan details</h2></div>
+  <div class="head"><h2>The app’s own cast <span class="mut" style="font-weight:400;letter-spacing:0;text-transform:none">(used with Freestyle off)</span></h2></div>
   <div class="small mut" id="lkSparTxt" style="margin:-2px 0 2px"></div>
   <div class="small mut" id="lkPierTxt" style="margin:0 0 2px"></div>
-  <div class="small mut" style="margin:0 0 6px"><span id="lkFreeTxt"></span> <span id="lkFreeNote" style="color:#ffd28a"></span></div>
+  <div class="small mut" style="margin:0 0 6px"><span id="lkFreeTxt"></span></div>
   <div class="small mut" id="lkPaceHead" style="margin-bottom:4px">Your pace = total hesitation before the dog lands (4 menu presses + walking). Pick the one you think fits you; each has its own best cast.</div>
   <div class="row" id="lkPol" style="margin-top:6px"><span class="small mut">After the cast:</span><button data-pol="auto">Auto</button><button data-pol="zone">Smart zones</button><button data-pol="bite1">1st bite</button><button data-pol="hold">2nd bite</button><button data-pol="tap" title="Hold through the first bite and tap Space when it bites: dud check + learns your arrivals and timing">2nd bite + tap</button></div>
   <div class="row small" style="gap:8px;margin-top:5px;flex-wrap:wrap;align-items:center"><span>Aim for <select id="lkGoal" aria-label="What you want to catch"><option value="odds">best odds per attempt</option><option value="time">fastest Nut (best odds per minute)</option></select></span>
@@ -493,7 +611,7 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
   <details class="lkfold" id="lkHowBox"><summary>How to do this attempt</summary><div class="small" id="lkHow"></div></details>
  </section>
  <section class="panel">
-  <div class="head"><h2>L2 · Start &amp; taps</h2></div>
+  <div class="head"><h2>The start tap</h2></div>
   <label class="lkset">Start the stopwatch <select id="lkAnchor"><option value="dog">when the dog lands (recommended)</option><option value="ready">at READY</option></select></label>
   <label class="lkset v32moved">Start key <button type="button" id="lkStartKey"></button></label>
   <div class="small mut">Your start key, your start-tap delay and the cast tap: <a class="v32setlink" href="settings.html">Settings</a> (one place for every page).</div>
@@ -502,10 +620,10 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
 </div>
 <div class="col">
  <section class="panel">
-  <div class="head"><h2>L4 · Attempts</h2><div class="row"><button id="lkExport">Export</button><button id="lkResetTally">Clear</button></div></div>
+  <div class="head"><h2>Your attempts</h2><div class="row"><button id="lkExport">Export</button><button id="lkResetTally">Clear</button></div></div>
   <div id="lkTally" class="small"></div>
   <details class="lkfold" id="lkAttBox" open><summary>Attempt data — remove a bad attempt</summary>
-   <div class="small mut" style="margin:3px 0">Everything the app learns comes from these attempts: the L4 log, your clock taps (tap sets), bite taps (profile, clock shift), the dock-end reflex and the dog arrows. Removing an attempt takes its records out of all of them and re-fits your timing. An attempt you never logged (Esc, or the stopwatch ran out) still stored its taps and is listed here too.</div>
+   <div class="small mut" style="margin:3px 0">Everything the app learns comes from these attempts: the log above, your clock taps (tap sets), bite taps (profile, clock shift), the dock-end reflex and the dog arrows. Removing an attempt takes its records out of all of them and re-fits your timing. An attempt you never logged (Esc, or the stopwatch ran out) still stored its taps and is listed here too.</div>
    <div class="row" style="gap:6px;margin:4px 0"><button id="lkAttLast">Remove the last attempt</button><button id="lkAttUndo" disabled>Undo</button></div>
    <div class="small" id="lkAttSum"></div>
    <div class="small" id="lkAttLand" style="margin-top:3px"></div>
@@ -514,7 +632,7 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
   </details>
  </section>
  <section class="panel">
-  <div class="head"><h2>L5 · What your attempts teach</h2></div>
+  <div class="head"><h2>What your attempts teach</h2></div>
   <div class="v32set small" id="lkSetLine"></div>
   <div class="small mut v32moved" style="margin-bottom:3px">Your timing at a glance: each dot is one thing the app has measured about you — left = early, right = late, top = steady, bottom = loose. The triangle joins your clock taps. A filled dot has enough data; the picture sharpens as you play.</div>
   <div class="v32moved"><canvas id="lkCompass" style="display:block;width:100%;height:300px"></canvas>
@@ -560,7 +678,6 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
 </div>
 </div>
 </details>
-<div class="pmtip" id="pmTip" hidden><div id="pmTipTxt"></div><div class="pmtipb"><button type="button" id="pmTipOk">Got it</button><button type="button" id="pmTipOff">Tips off</button></div></div>
 </main>
 <div id="cueGlow"></div>
 <div id="awakeCue" hidden style="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:45;background:#3a2a0c;border:2px solid var(--warn);color:#ffd28a;font-weight:700;padding:8px 14px;border-radius:8px;font-size:15px"></div>
@@ -574,24 +691,27 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
  <div id="planBox"></div>
 </div>
 <footer>
- <span class="arena"><a class="btnlink" href="index.html" title="Every game-file circumstance and its pages">⌂ Hub</a><a class="btnlink" href="casting-tables_rainy-horse-baby-lying.html" title="The Dog reference and Optimal Blind Casting for this game file">Casting tables</a><a class="btnlink" href="#practice" id="pmLink" title="Learn the tool: the real Lucky Timer on a TV that plays a real dog from the lab; drills to read and tune the dog, cast + bite, bite (P)">Practice</a><a class="btnlink" href="guide.html?set=rainy-horse-baby-lying#setup-rainy-horse-baby-lying" target="_blank" rel="noopener" title="The guide: set up your game file, the route, the beach">Guide</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener" title="Your keys, your timing (start tap, B press, spread), practice drills and your attempt count: one place for every page of the tool">Settings</a><a class="btnlink nwbtn" id="nwBtn" href="not-working.html?set=rainy-horse-baby-lying" target="_blank" rel="noopener" title="What to check when it does not work">Not working?</a></span>
+ <span class="arena"><a class="btnlink" href="index.html" title="Choose the Power Nut and your game file">⌂ Hub</a><a class="btnlink here" aria-current="page">Lucky Timer</a><a class="btnlink" href="#practice" id="pmLink" title="The same tool on a TV that plays a real dog from the lab: no console needed (P)">Practice</a><a class="btnlink" href="casting-tables_rainy-horse-baby-lying.html" title="The simple way: a stopwatch and a table, no keys to press">Casting tables</a><a class="btnlink" href="guide.html?set=rainy-horse-baby-lying#setup-rainy-horse-baby-lying" target="_blank" rel="noopener" title="From the evening before to the Nut, with clips">Guide</a><a class="btnlink nwbtn" id="nwBtn" href="not-working.html?set=rainy-horse-baby-lying" target="_blank" rel="noopener" title="What to check when it does not work">Not working?</a><a class="btnlink" href="settings.html" target="_blank" rel="noopener" title="Your keys, your timing, sound, export: one place for every page">Settings</a></span>
  <b>HM64 Lucky Timer <span class="mono">v32.65</span></b>
  <span class="chip set" title="The game file these tables are for">Rainy · Married, horse, lying baby</span>
  <span class="chip mono" id="clock" hidden>clock not started</span>
  <span class="chip" id="dataChip" hidden></span>
  <span style="flex:1"></span>
  <button id="practiceBtn" hidden>Practice</button>
- <button id="helpBtn">How it works</button><button id="settingsBtn" title="This page's own options: the route, dog-watch, the release line, display. Your keys, timing and practice are on the Settings page (the footer link).">⚙ Options</button>
+ <button id="helpBtn">Help</button><button id="settingsBtn" title="This page's own options: the route, dog-watch, the release line, display. Your keys, timing and practice are on the Settings page (the footer link).">⚙ Options</button>
 </footer>
 <div id="kv" hidden><input id="kvInput" spellcheck="false" autocomplete="off"><div class="small mut" id="kvHint" style="margin-top:4px"></div><div class="small" id="kvErr" style="color:var(--bad)"></div><div class="row" style="margin-top:6px"><button id="kvSave">Save</button><button id="kvCancel">Cancel</button></div></div>
 <dialog id="settingsDlg"><form method="dialog">
  <div class="head"><h2>Options</h2><span class="tabs"><button type="button" data-tab="lucky">Lucky Timer</button><button type="button" data-tab="oracle">Console &amp; shared timing</button><button type="button" data-tab="data">Calibration &amp; data</button></span></div>
  <div data-pane="lucky">
-  <div class="small mut" style="margin-bottom:4px">The tap strategy is in L2 of the Lucky Timer itself. Your keys (start key, dog facing, animations, card timing), your timing (start-tap delay, B-press correction, spread), the cast tap, sound, the console frame period and practice are on the <a class="v32setlink" href="settings.html">Settings</a> page: one place for every page of the tool.</div>
+  <div class="small mut" style="margin-bottom:4px">Your keys (start key, dog facing, animations, card timing), your timing (start-tap delay, B-press correction, spread), the cast tap, sound, the console frame period and practice are on the <a class="v32setlink" href="settings.html">Settings</a> page: one place for every page of the tool.</div>
+  <h3>Freestyle</h3>
+  <label>What the bars stand for <select id="lkFreeTgt" title="What the Freestyle bars stand for"><option value="N">Power Nut</option><option value="l">large fish</option><option value="m">medium fish</option><option value="s">small fish</option></select></label>
+  <label>The key that switches Freestyle on and off <span><span id="lkFreeNote" style="color:#ffd28a"></span> <button type="button" class="lkfkey" id="lkFreeKey">Ctrl</button></span></label>
   <h3>Route</h3>
   <label>Route (save / dog spot) <select id="lkRoute"></select></label>
   <div class="small mut">Rainy mornings have one table: no sparrows come to the farm in the rain, so it covers menus 0–6 frames late and there is no sparrow box.</div>
-  <h3>Dog-watch (v30, experimental)</h3>
+  <h3>Dog-watch</h3>
   <div class="small mut">While Jack waits at the dock end, log what the dog does: an arrow at every facing change (the first arrow = the facing it has; no arrow = same facing; a diagonal = two keys together), a numpad key for a long animation while it faces S, N or east. Each log re-weights the dog lines and the cast re-aims until HANDS ON B. Routes with dog traces only (beach-lineup2).</div>
   <label>Watch the dog at the dock end <input type="checkbox" id="lkDwOn"></label>
   <label class="v32moved">Facing keys <select id="lkDwKeys2"><option value="arrows">arrow keys</option><option value="wasd">W A S D</option></select></label>
@@ -608,7 +728,7 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
   <label>Also tap Space when you press B (controller) to cast — optional: the clock learns without assuming one reaction <input type="checkbox" id="lkCastTap"></label>
   <label>Cast-tap precision (ms) <input type="number" id="lkTapPrec" step="5"></label></div>
   <h3>Cues and display</h3>
-  <div class="small mut">Every cue is visual (the lamp at the top of L3): 3-2-1 pulses + a bar to the CAST flash, green = release on a bite now, amber = a window opens soon, yellow = hold, red = DUD.</div>
+  <div class="small mut">Every cue is visual (the lamp under the histogram): 3-2-1 pulses + a bar to the CAST flash, green = release on a bite now, amber = a window opens soon, yellow = hold, red = DUD.</div>
   <label>Glow around the screen edge with the cues (for the corner of your eye); in Freestyle it also pulses for the last double bar of your dog <input type="checkbox" id="lkCueGlow"></label>
   <label>Facing when casting <select id="lkFacing"><option>SE</option><option>E</option></select></label>
   <label class="v32moved">Sound too (beeps with the visual cues; off by default) <input type="checkbox" id="lkAudio"></label>
@@ -648,7 +768,7 @@ html.ph-on dialog select{max-width:60vw;min-width:0;align-self:center;min-height
   <h3>Data</h3>
   <div class="small mut" id="dataInfo"></div>
  </div>
- <div class="row" style="margin-top:10px"><button value="close" class="primary">Close</button></div>
+ <div class="row between" style="margin-top:10px"><button value="close" class="primary">Close</button><button type="button" class="small mut" style="background:none;border:0;text-decoration:underline" onclick="this.closest('dialog').classList.add('old');this.remove()">Settings of the old Dog Oracle</button></div>
 </form></dialog>
 <dialog id="calibDlg"><div style="text-align:center;min-width:300px"><h2>Logging delay test</h2><img id="calibImg" alt="" style="width:96px;height:96px;image-rendering:pixelated"><div id="calibMsg">Press <kbd>Space</kbd> the moment the dog changes.</div><button id="calibClose">Close</button></div></dialog>
 <dialog id="helpDlg"><div id="helpBody" class="small"></div><form method="dialog"><button class="primary">Close</button></form></dialog>
@@ -4112,7 +4232,7 @@ function howTo(plan, pol, T) {
   else steps.push(`<li>Press <kbd>${k}</kbd> the moment you have control after putting the dog down (READY, facing SE).</li>`);
   if (plan.k) steps.push(`<li>Mash <b>C-right</b> right away; stop as soon as you hear whistle <b>#${plan.k}</b> start (about ${fmtS(plan.whistleEnd)}).</li>`);
   if ((T - R0()) * viMs() > 34000) steps.push('<li>Push the stick <b>down-right (south-east)</b> when the red line passes (33 s after READY, then every 33 s) — Jack lies down after 40 s without input.</li>');
-  steps.push(`<li>Press <b>B</b> on the green <b>CAST</b> flash (the lamp in L3 pulses 3-2-1 and a bar fills to the line): <b>${fmtS(T)}</b> after ${startName()} (the bobber plops 0.6 s later)` +
+  steps.push(`<li>Press <b>B</b> on the green <b>CAST</b> flash (the lamp pulses 3-2-1 and a bar fills to the line): <b>${fmtS(T)}</b> after ${startName()} (the bobber plops 0.6 s later)` +
     (L.castTap ? `, and tap <kbd>${k}</kbd> together with it (the tool logs your real cast)` : '') + '. Face SE or E — the lab sees no difference.</li>');
   const tap = `tap <kbd>${k}</kbd> the moment the first bite shows`;
   if (pol === 'bite1') {
@@ -4128,7 +4248,7 @@ function howTo(plan, pol, T) {
       '<b>DUD → reset now</b> (red lamp), otherwise the Nut chance and the moment(s) bite 2 can be the Nut (amber just before, green then). Release bite 2 there and tap it too.</li>');
   }
   steps.push('<li>A bite = the rod-pull animation; you have its 0.33 s to let go of B. Power Nut (he eats it) → <kbd>H</kbd>; a fish → <kbd>M</kbd>; ' +
-    'the line came back <b>empty</b> → <kbd>E</kbd> (that means B went up outside the bite window). Reset the console, go again. Logged taps fit the plan to you and tell you after each attempt whether the cast or the release missed (L4 · Attempts).</li>');
+    'the line came back <b>empty</b> → <kbd>E</kbd> (that means B went up outside the bite window). Reset the console, go again. Logged taps fit the plan to you and tell you after each attempt whether the cast or the release missed (Setup &amp; review → Your attempts).</li>');
   return '<ol>' + steps.join('') + '</ol>';
 }
 
@@ -4468,7 +4588,7 @@ function renderAttempts() {
     return r ? `<tr class="lkreprow"><td colspan="6"><div class="lkrep"><canvas class="lkrepcv" data-rep="${a.id}"></canvas><div class="lkreptxt">${r.lines.map(x => `<div>${x}</div>`).join('')}</div><div><button data-rep-copy="${a.id}" title="Copy this report (text + the stored numbers) to paste somewhere">Copy report</button></div></div></td></tr>` : ''; };
   el.innerHTML = rows.length ? '<table id="lkAttTbl"><tr><th>when</th><th>result</th><th>cast</th><th>the cast landed</th><th>what it stored</th><th></th></tr>' + rows.slice(0, attShow).map(a =>
     `<tr><td>${hhmm(a.at)}</td><td>${a.logged ? RES[a.result] : '<span style="color:#ffd28a">not logged</span>'}</td><td>${a.T || '—'}</td><td>${a.nofit && !a.land ? NOFITTXT(a.nofit) : LANDTXT(a.land)}</td>` +
-    `<td>${chip('L4 log', a.has.tally)}${chip('cast tap', a.has.castTap)}${chip(a.has.clock + ' clock taps', a.has.clock)}${chip('bite taps', a.has.bite)}${chip('dock reflex', a.has.dock)}${chip('dog arrows', a.has.dog)}</td>` +
+    `<td>${chip('log', a.has.tally)}${chip('cast tap', a.has.castTap)}${chip(a.has.clock + ' clock taps', a.has.clock)}${chip('bite taps', a.has.bite)}${chip('dock reflex', a.has.dock)}${chip('dog arrows', a.has.dog)}</td>` +
     `<td>${a.q ? `<button data-rep-open="${a.id}">${String(attOpen) === String(a.id) ? 'Hide report' : 'Report'}</button> ` : ''}<button data-att-remove="${a.id}"${live && a.id === run.aid ? ' disabled' : ''}>Remove</button></td></tr>` + repRow(a)).join('') + '</table>' +
     (rows.length > attShow ? `<button id="lkAttMore">Show ${Math.min(25, rows.length - attShow)} more</button>` : '') : '';
   for (const b of el.querySelectorAll('[data-att-remove]')) b.onclick = () => removeAttempt(b.getAttribute('data-att-remove'));
@@ -5484,10 +5604,10 @@ function renderCue(t, idleMsg) {
   if (!(run.flash && run.flash.until > now())) { const fc = fsCue(t); if (fc) c = fc; const ex = exactCue(t); if (ex) c = ex; }   // v31.3: the frame is known -> the exact call; v31.14: freestyle
   if (!phOn() && engaged() && document.hasFocus && !document.hasFocus())     // v32.53: the keys go elsewhere (another window, the find bar, the address bar)
     c = { kind: 'bad', big: 'CLICK THE PAGE', sub: 'the keyboard is not on this page (another window, the find bar or the address bar has it): keys do not reach the tool', glow: 1 };
-  if (phOn()) c = phCue(c, t);
+  c = phOn() ? phCue(c, t) : dtCue(c, t);
   const key = c.kind + '|' + c.big + '|' + (c.sub || '');
   /* v30.17 (Thomas, 2026-11-19): at the cast it must be plain which bite this cast goes for */
-  const aim = fsOn() ? null : castAim();
+  const aim = fsOn() || !phOn() && dtFs() ? null : castAim();
   if (aim && (c.kind === 'cast' || /^CAST IN|^GET READY|^[123]$/.test(c.big))) c = Object.assign({}, c, { big: c.kind === 'cast' ? `CAST → ${aim.big}` : c.big, sub: `${aim.sub}${c.sub ? ' · ' + c.sub : ''}` });
   const key2 = key + '|' + (aim ? aim.n : '');
   if (key2 !== cueLast) { el.className = 'lkcue k-' + c.kind; $('lkCueBig').textContent = phOn() ? phWords(c.big) : c.big; $('lkCueSub').textContent = phOn() ? phWords(c.sub) : c.sub || ''; cueLast = key2; lampFit(); }
@@ -5623,7 +5743,7 @@ function jackState(t) {
   }
   if (run.wall0 === null) return { anim: 'idle', info: run.result === 'miss' ? 'reset and go again' : 'waiting for the start' };
   if (plan.k && t < plan.whistleEnd + 6) return { anim: 'idle', notes: true, info: 'mash C-right' };
-  if (t < T + 4) return { anim: 'idle', info: t < castCueT() ? `cast in ${((castCueT() - t) * viMs() / 1000).toFixed(1)} s` : 'cast!' };
+  if (t < T + 4) return { anim: 'idle', info: fsWait() ? 'waiting for your cast' : t < castCueT() ? `cast in ${((castCueT() - t) * viMs() / 1000).toFixed(1)} s` : 'cast!' };
   if (t < T + G_CAST) return { anim: 'cast', e: t - T - 4, info: 'cast!' };
   const pv = run.preview;
   if (pv) {
@@ -5690,7 +5810,7 @@ function poseAt(t) {
   if (run.result === 'nut' && now() - run.resultAt < 4000) return now() - run.resultAt < 1000 ? ['catch', 0, 'Power Nut!'] : ['eat', Math.min(1, (now() - run.resultAt - 1000) / 1300), 'Power Nut!'];
   if (run.wall0 === null) return ['idle', 0, run.result === 'miss' ? 'reset and go again' : 'waiting for the start'];
   if (plan.k && t < plan.whistleEnd + 6) return ['whistle', 0, 'mash C-right'];
-  if (t < T) return ['idle', 0, t < castCueT() ? `cast in ${((castCueT() - t) * viMs() / 1000).toFixed(1)} s` : 'cast!'];
+  if (t < T) return ['idle', 0, fsWait() ? 'waiting for your cast' : t < castCueT() ? `cast in ${((castCueT() - t) * viMs() / 1000).toFixed(1)} s` : 'cast!'];
   if (t < T + castLen) return ['cast', (t - T) / castLen, 'cast!'];
   const pv = run.preview;
   if (pv) {
@@ -5741,7 +5861,8 @@ function fsSync() {
   cb.checked = on; cb.disabled = !can;
   lbl.className = 'lkspar' + (!can ? ' off' : marked ? ' mk' : on ? ' on' : '');
   lbl.title = can ? `Freestyle: a second mode. No cast time from the app: line your dog up, pick a group of bars, cast on it, and tap ${keyName()} as you cast. Only the box itself or the ${fsKeyName()} key switches the mode; in an attempt they switch that attempt only, and every attempt starts from the box.` : 'Freestyle needs the dog-watch on a route with dog data (beach-lineup2).';
-  const k = $('lkFreeKbd'); if (k && k.textContent !== fsKeyName()) k.textContent = fsKeyName();
+  const k = $('lkFreeKbd'); if (k && k.textContent !== fsKeyName()) k.textContent = fsKeyName(); if ($('lkFreeKey') && !fsCap) $('lkFreeKey').textContent = fsKeyName();
+  $('lkFreeWhat').textContent = L.fsTarget && L.fsTarget !== 'N' && FS_TG[L.fsTarget] ? ' · ' + $('lkFreeTgt').selectedOptions[0].textContent : ''; $('lkFreeSub').textContent = on ? 'you choose the cast, on your dog’s bars' : 'the app chooses the cast and counts down';
   const tx = $('lkFreeTxt'); if (tx) tx.innerHTML = !can || !on ? '' : marked ? `<b style="color:#7fd6ff">Freestyle:</b> cast marked. Backspace = that was not my cast.` : `<b style="color:#7fd6ff">Freestyle${live ? '' : ' is on'}:</b> you choose the cast. Click your dog, line it up, cast on a group of bars and tap <kbd>${esc(keyName())}</kbd> as you cast. <kbd>${esc(fsKeyName())}</kbd> = back to the app's cast time${live ? ' (this attempt)' : ''}.`;
 }
 function fsUncast(reopen) {
@@ -6214,7 +6335,7 @@ function drawKnown(g, W, H, dpr, t, K) {
   g.strokeStyle = '#ffffff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke();
 }
 function drawTimeline(t) {
-  const cv = $('lkTimeline'), dpr = devicePixelRatio, ph = phOn(), W = cv.width = (cv.clientWidth || (ph ? 360 : 0)) * dpr, H = cv.height = (ph ? phTl() : 230) * dpr;
+  const cv = $('lkTimeline'), dpr = devicePixelRatio, ph = phOn(), W = cv.width = (cv.clientWidth || (ph ? 360 : 0)) * dpr, H = cv.height = (ph ? phTl() : cv.clientHeight || 230) * dpr;
   const g = cv.getContext('2d'), plan = run.plan, T = run.T, z = run.zone, sec = 1000 / viMs();
   phText(g, W, dpr);
   g.clearRect(0, 0, W, H);
@@ -6222,15 +6343,14 @@ function drawTimeline(t) {
   const live = run.wall0 !== null;
   { const K = live ? knownView(t) : null; run.known = K ? (K.post ? 'post' : 'pre') : null; if (K) { drawKnown(g, W, H, dpr, t, K); return; } }
   if (live && fsOn() && !run.preview) {                            // v31.14 freestyle without a dog: nothing to aim by yet
-    g.fillStyle = '#7fd6ff'; g.font = `600 ${15 * dpr}px system-ui`; g.textAlign = 'center';
-    g.fillText(run.fs.cast == null ? 'FREESTYLE · click your dog in the dog-watch to see its Nut bars' : 'FREESTYLE · cast marked, no dog picked', W / 2, H / 2 - 6 * dpr);
-    g.fillStyle = '#8ea3b2'; g.font = `${11 * dpr}px system-ui`; g.fillText(`${fsKeyName()} = back to the app's cast time`, W / 2, H / 2 + 14 * dpr); g.textAlign = 'left'; return; }
+    dtBlank(g, W, H, dpr); return; }
+  if (!live && !ph && dtFs()) { dtBlank(g, W, H, dpr); return; }
   const lastZ = z && run.pol === 'zone' && z.zones.length ? z.zones[z.zones.length - 1][1] : T + 8 * sec;
   const v0 = live ? t - (ph ? 1 : 2.5) * sec : Math.max(1, T - 3 * sec);
   const span = live ? (ph ? 9 : 16) * sec : Math.max(14 * sec, Math.min(45 * sec, lastZ + 3 * sec - v0));
   const X = v => (v - v0) / span * W;
   const relWin = L.relWin !== false;                                // v32.6: off = no lane of bites / release band, the odds take the height
-  const lane1 = ph ? (relWin ? [6 * dpr, H * 0.3] : [6 * dpr, H - 34 * dpr]) : relWin ? [8 * dpr, 64 * dpr] : [8 * dpr, 196 * dpr], lane2 = ph ? (relWin ? [H * 0.3 + 14 * dpr, H - 34 * dpr] : [H - 34 * dpr, H - 34 * dpr]) : relWin ? [84 * dpr, 186 * dpr] : [196 * dpr, 196 * dpr];
+  const lk = (H - 72 * dpr) / 158, lane1 = ph ? (relWin ? [6 * dpr, H * 0.3] : [6 * dpr, H - 34 * dpr]) : relWin ? [8 * dpr, 8 * dpr + 56 * lk] : [8 * dpr, H - 34 * dpr], lane2 = ph ? (relWin ? [H * 0.3 + 14 * dpr, H - 34 * dpr] : [H - 34 * dpr, H - 34 * dpr]) : relWin ? [28 * dpr + 56 * lk, H - 44 * dpr] : [H - 34 * dpr, H - 34 * dpr];
   g.font = `${10 * dpr}px system-ui`;
   if (plan.k) { g.fillStyle = '#b48cff2a'; g.fillRect(X(1), 0, X(plan.whistleEnd) - X(1), H); g.fillStyle = '#b48cff'; g.fillText(`♪ mash C-right ×${plan.k}`, X(1) + 3 * dpr, H - 30 * dpr); }
   if (T - R0() > 37500 / viMs()) { const a = 33000 / viMs() + 1 + R0(), b = 38000 / viMs() + 1 + R0(); g.fillStyle = '#f0b35a22'; g.fillRect(X(a), 0, X(b) - X(a), lane1[1]); g.fillStyle = '#f0b35a'; g.fillText('push SE', X(a) + 3 * dpr, lane1[1] - 4 * dpr); }
@@ -6787,7 +6907,7 @@ function renderData() {
   const el = $('lkData'); if (!el) return;
   const tot = DATA_SETS.reduce((a, d) => a + d[2](), 0);
   el.innerHTML = `<table class="lkkeytbl">` + DATA_SETS.map(d => `<tr><td><b>${d[1]}</b></td><td class="mono">${d[2]()}</td><td class="mut">${d[3]}</td><td><button type="button" class="lkkeybtn" data-clear="${d[0]}"${d[2]() ? '' : ' disabled'}>Clear</button></td></tr>`).join('') + `</table>` +
-    `<div class="row" style="margin-top:5px"><button type="button" id="lkClearAll"${tot ? '' : ' disabled'} style="border-color:#ef6f6f;color:#ffb3b3">Clear all stats</button><span class="small mut">Settings, key assignments, the route and the panel order are kept. A single attempt is removed under L4 → Attempt data.</span></div>`;
+    `<div class="row" style="margin-top:5px"><button type="button" id="lkClearAll"${tot ? '' : ' disabled'} style="border-color:#ef6f6f;color:#ffb3b3">Clear all stats</button><span class="small mut">Settings, key assignments, the route and the panel order are kept. A single attempt is removed under Your attempts → Attempt data.</span></div>`;
   el.querySelectorAll('[data-clear]').forEach(b => { b.onclick = () => { const d = DATA_SETS.find(x => x[0] === b.dataset.clear); if (confirm(`Clear "${d[1]}" (${d[2]()} records)? ${d[3]}. This cannot be undone.`)) clearStats(d[0]); }; });
   if ($('lkClearAll')) $('lkClearAll').onclick = () => { if (confirm(`Clear ALL stats (${tot} records): attempt log, bite taps, dog-watch records, clock taps, cast practice, bite practice? Settings and keys are kept. This cannot be undone.`)) clearStats('all'); };
 }
@@ -8237,10 +8357,10 @@ function dwCards(t) {
   if (!live) {
     dwLockButtons(false);                                         // v32.35
     dwCarHide();                                                  // v31.7 BUG FIX: the carousel stayed on screen after the attempt ended
-    { const bx = $('lkDw'), hd = $('lkCompHead'), cc = $('lkCompCards'); if (cc) cc.classList.remove('cal'); if (bx) bx.classList.remove('cal'); if (hd && hd.classList.contains('cal')) { hd.classList.remove('cal'); hd.textContent = 'Competing lines'; } }
+    { const bx = $('lkDw'), hd = $('lkCompHead'), cc = $('lkCompCards'); if (cc) cc.classList.remove('cal'); if (bx) bx.classList.remove('cal'); if (hd && hd.classList.contains('cal')) { hd.classList.remove('cal'); hd.textContent = 'The most likely dogs'; } }
     dwPeekHide();
     if (dwCardKey !== 'idle') { dwCardKey = 'idle'; if ($('lkDwOutUndo')) { $('lkDwOutUndo').disabled = true; $('lkDwOutUndo').textContent = 'Undo ×'; } $('lkCompCards').innerHTML = ''; $('lkCompState').textContent = ''; $('lkDwAdj').textContent = '';
-      $('lkCompTxt').textContent = 'During an attempt: the three most likely dog lines, each playing what its dog does at that moment, and how sure the app is of the line.'; }
+      $('lkCompTxt').textContent = 'From the moment Jack stops, tell the page which way your dog faces and what it does, again at every change. The dogs that fit show up here, each moving as yours would.'; }
     return;
   }
   let c = w.comp;
@@ -8276,7 +8396,7 @@ function dwCards(t) {
   const cal = mine != null;
   const tallyOn = cal && !w.leftLock && fsWait() && !!w.pick && mine === w.pick.dwi && R.dw.lines[w.pick.dwi].li >= 0 && dcHas(R);   // v32.51: the wide windows still ahead, beside the large dog
   dwLockButtons(!!w.leftLock);                                    // v32.35
-  { const bx = $('lkDw'), hd = $('lkCompHead'); if (bx) bx.classList.toggle('cal', cal); if (hd) { hd.classList.toggle('cal', cal); const tx = cal && w.leftLock ? 'Locked in · your dog has left the viewing screen' : cal ? `Calibrate your dog · ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} = one frame · Shift = 10 · Backspace = the other dogs` : 'Competing lines'; /* v32.35 */ if (hd.textContent !== tx) hd.textContent = tx; } }
+  { const bx = $('lkDw'), hd = $('lkCompHead'); if (bx) bx.classList.toggle('cal', cal); if (hd) { hd.classList.toggle('cal', cal); const tx = cal && w.leftLock ? 'Locked in · your dog has left the viewing screen' : cal ? `Calibrate your dog · ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} = one frame · Shift = 10 · Backspace = the other dogs` : 'The most likely dogs'; /* v32.35 */ if (hd.textContent !== tx) hd.textContent = tx; } }
   /* v31.5: the row always stays the dog lines; the carousel is a column of three (a frame earlier / the tuned one /
      a frame later) that drops out of the bottom of the tuned dog's card, wherever the fill setting puts that card */
   /* v30.16: where the most likely dog sits - left (the others to its right), right (the others to its left), or the
@@ -8337,18 +8457,18 @@ function dwCards(t) {
   const se = $('lkCompState'); if (se.textContent !== state) { se.textContent = state; se.style.color = cls ? 'var(--ok)' : ''; }
   let txt = !w.pick && w.dropped ? `Your pick (${nameT({ li: R.dw.lines[w.dropped.dwi].li })}) was dropped: your arrows do not fit that dog. The app's own weighing is back — ` +
       c.lines.slice(0, 3).map(x => `${nameT(x)} ${Math.round(100 * x.p)}%`).join(' · ') + '.'
-    : w.pick ? (w.pickNote || `Reading ${nameT({ li: R.dw.lines[w.pick.dwi].li })} at the timing you lined up (±${Math.round(DW_EYE * viMs())} ms by eye): best cast still ahead${w.p != null ? ` → Nut ${pct(w.p)} on any bite` : ''}` +
+    : w.pick ? (w.pickNote || (fsWait() ? 'Timing set. Cast on a group of bars. The other dogs: Backspace, or a click on the card.' : '') || `Reading ${nameT({ li: R.dw.lines[w.pick.dwi].li })} at the timing you lined up (±${Math.round(DW_EYE * viMs())} ms by eye): best cast still ahead${w.p != null ? ` → Nut ${pct(w.p)} on any bite` : ''}` +
       `${w.pickLate ? ` (this line's best moment, ${fmtS(w.pickLate.t)} at ${pct(w.pickLate.p)}, has passed)` : ''}. Click the card again to go back to the app's own weighing.`)
-    : top.p >= DW_LOCK ? `The app is sure of the dog line${w.p != null ? `: Nut ${pct(w.p)} for this cast` : ''}. Timing on that line ±${Math.round(Math.max(top.sd, 1) * viMs())} ms.`
+    : top.p >= DW_LOCK ? (fsWait() ? 'That is your dog, if its card moves like your TV: Enter, or a click on the card. Then you line it up.' : '') || `The app is sure of the dog line${w.p != null ? `: Nut ${pct(w.p)} for this cast` : ''}. Timing on that line ±${Math.round(Math.max(top.sd, 1) * viMs())} ms.`
     : `Not sure yet: ${c.lines.slice(0, 3).map(x => `${nameT(x)} ${Math.round(100 * x.p)}%`).join(' · ')}${c.left > 3 ? ` · ${c.left - 3} more ≥ 1%` : ''}. ${w.logs.length ? '' : 'From the route taps only so far. '}Arrows narrow it; or click your dog.`;
   if (ti && ti.fit && ti.sc && ti.sc.length) {                    // after the cast: what the bite taps say
     const m = new Map(); let Z = 0; for (const e of ti.sc) { m.set(e.path, (m.get(e.path) || 0) + e.w); Z += e.w; }
     const [bs, bp] = [...m.entries()].sort((x, y) => y[1] - x[1])[0], bl = R.sidxs.indexOf(bs);
     txt += ` After the bite tap${ti.taus && ti.taus.length > 1 ? 's' : ''}: L${bl + 1} ${Math.round(100 * bp / Z)}%.`;
   }
-  if (car) txt = car.post ? `TUNING ${nameT({ li: R.dw.lines[car.dwi].li })}: three frames of the same dog under its card, one cast frame (33 ms) apart, the tuned frame in the middle (cast frame ${(w.cadj || 0) >= 0 ? '+' : '−'}${Math.abs(w.cadj || 0)} from the ${run.tapInfo && run.tapInfo.fit ? 'bite tap' : run.castTap != null ? 'cast tap' : 'aim'}). They look alike for 1–3 s after the cast, then part. ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} scroll; click the upper or lower one to bring it to the middle; Enter (or the middle one) when the middle one stays with your dog — the lamp then calls the bites.` +
+  if (car) txt = car.post ? `Your cast to the frame: the three dogs look alike for 1–3 s after the cast, then they part. ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} step until the middle one stays with your TV (cast frame ${(w.cadj || 0) >= 0 ? '+' : '−'}${Math.abs(w.cadj || 0)}), then Enter: the lamp then calls the bites.` +
       (() => { const x = dcExact(t); if (!x) return ''; if (!x.B) return ' FRAME SET: no data for this frame.'; return ' FRAME SET: ' + (x.B.bites.map(b => `bite ${b.n} at ${fmtS1(b.t)} s = ${DC_FISH[b.o] || b.o}`).join(', ') || 'no bite in the data') + '. Enter again clears it.'; })() + ' “Clear my pick” goes back to all dogs.'
-    : `TUNING ${nameT({ li: R.dw.lines[car.dwi].li })}: three frames of the same dog under its card, one game frame (33 ms) apart. ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} scroll the timing (now ${w.adj >= 0 ? '+' : '−'}${Math.round(Math.abs(w.adj) * viMs())} ms); Enter (or a click on the middle one) when the middle one moves with your dog: that closes it; “Clear my pick” goes back to all dogs.` + (w.pickNote ? ' ' + w.pickNote : '');
+    : `Three frames of your dog, 33 ms apart. ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} step until the middle one turns at the same moment as your TV (now ${w.adj >= 0 ? '+' : '−'}${Math.round(Math.abs(w.adj) * viMs())} ms), then Enter. “Clear my pick” goes back to the other dogs.` + (w.pickNote ? ' ' + w.pickNote : '');
   else if (cast && dcOn) txt = `After the cast each card plays its line's dog for ONE cast frame: the ${run.tapInfo && run.tapInfo.fit ? 'frame the bite tap points to' : run.castTap != null ? 'cast tap' : 'aimed frame'}${w.cadj ? ` ${w.cadj > 0 ? '+' : '−'}${Math.abs(w.cadj)}` : ''}. The dog depends on the exact frame your cast landed on — one frame off and the card parts from your TV 1–3 s after the cast. ${codeTxt(dwAdjKeys()[0])} ${codeTxt(dwAdjKeys()[1])} now step that frame: when a card stays with your dog, that is the frame you landed on.` +
       (dcRel() ? ` Shown as let go at bite ${dcRel()}.` : ' Shown as B held.') +
       (() => { const x = dcExact(t); if (!x) return ' Click the card that stays with your dog: the lamp then calls the bites exactly.';
@@ -8384,10 +8504,11 @@ function dwRender(t) {
   const kc = dwCal(), wn = dwWin();
   const calTxt = wn.learned ? ` Your arrow reaction: ${(wn.lo * viMs() / 1000).toFixed(2)}–${(wn.hi * viMs() / 1000).toFixed(2)} s (learned from ${wn.learned} logs on ${kc.attempts} attempts).`
     : ` Arrow reaction: ${(wn.lo * viMs() / 1000).toFixed(2)}–${(wn.hi * viMs() / 1000).toFixed(2)} s assumed${kc.lags.length ? ` (${kc.lags.length} of 8 logs learned so far)` : ''}; it learns from attempts whose bite taps name the line.`;
-  const sum = !w || run.wall0 === null ? `Ticked in Settings: from the dock-end tap to HANDS ON B (${(+L.dwLead).toFixed(1)} s before the cast), log the dog.` + calTxt
+  if ($('lkDwCal') && $('lkDwCal').textContent !== calTxt.trim()) $('lkDwCal').textContent = calTxt.trim();
+  const sum = !w || run.wall0 === null ? ''
     : !n ? (w.open ? (L.dwStrict ? 'Press the arrow of the way the dog faces now; from then on EVERY facing, in order (catch up if it flips quickly); an animation key when you can read what it does.'
-        : 'An arrow = the way the dog faces on your TV right now (any moment while it faces that way). A new arrow whenever it faces a new way; an animation key when you can read what it does (it counts with the facing you keyed; no hurry, skipping one costs nothing).') : '')
-    : top + cast;
+        : DT.wide && !phOn() ? '' : 'An arrow = the way the dog faces on your TV right now (any moment while it faces that way). A new arrow whenever it faces a new way; an animation key when you can read what it does (it counts with the facing you keyed; no hurry, skipping one costs nothing).') : '')
+    : fsOn() && !phOn() ? '' : top + cast;
   const ready = run.gp && run.gp.cue && run.gp.cue.dock != null ? (run.gp.cue.dock - run.wall0) / viMs() + 1 : (w && w.openAt) || 0;
   const chips = w ? w.logs.slice(-10).map(l => `<span title="${((l.t - ready) * viMs() / 1000).toFixed(2)} s after the dock end">${l.f != null ? DWC.ARROW[l.f] + ' ' + DWC.FACING[l.f] : dwGroupTxt(l.g)} <i class="mut">${((l.t - ready) * viMs() / 1000).toFixed(1)}</i></span>`).join('') : '';
   const sb = $('lkDwStrict'), li = $('lkDwLate');
@@ -8486,7 +8607,7 @@ function fsCapture(e) {
   if (bad) { fsCapTxt(bad + ' — press another key (Esc = keep ' + fsKeyName() + ')'); return; }
   L.fsKey = e.code; fsCap = false; save(); fsSync(); fsCapTxt('Freestyle key: ' + fsKeyName());
 }
-function fsCapTxt(x) { const b = $('lkFreeKey'); if (b) { b.textContent = fsCap ? 'press a key…' : 'key'; b.classList.toggle('on', fsCap); } const n = $('lkFreeNote'); if (n) n.textContent = x || ''; }
+function fsCapTxt(x) { const b = $('lkFreeKey'); if (b) { b.textContent = fsCap ? 'press a key…' : fsKeyName(); b.classList.toggle('on', fsCap); } const n = $('lkFreeNote'); if (n) n.textContent = x || ''; }
 document.addEventListener('keyup', e => { if (e.key === 'Control') fsHeld = null; });
 window.addEventListener('blur', () => { fsHeld = null; });
 document.addEventListener('keydown', e => {
@@ -8586,7 +8707,7 @@ function frame() {
     const t = run.wall0 === null ? 0 : (now() - run.wall0) / viMs() + 1;
     const live = run.wall0 !== null;
     $('lkClock').textContent = live ? ((t - 1) * viMs() / 1000).toFixed(2) + ' s' : '0.00 s';
-    $('lkStart').textContent = run.bite ? 'Stop bite practice (Esc)' : run.practice ? 'Stop practice (Esc)' : PM.on ? (PM.S && PM.S.phase !== 'done' ? 'Stop (Esc)' : `New dog (${keyName()})`) : live ? 'Stop (Esc)' : `Start when ${doubleOn() ? 'the first tap cue (' + (clockCues()[0] || CUES[1]).short + ')' : startName()} (${keyName()})`;
+    $('lkStart').textContent = run.bite ? 'Stop bite practice (Esc)' : run.practice ? 'Stop practice (Esc)' : PM.on ? (PM.S && PM.S.phase !== 'done' ? 'Stop (Esc)' : `New dog (${keyName()})`) : live ? 'Stop (Esc)' : `Start (${keyName()})`;
     biteTick(); practiceTick(); if (PM.on) pmTick();
     const [pose, u, info] = run.bite ? bitePose() : poseAt(t);
     const cv = $('lkAngler'), W = cv.width = cv.clientWidth * devicePixelRatio, H = cv.height = cv.clientHeight * devicePixelRatio;
@@ -8662,7 +8783,7 @@ function frame() {
       else if (fsWait() && t > wakeEnd() + 90) { stop(true); cueFlash('END OF THE CAST DATA · attempt stopped, not logged', 'info', 1800); }   // v31.21: freestyle with no cast made - nothing left to cast on
     }
     drawTimeline(t);
-    if (phOn()) phTick(t);
+    if (phOn()) phTick(t); else dtTick(t);
   } else glowSet(0);
   requestAnimationFrame(frame);
 }
@@ -9021,14 +9142,15 @@ function pmBar() {
   const sel = $('pmLine'), ls = pmLines(), key = route() + '|' + LuckyCore.selection.pace + '|' + ls.length;
   if (sel && PM.linesKey !== key) {
     PM.linesKey = key;
-    sel.innerHTML = '<option value="any">any dog, by how often the route reaches it</option>' + ls.map(x => `<option value="${x.dwi}">${pmEsc(x.name)} · ${pct(x.p)}</option>`).join('');
+    sel.innerHTML = '<option value="any">any</option>' + ls.map(x => `<option value="${x.dwi}">${pmEsc(x.name)} · ${pct(x.p)}</option>`).join('');
     if (!ls.some(x => String(x.dwi) === PM.line)) PM.line = 'any';
   }
   if (sel) { sel.value = PM.line; sel.disabled = live === 'cast' || live === 'bite'; }
-  if ($('pmHow')) $('pmHow').innerHTML = PM_HOW[live](keyName());
+  if ($('pmHow')) $('pmHow').innerHTML = '<span>' + PM_HOW[live](keyName()) + '</span>';
   if ($('pmStats')) {
     const a = pmST.whole.slice(-30), r = pmST.read.slice(-30), u = pmST.tune.slice(-30).filter(x => x.off != null);
-    $('pmStats').textContent = `your last 30 · whole: ${a.length ? a.filter(x => x.nut).length + ' Nuts of ' + a.length : '—'} · read: ${r.length ? r.filter(x => x.ok).length + '/' + r.length : '—'} · tune: ${u.length ? u.filter(x => x.off === 0).length + '/' + u.length + ' in step' : '—'}`;
+    const x = [a.length ? `Power Nut ${a.filter(x => x.nut).length} of ${a.length}` : '', r.length ? `right dog ${r.filter(x => x.ok).length} of ${r.length}` : '', u.length ? `in step ${u.filter(x => x.off === 0).length} of ${u.length}` : ''].filter(Boolean).join(' · ');
+    $('pmStats').textContent = x ? 'lately: ' + x : '';
   }
 }
 
@@ -9039,10 +9161,10 @@ function pmStep() {
   if (run.practice) return { id: 'drill-cast', el: 'lkCue', txt: `The lamp counts down 3 · 2 · 1 to CAST: press and HOLD ${pmK(ks)} on CAST, then watch the TV and let go the moment the rod dips.` };
   if (run.bite) return { id: 'drill-bite', el: 'lkTv', txt: `Hold ${pmK(ks)} (the line is out). The rod dips at a random moment: let go the instant it does.` };
   if (!S) return PM.seen.has('new') ? null : { id: 'new', el: 'pmDrills', txt: `<b>Practice</b>: the real tool, on a TV that plays a real dog from the lab. Pick a drill here, or press ${pmK(ks)} for a whole attempt.`, info: true };
-  if (S.phase === 'done') return PM.seen.has('done') ? null : { id: 'done', el: 'pmReveal', txt: `What happened, from the lab's record. ${pmK('Enter')} = the next dog. When you know the way, switch the tips off in the bar above.`, info: true };
+  if (S.phase === 'done') return PM.seen.has('done') ? null : { id: 'done', el: 'pmReveal', txt: `What happened, from the lab's record. ${pmK('Enter')} = the next dog. When you know the way, switch the tips off.`, info: true };
   if (!S.started) return S.kind === 'tune' ? null : { id: 'walk', el: 'lkTv', txt: `<b>1 · READY.</b> Jack walks to the end of the pier. Tap ${pmK(ks)} the moment he stops: that starts the tool's clock, as on the console.` };
   const w = run.dw;
-  if (S.kind === 'tune') return w && w.pick && !w.tuned ? { id: 'tune', el: 'lkCompCards', txt: `The card plays the right dog, but on the tool's clock. Press ${pmK(codeTxt(adj[0]))} or ${pmK(codeTxt(adj[1]))} until it turns at the very same moment as the dog on the TV, then ${pmK('Enter')}.` } : null;
+  if (S.kind === 'tune') return w && w.pick && !w.tuned ? { id: 'tune', el: 'lkCar', txt: `The card plays the right dog, but on the tool's clock. Press ${pmK(codeTxt(adj[0]))} or ${pmK(codeTxt(adj[1]))} until it turns at the very same moment as the dog on the TV, then ${pmK('Enter')}.` } : null;
   if (S.cast) {
     if (S.rel || S.phase !== 'live') return null;
     const c = fsOn() ? fsComb() : null, e = pmE(S), fb = c ? fsFocusBites(c, dwRoute()) : null;
@@ -9051,11 +9173,11 @@ function pmStep() {
     return e > S.cast.e + G_CAST ? { id: 'nonut', el: 'lkTv', txt: `The tool has no Nut for this cast. Let go of ${pmK(ks)} at a bite to see what it catches, or keep holding.` } : null;
   }
   if (!w || !w.pick) {
-    if (!w || !w.logs.length) return { id: 'watch', el: 'pmDog', pos: 'lkTv', txt: `<b>2 · Watch the dog.</b> Each time it turns, press the arrow of its new facing (two arrows together = a diagonal). Its animations have keys too (listed under the TV).` };
+    if (!w || !w.logs.length) return { id: 'watch', el: 'pmDog', pos: 'lkTv', txt: `<b>2 · Watch the dog.</b> Each time it turns, press the arrow of its new facing (two arrows together = a diagonal). Its animations have keys too: the pictures in the dog-watch show them.` };
     return { id: 'cards', el: 'lkCompCards', txt: `<b>3 · Pick.</b> These are the tool's dog lines, most likely first, each playing what its dog does now. When the top card does what the TV dog does, press ${pmK('Enter')} (or click the card that does).` };
   }
   if (S.kind === 'read') return null;
-  if (!w.tuned && !w.leftLock && w.pick) return { id: 'tune', el: 'lkCompCards', txt: `<b>4 · Tune.</b> The large card now plays your dog. Press ${pmK(codeTxt(adj[0]))} or ${pmK(codeTxt(adj[1]))} until it turns at the very same moment as the TV dog, then ${pmK('Enter')}.` };
+  if (!w.tuned && !w.leftLock && w.pick) return { id: 'tune', el: 'lkCar', txt: `<b>4 · Tune.</b> The large card now plays your dog. Press ${pmK(codeTxt(adj[0]))} or ${pmK(codeTxt(adj[1]))} until it turns at the very same moment as the TV dog, then ${pmK('Enter')}.` };
   if (!fsOn()) return { id: 'castcue', el: 'lkCue', txt: `Freestyle is off: the tool counts down to its own cast time. Press and HOLD ${pmK(ks)} on CAST (here it is your B button).` };
   if (!PM.seen.has('bars')) return { id: 'bars', el: 'lkTimeline', txt: `<b>5 · The bars</b> are the cast frames that catch the Power Nut on your dog, coloured by its bite. Bars side by side in one colour = a wide window: easy to hit.`, info: true };
   if (vis($('lkWide')) && !PM.seen.has('tally')) return { id: 'tally', el: 'lkWide', txt: `Wide windows still ahead on your dog. Waiting for a ×3 or ×4 beats taking the next ×2.`, info: true };
@@ -9084,6 +9206,7 @@ function pmTipShow(st, el, at) {
   pmTipPlace(at);
 }
 function pmTipPlace(el) {                                         // beside the part it is about (right, else left), else under it, else above
+  return;                                                        // 2026-12-28: the tip has a fixed place in the practice bar
   const tip = $('pmTip'); if (!tip || tip.hidden || !el) return;
   const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth || 1200, vh = window.innerHeight || 800;
   const tw = tip.offsetWidth || 320, th = tip.offsetHeight || 90, narrow = r.width < vw * 0.55;
@@ -9221,7 +9344,7 @@ function phWords(s) {
     .replace(/ · Backspace = (that was )?not my cast/g, '').replace(/ · Backspace[^·]*/g, '').replace(/ · or any group you like/, '').replace(/ · cast on it and tap the button/, ' · tap as you cast')
     .replace(/Esc stops the attempt/, 'Stop ends the attempt').replace(/ · \[ \] scroll · Enter when it matches/, ' · LINE IT UP').replace(/Enter picks the top card/, 'tap the first card if it is your dog').replace(/^.* until in step, then Enter/, 'step it until both turn together')
     .replace(/\w+ frames side by side, same colour \(([^)]*)\): /, '$1: ').replace(/^cast on a group of bars and tap the button as you cast · /, 'cast on a group of bars, tap as you cast · ')
-    .replace(/click your dog/g, 'tap your dog').replace(/Click/g, 'Tap').replace(/WATCH THE DOG: first arrow = its facing/, 'tap the way your dog faces')
+    .replace(/click your dog/g, 'tap your dog').replace(/Click/g, 'Tap').replace(/WATCH THE DOG: first arrow = its facing/, 'push the switch the way your dog faces')
     .replace(/dog-watch: \d+ logs?( · top line )/, 'top card ').replace(/ · FREESTYLE: you choose the cast/, '').replace(/ · FREESTYLE$/, '').replace(/ · \[ \] TUNE · ENTER WHEN IN STEP/, ' · LINE IT UP').replace(/ · \S+ \S+ TUNE · ENTER WHEN IN STEP/, ' · LINE IT UP').replace(/ · \S+ \S+ · ENTER WHEN IN STEP/, ' · LINE IT UP').replace(/TIMING SET · .*/, 'TIMING SET ✓')
     .replace(/(^| · )[^·]*: (hold through any bite before that · )?taken as the middle of the group of \d+ \(your tap [^)]*\) · its Nut is (bite [^·]*?) at ([\d.]+ s)/, '$1Nut on $3 at $4')
     .replace(/: a new dog · P leaves practice/, '').replace(/the button or Enter: a new dog/, 'tap Start for a new dog').replace(/the button or Enter/, 'tap Start: a new dog').replace(/Enter: the next dog/, 'tap the button for the next dog').replace(/ \(it is your B here\)/, ', it is your B here').replace(/ · M( |$).*/, '').replace(/SELECTION UNDONE/, 'ALL DOGS AGAIN');
@@ -9229,7 +9352,7 @@ function phWords(s) {
 /* the lamp while the dog is looked for and lined up: what to do on this screen */
 function phCue(c, t) {
   const s = PHO.step, w = run.dw, base = /^(FREESTYLE|(?:NEXT|LAST) (?:DOUBLE|TRIPLE|×))|THREAD/.test(c.big); if (!base || run.flash && run.flash.until > now()) return c;
-  if (s === 'watch') { const top = w && w.comp && w.comp.lines[0]; return top && top.p >= 0.9 ? { kind: 'go', big: `THIS IS YOUR DOG: ${R0name(top.dwi)}`, sub: `${Math.round(100 * top.p)}% · take it if the first card moves like your TV` } : { kind: 'info', big: 'FIND YOUR DOG', sub: w && w.logs.length ? 'every turn, and what it does · or tap its card' : 'tap how it faces on your TV, again at every turn' }; }
+  if (s === 'watch') { const top = w && w.comp && w.comp.lines[0]; return top && top.p >= 0.9 ? { kind: 'go', big: `THIS IS YOUR DOG: ${R0name(top.dwi)}`, sub: `${Math.round(100 * top.p)}% · take it if the first card moves like your TV` } : { kind: 'info', big: 'FIND YOUR DOG', sub: w && w.logs.length ? 'every turn, and what it does · or tap its card' : 'push the switch the way it faces on your TV, again at every turn' }; }
   if (s === 'cast' && /THREAD/.test(c.big)) { const nd = fsNextDouble(t), n = nd && !nd.none ? nd.d.len : 0;      // the thread cues are for a cast nobody tapped; here the tap goes with the cast, so the lamp stays with the next one
     return n ? { kind: nd.inS <= 3 ? 'ready' : 'info', big: `${nd.last ? 'LAST' : 'NEXT'} ${n >= 4 ? '×' + n : n === 3 ? 'TRIPLE' : 'DOUBLE'} · ${nd.col.toUpperCase()} · ${nd.inS.toFixed(1)} s`, sub: `${fmtS(nd.at)}: ${nd.d.bite === 1 ? 'let go on bite 1' : nd.d.bite === 2 ? 'hold bite 1, let go on bite 2' : 'let go on bite ' + nd.d.bite} · tap as you cast`, bar: nd.inS <= 3 ? Math.max(0, 1 - nd.inS / 3) : 0 } : { kind: 'info', big: 'YOUR CAST', sub: 'single bars still count · tap as you cast' }; }
   if (s === 'tune') { const nd = fsNextDouble(t); return { kind: 'info', big: 'LINE IT UP', sub: 'they must turn together' + (nd && !nd.none ? ` · wide window in ${Math.round(nd.inS)} s` : '') }; }
@@ -9270,11 +9393,11 @@ function phInit() {
 </div><div class="ph-menu" hidden></div></div>`);
     const q = s => u.querySelector(s), B = {}; u.querySelectorAll('[data-b]').forEach(b => (B[b.dataset.b] = B[b.dataset.b] || []).push(b));
     const on = (n, down, up, rep) => { for (const b of B[n] || []) K.press(b, down, up, rep); };
-    /* the ring: the dog standing, once in each direction; the middle takes the last entry back */
-    const ring = q('.ph-ring'), R = [3, 4, 5, 2, -1, 6, 1, 0, 7], PO = { 3: 'left:5px;top:4px', 4: 'top:3px', 5: 'right:5px;top:4px', 2: 'left:4px', 6: 'right:4px', 1: 'left:5px;bottom:4px', 0: 'bottom:3px', 7: 'right:5px;bottom:4px' };
-    for (const f of R) { const b = f < 0 ? K.el('<button type="button" class="mid0" tabindex="-1" disabled>faces</button>') : K.el(`<button type="button" data-f="${f}" aria-label="faces ${DWC.FACING[f]}"><img alt="" src="${spr(32, f) || spr(0, f)}"><b style="${PO[f]}">${DWC.ARROW[f]}</b></button>`); ring.appendChild(b); if (f >= 0) K.press(b, ts => face(f, ts)); }
+    /* the ring: the dog standing, once in each direction; in the middle the 8-way switch */
+    const ring = q('.ph-ring'), R = [3, 4, 5, 2, -1, 6, 1, 0, 7], PO = { 3: 'left:5px;top:4px', 4: 'top:3px', 5: 'right:5px;top:4px', 2: 'left:4px;top:4px', 6: 'right:4px;top:4px', 1: 'left:5px;bottom:4px', 0: 'bottom:3px', 7: 'right:5px;bottom:4px' };
+    for (const f of R) { if (f < 0) { PHO.stick = K.stick(ring, face); ring.appendChild(PHO.stick.el); continue; } const b = K.el(`<button type="button" data-f="${f}" aria-label="faces ${DWC.FACING[f]}"><img alt="" src="${spr(32, f) || spr(0, f)}"><b style="${PO[f]}">${DWC.ARROW[f]}</b></button>`); ring.appendChild(b); K.press(b, ts => face(f, ts)); }
     const an = q('.ph-anim'); PHO.anim = [];
-    for (const g of dwGroups()) { const nm = g.label.replace(/ \/ /g, '/').replace(/shoulder-standing|shoulder-sitting/g, 'shoulder').replace('shoulder/shoulder', 'shoulder').replace(/sniff-standing|sniff-sitting/g, 'sniff'), b = K.el(`<button type="button" aria-label="${pmEsc(g.label)}"><img alt=""><span>${pmEsc([...new Set(nm.split('/'))].join('/'))}</span></button>`); an.appendChild(b); PHO.anim.push({ b, im: b.firstChild, base: g.bases }); K.press(b, ts => tap(g.code, ts)); }
+    for (const g of dwGroups()) { const b = K.el(`<button type="button" aria-label="${pmEsc(g.label)}"><img alt=""><span>${pmEsc(dtName(g))}</span></button>`); an.appendChild(b); PHO.anim.push({ b, im: b.firstChild, base: g.bases }); K.press(b, ts => tap(g.code, ts)); }
     K.press(q('[data-b=big]'), ts => { if (PHO.step === 'pmidle') { pmNew(PM.S ? undefined : pmDrill()); return; } startKey('keydown', ts); }, ts => { if (PHO.step !== 'pmidle') startKey('keyup', ts); });
     on('stop', ts => tap('Escape', ts)); on('undo', ts => tap('Backspace', ts)); on('top', ts => tap('Enter', ts)); on('ok', ts => tap('Enter', ts)); on('other', ts => tap('Backspace', ts)); on('uncast', ts => tap('Backspace', ts));
     on('less', (ts, e) => adj(0, ts), null, 110); on('more', (ts, e) => adj(1, ts), null, 110); on('less10', ts => adj(0, ts, true)); on('more10', ts => adj(1, ts, true));
@@ -9337,7 +9460,7 @@ function phTick(t) {
   }
   if (s === 'watch') {
     const lg = w && w.logs.slice().reverse().find(l => l.f != null); PHO.face = lg ? lg.f : null;
-    u.querySelectorAll('.ph-ring [data-f]').forEach(b => b.classList.toggle('now', PHO.face === +b.dataset.f));
+    u.querySelectorAll('.ph-ring [data-f]').forEach(b => b.classList.toggle('now', PHO.face === +b.dataset.f)); PHO.stick.set(PHO.face);
     const f = PHO.face == null ? 1 : PHO.face; for (const a of PHO.anim) { const src = D.sprites[a.base[0] + '_' + f] || D.sprites[a.base[0] + '_1'] || D.sprites[a.base[0] + '_0'] || ''; if (a.im.dataset.s !== src) { a.im.dataset.s = src; if (src) a.im.src = src; } }
     const c = w && w.comp, top = c && c.lines[0], n = top && dwRoute().dw.lines[top.dwi].li; set(B.top[0], top ? `The first card is my dog${n >= 0 ? ' (L' + (n + 1) + ')' : ''}` : 'The first card is my dog'); B.top[0].disabled = !top;
     B.undo[0].disabled = !(w && (w.logs.length || (w.out && w.out.length)));
@@ -9353,10 +9476,57 @@ function phTick(t) {
   const c = run.cueNow; if (c && c.kind + c.big.slice(0, 6) !== PHO.kind) { const was = PHO.kind; PHO.kind = c.kind + c.big.slice(0, 6); if (live || s === 'drill') { if (c.kind === 'nut' || c.kind === 'cast') K.buzz(140); else if (c.kind === 'pulse' && !was.startsWith('pulse')) K.buzz(35); } }
 }
 
+/* ---------------------------------------------------------------- the computer view in steps (2026-12-28, Thomas 19:33 "make it more
+   intuitive ... by reorganizing and simplifying the pages"). The six steps of an attempt stand in one row with their keys, the one you are at
+   is lit; the dog's keys are pictures (HM64Phone.pad: also for the mouse, with the 8-way switch); in Freestyle, where you choose the cast,
+   the app's own plan is put away. Nothing is worked out here. */
+const DT = { pad: null, step: '', hint: '', fs: null, wide: null };
+const dtFs = () => { const live = run.wall0 !== null && !run.preview && !run.practice, R = dwRoute(); return (live ? fsOn() : !!L.free) && !$('lkDw').hidden && !!R && dcHas(R); };
+const DTN = { 0: 'idle', 1: 'sit', 2: 'stand', 3: 'roll over', 4: 'walk', 5: 'run', 6: 'sleep', 7: 'sniff', 8: 'bark', 9: 'shoulder' };
+const dtName = g => (g.gid < 1000 ? DTN[g.gid] : [...new Set(g.label.replace(/ \/ /g, '/').replace(/(shoulder|sniff)-\w+/g, '$1').split('/'))].join('/').replace('wiggle-bum', 'wiggle').replace('good-boy', 'good boy').replace('rollover', 'roll over'));
+function dtInit() {
+  const K = root.HM64Phone, box = $('dtPad'); if (!K || !K.pad || !box || !DWC) return;
+  const kk = c => (/^Key[A-Z]$/.test(c) ? c[3].toLowerCase() : /^(Numpad|Digit)\d$/.test(c) ? c.slice(-1) : c), pic = (b, f) => D.sprites[b + '_' + f] || D.sprites[b + '_1'] || D.sprites[b + '_0'] || '';
+  const face = (f, ts) => { const dk = DIRKEY[L.dwKeys === 'wasd' ? 'wasd' : 'arrows'], v = Object.keys(FAC_OF).find(x => FAC_OF[x] === f).split(',').map(Number), cs = Object.keys(dk).filter(c => { const q = dk[c]; return q[0] ? q[0] === v[0] : q[1] === v[1]; }); for (const c of cs) K.key('keydown', c, kk(c), ts); for (const c of cs) K.key('keyup', c, kk(c), ts); };
+  DT.keys = dwGroups().map(g => g.code + g.bases).join();
+  DT.pad = K.pad({ face, tap: (c, ts) => K.tap(c, kk(c), ts), src: pic, still: f => D.sprites['32_' + f] || D.sprites['0_' + f] || '', arrow: DWC.ARROW, name: DWC.FACING, arrows: () => (L.dwKeys === 'wasd' ? 'W A S D' : 'arrow keys'),
+    items: dwGroups().map(g => ({ id: g.gid, code: g.code, key: codeTxt(g.code), title: g.label, name: dtName(g), bases: g.bases })) });
+  box.innerHTML = ''; box.appendChild(DT.pad.el);
+  const f = $('dtTime'); if (f && !f.dataset.on) { f.dataset.on = 1; f.open = L.dtTime != null ? !!L.dtTime : tally.length > 0; f.addEventListener('toggle', () => { L.dtTime = f.open; save(); renderOff(); }); }
+}
+/* the lamp, while the dog is looked for and lined up in Freestyle: what to do now, and with which key */
+function dtCue(c, t) {
+  if (!/^FREESTYLE$|^(NEXT|LAST) /.test(c.big) || !run.dw || run.flash && run.flash.until > now()) return c; const w = run.dw, s = phStep(), a = dwAdjKeys();
+  if (s === 'tune') { const nd = fsNextDouble(t), far = !nd || nd.none || nd.inS > 5; return far ? { kind: 'info', big: 'LINE IT UP', sub: `${codeTxt(a[0])} ${codeTxt(a[1])} until your dog’s card turns at the same moment as your TV, then Enter${nd && !nd.none ? ` · next wide window in ${Math.round(nd.inS)} s` : ''}` } : c; }
+  if (s === 'watch') { const top = w.comp && w.comp.lines[0]; return top && top.p >= 0.9 ? { kind: 'go', big: `THIS IS YOUR DOG: ${R0name(top.dwi)}`, sub: `Enter (or a click on its card) if the card moves like your TV · ${Math.round(100 * top.p)}%` } : { kind: 'info', big: 'FIND YOUR DOG', sub: `${L.dwKeys === 'wasd' ? 'W A S D' : 'the arrow keys'}: which way it faces on your TV (two at once: a diagonal), again at every turn · the number pad: what it does · or click its card` }; }
+  return c;
+}
+/* the histogram before the dog is known */
+function dtBlank(g, W, H, dpr) {
+  if ($('pmReveal') && !$('pmReveal').hidden) return;               // the result of a practice round stands here
+  const live = run.wall0 !== null, mark = live && run.fs && run.fs.cast != null; g.textAlign = 'center'; g.fillStyle = '#7fd6ff'; g.font = `600 ${17 * dpr}px system-ui`; g.fillText(mark ? 'Cast marked, no dog picked' : 'Your dog’s Power Nut bars show here', W / 2, H / 2 - 22 * dpr);
+  g.font = `${12.5 * dpr}px system-ui`; const T = [['Every bar is a moment to cast: ', '#b9cbd8'], ['green', '#5fd38d'], [' = let go at bite 1, ', '#b9cbd8'], ['gold', '#e7c14a'], [' = at bite 2. Bars side by side are easier to hit.', '#b9cbd8']], w = T.reduce((a, x) => a + g.measureText(x[0]).width, 0); let x = (W - w) / 2; g.textAlign = 'left';
+  for (const [s, c] of T) { g.fillStyle = c; g.fillText(s, x, H / 2 + 4 * dpr); x += g.measureText(s).width; }
+  g.textAlign = 'center'; g.fillStyle = '#8ea3b2'; g.font = `${11.5 * dpr}px system-ui`; g.fillText(live ? `Find your dog below first · ${fsKeyName()} = the app chooses the cast instead` : 'Find your dog first: the page knows where it is once it knows your dog.', W / 2, H / 2 + 26 * dpr); g.textAlign = 'left';
+}
+function dtTick(t) {
+  const row = $('dtSteps'); if (!row) return; const arena = $('luckyArena'), w = run.dw, fs = dtFs(), s0 = phStep(), live = run.wall0 !== null && !run.preview;
+  const s = s0 === 'watch' && !fsOn() && (!w || w.frozen) ? 'cast' : { pmidle: 'idle', pmwalk: 'idle', drill: 'none' }[s0] || s0;
+  if (fs !== DT.fs) { DT.fs = fs; arena.classList.toggle('dt-fs', fs); dwCardKey = ''; }
+  const wide = fs && $('lkDw').clientWidth >= 860; if (wide !== DT.wide) { DT.wide = wide; $('lkDw').classList.toggle('wide', wide); }
+  const O = ['idle', 'watch', 'tune', 'cast', 'after', 'res'], at = O.indexOf(s);
+  if (s !== DT.step) { DT.step = s; row.querySelectorAll('.dtst').forEach(e => { const i = O.indexOf(e.dataset.s); e.classList.toggle('cur', i === at || at === 4 && i === 5); e.classList.toggle('done', i < at); e.classList.toggle('wait', i === 5 && at !== 4); }); $('dtPad').hidden = !(s === 'idle' || s === 'watch'); arena.classList.toggle('dt-idle', s === 'idle' || s === 'none'); }
+  const a = dwAdjKeys(), k = x => `<kbd>${x}</kbd>`, h = [doubleOn() ? 'at the first tap cue' : anchor() === 'pier' ? 'the moment Jack stops' : 'when ' + startName(),
+    `${k(L.dwKeys === 'wasd' ? 'W A S D' : '← ↑ → ↓')} facing · number pad: what it does`,
+    `${k(codeTxt(a[0]))} ${k(codeTxt(a[1]))} until card and TV turn together, then ${k('Enter')}`, PM.on ? `${k(esc(keyName()))} is your B here: hold it on a group of bars` : fs ? `${k('B')} on a group of bars, and hold · tap ${k(esc(keyName()))} with it` : `${k('B')} when the lamp says CAST, and hold`,
+    PM.on ? `of ${k(esc(keyName()))} at the bite: the lamp counts down to it` : fs ? `of ${k('B')} at the bite: the lamp counts down to it` : `or hold on: the lamp says which · ${k(esc(keyName()))} at a bite`], hk = h.join('|');
+  if (hk !== DT.hint) { DT.hint = hk; row.querySelectorAll('.dtst .h').forEach((e, i) => { e.innerHTML = h[i]; }); }
+  if (DT.pad) { if (DT.keys !== dwGroups().map(g => g.code + g.bases).join()) dtInit(); const L2 = w ? w.logs.slice().reverse() : [], lf = L2.find(l => l.f != null), lg = L2.find(l => l.g != null); if (!$('dtPad').hidden) DT.pad.tick(live && lf ? lf.f : null, live && lg ? lg.g : null, s === 'watch'); }
+}
 refresh();
-phInit();
+phInit(); dtInit();
 requestAnimationFrame(frame);
-root.HM64LuckyApp = { PHO, phOn, phWords, fsFocusBites, fsTally, bcol, bname, BITECOL, anyBiteCurve, fsTopBite, fsAround, fsAtFill, dcAtMoment, dcChainAt, timingFit, timingRows, dwRoute, fsRel: () => run.fsRel, fsTargetAt, fsRepBuild, frameOnce: frame, wakeList, wakeNow, wakeEnd, wakeReady, fsTarget, dwFold, dwOutHas, fsDoubles, fsNextDouble, fsMark, fsUnmark, fsClusters, fsToggle, fsOn, fsWait, fsComb, fsCue, fsSync, dwT, fsKeyDown, fsState: () => run.fs, dcFrame, dcLabel, dwLock, castRepBuild, castRepRead, castRepPlain, drawCastRep, knownView, dcNutAt, attOpenSet: v => { attOpen = v; renderAttempts(); }, dwPeekSet: d => { dwPeekDwi = d; }, holdDown, holdTick, holdUp, holdRe, dcBites, dcExact, exactCue, dcCardA, dcLabel, dcShow, dwLeft, dcDep, dwLeftLock, dcFrame, dcHas, dcRel, dwRemove, dwRestore, dwRecord, whyNoFit, nofitTxt, siblingTables, run, refresh, start, stop, record, registerTap, registerCast, registerTap2, nutBites, L, dwUpdate, dwKey, dwOpen, dwTick, get plans() { return plans; }, setSelection, paceRows,
+root.HM64LuckyApp = { PHO, phOn, phWords, DT, dtFs, phStep, fsFocusBites, fsTally, bcol, bname, BITECOL, anyBiteCurve, fsTopBite, fsAround, fsAtFill, dcAtMoment, dcChainAt, timingFit, timingRows, dwRoute, fsRel: () => run.fsRel, fsTargetAt, fsRepBuild, frameOnce: frame, wakeList, wakeNow, wakeEnd, wakeReady, fsTarget, dwFold, dwOutHas, fsDoubles, fsNextDouble, fsMark, fsUnmark, fsClusters, fsToggle, fsOn, fsWait, fsComb, fsCue, fsSync, dwT, fsKeyDown, fsState: () => run.fs, dcFrame, dcLabel, dwLock, castRepBuild, castRepRead, castRepPlain, drawCastRep, knownView, dcNutAt, attOpenSet: v => { attOpen = v; renderAttempts(); }, dwPeekSet: d => { dwPeekDwi = d; }, holdDown, holdTick, holdUp, holdRe, dcBites, dcExact, exactCue, dcCardA, dcLabel, dcShow, dwLeft, dcDep, dwLeftLock, dcFrame, dcHas, dcRel, dwRemove, dwRestore, dwRecord, whyNoFit, nofitTxt, siblingTables, run, refresh, start, stop, record, registerTap, registerCast, registerTap2, nutBites, L, dwUpdate, dwKey, dwOpen, dwTick, get plans() { return plans; }, setSelection, paceRows,
                       seqPress, goal3, fadeStats, gapMs, applyGoal, attemptList, removeAttempt, restoreAttempt, landing, landStreak, timingDots, renderCompass, castAim, tbLine, frontOrder, frontDragTo, dwPick, dwNudge, dwComp, cueCorr, inZone, inHold, inRelease, held, viMs, sigVI,
   planP: () => P(run.plan),                                    // test hook: the plan with the personal profile weights
   /* test hook (UI lab, learning test): what the app has learned so far, read-only */
@@ -9463,7 +9633,7 @@ root.HM64LuckyApp = { PHO, phOn, phWords, fsFocusBites, fsTally, bcol, bname, BI
      everything through a file: export it from the website's Settings page and import it here, or the other way round. */
   function settingsFile() {
     const TM = root.HM64Timing, link = document.querySelector('footer a[href="settings.html"]');
-    if (!TM || !link || typeof document.createElement('dialog').showModal !== 'function') return;
+    if (!TM || !link || location.protocol !== 'file:' || typeof document.createElement('dialog').showModal !== 'function') return;
     const btn = document.createElement('a');
     btn.className = 'btnlink'; btn.href = '#'; btn.id = 'sfBtn'; btn.textContent = '⇅ Settings file';
     btn.title = 'Export everything this page keeps (keys, timing, practice, attempts) to a file, or import such a file: for a page opened from a folder on your computer';
@@ -9511,6 +9681,18 @@ root.HM64LuckyApp = { PHO, phOn, phWords, fsFocusBites, fsTally, bcol, bname, BI
   const others = [P.kind !== 'lucky' && P.lucky ? 'the ' + link(P.lucky, 'Lucky Timer') + ' is the live tool' : '',
     P.kind !== 'casting' && P.casting ? 'the ' + link(P.casting, 'casting tables') + ' hold the Dog reference and Optimal Blind Casting' : '',
     P.kind !== 'practice' && P.practice ? (P.kind === 'lucky' ? 'its Practice (button beside Start, or P)' : link(P.practice, 'Practice')) + ' runs the real tool on a TV that plays a real dog from the lab' : ''].filter(Boolean);
+  const HELP_SHORT = `<h2>The Lucky Timer in six steps</h2>
+<table class="hks">
+<tr><th>1</th><td><b>Start.</b> <kbd>Space</kbd> the moment Jack stops at the end of the pier. The clock runs from there.</td></tr>
+<tr><th>2</th><td><b>Find your dog.</b> Arrow keys: which way the dog on your TV faces, two at once for a diagonal, again at every turn. Number pad and letters: what it is doing; the pictures in the dog-watch show which key is which, and you can click them. The cards are the dogs that fit, each moving as yours would. One of them is yours? Click it, or <kbd>Enter</kbd> for the most likely one.</td></tr>
+<tr><th>3</th><td><b>Line it up.</b> <kbd>[</kbd> and <kbd>]</kbd> move the dog by one frame (33 ms), with Shift by ten, until card and TV turn at the same moment. <kbd>Enter</kbd> sets it.</td></tr>
+<tr><th>4</th><td><b>Cast.</b> The bars at the top are the moments at which a cast catches the Nut on your dog. Press <kbd>B</kbd> on the controller on a group of bars and keep holding; tap <kbd>Space</kbd> with it, and the page counts your bites down.</td></tr>
+<tr><th>5</th><td><b>Let go</b> of <kbd>B</kbd> at the bite the lamp names. Green bar: the first bite. Gold bar: hold through the first, let go at the second.</td></tr>
+<tr><th>6</th><td><b>What came up?</b> <kbd>H</kbd> Power Nut, <kbd>M</kbd> a fish, <kbd>E</kbd> nothing. The page keeps count and learns your timing from it.</td></tr>
+</table>
+<p><kbd>Backspace</kbd> takes the last thing back · <kbd>Del</kbd> the top card is not my dog · <kbd>Esc</kbd> stops the attempt · <kbd>S</kbd> sparrows at the door · <kbd>P</kbd> practice. These are the standard keys; the ones you changed are on the <a href="settings.html">Settings</a> page.</p>
+<p><b>Freestyle</b> (the box under the picture, or <kbd>Ctrl</kbd>) is this way of playing: you choose the cast, on your own dog's bars. Switched off, the app chooses the cast, counts down to it, and says at each bite whether to hold or to let go; the panel <i>Lucky plan</i> then shows its choice.</p>
+<p>With clips: <a href="${esc(P.guide || 'guide.html')}?set=${encodeURIComponent(P.set || '')}">Guide</a> · no luck: <a href="${esc(P.notworking || 'not-working.html')}?set=${encodeURIComponent(P.set || '')}">Not working?</a> · where the odds come from: <a href="how-it-works.html">How it works</a></p>`;
   const pages = `<p><b>Pages.</b> This page is the <i>${KIND[P.kind] || P.kind}</i> for
     <i>${esc(P.set_label)}</i>: it holds only that game file's tables. The ${link(P.hub, 'hub')} lists every game-file
     circumstance and its pages${others.length ? '; for this one, ' + others.join('; ') : ''}.
@@ -9522,7 +9704,7 @@ root.HM64LuckyApp = { PHO, phOn, phWords, fsFocusBites, fsTally, bcol, bname, BI
     release line, display). Where an older paragraph below says <i>L5 · Your timing</i>, <i>Settings → Lucky Timer</i> for
     keys, the cast tap or sound, or the practice buttons, read: the Settings page; for anything else in <i>Settings →</i>, read
     <i>⚙ Options</i>. A page opened from a folder keeps its own
-    copy: the footer's <i>⇅ Settings file</i> moves them through a file.</p>`;
+    copy; there the footer has a button <i>⇅ Settings file</i> that moves them through a file.</p>`;
   if (P.kind === 'lucky') {
     /* v32.1 (Thomas 2026-11-23): the Spring 9 dog-carry and dog-beach routes are retired; the hub pages hold beach-lineup2
        and its permutations (weather, horse, ...), so their paragraphs go too and one Route paragraph for this page comes in */
@@ -9532,21 +9714,21 @@ root.HM64LuckyApp = { PHO, phOn, phWords, fsFocusBites, fsTally, bcol, bname, BI
     const base = lr.find(r => !r.variant_of), spar = lr.some(r => r.variant === 'sparrows');
     const route = base ? `<p><b>Route.</b> This page has one route, ${esc(base.label)}: the dog left in the far
       south-west corner of the beach the day before, the zig-zag route, one Space tap when Jack stops at the end of the
-      pier. ${spar ? 'Mornings with sparrows at the door (your menus 5–6 frames late) have a second table: tick <i>Sparrows at the door</i> in L1 (or press S) when you see them.' : 'No sparrows come to the farm on this morning, so there is one table for every menu speed.'}
+      pier. ${spar ? 'Mornings with sparrows at the door (your menus 5–6 frames late) have a second table: tick <i>Sparrows at the door</i> (or press S) when you see them.' : 'No sparrows come to the farm on this morning, so there is one table for every menu speed.'}
       Attempts, taps, the start and the preset are kept per table. Another game file (weather, horse, ...) has its own page: see the hub.</p>` : '';
     const hb = $('helpBtn'), old = hb.onclick;
     if (old) hb.onclick = ev => {
       old.call(hb, ev);                                             // fills helpBody with the app's text and opens it
       const parts = $('helpBody').innerHTML.split(/(?=<p><b>)/).filter(p => !GONE.some(g => p.startsWith('<p><b>' + g)));
-      $('helpBody').innerHTML = parts[0] + pages + route + why() + parts.slice(1).join('');
+      $('helpBody').innerHTML = HELP_SHORT + '<details class="lkfold" style="margin-top:10px"><summary>Every detail, for the curious (some paragraphs still use the names of older versions)</summary>' + pages + route + why() + parts.slice(1).join('') + '</details>';
     };
     /* v32.5: the histogram's own explanation, for the mode it is in right now */
     const tl = $('lkTimeline'), A = root.HM64LuckyApp;
     if (tl && A) {
       const d = document.createElement('details'); d.id = 'lkWhy'; d.className = 'small';
-      d.style.cssText = 'margin:2px 0 4px;color:var(--mut)';
+      d.style.cssText = 'margin:7px 2px 0;color:var(--mut)';
       d.innerHTML = '<style>#lkWhy a,#helpBody a{color:#6fb7ff}</style><summary style="cursor:pointer">ⓘ What the bars mean, and where the odds come from</summary><div id="lkWhyTxt" style="margin:4px 0 2px;line-height:1.45;max-width:1100px"></div>';
-      tl.insertAdjacentElement('afterend', d);
+      const dk = $('lkDeck'); if (dk) dk.appendChild(d); else tl.insertAdjacentElement('afterend', d);
       const txt = () => {
         let fs = false, pick = null, sig = 150;
         try { fs = !!A.fsOn(); pick = A.run && A.run.dw ? A.run.dw.pick : null; sig = Math.round(A.sigmaMs()); } catch (e) { /* app not ready */ }

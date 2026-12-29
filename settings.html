@@ -28,6 +28,8 @@ figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .nw-item:target{background:#1a2a1a;border-left-color:var(--ok)}
 ul,ol{padding-left:22px}li{margin:3px 0}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;border-bottom:1px solid var(--line);padding-bottom:10px}.tabs a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 14px;font-size:14px}.tabs a:hover{border-color:var(--acc)}.tabs a[aria-selected=true]{background:#2a6590;border-color:#8cc8ff;color:#fff;font-weight:600}.wrap>.sec>h2{border-top:0;margin-top:10px}.sec[hidden]{display:none!important}
+@media (max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap;flex:0 0 auto}}
 </style>
 <style>
 .sttbl{border-collapse:collapse;font-size:13px;width:100%}.sttbl td,.sttbl th{padding:3px 8px 3px 0;border-bottom:1px solid #1d2b36;text-align:left;vertical-align:top}.sttbl th{color:var(--mut);font-weight:600}
@@ -50,7 +52,7 @@ button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
 canvas.hist{width:100%;height:64px;display:block;margin-top:4px}
 #stCompass{display:block;width:100%;height:300px}
 </style><style id="ph-text">/* 2026-12-28: on a phone the menu is one row to slide, diagrams keep a readable size and slide sideways */
-@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:0;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
+@media (max-width:700px){nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;padding:0 16px}nav.top::-webkit-scrollbar{display:none}nav.top>*{flex:0 0 auto;white-space:nowrap;padding:11px 0}nav.top>a:first-of-type{position:sticky;left:-16px;margin-left:-16px;padding-left:16px;z-index:1;background:#0d1720;padding-right:8px;box-shadow:8px 0 8px #0d1720}
 .toc{display:flex;flex-wrap:wrap;gap:6px 14px}.toc a{white-space:nowrap;margin:0}
 .wpic{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#0a131a}.wpic img{width:860px!important;max-width:none!important;border:0!important;display:block}.wpic .cubemap{width:860px}.wpic+figcaption:before{content:"\2194 Slide the picture sideways. ";color:var(--acc)}}
 .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.phones figure{margin:0}.phones img{width:100%;border-radius:14px}@media (max-width:700px){.phones{grid-template-columns:1fr 1fr}}
@@ -60,19 +62,12 @@ option{background:#13222e;color:#dce6ec}
 </style>
 </head>
 <body>
-<nav class="top"><a href="index.html">⌂ Hub</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><span class="here">Settings</span><a href="problem.html">The problem</a></nav><script>(function(n){var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
+<nav class="top"><a href="index.html">⌂ Hub</a><a id="navTool" data-k="ocean" href="index.html">Lucky Timer</a><a data-keep href="guide.html">Guide</a><a class="nw" data-keep href="not-working.html">Not working?</a><a data-keep href="how-it-works.html">How it works</a><span class="here">Settings</span></nav><script>(function(n){var t=n&&n.querySelector("#navTool");if(t&&t.dataset.k=="ocean")try{var q=new URLSearchParams(location.search).get("set"),l=JSON.parse(localStorage.getItem("hm64v32_last_lucky")||"null");if(/^[\w-]+$/.test(q||""))t.href="lucky-timer_"+q+".html";else if(l&&l.file)t.href=l.file}catch(e){}var h=n&&n.querySelector(".here");if(h&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,h.offsetLeft-n.offsetLeft-96)})(document.querySelector("nav.top"))</script>
 
 <div class="wrap">
 <h1>Settings <span class="mut small">HM64 Power Nut Tool v32.65</span></h1>
-<div class="mut">Your keys, your timing and your practice, in one place for every page of the tool: the Lucky Timer, the Casting
-tables and their Practice all use what is set here, and add what they measure to it. On the website every page shares them.
-A page saved to your computer keeps its own copy (your browser keeps each file apart): move them with <a href="#data">Export / Import</a>.</div>
-<div class="toc"><a href="#attempts">Attempts</a><a href="#timing">Your timing</a><a href="#practice">Practice</a><a href="#keys">Keys</a><a href="#cues">Cues and the cast tap</a><a href="#console">Console</a><a href="#data">Your data</a></div>
-
-<h2 id="attempts">Your attempts</h2>
-<div class="card"><div class="big" id="stAttN">0</div><div class="small" id="stAttBy"></div>
-<div class="small mut" style="margin-top:4px">One count for every page: each Lucky Timer attempt started at the end of the pier (logged or not) and each
-whole attempt in Practice adds one.</div></div>
+<div class="mut">Set once, used on every page of the tool. <span id="stAttLine"><b id="stAttN">0</b> attempts so far: <span id="stAttBy"></span></span></div>
+<div class="tabs" role="tablist"><a role="tab" href="#keys">Keys</a><a role="tab" href="#timing">Your timing</a><a role="tab" href="#cues">Sound and taps</a><a role="tab" href="#practice">Practice</a><a role="tab" href="#console">Console</a><a role="tab" href="#data">Your data</a></div>
 
 <h2 id="timing">Your timing</h2>
 <p class="small mut">Each dot is one thing measured about you: left = early, right = late, top = steady, bottom = loose. A filled dot has enough
@@ -95,7 +90,7 @@ The Lucky Timer plans every cast for it and the Casting tables work their odds o
 </div>
 
 <h2 id="practice">Practice</h2>
-<p class="small">Since v32.52 practice is part of the Lucky Timer: press <b>Practice</b> there (or <kbd>P</kbd>). It runs the real
+<p class="small">Practice is part of the Lucky Timer: press <b>Practice</b> there (or <kbd>P</kbd>). It runs the real
 tool on a TV that plays a real dog from the lab, with warm-ups: read the dog, tune it, cast + bite, bite. What they measure
 lands here: your presses set the CAST cue, your reactions the bite-tap delay, your taps when Jack stops the start-tap delay.
 <a id="stPracLink" href="index.html">Open Practice</a> <span class="mut">(your start key: <span id="stKeyNow"></span>)</span></p>
@@ -130,7 +125,7 @@ lands here: your presses set the CAST cue, your reactions the bite-tap delay, yo
 <div id="stKeyTbl"></div>
 </div>
 
-<h2 id="cues">Cues and the cast tap</h2>
+<h2 id="cues">Sound and taps</h2>
 <div class="card small">
 <div class="lab"><label><input type="checkbox" id="stAudio"> Sound too: beeps with the visual cues (off by default; presses made with sound are kept apart from presses to the visual cues)</label></div>
 <div class="lab"><label><input type="checkbox" id="stCastTap"> Also tap the start key when you press B (controller) to cast: the clock learns without assuming one reaction</label>
@@ -151,7 +146,7 @@ lands here: your presses set the CAST cue, your reactions the bite-tap delay, yo
 <div id="stDataTxt" class="mut"></div>
 <div class="mut">The file holds everything this browser keeps for the tool on this site: your settings, keys and timing, your practice
 presses and reactions, your attempts and what they taught. On the website every page shares one store; a page opened from a folder
-on your computer keeps its own, so export here and import on that page (its footer: <i>⇅ Settings file</i>), or the other way round.</div>
+on your computer keeps its own, so export here and import on that page (button <i>⇅ Settings file</i> at its bottom), or the other way round.</div>
 </div>
 
 <footer class="small mut">HM64 Power Nut Tool v32.65 · built 2026-12-20 · <a href="index.html">hub</a> · <a href="https://github.com/Nillows/HM64-RNG-Manipulations">source, README and files</a> · nothing is sent anywhere.</footer>
@@ -1341,4 +1336,9 @@ root.HM64DogWatch = DogWatch;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<script>/* one part at a time: every h2 with its text is a part; the address (#timing) says which one, so links from other pages still land */
+(function () { var tabs = [].slice.call(document.querySelectorAll('.tabs a')), sec = {}, wrap = document.querySelector('.wrap');
+  [].slice.call(wrap.querySelectorAll('h2[id]')).forEach(function (h) { var d = document.createElement('div'); d.className = 'sec'; d.dataset.id = h.id; h.parentNode.insertBefore(d, h); var n = h; do { var x = n.nextSibling; d.appendChild(n); n = x; } while (n && !(n.nodeType === 1 && (n.tagName === 'H2' || n.tagName === 'FOOTER'))); sec[h.id] = d; });
+  function show() { var id = location.hash.slice(1), t = id && document.getElementById(id), s = t && t.closest('.sec'); id = s ? s.dataset.id : 'keys'; for (var k in sec) sec[k].hidden = k !== id; tabs.forEach(function (a) { a.setAttribute('aria-selected', String(a.getAttribute('href') === '#' + id)); }); dispatchEvent(new Event('resize')); if (s && t.tagName === 'H2') { scrollTo(0, 0); requestAnimationFrame(function () { scrollTo(0, 0); }); } }
+  tabs.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); show(); }); }); addEventListener('hashchange', show); addEventListener('load', function () { if (sec[location.hash.slice(1)]) scrollTo(0, 0); }); show(); })();</script>
 </body></html>
