@@ -331,7 +331,7 @@ the odds on every page are emulator data, not measured on a console.</footer>
     return { id: w + '-' + (!wife ? 'single' : !baby || baby === 'lying-mid' ? 'married' : baby), name: !wife ? (p.left ? 'Wife left (as single)' : 'Single') : baby ? 'Married, ' + (o ? o.short : baby) : 'Married, no baby', mid: baby === 'lying-mid', caught: w === 'sunny' && !wife };
   }
   function showFarm() {
-    const f = farmFile(pick), W = HUB.weathers[pick.weather] || {}, q = f ? 'farm-timer.html?file=' + f.id + '&v=' + HUB.version + '-1228b' : '';
+    const f = farmFile(pick), W = HUB.weathers[pick.weather] || {}, q = f ? 'farm-timer.html?file=' + f.id + '&v=' + HUB.version + '-1228c' : '';
     $('hubName').textContent = f ? `${W.label} · ${f.name}` : (pick.weather === 'snowy' ? 'Snowy' : 'Sunny') + ' winter';
     $('hubBadge').className = 'badge ' + (f ? 'collecting' : 'none'); $('hubBadge').textContent = f ? 'Test' : 'No Nut in winter';
     $('hubSummary').textContent = f ? 'Every swing that digs soil is one roll, 1 in 480. The page finds your dog, shows its winning frames, and you let go of B on one. If you miss, it shows the new dog lines that miss leads to, and you go again.' : 'The farm has no Power Nut in winter: the hoe does not dig the snowy field, and only digging rolls for it. Play a morning in spring, summer or autumn, or go for the ocean.';
@@ -358,7 +358,7 @@ the odds on every page are emulator data, not measured on a console.</footer>
     $('hubSummary').textContent = s ? s.summary : 'No tables for this game file yet.';
     $('hubGo').innerHTML = ['lucky', 'practice', 'casting'].map(k => HUB.kinds.find(x => x.kind === k)).map(k => {
       const href = s && s.links[k.kind];
-      const vref = h => { const i = h.indexOf('#'); return (i < 0 ? h : h.slice(0, i)) + '?v=' + HUB.version + '-1228b' + (i < 0 ? '' : h.slice(i)); };   // v32.52: #practice stays after the cache tag
+      const vref = h => { const i = h.indexOf('#'); return (i < 0 ? h : h.slice(0, i)) + '?v=' + HUB.version + '-1228c' + (i < 0 ? '' : h.slice(i)); };   // v32.52: #practice stays after the cache tag
       return `<a class="${href ? '' : 'off'}" data-kind="${k.kind}"${href ? ` href="${esc(vref(href))}"` : ' aria-disabled="true"'}><b>${esc(k.name)}</b><span>${{ lucky: 'The live tool: find your dog, see its winning moments, cast on one. The best odds.', practice: 'The same tool on a TV that plays a real dog. No console needed.', casting: 'The simple way: a stopwatch and a table, no keys to press.' }[k.kind]}</span></a>`;
     }).join('');
     newHref();

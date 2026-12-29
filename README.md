@@ -1480,6 +1480,8 @@ As Jack walks out of the house, look at the door: **two sparrows by the door** m
 That morning has its own table (its own set of the lab's plays, section [How the odds are worked out](#how-the-odds-are-worked-out)). Tick **Sparrows at the door** on the page (or press **S**) before the pier. No sparrows
 by the door: leave it unticked. (Sparrows also appear on some slower mornings that no table covers.)
 
+The **Farm Timer** has the same box. There the sparrow mornings are not a table of their own: the box moves their dogs to the front of the cards, and the others back.
+
 ![The farm door on two mornings: no sparrows (left), two sparrows (right)](media/sparrows.png)
 
 <sub>The same moment on the farm, as Jack steps out of the house, on two mornings. **Left:** menus 0–4 frames late, nothing by the door: leave the box off. **Right:** menus 5–6 frames late, two sparrows by the door (circled): tick **Sparrows at the door** or press **S**.</sub>
